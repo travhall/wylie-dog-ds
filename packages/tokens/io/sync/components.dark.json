@@ -7963,5 +7963,27 @@
         "$description": "Stroke width of a large (32px) line icon, drawn at this width (not scaled with the icon)."
       }
     }
+  },
+  "combobox": {
+    "content-padding": {
+      "$type": "dimension",
+      "$value": "{space.0}",
+      "$description": "Padding inside the combobox popover. None, so the search input and the options reach its edges.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "item-indicator-size": {
+      "$type": "dimension",
+      "$value": "{icon.size.sm}",
+      "$description": "Size of the selected-option check in a combobox option.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    }
   }
 }

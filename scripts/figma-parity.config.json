@@ -16,6 +16,11 @@
   ],
   "allow": [
     {
+      "component": "Combobox",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; it reuses the Select trigger, Popover and Command looks, so the Figma component is a composition of those."
+    },
+    {
       "component": "AspectRatio",
       "rule": "missing-in-figma",
       "reason": "Layout wrapper with no look of its own; in Figma, aspect-lock a frame."
@@ -261,6 +266,11 @@
       "component": "Alert Dialog",
       "rule": "props-unreadable",
       "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+    },
+    {
+      "component": "Calendar",
+      "rule": "props-unreadable",
+      "reason": "Props are react-day-picker's DayPickerProps, not declared in the component's source file; compared by name and variant structure only."
     },
     {
       "component": "Carousel",

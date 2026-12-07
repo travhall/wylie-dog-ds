@@ -24,6 +24,7 @@
     "dev:figma": "turbo run dev --filter=figma-plugin",
     "dev:showcase": "turbo run dev --filter=showcase",
     "dev:storybook": "turbo run dev --filter=storybook",
+    "docs:coverage": "pnpm --filter @wyliedog/ui exec vitest run --coverage && node scripts/update-coverage-doc.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "generate:code-syntax": "node scripts/generate-code-syntax.mjs",
     "generate:component": "node scripts/generate-component.js",

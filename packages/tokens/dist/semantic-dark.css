@@ -1243,4 +1243,6 @@
   --space-icon-stroke-width-sm: 1.5px;
   --space-icon-stroke-width-md: 2px;
   --space-icon-stroke-width-lg: 2.5px;
+  --space-combobox-content-padding: 0rem;
+  --space-combobox-item-indicator-size: 1rem;
 }

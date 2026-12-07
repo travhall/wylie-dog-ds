@@ -521,6 +521,8 @@
     "color.yellow.800": "var(--color-yellow-800)",
     "color.yellow.900": "var(--color-yellow-900)",
     "color.yellow.950": "var(--color-yellow-950)",
+    "combobox.content-padding": "var(--space-combobox-content-padding)",
+    "combobox.item-indicator-size": "var(--space-combobox-item-indicator-size)",
     "command.background": "var(--color-command-background)",
     "command.border": "var(--color-command-border)",
     "command.border-width": "var(--space-command-border-width)",

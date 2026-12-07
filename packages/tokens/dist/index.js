@@ -1549,3 +1549,5 @@ export const pageLayoutBorderWidth = "1px"; // Border width of the page layout.
 export const iconStrokeWidthSm = "1.5px"; // Stroke width of a small (16px) line icon, drawn at this width (not scaled with the icon).
 export const iconStrokeWidthMd = "2px"; // Stroke width of a medium (24px) line icon, drawn at this width (not scaled with the icon). Also the stroke of an icon with no size.
 export const iconStrokeWidthLg = "2.5px"; // Stroke width of a large (32px) line icon, drawn at this width (not scaled with the icon).
+export const comboboxContentPadding = "0rem"; // Padding inside the combobox popover. None, so the search input and the options reach its edges.
+export const comboboxItemIndicatorSize = "1rem"; // Size of the selected-option check in a combobox option.

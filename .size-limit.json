@@ -279,5 +279,11 @@
     "path": "packages/ui/dist/compositions/index.js",
     "limit": "40 KB",
     "ignore": ["react"]
+  },
+  {
+    "name": "UI - Combobox",
+    "path": "packages/ui/dist/combobox.js",
+    "limit": "41 KB",
+    "ignore": ["react"]
   }
 ]
