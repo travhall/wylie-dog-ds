@@ -1,7 +1,7 @@
 # Testing and Coverage Status
 
 **Last Updated:** November 9, 2026
-**Overall Coverage:** 99.64% lines / 99.30% statements (exceeds 80% threshold)
+**Overall Coverage:** 99.76% lines / 99.33% statements (exceeds 80% threshold)
 **Tests Passing:** 1,783 | **Tests Skipped:** 0
 
 Numbers come from `pnpm --filter @wyliedog/ui test:coverage`; re-run it rather than trusting this snapshot. `pnpm check:docs:coverage` runs it and fails if the four percentages in the table below no longer match; plain `pnpm check:docs` does the same comparison whenever a fresh coverage run is on disk. Passing and skipped test counts are not checked.
@@ -10,14 +10,14 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`; re-run it rather t
 
 | Metric     | Current | Target | Status            |
 | ---------- | ------- | ------ | ----------------- |
-| Statements | 99.30%  | 80%    | ✅ Pass (+19.17%) |
-| Lines      | 99.64%  | 80%    | ✅ Pass (+19.64%) |
-| Functions  | 99.10%  | 80%    | ✅ Pass (+19.10%) |
-| Branches   | 93.03%  | 70%    | ✅ Pass (+23.03%) |
+| Statements | 99.33%  | 80%    | ✅ Pass (+19.33%) |
+| Lines      | 99.76%  | 80%    | ✅ Pass (+19.76%) |
+| Functions  | 99.56%  | 80%    | ✅ Pass (+19.56%) |
+| Branches   | 92.74%  | 70%    | ✅ Pass (+22.74%) |
 
 ### Component Coverage
 
-- **Component tests:** 99.64% lines overall (every component is tested; no test is skipped)
+- **Component tests:** 99.76% lines overall (every component is tested; no test is skipped)
 - **Utility tests:** 100% lines (utils.ts), 98.78% lines (test-utils.ts)
 - **Test files:** 62 passing test files
 
@@ -33,7 +33,7 @@ Keep it at zero: fix a failing test or delete it; do not skip it.
 
 ## Lowest Branch Coverage
 
-Branch coverage (93.03%) trails line coverage because the gaps are untaken conditional branches in otherwise-tested files. The lowest files in the 2026-11-03 run:
+Branch coverage (92.74%) trails line coverage because the gaps are untaken conditional branches in otherwise-tested files. The lowest files in the 2026-11-03 run:
 
 | File               | Branches | Uncovered                                 |
 | ------------------ | -------- | ----------------------------------------- |
