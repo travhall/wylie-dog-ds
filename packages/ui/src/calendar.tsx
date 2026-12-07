@@ -2,7 +2,9 @@
 
 import React from "react";
 import {
+  DateLib,
   DayPicker,
+  labelDayButton as defaultLabelDayButton,
   type ChevronProps,
   type DayButtonProps,
   type DayPickerProps,
@@ -121,6 +123,16 @@ const CalendarDayButton = ({
   );
 };
 
+// A day button shows only its number, so its accessible name has to start with that number or it
+// fails WCAG 2.5.3 (Label in Name): the library's default, "Monday, January 1st, 2024", never
+// contains the word "1". The rest of the label (today, selected, locale) still comes from the library.
+const labelDayButton: NonNullable<
+  NonNullable<DayPickerProps["labels"]>["labelDayButton"]
+> = (date, modifiers, options, dateLib) => {
+  const lib = dateLib ?? new DateLib(options);
+  return `${lib.format(date, "d")}, ${defaultLabelDayButton(date, modifiers, options, lib)}`;
+};
+
 function mergeClassNames(
   overrides: Partial<Record<string, string>> | undefined
 ): Record<string, string> {
@@ -172,6 +184,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
           ...components,
         }}
         {...props}
+        labels={{ labelDayButton, ...props.labels }}
       />
     );
   }

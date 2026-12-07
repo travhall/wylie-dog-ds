@@ -31,6 +31,24 @@ describe("Calendar", () => {
       expect(await axe(container)).toHaveNoViolations();
     });
 
+    it("starts every day name with the visible day number (Label in Name)", () => {
+      render(<Calendar mode="single" defaultMonth={january} />);
+      expect(
+        screen.getByRole("button", { name: /^15, .*january 15(th)?, 2024/i })
+      ).toHaveTextContent("15");
+    });
+
+    it("lets a consumer replace the day label", () => {
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={january}
+          labels={{ labelDayButton: (date) => `Pick ${date.getDate()}` }}
+        />
+      );
+      expect(screen.getByRole("button", { name: "Pick 15" })).toBeVisible();
+    });
+
     it("exposes the month as a labelled grid", () => {
       render(<Calendar mode="single" defaultMonth={january} />);
       expect(
