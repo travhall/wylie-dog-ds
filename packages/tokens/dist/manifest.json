@@ -16912,6 +16912,30 @@
         "variable": "var(--icon-stroke-width-lg)",
         "description": "Stroke width of a large (32px) line icon, drawn at this width (not scaled with the icon)."
       }
+    },
+    "combobox": {
+      "combobox-content-padding": {
+        "name": "comboboxContentPadding",
+        "path": [
+          "combobox",
+          "content-padding"
+        ],
+        "value": "0rem",
+        "type": "spacing",
+        "variable": "var(--combobox-content-padding)",
+        "description": "Padding inside the combobox popover. None, so the search input and the options reach its edges."
+      },
+      "combobox-item-indicator-size": {
+        "name": "comboboxItemIndicatorSize",
+        "path": [
+          "combobox",
+          "item-indicator-size"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--combobox-item-indicator-size)",
+        "description": "Size of the selected-option check in a combobox option."
+      }
     }
   }
 }

@@ -19,7 +19,7 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`; re-run it rather t
 
 - **Component tests:** 99.64% lines overall (every component is tested; no test is skipped)
 - **Utility tests:** 100% lines (utils.ts), 98.78% lines (test-utils.ts)
-- **Test files:** 61 passing test files
+- **Test files:** 62 passing test files
 
 ## Skipped Tests
 

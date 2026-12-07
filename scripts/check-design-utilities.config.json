@@ -7,7 +7,7 @@
       "reason": "The indicator's offset is the progress value itself (translateX(-(100 - value)%)): a runtime measurement, not a design value."
     },
     {
-      "file": "packages/ui/src/select.tsx",
+      "file": "packages/ui/src/lib/select-trigger.ts",
       "match": "line-clamp-1",
       "reason": "Open (Plan 217): the selected value truncates to one line. A behaviour count; needs a token only if the line count is meant to change."
     },

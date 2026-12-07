@@ -55,6 +55,7 @@ export default defineConfig((options) => ({
     "src/compositions/section-features.tsx",
     "src/feature-grid.tsx",
     "src/card-grid.tsx",
+    "src/combobox.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

@@ -1063,6 +1063,8 @@ export type CssVarName =
   | "--space-checkbox-size-md"
   | "--space-checkbox-size-sm"
   | "--space-collapsible-radius"
+  | "--space-combobox-content-padding"
+  | "--space-combobox-item-indicator-size"
   | "--space-command-border-width"
   | "--space-command-content-radius"
   | "--space-command-empty-padding-y"
@@ -2592,6 +2594,8 @@ export declare const cssVars: Readonly<{
   "spaceCheckboxSizeMd": "--space-checkbox-size-md";
   "spaceCheckboxSizeSm": "--space-checkbox-size-sm";
   "spaceCollapsibleRadius": "--space-collapsible-radius";
+  "spaceComboboxContentPadding": "--space-combobox-content-padding";
+  "spaceComboboxItemIndicatorSize": "--space-combobox-item-indicator-size";
   "spaceCommandBorderWidth": "--space-command-border-width";
   "spaceCommandContentRadius": "--space-command-content-radius";
   "spaceCommandEmptyPaddingY": "--space-command-empty-padding-y";

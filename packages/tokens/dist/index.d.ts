@@ -1527,3 +1527,5 @@ export declare const pageLayoutBorderWidth: "1px";
 export declare const iconStrokeWidthSm: "1.5px";
 export declare const iconStrokeWidthMd: "2px";
 export declare const iconStrokeWidthLg: "2.5px";
+export declare const comboboxContentPadding: "0rem";
+export declare const comboboxItemIndicatorSize: "1rem";

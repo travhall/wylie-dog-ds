@@ -5683,5 +5683,15 @@
     "$type": "dimension",
     "$value": "2.5px",
     "$description": "Stroke width of a large (32px) line icon, drawn at this width (not scaled with the icon)."
+  },
+  "combobox.content-padding": {
+    "$type": "spacing",
+    "$value": "{space.0}",
+    "$description": "Padding inside the combobox popover. None, so the search input and the options reach its edges."
+  },
+  "combobox.item-indicator-size": {
+    "$type": "spacing",
+    "$value": "{icon.size.sm}",
+    "$description": "Size of the selected-option check in a combobox option."
   }
 }
