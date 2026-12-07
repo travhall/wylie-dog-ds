@@ -199,8 +199,11 @@ export function BreadcrumbPreview() {
 
 export function CommandPreview() {
   return (
-    <Command className="w-full max-w-60 rounded-md border border-(--color-border-default) bg-(--color-background-default)">
-      <CommandInput placeholder="Type a command…" aria-label="Command" />
+    <Command
+      label="Command"
+      className="w-full max-w-60 rounded-md border border-(--color-border-default) bg-(--color-background-default)"
+    >
+      <CommandInput placeholder="Type a command…" />
       <CommandList>
         <CommandGroup heading="Suggestions">
           <CommandItem>

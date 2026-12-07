@@ -611,6 +611,14 @@
     "light": "oklch(0.927 0.012 75.07)",
     "dark": "oklch(0.269 0.016 50.49)"
   },
+  "color-calendar-day-outside-text": {
+    "light": "oklch(0.33 0.024 47.79)",
+    "dark": "oklch(0.843 0.027 71)"
+  },
+  "color-calendar-day-range-middle": {
+    "light": "oklch(0.962 0.017 39.66)",
+    "dark": "oklch(0.354 0.091 38.03)"
+  },
   "color-calendar-day-selected": {
     "light": "oklch(0.496 0.049 219.11)",
     "dark": "oklch(0.496 0.049 219.11)"
@@ -619,9 +627,17 @@
     "light": "oklch(0.202 0.011 47.84)",
     "dark": "oklch(0.977 0.003 65.02)"
   },
+  "color-calendar-day-text-range-middle": {
+    "light": "oklch(0.202 0.011 47.84)",
+    "dark": "oklch(0.977 0.003 65.02)"
+  },
   "color-calendar-day-text-selected": {
     "light": "oklch(0.991 0.003 264.36)",
     "dark": "oklch(0.991 0.003 264.36)"
+  },
+  "color-calendar-day-today-border": {
+    "light": "oklch(0.602 0.03 68.92)",
+    "dark": "oklch(0.563 0.028 71.1)"
   },
   "color-calendar-header-text": {
     "light": "oklch(0.33 0.024 47.79)",

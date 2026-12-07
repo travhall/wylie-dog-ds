@@ -1,325 +1,305 @@
 import React from "react";
-import { render, fireEvent } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { vi } from "vitest";
+import type { DateRange } from "react-day-picker";
 import { Calendar } from "../calendar";
 
 expect.extend(toHaveNoViolations);
 
+const january = new Date(2024, 0, 1);
+const dayButton = (name: RegExp) => screen.getByRole("button", { name });
+
 describe("Calendar", () => {
   describe("Accessibility", () => {
-    it("should pass accessibility audit", async () => {
-      const { container } = render(<Calendar />);
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
-    });
-
-    it("should pass accessibility audit with selected date", async () => {
+    it("passes an accessibility audit in single mode", async () => {
       const { container } = render(
-        <Calendar selected={new Date("2024-01-15")} />
+        <Calendar mode="single" defaultMonth={january} />
       );
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
+      expect(await axe(container)).toHaveNoViolations();
     });
 
-    it("should have accessible navigation buttons", () => {
-      const { container } = render(<Calendar />);
-      const buttons = container.querySelectorAll("button");
-      expect(buttons.length).toBeGreaterThan(0);
+    it("passes an accessibility audit with a selected range", async () => {
+      const { container } = render(
+        <Calendar
+          mode="range"
+          defaultMonth={january}
+          selected={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 14) }}
+        />
+      );
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
+    it("exposes the month as a labelled grid", () => {
+      render(<Calendar mode="single" defaultMonth={january} />);
+      expect(
+        screen.getByRole("grid", { name: /january 2024/i })
+      ).toBeInTheDocument();
+    });
+
+    it("names the navigation buttons", () => {
+      render(<Calendar mode="single" defaultMonth={january} />);
+      expect(
+        screen.getByRole("button", { name: /previous month/i })
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: /next month/i })
+      ).toBeInTheDocument();
     });
   });
 
-  describe("Calendar Component", () => {
-    it("should render with default content", () => {
-      const { container } = render(<Calendar />);
-      const calendar = container.firstChild as HTMLElement;
-      expect(calendar).toBeInTheDocument();
+  describe("Rendering", () => {
+    it("shows the month it was given and every day of it", () => {
+      render(<Calendar mode="single" defaultMonth={january} />);
+      expect(screen.getByText("January 2024")).toBeInTheDocument();
+      const grid = screen.getByRole("grid");
+      expect(within(grid).getAllByRole("button")).toHaveLength(31);
     });
 
-    it("should forward ref correctly", () => {
+    it("forwards the ref to the root element", () => {
       const ref = React.createRef<HTMLDivElement>();
-      render(<Calendar ref={ref} />);
-
+      render(<Calendar ref={ref} mode="single" defaultMonth={january} />);
       expect(ref.current).toBeInstanceOf(HTMLDivElement);
+      expect(ref.current).toContainElement(screen.getByRole("grid"));
     });
 
-    it("should apply custom className", () => {
-      const { container } = render(<Calendar className="custom-calendar" />);
-      const calendar = container.firstChild as HTMLElement;
-      expect(calendar).toHaveClass("custom-calendar");
-    });
-
-    it("should render month header", () => {
-      const { container } = render(<Calendar />);
-      expect(container.textContent).toContain("January 2024");
-    });
-
-    it("should render day headers", () => {
-      const { container } = render(<Calendar />);
-      expect(container.textContent).toContain("Su");
-      expect(container.textContent).toContain("Mo");
-      expect(container.textContent).toContain("Tu");
-      expect(container.textContent).toContain("We");
-      expect(container.textContent).toContain("Th");
-      expect(container.textContent).toContain("Fr");
-      expect(container.textContent).toContain("Sa");
-    });
-
-    it("should render day buttons", () => {
-      const { container } = render(<Calendar />);
-      const buttons = container.querySelectorAll("button");
-      // At least navigation buttons + day buttons should exist
-      expect(buttons.length).toBeGreaterThan(7);
-    });
-
-    it("should support mode prop", () => {
-      const { rerender } = render(<Calendar mode="single" />);
-      expect(true).toBe(true); // Component renders without error
-
-      rerender(<Calendar mode="multiple" />);
-      expect(true).toBe(true); // Component renders without error
-
-      rerender(<Calendar mode="range" />);
-      expect(true).toBe(true); // Component renders without error
-    });
-
-    it("should support selected prop with Date", () => {
-      const date = new Date("2024-01-15");
-      const { container } = render(<Calendar mode="single" selected={date} />);
-      expect(container).toBeInTheDocument();
-    });
-
-    it("should support selected prop with Date array", () => {
-      const dates = [new Date("2024-01-15"), new Date("2024-01-20")];
+    it("applies a custom className to the root", () => {
       const { container } = render(
-        <Calendar mode="multiple" selected={dates} />
+        <Calendar
+          mode="single"
+          defaultMonth={january}
+          className="custom-calendar"
+        />
       );
-      expect(container).toBeInTheDocument();
+      expect(container.firstChild).toHaveClass("custom-calendar");
     });
 
-    it("should support selected prop with range", () => {
-      const range = {
-        from: new Date("2024-01-10"),
-        to: new Date("2024-01-20"),
+    it("merges classNames overrides with the system classes", () => {
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={january}
+          classNames={{ caption_label: "custom-caption" }}
+        />
+      );
+      const label = screen.getByText("January 2024");
+      expect(label).toHaveClass("custom-caption");
+      expect(label.className).toContain("--font-size-calendar-header");
+    });
+
+    it("starts the week on the day it is told to", () => {
+      const { container } = render(
+        <Calendar mode="single" defaultMonth={january} weekStartsOn={1} />
+      );
+      const headers = container.querySelectorAll("th");
+      expect(headers[0]).toHaveTextContent("Mo");
+      expect(headers[6]).toHaveTextContent("Su");
+    });
+
+    it("shows days of the neighbouring months when asked", () => {
+      render(<Calendar mode="single" defaultMonth={january} showOutsideDays />);
+      const grid = screen.getByRole("grid");
+      expect(within(grid).getAllByRole("gridcell").length).toBeGreaterThan(31);
+    });
+  });
+
+  describe("Single mode", () => {
+    it("calls onSelect with the chosen date", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(
+        <Calendar mode="single" defaultMonth={january} onSelect={onSelect} />
+      );
+      await user.click(dayButton(/january 15(th)?, 2024/i));
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      const chosen = onSelect.mock.calls[0][0] as Date;
+      expect(chosen.getFullYear()).toBe(2024);
+      expect(chosen.getMonth()).toBe(0);
+      expect(chosen.getDate()).toBe(15);
+    });
+
+    it("marks the selected date", () => {
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={january}
+          selected={new Date(2024, 0, 20)}
+        />
+      );
+      const cell = dayButton(/january 20(th)?, 2024/i).closest("td");
+      expect(cell).toHaveAttribute("aria-selected", "true");
+      const other = dayButton(/january 21(st)?, 2024/i).closest("td");
+      expect(other).not.toHaveAttribute("aria-selected");
+    });
+
+    it("fills the selected day with the selected colours", () => {
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={january}
+          selected={new Date(2024, 0, 20)}
+        />
+      );
+      const button = dayButton(/january 20(th)?, 2024/i);
+      expect(button.className).toContain("--color-calendar-day-selected");
+    });
+
+    it("works as a controlled component", async () => {
+      const user = userEvent.setup();
+      const Controlled = () => {
+        const [date, setDate] = React.useState<Date | undefined>(
+          new Date(2024, 0, 5)
+        );
+        return (
+          <Calendar
+            mode="single"
+            defaultMonth={january}
+            selected={date}
+            onSelect={setDate}
+          />
+        );
       };
-      const { container } = render(<Calendar mode="range" selected={range} />);
-      expect(container).toBeInTheDocument();
+      render(<Controlled />);
+      await user.click(dayButton(/january 9(th)?, 2024/i));
+      expect(dayButton(/january 9(th)?, 2024/i).closest("td")).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
+      expect(
+        dayButton(/january 5(th)?, 2024/i).closest("td")
+      ).not.toHaveAttribute("aria-selected");
+    });
+  });
+
+  describe("Multiple mode", () => {
+    it("collects several dates", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      const Controlled = () => {
+        const [dates, setDates] = React.useState<Date[] | undefined>();
+        return (
+          <Calendar
+            mode="multiple"
+            defaultMonth={january}
+            selected={dates}
+            onSelect={(next) => {
+              onSelect(next);
+              setDates(next);
+            }}
+          />
+        );
+      };
+      render(<Controlled />);
+      await user.click(dayButton(/january 3(rd)?, 2024/i));
+      await user.click(dayButton(/january 4(th)?, 2024/i));
+      const last = onSelect.mock.calls[onSelect.mock.calls.length - 1][0];
+      expect((last as Date[]).map((date) => date.getDate())).toEqual([3, 4]);
+    });
+  });
+
+  describe("Range mode", () => {
+    it("reports a range after two clicks", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      const Controlled = () => {
+        const [range, setRange] = React.useState<DateRange | undefined>();
+        return (
+          <Calendar
+            mode="range"
+            defaultMonth={january}
+            selected={range}
+            onSelect={(next) => {
+              onSelect(next);
+              setRange(next);
+            }}
+          />
+        );
+      };
+      render(<Controlled />);
+      await user.click(dayButton(/january 10(th)?, 2024/i));
+      await user.click(dayButton(/january 14(th)?, 2024/i));
+      const range = onSelect.mock.calls[
+        onSelect.mock.calls.length - 1
+      ][0] as DateRange;
+      expect(range.from?.getDate()).toBe(10);
+      expect(range.to?.getDate()).toBe(14);
     });
 
-    it("should handle onSelect callback", () => {
-      const handleSelect = vi.fn();
-      const { container } = render(<Calendar onSelect={handleSelect} />);
-
-      // Find a day button (skip navigation buttons)
-      const dayButtons = Array.from(
-        container.querySelectorAll("button")
-      ).filter((btn) => !btn.querySelector("svg"));
-
-      if (dayButtons.length > 0) {
-        fireEvent.click(dayButtons[0]);
-        // onSelect might be called with date or undefined depending on implementation
-        expect(handleSelect).toHaveBeenCalled();
-      }
+    it("puts the days between the ends on the range band", () => {
+      const { container } = render(
+        <Calendar
+          mode="range"
+          defaultMonth={january}
+          selected={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 14) }}
+        />
+      );
+      const middle = dayButton(/january 12(th)?, 2024/i).closest("td");
+      expect(middle?.className).toContain("--color-calendar-day-range-middle");
+      const start = dayButton(/january 10(th)?, 2024/i);
+      expect(start.className).toContain("--color-calendar-day-selected");
+      expect(
+        container.querySelectorAll("td[aria-selected='true']")
+      ).toHaveLength(5);
     });
   });
 
   describe("Navigation", () => {
-    it("should render previous month button", () => {
-      const { container } = render(<Calendar />);
-      const prevButton = container.querySelector("button svg")?.parentElement;
-      expect(prevButton).toBeInTheDocument();
+    it("moves to the next and previous month", async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" defaultMonth={january} />);
+      await user.click(screen.getByRole("button", { name: /next month/i }));
+      expect(screen.getByText("February 2024")).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: /previous month/i }));
+      expect(screen.getByText("January 2024")).toBeInTheDocument();
     });
 
-    it("should render next month button", () => {
-      const { container } = render(<Calendar />);
-      const buttons = Array.from(container.querySelectorAll("button svg")).map(
-        (svg) => svg.parentElement
+    it("shows two months when numberOfMonths is 2", () => {
+      render(
+        <Calendar mode="single" defaultMonth={january} numberOfMonths={2} />
       );
-      expect(buttons.length).toBeGreaterThanOrEqual(2);
+      expect(screen.getAllByRole("grid")).toHaveLength(2);
+      expect(screen.getByText("February 2024")).toBeInTheDocument();
     });
 
-    it("should have navigation buttons with proper styling", () => {
-      const { container } = render(<Calendar />);
-      const navButtons = Array.from(
-        container.querySelectorAll("button")
-      ).filter((btn) => btn.querySelector("svg"));
+    it("moves focus between days with the arrow keys", async () => {
+      const user = userEvent.setup();
+      render(<Calendar mode="single" defaultMonth={january} />);
+      dayButton(/january 10(th)?, 2024/i).focus();
+      await user.keyboard("{ArrowRight}");
+      expect(dayButton(/january 11(th)?, 2024/i)).toHaveFocus();
+      await user.keyboard("{ArrowDown}");
+      expect(dayButton(/january 18(th)?, 2024/i)).toHaveFocus();
+    });
 
-      navButtons.forEach((button) => {
-        expect(button).toHaveClass(
-          "h-(--space-calendar-nav-button-size)",
-          "w-(--space-calendar-nav-button-size)"
-        );
-      });
+    it("selects the focused day with Enter", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(
+        <Calendar mode="single" defaultMonth={january} onSelect={onSelect} />
+      );
+      dayButton(/january 10(th)?, 2024/i).focus();
+      await user.keyboard("{Enter}");
+      expect((onSelect.mock.calls[0][0] as Date).getDate()).toBe(10);
     });
   });
 
-  describe("Day Cells", () => {
-    it("should render day numbers", () => {
-      const { container } = render(<Calendar />);
-      const dayButtons = Array.from(
-        container.querySelectorAll("button")
-      ).filter((btn) => !btn.querySelector("svg"));
-
-      expect(dayButtons.length).toBeGreaterThan(0);
-      dayButtons.forEach((button) => {
-        const text = button.textContent?.trim();
-        if (text && /^\d+$/.test(text)) {
-          const num = parseInt(text);
-          expect(num).toBeGreaterThanOrEqual(1);
-          expect(num).toBeLessThanOrEqual(31);
-        }
-      });
-    });
-
-    it("should apply hover styles to day buttons", () => {
-      const { container } = render(<Calendar />);
-      const dayButtons = Array.from(
-        container.querySelectorAll("button")
-      ).filter((btn) => !btn.querySelector("svg") && btn.textContent?.trim());
-
-      if (dayButtons.length > 0) {
-        expect(dayButtons[0]).toHaveClass(
-          "rounded-(--space-calendar-nav-button-radius)"
-        );
-      }
-    });
-
-    it("should handle day button clicks", () => {
-      const { container } = render(<Calendar />);
-      const dayButtons = Array.from(
-        container.querySelectorAll("button")
-      ).filter((btn) => !btn.querySelector("svg"));
-
-      if (dayButtons.length > 0) {
-        fireEvent.click(dayButtons[0]);
-        // Should not throw error
-        expect(true).toBe(true);
-      }
-    });
-  });
-
-  describe("Styling", () => {
-    it("should apply base styles", () => {
-      const { container } = render(<Calendar />);
-      const calendar = container.firstChild as HTMLElement;
-      expect(calendar).toHaveClass("p-(--space-calendar-container-padding)");
-    });
-
-    it("should have grid layout for days", () => {
-      const { container } = render(<Calendar />);
-      const grid = container.querySelector(".grid-cols-7");
-      expect(grid).toBeInTheDocument();
-    });
-
-    it("should style day headers correctly", () => {
-      const { container } = render(<Calendar />);
-      const headers = container.querySelectorAll(
-        'div[class*="h-(--space-calendar-cell-size)"]'
+  describe("Disabled days", () => {
+    it("does not select a disabled day", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(
+        <Calendar
+          mode="single"
+          defaultMonth={january}
+          disabled={{ before: new Date(2024, 0, 10) }}
+          onSelect={onSelect}
+        />
       );
-      expect(headers.length).toBeGreaterThanOrEqual(7);
-    });
-
-    it("should have proper spacing between elements", () => {
-      const { container } = render(<Calendar />);
-      const spaceY = container.querySelector(
-        'div[class*="space-y-(--space-calendar-container-gap)"]'
-      );
-      expect(spaceY).toBeInTheDocument();
-    });
-  });
-
-  describe("Integration", () => {
-    it("should work with controlled selected state", () => {
-      const { rerender } = render(
-        <Calendar mode="single" selected={new Date("2024-01-15")} />
-      );
-      expect(true).toBe(true);
-
-      rerender(<Calendar mode="single" selected={new Date("2024-01-20")} />);
-      expect(true).toBe(true);
-    });
-
-    it("should work with onSelect handler", () => {
-      const handleSelect = vi.fn();
-      const { container } = render(
-        <Calendar mode="single" onSelect={handleSelect} />
-      );
-
-      const dayButtons = Array.from(
-        container.querySelectorAll("button")
-      ).filter((btn) => !btn.querySelector("svg"));
-
-      if (dayButtons.length > 0) {
-        fireEvent.click(dayButtons[0]);
-        expect(handleSelect).toHaveBeenCalled();
-      }
-    });
-
-    it("should work with range mode", () => {
-      const handleSelect = vi.fn();
-      const range = {
-        from: new Date("2024-01-10"),
-        to: new Date("2024-01-20"),
-      };
-
-      const { container } = render(
-        <Calendar mode="range" selected={range} onSelect={handleSelect} />
-      );
-
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should work with multiple mode", () => {
-      const handleSelect = vi.fn();
-      const dates = [new Date("2024-01-15"), new Date("2024-01-20")];
-
-      const { container } = render(
-        <Calendar mode="multiple" selected={dates} onSelect={handleSelect} />
-      );
-
-      expect(container.firstChild).toBeInTheDocument();
-    });
-  });
-
-  describe("Edge Cases", () => {
-    it("should handle undefined selected", () => {
-      const { container } = render(<Calendar selected={undefined} />);
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should handle empty array for multiple mode", () => {
-      const { container } = render(<Calendar mode="multiple" selected={[]} />);
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should handle partial range", () => {
-      const range = { from: new Date("2024-01-10") };
-      const { container } = render(<Calendar mode="range" selected={range} />);
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should work without mode prop", () => {
-      const { container } = render(<Calendar />);
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should work without selected prop", () => {
-      const { container } = render(<Calendar mode="single" />);
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should work without onSelect prop", () => {
-      const { container } = render(
-        <Calendar mode="single" selected={new Date()} />
-      );
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should handle very long className", () => {
-      const longClassName = "class-1 class-2 class-3 class-4 class-5";
-      const { container } = render(<Calendar className={longClassName} />);
-      const calendar = container.firstChild as HTMLElement;
-      expect(calendar.className).toContain("class-1");
+      const blocked = dayButton(/january 5(th)?, 2024/i);
+      expect(blocked).toBeDisabled();
+      await user.click(blocked);
+      expect(onSelect).not.toHaveBeenCalled();
     });
   });
 });

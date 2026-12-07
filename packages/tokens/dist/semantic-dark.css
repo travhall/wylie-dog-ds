@@ -440,6 +440,7 @@
   --color-calendar-day-text-selected: oklch(0.991 0.003 264.36);
   --space-calendar-day-size: 2rem;
   --font-weight-calendar-day-font-weight: 400;
+  --calendar-day-opacity-disabled: 0.6;
   --space-calendar-container-gap: 1rem;
   --space-calendar-months-gap: 0.25rem;
   --space-calendar-nav-button-padding: 0rem;
@@ -459,6 +460,10 @@
   --space-calendar-border-width: 1px;
   --line-height-calendar-day-line-height: 1.5;
   --line-height-calendar-header-line-height: 1.5;
+  --color-calendar-day-today-border: oklch(0.563 0.028 71.1);
+  --color-calendar-day-range-middle: oklch(0.354 0.091 38.03);
+  --color-calendar-day-text-range-middle: oklch(0.977 0.003 65.02);
+  --color-calendar-day-outside-text: oklch(0.843 0.027 71);
   --color-accordion-border: oklch(0.397 0.018 63.78);
   --color-accordion-background: oklch(0.138 0.008 60.23);
   --color-accordion-content-text: oklch(0.977 0.003 65.02);

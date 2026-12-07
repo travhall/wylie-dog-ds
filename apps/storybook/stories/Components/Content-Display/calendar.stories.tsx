@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { within, userEvent, expect } from "storybook/test";
-import { Calendar } from "@wyliedog/ui/calendar";
+import { Calendar, type DateRange } from "@wyliedog/ui/calendar";
 import { Form, FormField, FormLabel } from "@wyliedog/ui/form";
 import { useState } from "react";
+
+// The stories open on a fixed month so they read the same every day. Selection is controlled: the
+// calendar reports a choice through onSelect and shows what `selected` says.
+const january = new Date(2024, 0, 1);
 
 const meta: Meta<typeof Calendar> = {
   title: "Components/Content Display/Calendar",
@@ -12,7 +16,7 @@ const meta: Meta<typeof Calendar> = {
     docs: {
       description: {
         component:
-          "A flexible calendar component for date selection with support for single dates, multiple dates, and date ranges.",
+          "A flexible calendar component for date selection with support for single dates, multiple dates, and date ranges.\n\nIt is built on react-day-picker, so the keyboard model (arrows, Page Up and Down, Home and End), the grid semantics, locales and every prop of its DayPicker work as that library documents; the system supplies the look.",
       },
     },
   },
@@ -31,30 +35,26 @@ const meta: Meta<typeof Calendar> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj;
 
 export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: "Single date selection calendar with today pre-selected.",
+        story:
+          "Single date selection. The month shown is set with `defaultMonth`.",
       },
     },
   },
   render: () => {
-    const [date, setDate] = useState<Date | undefined>(new Date());
+    const [date, setDate] = useState<Date | undefined>(new Date(2024, 0, 15));
 
     return (
       <Calendar
         mode="single"
+        defaultMonth={january}
         selected={date}
-        onSelect={(selectedDate) => {
-          if (selectedDate instanceof Date) {
-            setDate(selectedDate);
-          } else {
-            setDate(undefined);
-          }
-        }}
+        onSelect={setDate}
         className="rounded-md border"
       />
     );
@@ -65,22 +65,22 @@ export const Multiple: Story = {
   parameters: {
     docs: {
       description: {
-        story: "Calendar allowing multiple individual dates to be selected.",
+        story: "Calendar allowing several individual dates to be selected.",
       },
     },
   },
   render: () => {
-    const [dates, setDates] = useState<Date[]>([]);
+    const [dates, setDates] = useState<Date[] | undefined>([
+      new Date(2024, 0, 3),
+      new Date(2024, 0, 17),
+    ]);
 
     return (
       <Calendar
         mode="multiple"
+        defaultMonth={january}
         selected={dates}
-        onSelect={(selectedDates) => {
-          if (Array.isArray(selectedDates)) {
-            setDates(selectedDates);
-          }
-        }}
+        onSelect={setDates}
         className="rounded-md border"
       />
     );
@@ -91,63 +91,102 @@ export const Range: Story = {
   parameters: {
     docs: {
       description: {
-        story: "Calendar with date range selection for start and end dates.",
+        story:
+          "Range selection. The two ends are filled and the days between sit on a band.",
       },
     },
   },
   render: () => {
-    const [range, setRange] = useState<{ from?: Date; to?: Date }>({});
+    const [range, setRange] = useState<DateRange | undefined>({
+      from: new Date(2024, 0, 10),
+      to: new Date(2024, 0, 18),
+    });
 
     return (
       <Calendar
         mode="range"
+        defaultMonth={january}
         selected={range}
-        onSelect={(selectedRange) => {
-          if (
-            selectedRange &&
-            typeof selectedRange === "object" &&
-            "from" in selectedRange
-          ) {
-            setRange(selectedRange);
-          }
-        }}
+        onSelect={setRange}
         className="rounded-md border"
       />
     );
   },
 };
 
-export const WithPreselected: Story = {
+export const TwoMonths: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          "Range calendar initialized with a pre-selected one-week date range.",
+          "`numberOfMonths` shows consecutive months side by side, useful for choosing a range that crosses a month end.",
       },
     },
   },
   render: () => {
-    const today = new Date();
-    const nextWeek = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
-
-    const [range, setRange] = useState<{ from?: Date; to?: Date }>({
-      from: today,
-      to: nextWeek,
+    const [range, setRange] = useState<DateRange | undefined>({
+      from: new Date(2024, 0, 25),
+      to: new Date(2024, 1, 6),
     });
 
     return (
       <Calendar
         mode="range"
+        numberOfMonths={2}
+        defaultMonth={january}
         selected={range}
-        onSelect={(selectedRange) => {
-          if (
-            selectedRange &&
-            typeof selectedRange === "object" &&
-            "from" in selectedRange
-          ) {
-            setRange(selectedRange);
-          }
-        }}
+        onSelect={setRange}
+        className="rounded-md border"
+      />
+    );
+  },
+};
+
+export const DisabledDays: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`disabled` takes dates, ranges, days of the week or a function. Disabled days cannot be chosen and are dimmed.",
+      },
+    },
+  },
+  render: () => {
+    const [date, setDate] = useState<Date | undefined>();
+
+    return (
+      <Calendar
+        mode="single"
+        defaultMonth={january}
+        selected={date}
+        onSelect={setDate}
+        disabled={[{ before: new Date(2024, 0, 8) }, { dayOfWeek: [0, 6] }]}
+        className="rounded-md border"
+      />
+    );
+  },
+};
+
+export const OutsideDaysAndMondayStart: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`showOutsideDays` fills the first and last week with days of the neighbouring months, and `weekStartsOn` sets the first day of the week.",
+      },
+    },
+  },
+  render: () => {
+    const [date, setDate] = useState<Date | undefined>(new Date(2024, 0, 31));
+
+    return (
+      <Calendar
+        mode="single"
+        defaultMonth={january}
+        selected={date}
+        onSelect={setDate}
+        showOutsideDays
+        weekStartsOn={1}
         className="rounded-md border"
       />
     );
@@ -161,8 +200,9 @@ export const DateSelection: Story = {
       <div className="space-y-4">
         <Calendar
           mode="single"
+          defaultMonth={january}
           selected={date}
-          onSelect={(d) => setDate(d as Date | undefined)}
+          onSelect={setDate}
         />
         <p className="text-sm text-current/70">
           {date ? `Selected: ${date.toLocaleDateString()}` : "No date selected"}
@@ -172,22 +212,47 @@ export const DateSelection: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // Calendar days are plain <button> elements — filter out nav buttons
-    const allButtons = await canvas.findAllByRole("button");
-    const dayButtons = allButtons.filter(
-      (btn) =>
-        !btn.getAttribute("aria-label")?.includes("month") &&
-        btn.textContent?.trim() !== ""
+    expect(canvas.getByText(/no date selected/i)).toBeInTheDocument();
+    await userEvent.click(
+      await canvas.findByRole("button", { name: /january 15th, 2024/i })
     );
-    expect(dayButtons.length).toBeGreaterThan(0);
-    await userEvent.click(dayButtons[0]);
     expect(canvas.getByText(/selected:/i)).toBeInTheDocument();
+    expect(
+      canvas.getByRole("button", { name: /january 15th, 2024/i }).closest("td")
+    ).toHaveAttribute("aria-selected", "true");
   },
   parameters: {
     docs: {
       description: {
         story:
-          "Single date selection mode. Selected date is shown below the calendar.",
+          "Single date selection. The chosen date is shown below the calendar.",
+      },
+    },
+  },
+};
+
+export const KeyboardNavigation: Story = {
+  render: () => <Calendar mode="single" defaultMonth={january} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const first = await canvas.findByRole("button", {
+      name: /january 10th, 2024/i,
+    });
+    first.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(
+      canvas.getByRole("button", { name: /january 11th, 2024/i })
+    ).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(
+      canvas.getByRole("button", { name: /january 18th, 2024/i })
+    ).toHaveFocus();
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The arrow keys move between days, Page Up and Page Down change month, and Home and End move to the start and end of the week.",
       },
     },
   },
@@ -211,14 +276,9 @@ export const InForm: Story = {
           <FormLabel>Appointment date</FormLabel>
           <Calendar
             mode="single"
+            defaultMonth={january}
             selected={date}
-            onSelect={(selectedDate) => {
-              if (selectedDate instanceof Date) {
-                setDate(selectedDate);
-              } else {
-                setDate(undefined);
-              }
-            }}
+            onSelect={setDate}
             className="rounded-md border"
           />
         </FormField>

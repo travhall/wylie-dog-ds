@@ -2,7 +2,7 @@
   {
     "name": "Tokens Package",
     "path": "packages/tokens/dist/index.js",
-    "limit": "5.5 KB"
+    "limit": "5.6 KB"
   },
   {
     "name": "UI - Button",
@@ -19,7 +19,7 @@
   {
     "name": "UI - Badge",
     "path": "packages/ui/dist/badge.js",
-    "limit": "13 KB",
+    "limit": "13.5 KB",
     "ignore": ["react"]
   },
   {
@@ -193,7 +193,7 @@
   {
     "name": "UI - Command",
     "path": "packages/ui/dist/command.js",
-    "limit": "15 KB",
+    "limit": "30 KB",
     "ignore": ["react"]
   },
   {
@@ -253,7 +253,7 @@
   {
     "name": "UI - Calendar",
     "path": "packages/ui/dist/calendar.js",
-    "limit": "11.5 KB",
+    "limit": "30 KB",
     "ignore": ["react"]
   },
   {
@@ -277,7 +277,7 @@
   {
     "name": "UI - Compositions",
     "path": "packages/ui/dist/compositions/index.js",
-    "limit": "39 KB",
+    "limit": "40 KB",
     "ignore": ["react"]
   }
 ]

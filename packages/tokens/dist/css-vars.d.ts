@@ -28,6 +28,7 @@ export type CssVarName =
   | "--button-border-width"
   | "--button-opacity-disabled"
   | "--button-spinner-easing"
+  | "--calendar-day-opacity-disabled"
   | "--calendar-nav-button-opacity"
   | "--calendar-nav-button-opacity-hover"
   | "--calendar-nav-opacity-disabled"
@@ -189,9 +190,13 @@ export type CssVarName =
   | "--color-button-secondary-border"
   | "--color-button-secondary-text"
   | "--color-calendar-day-hover"
+  | "--color-calendar-day-outside-text"
+  | "--color-calendar-day-range-middle"
   | "--color-calendar-day-selected"
   | "--color-calendar-day-text-hover"
+  | "--color-calendar-day-text-range-middle"
   | "--color-calendar-day-text-selected"
+  | "--color-calendar-day-today-border"
   | "--color-calendar-header-text"
   | "--color-calendar-nav-border"
   | "--color-calendar-nav-hover"
@@ -1552,6 +1557,7 @@ export declare const cssVars: Readonly<{
   "buttonBorderWidth": "--button-border-width";
   "buttonOpacityDisabled": "--button-opacity-disabled";
   "buttonSpinnerEasing": "--button-spinner-easing";
+  "calendarDayOpacityDisabled": "--calendar-day-opacity-disabled";
   "calendarNavButtonOpacity": "--calendar-nav-button-opacity";
   "calendarNavButtonOpacityHover": "--calendar-nav-button-opacity-hover";
   "calendarNavOpacityDisabled": "--calendar-nav-opacity-disabled";
@@ -1713,9 +1719,13 @@ export declare const cssVars: Readonly<{
   "colorButtonSecondaryBorder": "--color-button-secondary-border";
   "colorButtonSecondaryText": "--color-button-secondary-text";
   "colorCalendarDayHover": "--color-calendar-day-hover";
+  "colorCalendarDayOutsideText": "--color-calendar-day-outside-text";
+  "colorCalendarDayRangeMiddle": "--color-calendar-day-range-middle";
   "colorCalendarDaySelected": "--color-calendar-day-selected";
   "colorCalendarDayTextHover": "--color-calendar-day-text-hover";
+  "colorCalendarDayTextRangeMiddle": "--color-calendar-day-text-range-middle";
   "colorCalendarDayTextSelected": "--color-calendar-day-text-selected";
+  "colorCalendarDayTodayBorder": "--color-calendar-day-today-border";
   "colorCalendarHeaderText": "--color-calendar-header-text";
   "colorCalendarNavBorder": "--color-calendar-nav-border";
   "colorCalendarNavHover": "--color-calendar-nav-hover";

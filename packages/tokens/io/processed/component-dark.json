@@ -1669,6 +1669,11 @@
     "$value": "{typography.font-weight.regular}",
     "$description": "Font weight of the calendar day."
   },
+  "calendar.day.opacity-disabled": {
+    "$type": "number",
+    "$value": "{opacity.60}",
+    "$description": "Opacity of a disabled day in the calendar (outside the allowed dates)."
+  },
   "calendar.container-gap": {
     "$type": "spacing",
     "$value": "{space.200}",
@@ -1763,6 +1768,26 @@
     "$type": "number",
     "$value": "{typography.line-height.normal}",
     "$description": "Line height of the calendar header text."
+  },
+  "calendar.day-today-border": {
+    "$type": "color",
+    "$value": "{color.border.emphasis}",
+    "$description": "Outline of today's date in the calendar, so today reads without being selected."
+  },
+  "calendar.day-range-middle": {
+    "$type": "color",
+    "$value": "{color.background.primary-muted}",
+    "$description": "Fill of the days between the two ends of a selected range. Pairs with `calendar.day-text-range-middle`."
+  },
+  "calendar.day-text-range-middle": {
+    "$type": "color",
+    "$value": "{color.foreground.default}",
+    "$description": "Text color of a day inside a selected range. Pairs with `calendar.day-range-middle`."
+  },
+  "calendar.day-outside-text": {
+    "$type": "color",
+    "$value": "{color.foreground.muted}",
+    "$description": "Text color of the days from the neighbouring months that fill out the first and last week."
   },
   "accordion.border": {
     "$type": "color",
