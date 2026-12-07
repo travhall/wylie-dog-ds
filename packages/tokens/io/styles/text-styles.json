@@ -97,6 +97,13 @@
       "lineHeight": "breadcrumb.line-height"
     },
     {
+      "name": "button-group/text",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "button-group.text.font-size",
+      "fontWeight": "button-group.text.font-weight",
+      "lineHeight": "button-group.text.line-height"
+    },
+    {
       "name": "button/lg",
       "fontFamily": "typography.font-family.sans",
       "fontSize": "button.font-size.lg",
@@ -184,6 +191,12 @@
       "letterSpacing": "context-menu.shortcut-letter-spacing"
     },
     {
+      "name": "data-table/footer",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "data-table.footer-font-size",
+      "lineHeight": "data-table.footer-line-height"
+    },
+    {
       "name": "dialog/description",
       "fontFamily": "typography.font-family.sans",
       "fontSize": "dialog.description-font-size",
@@ -209,6 +222,19 @@
       "fontSize": "dropdown-menu.shortcut.font-size",
       "lineHeight": "dropdown-menu.shortcut.line-height",
       "letterSpacing": "dropdown-menu.shortcut.letter-spacing"
+    },
+    {
+      "name": "empty/description",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "empty.description.font-size",
+      "lineHeight": "empty.description.line-height"
+    },
+    {
+      "name": "empty/title",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "empty.title.font-size",
+      "fontWeight": "empty.title.font-weight",
+      "lineHeight": "empty.title.line-height"
     },
     {
       "name": "feature-grid/description",
@@ -253,6 +279,13 @@
       "fontFamily": "typography.font-family.sans",
       "fontSize": "input.font-size.sm",
       "lineHeight": "input.line-height"
+    },
+    {
+      "name": "kbd",
+      "fontFamily": "kbd.font-family",
+      "fontSize": "kbd.font-size",
+      "fontWeight": "kbd.font-weight",
+      "lineHeight": "kbd.line-height"
     },
     {
       "name": "label/lg",

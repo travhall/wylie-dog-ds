@@ -326,14 +326,14 @@ describe("inferScopes: the real token files", () => {
   }));
   const key = (scopes: string[]) => (scopes.length ? scopes.join("+") : "[]");
 
-  it("reads all three collections (286, 1141 and 102 variables)", () => {
+  it("reads all three collections (286, 1199 and 102 variables)", () => {
     const count = (c: string) =>
       variables.filter((v) => v.collection === c).length;
     expect([
       count("primitive"),
       count("components"),
       count("semantic"),
-    ]).toEqual([286, 1141, 102]);
+    ]).toEqual([286, 1199, 102]);
   });
 
   it("leaves no variable on ALL_SCOPES", () => {
@@ -429,6 +429,7 @@ describe("inferScopes: the real token files", () => {
     expect([...gapFallback].sort()).toEqual([
       "alert.icon-gap",
       "badge.icon-gap",
+      "button-group.overlap",
       "button.icon-gap",
       "button.link-underline-offset",
       "card-grid.item-hover-lift",
@@ -477,14 +478,14 @@ describe("inferScopes: the real token files", () => {
     });
     expect(all.components["color ALL_SCOPES"]).toBeUndefined();
     expect(all.components).toMatchObject({
-      "number FONT_SIZE": 83,
-      "number FONT_WEIGHT": 39,
-      "fontFamily FONT_FAMILY": 1,
-      "number []": 135,
+      "number FONT_SIZE": 88,
+      "number FONT_WEIGHT": 42,
+      "fontFamily FONT_FAMILY": 2,
+      "number []": 141,
       "dimension []": 16,
       "shadow []": 19,
-      "duration []": 25,
-      "cubicBezier []": 17,
+      "duration []": 26,
+      "cubicBezier []": 18,
     });
   });
 });

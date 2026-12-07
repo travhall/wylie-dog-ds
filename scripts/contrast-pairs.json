@@ -996,6 +996,46 @@
       "foreground": "sheet.close-button.text",
       "backgrounds": ["sheet.content.background"],
       "kind": "non-text"
+    },
+    {
+      "foreground": "spinner.stroke",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "empty.title.text",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
+    },
+    {
+      "foreground": "empty.description.text",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
+    },
+    {
+      "foreground": "empty.icon.text",
+      "backgrounds": ["empty.icon.background"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "kbd.text",
+      "backgrounds": ["kbd.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "button-group.text.text",
+      "backgrounds": ["button-group.text.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "input-group.addon-text",
+      "backgrounds": ["input.default.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "data-table.footer-text",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
     }
   ],
   "knownFailures": [],
