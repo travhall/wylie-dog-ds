@@ -1,360 +1,329 @@
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
+import { vi } from "vitest";
 import {
   Command,
-  CommandInput,
-  CommandList,
   CommandEmpty,
   CommandGroup,
+  CommandInput,
   CommandItem,
+  CommandList,
   CommandSeparator,
+  CommandShortcut,
 } from "../command";
 
 expect.extend(toHaveNoViolations);
 
-const TestCommand = () => (
-  <Command>
-    <CommandInput placeholder="Search..." aria-label="Search commands" />
+// cmdk scrolls the selected item into view; jsdom has no layout, so it has no scrollIntoView.
+beforeAll(() => {
+  Element.prototype.scrollIntoView = vi.fn();
+});
+
+const Palette = ({
+  onSelect = () => {},
+  ...props
+}: React.ComponentProps<typeof Command> & {
+  onSelect?: (value: string) => void;
+}) => (
+  <Command label="Commands" {...props}>
+    <CommandInput placeholder="Type a command" />
     <CommandList>
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandGroup heading="Suggestions">
-        <CommandItem>Calendar</CommandItem>
-        <CommandItem>Settings</CommandItem>
-        <CommandItem>Profile</CommandItem>
+        <CommandItem onSelect={onSelect}>
+          Calendar <CommandShortcut>⌘C</CommandShortcut>
+        </CommandItem>
+        <CommandItem onSelect={onSelect}>Search</CommandItem>
+        <CommandItem onSelect={onSelect} keywords={["emoji", "smile"]}>
+          Reactions
+        </CommandItem>
       </CommandGroup>
       <CommandSeparator />
-      <CommandGroup heading="Actions">
-        <CommandItem>Delete</CommandItem>
-        <CommandItem>Archive</CommandItem>
+      <CommandGroup heading="Settings">
+        <CommandItem onSelect={onSelect}>Profile</CommandItem>
+        <CommandItem disabled onSelect={onSelect}>
+          Billing
+        </CommandItem>
       </CommandGroup>
     </CommandList>
   </Command>
 );
 
+const optionNames = () =>
+  screen.queryAllByRole("option").map((option) => option.textContent ?? "");
+
 describe("Command", () => {
   describe("Accessibility", () => {
-    it("should pass accessibility audit", async () => {
-      // CommandEmpty is intentionally omitted here; this test targets the
-      // core listbox/group/item structure only.
-      const { container } = render(
-        <Command>
-          <CommandInput placeholder="Search..." aria-label="Search commands" />
-          <CommandList>
-            <CommandGroup heading="Suggestions">
-              <CommandItem>Calendar</CommandItem>
-              <CommandItem>Settings</CommandItem>
-              <CommandItem>Profile</CommandItem>
-            </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading="Actions">
-              <CommandItem>Delete</CommandItem>
-              <CommandItem>Archive</CommandItem>
-            </CommandGroup>
-          </CommandList>
+    it("passes an accessibility audit", async () => {
+      const { container } = render(<Palette />);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+
+    it("exposes a labelled combobox over a listbox", () => {
+      render(<Palette />);
+      const input = screen.getByRole("combobox", { name: "Commands" });
+      expect(input).toHaveAttribute("aria-autocomplete", "list");
+      const list = screen.getByRole("listbox");
+      expect(input).toHaveAttribute("aria-controls", list.id);
+    });
+
+    it("names the input from the label on Command", () => {
+      render(
+        <Command label="Find a page">
+          <CommandInput />
+          <CommandList />
         </Command>
       );
-      const results = await axe(container);
-      expect(results).toHaveNoViolations();
+      expect(
+        screen.getByRole("combobox", { name: "Find a page" })
+      ).toBeInTheDocument();
     });
 
-    it("should have proper ARIA attributes", () => {
-      render(<TestCommand />);
-      const input = screen.getByRole("combobox", { name: /search commands/i });
-      expect(input).toBeInTheDocument();
-      expect(input).toHaveAttribute("aria-expanded", "true");
+    it("names the input even when no label is given", () => {
+      render(
+        <Command>
+          <CommandInput />
+          <CommandList />
+        </Command>
+      );
+      expect(
+        screen.getByRole("combobox", { name: "Search commands" })
+      ).toBeInTheDocument();
     });
 
-    it("should have accessible input", () => {
-      render(<TestCommand />);
-      const input = screen.getByRole("combobox", { name: /search commands/i });
-      expect(input).toBeInTheDocument();
-    });
-
-    it("should have accessible listbox", () => {
-      render(<TestCommand />);
-      const listbox = screen.getByRole("listbox");
-      expect(listbox).toBeInTheDocument();
+    it("keeps focus in the input and tracks the active option", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      const input = screen.getByRole("combobox");
+      await user.click(input);
+      await user.keyboard("{ArrowDown}");
+      expect(input).toHaveFocus();
+      const active = input.getAttribute("aria-activedescendant");
+      expect(active).toBeTruthy();
+      expect(document.getElementById(active as string)).toHaveAttribute(
+        "aria-selected",
+        "true"
+      );
     });
   });
 
-  describe("Command Component", () => {
-    it("should render with children", () => {
-      render(<TestCommand />);
-      expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Command ref={ref}>
-          <CommandInput aria-label="Search" />
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("should apply custom className", () => {
-      const { container } = render(
-        <Command className="custom-command">
-          <CommandInput aria-label="Search" />
-        </Command>
-      );
-      const command = container.firstChild as HTMLElement;
-      expect(command).toHaveClass("custom-command");
-    });
-
-    it("should have proper role", () => {
-      const { container } = render(<TestCommand />);
-      const command = container.firstChild as HTMLElement;
-      expect(command).toBeInTheDocument();
-    });
-  });
-
-  describe("CommandInput Component", () => {
-    it("should render input with placeholder", () => {
-      render(<TestCommand />);
-      expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLInputElement>();
-      render(
-        <Command>
-          <CommandInput ref={ref} aria-label="Search" />
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLInputElement);
-    });
-
-    it("should handle input changes", () => {
-      render(<TestCommand />);
-      const input = screen.getByPlaceholderText(
-        "Search..."
-      ) as HTMLInputElement;
-
-      fireEvent.change(input, { target: { value: "calendar" } });
-      expect(input.value).toBe("calendar");
-    });
-
-    it("should have search icon", () => {
-      const { container } = render(<TestCommand />);
-      const icon = container.querySelector("svg");
-      expect(icon).toBeInTheDocument();
-    });
-
-    it("should apply custom className", () => {
-      render(
-        <Command>
-          <CommandInput className="custom-input" aria-label="Search" />
-        </Command>
-      );
-      const input = screen.getByLabelText("Search");
-      expect(input).toHaveClass("custom-input");
-    });
-  });
-
-  describe("CommandList Component", () => {
-    it("should render listbox", () => {
-      render(<TestCommand />);
-      const listbox = screen.getByRole("listbox");
-      expect(listbox).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList ref={ref}>
-            <CommandItem>Item</CommandItem>
-          </CommandList>
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("should have proper ARIA label", () => {
-      render(<TestCommand />);
-      const listbox = screen.getByRole("listbox", { name: /command options/i });
-      expect(listbox).toBeInTheDocument();
-    });
-  });
-
-  describe("CommandEmpty Component", () => {
-    it("should render empty message", () => {
-      render(<TestCommand />);
-      expect(screen.getByText("No results found.")).toBeInTheDocument();
-    });
-
-    it("should have role status", () => {
-      const { container } = render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandEmpty>No results</CommandEmpty>
-          </CommandList>
-        </Command>
-      );
-      const empty = container.querySelector('[role="status"]');
-      expect(empty).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandEmpty ref={ref}>Empty</CommandEmpty>
-          </CommandList>
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    });
-  });
-
-  describe("CommandGroup Component", () => {
-    it("should render group with heading", () => {
-      render(<TestCommand />);
+  describe("Rendering", () => {
+    it("renders every item, group heading and separator", () => {
+      const { container } = render(<Palette />);
+      expect(optionNames()).toHaveLength(5);
       expect(screen.getByText("Suggestions")).toBeInTheDocument();
-      expect(screen.getByText("Actions")).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandGroup ref={ref} heading="Test">
-              <CommandItem>Item</CommandItem>
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("should have proper ARIA role", () => {
-      const { container } = render(<TestCommand />);
-      const groups = container.querySelectorAll('[role="group"]');
-      expect(groups.length).toBeGreaterThan(0);
-    });
-  });
-
-  describe("CommandItem Component", () => {
-    it("should render items", () => {
-      render(<TestCommand />);
-      expect(screen.getByText("Calendar")).toBeInTheDocument();
       expect(screen.getByText("Settings")).toBeInTheDocument();
-      expect(screen.getByText("Profile")).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandItem ref={ref}>Item</CommandItem>
-          </CommandList>
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("should have role option", () => {
-      const { container } = render(<TestCommand />);
-      const options = container.querySelectorAll('[role="option"]');
-      expect(options.length).toBeGreaterThan(0);
-    });
-
-    it("should support disabled state", () => {
-      const { container } = render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandItem disabled>Disabled Item</CommandItem>
-          </CommandList>
-        </Command>
-      );
-      const item = container.querySelector('[data-disabled="true"]');
-      expect(item).toBeInTheDocument();
-    });
-  });
-
-  describe("CommandSeparator Component", () => {
-    it("should render separator", () => {
-      const { container } = render(<TestCommand />);
-      const separator = container.querySelector('[role="separator"]');
+      const separator = container.querySelector("[cmdk-separator]");
       expect(separator).toBeInTheDocument();
-    });
-
-    it("should forward ref correctly", () => {
-      const ref = React.createRef<HTMLDivElement>();
-      render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandItem>Item 1</CommandItem>
-            <CommandSeparator ref={ref} />
-            <CommandItem>Item 2</CommandItem>
-          </CommandList>
-        </Command>
-      );
-
-      expect(ref.current).toBeInstanceOf(HTMLDivElement);
-    });
-
-    it("should be aria-hidden", () => {
-      const { container } = render(<TestCommand />);
-      const separator = container.querySelector('[role="separator"]');
       expect(separator).toHaveAttribute("aria-hidden", "true");
     });
-  });
 
-  describe("Integration", () => {
-    it("should compose all sub-components correctly", () => {
-      render(<TestCommand />);
-
-      expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
-      expect(screen.getByText("Calendar")).toBeInTheDocument();
-      expect(screen.getByText("Delete")).toBeInTheDocument();
-      expect(screen.getByText("No results found.")).toBeInTheDocument();
+    it("shows the placeholder and the search icon", () => {
+      const { container } = render(<Palette />);
+      expect(screen.getByPlaceholderText("Type a command")).toBeInTheDocument();
+      expect(container.querySelector("svg")).toBeInTheDocument();
     });
 
-    it("should work with multiple groups", () => {
-      render(<TestCommand />);
-      expect(screen.getByText("Suggestions")).toBeInTheDocument();
-      expect(screen.getByText("Actions")).toBeInTheDocument();
-    });
-  });
-
-  describe("Edge Cases", () => {
-    it("should handle empty command", () => {
-      const { container } = render(<Command />);
-      expect(container.firstChild).toBeInTheDocument();
-    });
-
-    it("should handle command without groups", () => {
+    it("applies custom classNames and keeps the system ones", () => {
       render(
-        <Command>
-          <CommandInput aria-label="Search" />
-          <CommandList>
-            <CommandItem>Item 1</CommandItem>
-            <CommandItem>Item 2</CommandItem>
+        <Command className="custom-root" data-testid="root">
+          <CommandInput className="custom-input" />
+          <CommandList className="custom-list">
+            <CommandGroup className="custom-group" heading="G">
+              <CommandItem className="custom-item">One</CommandItem>
+            </CommandGroup>
           </CommandList>
         </Command>
       );
-      expect(screen.getByText("Item 1")).toBeInTheDocument();
-      expect(screen.getByText("Item 2")).toBeInTheDocument();
+      const root = screen.getByTestId("root");
+      expect(root).toHaveClass("custom-root");
+      expect(root.className).toContain("--color-command-background");
+      expect(screen.getByRole("combobox")).toHaveClass("custom-input");
+      expect(screen.getByRole("listbox")).toHaveClass("custom-list");
+      expect(screen.getByRole("option")).toHaveClass("custom-item");
+    });
+
+    it("forwards refs", () => {
+      const root = React.createRef<HTMLDivElement>();
+      const input = React.createRef<HTMLInputElement>();
+      const list = React.createRef<HTMLDivElement>();
+      const item = React.createRef<HTMLDivElement>();
+      render(
+        <Command ref={root}>
+          <CommandInput ref={input} />
+          <CommandList ref={list}>
+            <CommandItem ref={item}>One</CommandItem>
+          </CommandList>
+        </Command>
+      );
+      expect(root.current).toBeInstanceOf(HTMLDivElement);
+      expect(input.current).toBeInstanceOf(HTMLInputElement);
+      expect(list.current).toBeInstanceOf(HTMLDivElement);
+      expect(item.current).toBeInstanceOf(HTMLDivElement);
+    });
+  });
+
+  describe("Filtering", () => {
+    it("narrows the list as you type", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      await user.type(screen.getByRole("combobox"), "calend");
+      expect(optionNames()).toEqual(["Calendar ⌘C"]);
+    });
+
+    it("hides a group when none of its items match", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      await user.type(screen.getByRole("combobox"), "profile");
+      expect(optionNames()).toEqual(["Profile"]);
+      expect(screen.queryByText("Suggestions")).not.toBeVisible();
+    });
+
+    it("matches an item's keywords", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      await user.type(screen.getByRole("combobox"), "smile");
+      expect(optionNames()).toEqual(["Reactions"]);
+    });
+
+    it("shows the empty message when nothing matches", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      expect(screen.queryByText("No results found.")).not.toBeInTheDocument();
+      await user.type(screen.getByRole("combobox"), "zzzz");
+      expect(optionNames()).toHaveLength(0);
+      expect(screen.getByRole("status")).toHaveTextContent("No results found.");
+    });
+
+    it("restores the list when the search is cleared", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      const input = screen.getByRole("combobox");
+      await user.type(input, "cal");
+      await user.clear(input);
+      expect(optionNames()).toHaveLength(5);
+    });
+
+    it("leaves filtering to the caller when shouldFilter is false", async () => {
+      const user = userEvent.setup();
+      render(<Palette shouldFilter={false} />);
+      await user.type(screen.getByRole("combobox"), "zzzz");
+      expect(optionNames()).toHaveLength(5);
+    });
+
+    it("reports the search through onValueChange on the input", async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+      render(
+        <Command>
+          <CommandInput onValueChange={onValueChange} />
+          <CommandList>
+            <CommandItem>One</CommandItem>
+          </CommandList>
+        </Command>
+      );
+      await user.type(screen.getByRole("combobox"), "on");
+      expect(onValueChange).toHaveBeenLastCalledWith("on");
+    });
+  });
+
+  describe("Keyboard", () => {
+    it("selects the first item and moves down and up with the arrow keys", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      const options = () => screen.getAllByRole("option");
+      expect(options()[0]).toHaveAttribute("aria-selected", "true");
+      await user.click(screen.getByRole("combobox"));
+      await user.keyboard("{ArrowDown}");
+      expect(options()[1]).toHaveAttribute("aria-selected", "true");
+      await user.keyboard("{ArrowUp}");
+      expect(options()[0]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("jumps to the last and first item with End and Home", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      await user.click(screen.getByRole("combobox"));
+      await user.keyboard("{End}");
+      const options = screen.getAllByRole("option");
+      // The last item, Billing, is disabled, so End stops on the last one that can be chosen.
+      expect(options[3]).toHaveAttribute("aria-selected", "true");
+      await user.keyboard("{Home}");
+      expect(options[0]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("wraps around at the ends when loop is set", async () => {
+      const user = userEvent.setup();
+      render(<Palette loop />);
+      await user.click(screen.getByRole("combobox"));
+      await user.keyboard("{ArrowUp}");
+      const options = screen.getAllByRole("option");
+      // Billing, the last item, is disabled and skipped.
+      expect(options[3]).toHaveAttribute("aria-selected", "true");
+    });
+
+    it("chooses the selected item with Enter", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<Palette onSelect={onSelect} />);
+      await user.click(screen.getByRole("combobox"));
+      await user.keyboard("{ArrowDown}{Enter}");
+      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onSelect).toHaveBeenCalledWith("Search");
+    });
+
+    it("chooses the top match after filtering", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<Palette onSelect={onSelect} />);
+      await user.type(screen.getByRole("combobox"), "prof{Enter}");
+      expect(onSelect).toHaveBeenCalledWith("Profile");
+    });
+  });
+
+  describe("Pointer", () => {
+    it("chooses an item on click", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<Palette onSelect={onSelect} />);
+      await user.click(screen.getByRole("option", { name: /search/i }));
+      expect(onSelect).toHaveBeenCalledWith("Search");
+    });
+
+    it("does not choose a disabled item", async () => {
+      const user = userEvent.setup();
+      const onSelect = vi.fn();
+      render(<Palette onSelect={onSelect} />);
+      const billing = screen.getByRole("option", { name: /billing/i });
+      expect(billing).toHaveAttribute("aria-disabled", "true");
+      expect(billing).toHaveAttribute("data-disabled", "true");
+      await user.click(billing);
+      expect(onSelect).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("Controlled selection", () => {
+    it("reports the highlighted value through onValueChange", async () => {
+      const user = userEvent.setup();
+      const onValueChange = vi.fn();
+      const Controlled = () => {
+        const [value, setValue] = React.useState("Calendar ⌘C");
+        return (
+          <Palette
+            value={value}
+            onValueChange={(next) => {
+              onValueChange(next);
+              setValue(next);
+            }}
+          />
+        );
+      };
+      render(<Controlled />);
+      await user.click(screen.getByRole("combobox"));
+      await user.keyboard("{ArrowDown}");
+      expect(onValueChange).toHaveBeenLastCalledWith("Search");
     });
   });
 });

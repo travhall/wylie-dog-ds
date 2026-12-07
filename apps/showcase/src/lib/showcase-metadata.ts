@@ -520,7 +520,12 @@ export interface StackMeta {
 function installedMajorMinor(relativePaths: string[]): string {
   for (const rel of relativePaths) {
     try {
-      const raw = fs.readFileSync(path.join(MONOREPO_ROOT, rel), "utf-8");
+      // Read at build time from the monorepo root on purpose. The ignore comment stops Turbopack
+      // from tracing the whole project into the server output because of this dynamic path.
+      const raw = fs.readFileSync(
+        path.join(/*turbopackIgnore: true*/ MONOREPO_ROOT, rel),
+        "utf-8"
+      );
       const v = (JSON.parse(raw) as { version?: string }).version;
       if (v) return v.split(".").slice(0, 2).join(".");
     } catch {

@@ -427,6 +427,21 @@
       "kind": "text"
     },
     {
+      "foreground": "calendar.day-text-range-middle",
+      "backgrounds": ["calendar.day-range-middle"],
+      "kind": "text"
+    },
+    {
+      "foreground": "calendar.day-outside-text",
+      "backgrounds": ["color.background.default", "color.background.raised"],
+      "kind": "text"
+    },
+    {
+      "foreground": "calendar.day-today-border",
+      "backgrounds": ["color.background.default", "color.background.raised"],
+      "kind": "non-text"
+    },
+    {
       "foreground": "accordion.trigger-text-hover",
       "backgrounds": ["accordion.trigger-hover", "accordion.trigger-pressed"],
       "kind": "text"

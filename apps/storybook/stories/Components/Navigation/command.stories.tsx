@@ -511,20 +511,25 @@ export const KeyboardNavigation: Story = {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("combobox");
     await userEvent.click(input);
-    await userEvent.type(input, "cal");
+    await userEvent.type(input, "calend");
+    expect(canvas.getAllByRole("option")).toHaveLength(1);
     expect(canvas.getByText("Calendar")).toBeInTheDocument();
     await userEvent.clear(input);
     const allItems = canvas.getAllByRole("option");
-    expect(allItems.length).toBe(3);
+    expect(allItems).toHaveLength(3);
+    expect(allItems[0]).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowDown}");
+    expect(allItems[1]).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowDown}");
-    await userEvent.keyboard("{Escape}");
+    expect(allItems[2]).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Home}");
+    expect(allItems[0]).toHaveAttribute("aria-selected", "true");
   },
   parameters: {
     docs: {
       description: {
         story:
-          "Type to filter results. Arrow keys navigate items. Escape clears focus.",
+          "Type to filter and rank results. The arrow keys move the highlight, Home and End jump to the first and last item, and Enter chooses the highlighted one.",
       },
     },
   },
@@ -541,34 +546,34 @@ export const Accessibility: Story = {
         </p>
       </div>
 
-      <Command className="rounded-lg border shadow-md">
-        <CommandInput
-          placeholder="Accessible command search..."
-          aria-label="Search for commands"
-        />
-        <CommandList role="listbox">
+      <Command
+        className="rounded-lg border shadow-md"
+        label="Search for commands"
+      >
+        <CommandInput placeholder="Accessible command search..." />
+        <CommandList>
           <CommandEmpty>No accessible commands found.</CommandEmpty>
-          <CommandGroup heading="Navigation" role="group">
-            <CommandItem role="option">
+          <CommandGroup heading="Navigation">
+            <CommandItem>
               Go to Home
               <CommandShortcut>⌘H</CommandShortcut>
             </CommandItem>
-            <CommandItem role="option">
+            <CommandItem>
               Go to Settings
               <CommandShortcut>⌘,</CommandShortcut>
             </CommandItem>
-            <CommandItem role="option">
+            <CommandItem>
               Go to Help
               <CommandShortcut>⌘?</CommandShortcut>
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
-          <CommandGroup heading="Actions" role="group">
-            <CommandItem role="option">
+          <CommandGroup heading="Actions">
+            <CommandItem>
               Save Document
               <CommandShortcut>⌘S</CommandShortcut>
             </CommandItem>
-            <CommandItem role="option">
+            <CommandItem>
               Print Document
               <CommandShortcut>⌘P</CommandShortcut>
             </CommandItem>

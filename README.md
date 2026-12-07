@@ -53,9 +53,9 @@ Managed with pnpm workspaces and Turborepo. Package manager: `pnpm@10.28.2`.
 | TypeScript         | 6.0     |
 | Tailwind CSS       | 4.3     |
 | Storybook          | 10.6    |
-| Vite               | 8.3     |
-| Next.js (showcase) | 16.3    |
-| Vitest             | 5.0     |
+| Vite               | 8.4     |
+| Next.js (showcase) | 16.5    |
+| Vitest             | 5.1     |
 | Turborepo          | 2.11    |
 | Style Dictionary   | 5.6     |
 | Radix UI           | various |

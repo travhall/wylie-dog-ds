@@ -7546,6 +7546,18 @@
         "variable": "var(--calendar-day-font-weight)",
         "description": "Font weight of the calendar day."
       },
+      "calendar-day-opacity-disabled": {
+        "name": "calendarDayOpacityDisabled",
+        "path": [
+          "calendar",
+          "day",
+          "opacity-disabled"
+        ],
+        "value": 0.6,
+        "type": "number",
+        "variable": "var(--calendar-day-opacity-disabled)",
+        "description": "Opacity of a disabled day in the calendar (outside the allowed dates)."
+      },
       "calendar-container-gap": {
         "name": "calendarContainerGap",
         "path": [
@@ -7759,6 +7771,50 @@
         "type": "number",
         "variable": "var(--calendar-header-line-height)",
         "description": "Line height of the calendar header text."
+      },
+      "calendar-day-today-border": {
+        "name": "calendarDayTodayBorder",
+        "path": [
+          "calendar",
+          "day-today-border"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-calendar-day-today-border)",
+        "description": "Outline of today's date in the calendar, so today reads without being selected."
+      },
+      "calendar-day-range-middle": {
+        "name": "calendarDayRangeMiddle",
+        "path": [
+          "calendar",
+          "day-range-middle"
+        ],
+        "value": "oklch(0.962 0.017 39.66)",
+        "type": "color",
+        "variable": "var(--color-calendar-day-range-middle)",
+        "description": "Fill of the days between the two ends of a selected range. Pairs with `calendar.day-text-range-middle`."
+      },
+      "calendar-day-text-range-middle": {
+        "name": "calendarDayTextRangeMiddle",
+        "path": [
+          "calendar",
+          "day-text-range-middle"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-calendar-day-text-range-middle)",
+        "description": "Text color of a day inside a selected range. Pairs with `calendar.day-range-middle`."
+      },
+      "calendar-day-outside-text": {
+        "name": "calendarDayOutsideText",
+        "path": [
+          "calendar",
+          "day-outside-text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-calendar-day-outside-text)",
+        "description": "Text color of the days from the neighbouring months that fill out the first and last week."
       }
     },
     "accordion": {

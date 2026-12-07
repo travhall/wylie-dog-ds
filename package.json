@@ -44,18 +44,18 @@
   },
   "devDependencies": {
     "@size-limit/preset-small-lib": "^13.1.1",
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
-    "@typescript-eslint/parser": "^8.72.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "catalog:",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.10",
-    "prettier-plugin-packagejson": "^3.0.2",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-packagejson": "^3.1.0",
     "size-limit": "^13.1.1",
-    "turbo": "^2.11.11",
+    "turbo": "^2.11.14",
     "typescript": "catalog:",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.75.0"
   },
   "packageManager": "pnpm@10.28.2",
   "engines": {
