@@ -229,7 +229,9 @@ export const KeyboardNavigation: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("combobox", { name: "Framework" });
     await userEvent.click(trigger);
-    await waitFor(() => expect(screen.getByRole("listbox")).toBeVisible());
+    // Radix moves focus into the search box after the popover mounts; type only once it has.
+    const search = await screen.findByPlaceholderText("Search frameworks");
+    await waitFor(() => expect(search).toHaveFocus());
     await userEvent.keyboard("sve");
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(1);
@@ -239,7 +241,7 @@ export const KeyboardNavigation: Story = {
       expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
     );
     expect(trigger).toHaveTextContent("SvelteKit");
-    expect(trigger).toHaveFocus();
+    await waitFor(() => expect(trigger).toHaveFocus());
   },
   parameters: {
     docs: {
