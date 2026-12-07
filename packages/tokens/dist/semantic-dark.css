@@ -1245,4 +1245,6 @@
   --space-icon-stroke-width-lg: 2.5px;
   --space-combobox-content-padding: 0rem;
   --space-combobox-item-indicator-size: 1rem;
+  --space-date-picker-content-padding: 0rem;
+  --space-date-picker-trigger-gap: 1rem;
 }

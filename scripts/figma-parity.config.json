@@ -16,6 +16,11 @@
   ],
   "allow": [
     {
+      "component": "DatePicker",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; it reuses the Select trigger and Calendar looks, so the Figma component is a composition of those."
+    },
+    {
       "component": "Combobox",
       "rule": "missing-in-figma",
       "reason": "New in code (2026-12). Not drawn in Figma yet; it reuses the Select trigger, Popover and Command looks, so the Figma component is a composition of those."

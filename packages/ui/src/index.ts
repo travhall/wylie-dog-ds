@@ -52,3 +52,4 @@ export * from "./compositions";
 
 export { cn } from "./lib/utils";
 export * from "./combobox";
+export * from "./date-picker";

@@ -285,5 +285,11 @@
     "path": "packages/ui/dist/combobox.js",
     "limit": "41 KB",
     "ignore": ["react"]
+  },
+  {
+    "name": "UI - DatePicker",
+    "path": "packages/ui/dist/date-picker.js",
+    "limit": "55 KB",
+    "ignore": ["react"]
   }
 ]

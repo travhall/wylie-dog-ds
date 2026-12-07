@@ -56,6 +56,7 @@ export default defineConfig((options) => ({
     "src/feature-grid.tsx",
     "src/card-grid.tsx",
     "src/combobox.tsx",
+    "src/date-picker.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

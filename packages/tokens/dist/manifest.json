@@ -16936,6 +16936,30 @@
         "variable": "var(--combobox-item-indicator-size)",
         "description": "Size of the selected-option check in a combobox option."
       }
+    },
+    "date-picker": {
+      "date-picker-content-padding": {
+        "name": "datePickerContentPadding",
+        "path": [
+          "date-picker",
+          "content-padding"
+        ],
+        "value": "0rem",
+        "type": "spacing",
+        "variable": "var(--date-picker-content-padding)",
+        "description": "Padding inside the date picker popover. None, so the calendar reaches its edges and keeps its own padding."
+      },
+      "date-picker-trigger-gap": {
+        "name": "datePickerTriggerGap",
+        "path": [
+          "date-picker",
+          "trigger-gap"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--date-picker-trigger-gap)",
+        "description": "Gap between the date text and the calendar icon in the date picker trigger, so a long range never touches the icon."
+      }
     }
   }
 }
