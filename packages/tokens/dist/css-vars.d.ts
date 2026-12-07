@@ -173,6 +173,9 @@ export type CssVarName =
   | "--color-button-ghost-background-active"
   | "--color-button-ghost-background-hover"
   | "--color-button-ghost-text"
+  | "--color-button-group-text-background"
+  | "--color-button-group-text-border"
+  | "--color-button-group-text-text"
   | "--color-button-link-text"
   | "--color-button-outline-background"
   | "--color-button-outline-background-active"
@@ -239,6 +242,7 @@ export type CssVarName =
   | "--color-contextmenu-separator"
   | "--color-contextmenu-shortcut"
   | "--color-contextmenu-text"
+  | "--color-data-table-footer-text"
   | "--color-dialog-background"
   | "--color-dialog-border"
   | "--color-dialog-close-button-text"
@@ -251,6 +255,10 @@ export type CssVarName =
   | "--color-dropdown-menu-item-background-hover"
   | "--color-dropdown-menu-item-text-hover"
   | "--color-dropdown-menu-separator-background"
+  | "--color-empty-description-text"
+  | "--color-empty-icon-background"
+  | "--color-empty-icon-text"
+  | "--color-empty-title-text"
   | "--color-feature-grid-description-text"
   | "--color-feature-grid-item-border-color"
   | "--color-feature-grid-item-border-color-hover"
@@ -318,7 +326,11 @@ export type CssVarName =
   | "--color-input-border-success"
   | "--color-input-default-background"
   | "--color-input-default-text"
+  | "--color-input-group-addon-text"
   | "--color-input-placeholder"
+  | "--color-kbd-background"
+  | "--color-kbd-border"
+  | "--color-kbd-text"
   | "--color-label-default-color"
   | "--color-label-error-text"
   | "--color-label-required-text"
@@ -491,6 +503,7 @@ export type CssVarName =
   | "--color-slider-thumb"
   | "--color-slider-thumb-border"
   | "--color-slider-track"
+  | "--color-spinner-stroke"
   | "--color-switch-thumb-background"
   | "--color-switch-track-background-checked"
   | "--color-switch-track-background-unchecked"
@@ -618,6 +631,7 @@ export type CssVarName =
   | "--duration-site-header-transition-duration"
   | "--duration-skeleton-duration"
   | "--duration-slow"
+  | "--duration-spinner-duration"
   | "--duration-toast-duration"
   | "--duration-tooltip-content-duration"
   | "--easing-in"
@@ -649,6 +663,7 @@ export type CssVarName =
   | "--font-size-button-font-size-lg"
   | "--font-size-button-font-size-md"
   | "--font-size-button-font-size-sm"
+  | "--font-size-button-group-text-font-size"
   | "--font-size-calendar-day-font-size"
   | "--font-size-calendar-header-font-size"
   | "--font-size-card-content-font-size"
@@ -659,6 +674,7 @@ export type CssVarName =
   | "--font-size-command-shortcut-font-size"
   | "--font-size-context-menu-item-font-size"
   | "--font-size-context-menu-shortcut-font-size"
+  | "--font-size-data-table-footer-font-size"
   | "--font-size-dialog-description-font-size"
   | "--font-size-dialog-title-font-size"
   | "--font-size-display-lg"
@@ -666,6 +682,8 @@ export type CssVarName =
   | "--font-size-display-sm"
   | "--font-size-dropdown-menu-item-font-size"
   | "--font-size-dropdown-menu-shortcut-font-size"
+  | "--font-size-empty-description-font-size"
+  | "--font-size-empty-title-font-size"
   | "--font-size-feature-grid-description-font-size"
   | "--font-size-feature-grid-title-font-size"
   | "--font-size-form-description-font-size"
@@ -676,6 +694,7 @@ export type CssVarName =
   | "--font-size-input-font-size-lg"
   | "--font-size-input-font-size-md"
   | "--font-size-input-font-size-sm"
+  | "--font-size-kbd-font-size"
   | "--font-size-label-font-size-lg"
   | "--font-size-label-font-size-md"
   | "--font-size-label-font-size-sm"
@@ -734,6 +753,7 @@ export type CssVarName =
   | "--font-weight-bold"
   | "--font-weight-breadcrumb-page-font-weight"
   | "--font-weight-button-font-weight"
+  | "--font-weight-button-group-text-font-weight"
   | "--font-weight-calendar-day-font-weight"
   | "--font-weight-calendar-day-header-font-weight"
   | "--font-weight-calendar-header-font-weight"
@@ -743,10 +763,12 @@ export type CssVarName =
   | "--font-weight-context-menu-label-font-weight"
   | "--font-weight-dialog-title-font-weight"
   | "--font-weight-dropdown-menu-label-font-weight"
+  | "--font-weight-empty-title-font-weight"
   | "--font-weight-extrabold"
   | "--font-weight-extralight"
   | "--font-weight-feature-grid-title-font-weight"
   | "--font-weight-form-error-font-weight"
+  | "--font-weight-kbd-font-weight"
   | "--font-weight-label-font-weight"
   | "--font-weight-light"
   | "--font-weight-medium"
@@ -775,8 +797,10 @@ export type CssVarName =
   | "--hover-card-content-easing"
   | "--hover-card-content-scale"
   | "--hover-card-z-index"
+  | "--input-group-opacity-disabled"
   | "--input-opacity-disabled"
   | "--input-spin-button-opacity"
+  | "--kbd-font-family"
   | "--label-opacity-disabled"
   | "--layer-base"
   | "--layer-dropdown"
@@ -797,6 +821,7 @@ export type CssVarName =
   | "--line-height-avatar-fallback-line-height"
   | "--line-height-badge-line-height"
   | "--line-height-breadcrumb-line-height"
+  | "--line-height-button-group-text-line-height"
   | "--line-height-button-line-height"
   | "--line-height-calendar-day-line-height"
   | "--line-height-calendar-header-line-height"
@@ -808,15 +833,19 @@ export type CssVarName =
   | "--line-height-command-shortcut-line-height"
   | "--line-height-context-menu-item-line-height"
   | "--line-height-context-menu-shortcut-line-height"
+  | "--line-height-data-table-footer-line-height"
   | "--line-height-dialog-description-line-height"
   | "--line-height-dialog-title-line-height"
   | "--line-height-dropdown-menu-item-line-height"
   | "--line-height-dropdown-menu-shortcut-line-height"
+  | "--line-height-empty-description-line-height"
+  | "--line-height-empty-title-line-height"
   | "--line-height-feature-grid-description-line-height"
   | "--line-height-feature-grid-title-line-height"
   | "--line-height-form-description-line-height"
   | "--line-height-form-error-line-height"
   | "--line-height-input-line-height"
+  | "--line-height-kbd-line-height"
   | "--line-height-label-line-height"
   | "--line-height-loose"
   | "--line-height-menubar-item-line-height"
@@ -1003,6 +1032,11 @@ export type CssVarName =
   | "--space-breadcrumb-link-radius"
   | "--space-breadcrumb-list-gap"
   | "--space-breadcrumb-separator-size"
+  | "--space-button-group-joint-radius"
+  | "--space-button-group-overlap"
+  | "--space-button-group-text-border-width"
+  | "--space-button-group-text-padding-x"
+  | "--space-button-group-text-radius"
   | "--space-button-icon-gap"
   | "--space-button-icon-only-icon-size"
   | "--space-button-icon-only-size"
@@ -1101,6 +1135,9 @@ export type CssVarName =
   | "--space-context-menu-sub-content-min-width"
   | "--space-contextmenu-border-width"
   | "--space-contextmenu-separator-height"
+  | "--space-data-table-footer-gap"
+  | "--space-data-table-select-column-width"
+  | "--space-data-table-toolbar-gap"
   | "--space-date-picker-content-padding"
   | "--space-date-picker-trigger-gap"
   | "--space-dialog-border-width"
@@ -1136,6 +1173,13 @@ export type CssVarName =
   | "--space-dropdown-menu-separator-margin-y"
   | "--space-dropdown-menu-shortcut-letter-spacing"
   | "--space-dropdown-menu-side-offset"
+  | "--space-empty-content-max-width"
+  | "--space-empty-gap"
+  | "--space-empty-icon-glyph-size"
+  | "--space-empty-icon-radius"
+  | "--space-empty-icon-size"
+  | "--space-empty-padding-x"
+  | "--space-empty-padding-y"
   | "--space-feature-grid-border-width"
   | "--space-feature-grid-container-gap"
   | "--space-feature-grid-icon-container-size"
@@ -1163,12 +1207,20 @@ export type CssVarName =
   | "--space-icon-stroke-width-md"
   | "--space-icon-stroke-width-sm"
   | "--space-input-border-width"
+  | "--space-input-group-addon-icon-size"
+  | "--space-input-group-gap"
   | "--space-input-native-icon-size"
   | "--space-input-padding-x"
   | "--space-input-padding-y-lg"
   | "--space-input-padding-y-md"
   | "--space-input-padding-y-sm"
   | "--space-input-radius"
+  | "--space-kbd-border-width"
+  | "--space-kbd-group-gap"
+  | "--space-kbd-height"
+  | "--space-kbd-min-width"
+  | "--space-kbd-padding-x"
+  | "--space-kbd-radius"
   | "--space-label-required-margin-left"
   | "--space-menubar-border-width"
   | "--space-menubar-checkbox-padding"
@@ -1403,6 +1455,11 @@ export type CssVarName =
   | "--space-slider-thumb-size"
   | "--space-slider-track-height"
   | "--space-slider-track-radius"
+  | "--space-spinner-border-width"
+  | "--space-spinner-radius"
+  | "--space-spinner-size-lg"
+  | "--space-spinner-size-md"
+  | "--space-spinner-size-sm"
   | "--space-switch-focus-ring-offset"
   | "--space-switch-focus-ring-width"
   | "--space-switch-thumb-radius"
@@ -1496,6 +1553,7 @@ export type CssVarName =
   | "--space-typography-tracking-wide"
   | "--space-typography-tracking-wider"
   | "--space-typography-tracking-widest"
+  | "--spinner-easing"
   | "--switch-track-opacity-disabled"
   | "--tabs-trigger-opacity-disabled"
   | "--textarea-opacity-disabled"
@@ -1706,6 +1764,9 @@ export declare const cssVars: Readonly<{
   "colorButtonGhostBackgroundActive": "--color-button-ghost-background-active";
   "colorButtonGhostBackgroundHover": "--color-button-ghost-background-hover";
   "colorButtonGhostText": "--color-button-ghost-text";
+  "colorButtonGroupTextBackground": "--color-button-group-text-background";
+  "colorButtonGroupTextBorder": "--color-button-group-text-border";
+  "colorButtonGroupTextText": "--color-button-group-text-text";
   "colorButtonLinkText": "--color-button-link-text";
   "colorButtonOutlineBackground": "--color-button-outline-background";
   "colorButtonOutlineBackgroundActive": "--color-button-outline-background-active";
@@ -1772,6 +1833,7 @@ export declare const cssVars: Readonly<{
   "colorContextmenuSeparator": "--color-contextmenu-separator";
   "colorContextmenuShortcut": "--color-contextmenu-shortcut";
   "colorContextmenuText": "--color-contextmenu-text";
+  "colorDataTableFooterText": "--color-data-table-footer-text";
   "colorDialogBackground": "--color-dialog-background";
   "colorDialogBorder": "--color-dialog-border";
   "colorDialogCloseButtonText": "--color-dialog-close-button-text";
@@ -1784,6 +1846,10 @@ export declare const cssVars: Readonly<{
   "colorDropdownMenuItemBackgroundHover": "--color-dropdown-menu-item-background-hover";
   "colorDropdownMenuItemTextHover": "--color-dropdown-menu-item-text-hover";
   "colorDropdownMenuSeparatorBackground": "--color-dropdown-menu-separator-background";
+  "colorEmptyDescriptionText": "--color-empty-description-text";
+  "colorEmptyIconBackground": "--color-empty-icon-background";
+  "colorEmptyIconText": "--color-empty-icon-text";
+  "colorEmptyTitleText": "--color-empty-title-text";
   "colorFeatureGridDescriptionText": "--color-feature-grid-description-text";
   "colorFeatureGridItemBorderColor": "--color-feature-grid-item-border-color";
   "colorFeatureGridItemBorderColorHover": "--color-feature-grid-item-border-color-hover";
@@ -1851,7 +1917,11 @@ export declare const cssVars: Readonly<{
   "colorInputBorderSuccess": "--color-input-border-success";
   "colorInputDefaultBackground": "--color-input-default-background";
   "colorInputDefaultText": "--color-input-default-text";
+  "colorInputGroupAddonText": "--color-input-group-addon-text";
   "colorInputPlaceholder": "--color-input-placeholder";
+  "colorKbdBackground": "--color-kbd-background";
+  "colorKbdBorder": "--color-kbd-border";
+  "colorKbdText": "--color-kbd-text";
   "colorLabelDefaultColor": "--color-label-default-color";
   "colorLabelErrorText": "--color-label-error-text";
   "colorLabelRequiredText": "--color-label-required-text";
@@ -2024,6 +2094,7 @@ export declare const cssVars: Readonly<{
   "colorSliderThumb": "--color-slider-thumb";
   "colorSliderThumbBorder": "--color-slider-thumb-border";
   "colorSliderTrack": "--color-slider-track";
+  "colorSpinnerStroke": "--color-spinner-stroke";
   "colorSwitchThumbBackground": "--color-switch-thumb-background";
   "colorSwitchTrackBackgroundChecked": "--color-switch-track-background-checked";
   "colorSwitchTrackBackgroundUnchecked": "--color-switch-track-background-unchecked";
@@ -2151,6 +2222,7 @@ export declare const cssVars: Readonly<{
   "durationSiteHeaderTransitionDuration": "--duration-site-header-transition-duration";
   "durationSkeletonDuration": "--duration-skeleton-duration";
   "durationSlow": "--duration-slow";
+  "durationSpinnerDuration": "--duration-spinner-duration";
   "durationToastDuration": "--duration-toast-duration";
   "durationTooltipContentDuration": "--duration-tooltip-content-duration";
   "easingIn": "--easing-in";
@@ -2182,6 +2254,7 @@ export declare const cssVars: Readonly<{
   "fontSizeButtonFontSizeLg": "--font-size-button-font-size-lg";
   "fontSizeButtonFontSizeMd": "--font-size-button-font-size-md";
   "fontSizeButtonFontSizeSm": "--font-size-button-font-size-sm";
+  "fontSizeButtonGroupTextFontSize": "--font-size-button-group-text-font-size";
   "fontSizeCalendarDayFontSize": "--font-size-calendar-day-font-size";
   "fontSizeCalendarHeaderFontSize": "--font-size-calendar-header-font-size";
   "fontSizeCardContentFontSize": "--font-size-card-content-font-size";
@@ -2192,6 +2265,7 @@ export declare const cssVars: Readonly<{
   "fontSizeCommandShortcutFontSize": "--font-size-command-shortcut-font-size";
   "fontSizeContextMenuItemFontSize": "--font-size-context-menu-item-font-size";
   "fontSizeContextMenuShortcutFontSize": "--font-size-context-menu-shortcut-font-size";
+  "fontSizeDataTableFooterFontSize": "--font-size-data-table-footer-font-size";
   "fontSizeDialogDescriptionFontSize": "--font-size-dialog-description-font-size";
   "fontSizeDialogTitleFontSize": "--font-size-dialog-title-font-size";
   "fontSizeDisplayLg": "--font-size-display-lg";
@@ -2199,6 +2273,8 @@ export declare const cssVars: Readonly<{
   "fontSizeDisplaySm": "--font-size-display-sm";
   "fontSizeDropdownMenuItemFontSize": "--font-size-dropdown-menu-item-font-size";
   "fontSizeDropdownMenuShortcutFontSize": "--font-size-dropdown-menu-shortcut-font-size";
+  "fontSizeEmptyDescriptionFontSize": "--font-size-empty-description-font-size";
+  "fontSizeEmptyTitleFontSize": "--font-size-empty-title-font-size";
   "fontSizeFeatureGridDescriptionFontSize": "--font-size-feature-grid-description-font-size";
   "fontSizeFeatureGridTitleFontSize": "--font-size-feature-grid-title-font-size";
   "fontSizeFormDescriptionFontSize": "--font-size-form-description-font-size";
@@ -2209,6 +2285,7 @@ export declare const cssVars: Readonly<{
   "fontSizeInputFontSizeLg": "--font-size-input-font-size-lg";
   "fontSizeInputFontSizeMd": "--font-size-input-font-size-md";
   "fontSizeInputFontSizeSm": "--font-size-input-font-size-sm";
+  "fontSizeKbdFontSize": "--font-size-kbd-font-size";
   "fontSizeLabelFontSizeLg": "--font-size-label-font-size-lg";
   "fontSizeLabelFontSizeMd": "--font-size-label-font-size-md";
   "fontSizeLabelFontSizeSm": "--font-size-label-font-size-sm";
@@ -2267,6 +2344,7 @@ export declare const cssVars: Readonly<{
   "fontWeightBold": "--font-weight-bold";
   "fontWeightBreadcrumbPageFontWeight": "--font-weight-breadcrumb-page-font-weight";
   "fontWeightButtonFontWeight": "--font-weight-button-font-weight";
+  "fontWeightButtonGroupTextFontWeight": "--font-weight-button-group-text-font-weight";
   "fontWeightCalendarDayFontWeight": "--font-weight-calendar-day-font-weight";
   "fontWeightCalendarDayHeaderFontWeight": "--font-weight-calendar-day-header-font-weight";
   "fontWeightCalendarHeaderFontWeight": "--font-weight-calendar-header-font-weight";
@@ -2276,10 +2354,12 @@ export declare const cssVars: Readonly<{
   "fontWeightContextMenuLabelFontWeight": "--font-weight-context-menu-label-font-weight";
   "fontWeightDialogTitleFontWeight": "--font-weight-dialog-title-font-weight";
   "fontWeightDropdownMenuLabelFontWeight": "--font-weight-dropdown-menu-label-font-weight";
+  "fontWeightEmptyTitleFontWeight": "--font-weight-empty-title-font-weight";
   "fontWeightExtrabold": "--font-weight-extrabold";
   "fontWeightExtralight": "--font-weight-extralight";
   "fontWeightFeatureGridTitleFontWeight": "--font-weight-feature-grid-title-font-weight";
   "fontWeightFormErrorFontWeight": "--font-weight-form-error-font-weight";
+  "fontWeightKbdFontWeight": "--font-weight-kbd-font-weight";
   "fontWeightLabelFontWeight": "--font-weight-label-font-weight";
   "fontWeightLight": "--font-weight-light";
   "fontWeightMedium": "--font-weight-medium";
@@ -2308,8 +2388,10 @@ export declare const cssVars: Readonly<{
   "hoverCardContentEasing": "--hover-card-content-easing";
   "hoverCardContentScale": "--hover-card-content-scale";
   "hoverCardZIndex": "--hover-card-z-index";
+  "inputGroupOpacityDisabled": "--input-group-opacity-disabled";
   "inputOpacityDisabled": "--input-opacity-disabled";
   "inputSpinButtonOpacity": "--input-spin-button-opacity";
+  "kbdFontFamily": "--kbd-font-family";
   "labelOpacityDisabled": "--label-opacity-disabled";
   "layerBase": "--layer-base";
   "layerDropdown": "--layer-dropdown";
@@ -2330,6 +2412,7 @@ export declare const cssVars: Readonly<{
   "lineHeightAvatarFallbackLineHeight": "--line-height-avatar-fallback-line-height";
   "lineHeightBadgeLineHeight": "--line-height-badge-line-height";
   "lineHeightBreadcrumbLineHeight": "--line-height-breadcrumb-line-height";
+  "lineHeightButtonGroupTextLineHeight": "--line-height-button-group-text-line-height";
   "lineHeightButtonLineHeight": "--line-height-button-line-height";
   "lineHeightCalendarDayLineHeight": "--line-height-calendar-day-line-height";
   "lineHeightCalendarHeaderLineHeight": "--line-height-calendar-header-line-height";
@@ -2341,15 +2424,19 @@ export declare const cssVars: Readonly<{
   "lineHeightCommandShortcutLineHeight": "--line-height-command-shortcut-line-height";
   "lineHeightContextMenuItemLineHeight": "--line-height-context-menu-item-line-height";
   "lineHeightContextMenuShortcutLineHeight": "--line-height-context-menu-shortcut-line-height";
+  "lineHeightDataTableFooterLineHeight": "--line-height-data-table-footer-line-height";
   "lineHeightDialogDescriptionLineHeight": "--line-height-dialog-description-line-height";
   "lineHeightDialogTitleLineHeight": "--line-height-dialog-title-line-height";
   "lineHeightDropdownMenuItemLineHeight": "--line-height-dropdown-menu-item-line-height";
   "lineHeightDropdownMenuShortcutLineHeight": "--line-height-dropdown-menu-shortcut-line-height";
+  "lineHeightEmptyDescriptionLineHeight": "--line-height-empty-description-line-height";
+  "lineHeightEmptyTitleLineHeight": "--line-height-empty-title-line-height";
   "lineHeightFeatureGridDescriptionLineHeight": "--line-height-feature-grid-description-line-height";
   "lineHeightFeatureGridTitleLineHeight": "--line-height-feature-grid-title-line-height";
   "lineHeightFormDescriptionLineHeight": "--line-height-form-description-line-height";
   "lineHeightFormErrorLineHeight": "--line-height-form-error-line-height";
   "lineHeightInputLineHeight": "--line-height-input-line-height";
+  "lineHeightKbdLineHeight": "--line-height-kbd-line-height";
   "lineHeightLabelLineHeight": "--line-height-label-line-height";
   "lineHeightLoose": "--line-height-loose";
   "lineHeightMenubarItemLineHeight": "--line-height-menubar-item-line-height";
@@ -2536,6 +2623,11 @@ export declare const cssVars: Readonly<{
   "spaceBreadcrumbLinkRadius": "--space-breadcrumb-link-radius";
   "spaceBreadcrumbListGap": "--space-breadcrumb-list-gap";
   "spaceBreadcrumbSeparatorSize": "--space-breadcrumb-separator-size";
+  "spaceButtonGroupJointRadius": "--space-button-group-joint-radius";
+  "spaceButtonGroupOverlap": "--space-button-group-overlap";
+  "spaceButtonGroupTextBorderWidth": "--space-button-group-text-border-width";
+  "spaceButtonGroupTextPaddingX": "--space-button-group-text-padding-x";
+  "spaceButtonGroupTextRadius": "--space-button-group-text-radius";
   "spaceButtonIconGap": "--space-button-icon-gap";
   "spaceButtonIconOnlyIconSize": "--space-button-icon-only-icon-size";
   "spaceButtonIconOnlySize": "--space-button-icon-only-size";
@@ -2634,6 +2726,9 @@ export declare const cssVars: Readonly<{
   "spaceContextMenuSubContentMinWidth": "--space-context-menu-sub-content-min-width";
   "spaceContextmenuBorderWidth": "--space-contextmenu-border-width";
   "spaceContextmenuSeparatorHeight": "--space-contextmenu-separator-height";
+  "spaceDataTableFooterGap": "--space-data-table-footer-gap";
+  "spaceDataTableSelectColumnWidth": "--space-data-table-select-column-width";
+  "spaceDataTableToolbarGap": "--space-data-table-toolbar-gap";
   "spaceDatePickerContentPadding": "--space-date-picker-content-padding";
   "spaceDatePickerTriggerGap": "--space-date-picker-trigger-gap";
   "spaceDialogBorderWidth": "--space-dialog-border-width";
@@ -2669,6 +2764,13 @@ export declare const cssVars: Readonly<{
   "spaceDropdownMenuSeparatorMarginY": "--space-dropdown-menu-separator-margin-y";
   "spaceDropdownMenuShortcutLetterSpacing": "--space-dropdown-menu-shortcut-letter-spacing";
   "spaceDropdownMenuSideOffset": "--space-dropdown-menu-side-offset";
+  "spaceEmptyContentMaxWidth": "--space-empty-content-max-width";
+  "spaceEmptyGap": "--space-empty-gap";
+  "spaceEmptyIconGlyphSize": "--space-empty-icon-glyph-size";
+  "spaceEmptyIconRadius": "--space-empty-icon-radius";
+  "spaceEmptyIconSize": "--space-empty-icon-size";
+  "spaceEmptyPaddingX": "--space-empty-padding-x";
+  "spaceEmptyPaddingY": "--space-empty-padding-y";
   "spaceFeatureGridBorderWidth": "--space-feature-grid-border-width";
   "spaceFeatureGridContainerGap": "--space-feature-grid-container-gap";
   "spaceFeatureGridIconContainerSize": "--space-feature-grid-icon-container-size";
@@ -2696,12 +2798,20 @@ export declare const cssVars: Readonly<{
   "spaceIconStrokeWidthMd": "--space-icon-stroke-width-md";
   "spaceIconStrokeWidthSm": "--space-icon-stroke-width-sm";
   "spaceInputBorderWidth": "--space-input-border-width";
+  "spaceInputGroupAddonIconSize": "--space-input-group-addon-icon-size";
+  "spaceInputGroupGap": "--space-input-group-gap";
   "spaceInputNativeIconSize": "--space-input-native-icon-size";
   "spaceInputPaddingX": "--space-input-padding-x";
   "spaceInputPaddingYLg": "--space-input-padding-y-lg";
   "spaceInputPaddingYMd": "--space-input-padding-y-md";
   "spaceInputPaddingYSm": "--space-input-padding-y-sm";
   "spaceInputRadius": "--space-input-radius";
+  "spaceKbdBorderWidth": "--space-kbd-border-width";
+  "spaceKbdGroupGap": "--space-kbd-group-gap";
+  "spaceKbdHeight": "--space-kbd-height";
+  "spaceKbdMinWidth": "--space-kbd-min-width";
+  "spaceKbdPaddingX": "--space-kbd-padding-x";
+  "spaceKbdRadius": "--space-kbd-radius";
   "spaceLabelRequiredMarginLeft": "--space-label-required-margin-left";
   "spaceMenubarBorderWidth": "--space-menubar-border-width";
   "spaceMenubarCheckboxPadding": "--space-menubar-checkbox-padding";
@@ -2936,6 +3046,11 @@ export declare const cssVars: Readonly<{
   "spaceSliderThumbSize": "--space-slider-thumb-size";
   "spaceSliderTrackHeight": "--space-slider-track-height";
   "spaceSliderTrackRadius": "--space-slider-track-radius";
+  "spaceSpinnerBorderWidth": "--space-spinner-border-width";
+  "spaceSpinnerRadius": "--space-spinner-radius";
+  "spaceSpinnerSizeLg": "--space-spinner-size-lg";
+  "spaceSpinnerSizeMd": "--space-spinner-size-md";
+  "spaceSpinnerSizeSm": "--space-spinner-size-sm";
   "spaceSwitchFocusRingOffset": "--space-switch-focus-ring-offset";
   "spaceSwitchFocusRingWidth": "--space-switch-focus-ring-width";
   "spaceSwitchThumbRadius": "--space-switch-thumb-radius";
@@ -3029,6 +3144,7 @@ export declare const cssVars: Readonly<{
   "spaceTypographyTrackingWide": "--space-typography-tracking-wide";
   "spaceTypographyTrackingWider": "--space-typography-tracking-wider";
   "spaceTypographyTrackingWidest": "--space-typography-tracking-widest";
+  "spinnerEasing": "--spinner-easing";
   "switchTrackOpacityDisabled": "--switch-track-opacity-disabled";
   "tabsTriggerOpacityDisabled": "--tabs-trigger-opacity-disabled";
   "textareaOpacityDisabled": "--textarea-opacity-disabled";

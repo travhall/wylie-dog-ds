@@ -16960,6 +16960,680 @@
         "variable": "var(--date-picker-trigger-gap)",
         "description": "Gap between the date text and the calendar icon in the date picker trigger, so a long range never touches the icon."
       }
+    },
+    "spinner": {
+      "spinner-stroke": {
+        "name": "spinnerStroke",
+        "path": [
+          "spinner",
+          "stroke"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-spinner-stroke)",
+        "description": "Color of the spinner's ring. Pairs with `color.background.default`."
+      },
+      "spinner-size-sm": {
+        "name": "spinnerSizeSm",
+        "path": [
+          "spinner",
+          "size",
+          "sm"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--spinner-size-sm)",
+        "description": "Size of the small spinner."
+      },
+      "spinner-size-md": {
+        "name": "spinnerSizeMd",
+        "path": [
+          "spinner",
+          "size",
+          "md"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--spinner-size-md)",
+        "description": "Size of the medium spinner."
+      },
+      "spinner-size-lg": {
+        "name": "spinnerSizeLg",
+        "path": [
+          "spinner",
+          "size",
+          "lg"
+        ],
+        "value": "2rem",
+        "type": "spacing",
+        "variable": "var(--spinner-size-lg)",
+        "description": "Size of the large spinner."
+      },
+      "spinner-radius": {
+        "name": "spinnerRadius",
+        "path": [
+          "spinner",
+          "radius"
+        ],
+        "value": "9999px",
+        "type": "dimension",
+        "variable": "var(--spinner-radius)",
+        "description": "Corner radius of the spinner. Full makes it a circle."
+      },
+      "spinner-border-width": {
+        "name": "spinnerBorderWidth",
+        "path": [
+          "spinner",
+          "border-width"
+        ],
+        "value": "2px",
+        "type": "dimension",
+        "variable": "var(--spinner-border-width)",
+        "description": "Stroke width of the spinner."
+      },
+      "spinner-duration": {
+        "name": "spinnerDuration",
+        "path": [
+          "spinner",
+          "duration"
+        ],
+        "value": "1000ms",
+        "type": "duration",
+        "variable": "var(--spinner-duration)",
+        "description": "Time of one turn of the spinner."
+      },
+      "spinner-easing": {
+        "name": "spinnerEasing",
+        "path": [
+          "spinner",
+          "easing"
+        ],
+        "value": "cubic-bezier(0, 0, 1, 1)",
+        "type": "cubicBezier",
+        "variable": "var(--spinner-easing)",
+        "description": "Easing curve of the spinner's turn."
+      }
+    },
+    "empty": {
+      "empty-padding-x": {
+        "name": "emptyPaddingX",
+        "path": [
+          "empty",
+          "padding-x"
+        ],
+        "value": "2rem",
+        "type": "spacing",
+        "variable": "var(--empty-padding-x)",
+        "description": "Horizontal padding of the empty state."
+      },
+      "empty-padding-y": {
+        "name": "emptyPaddingY",
+        "path": [
+          "empty",
+          "padding-y"
+        ],
+        "value": "3rem",
+        "type": "spacing",
+        "variable": "var(--empty-padding-y)",
+        "description": "Vertical padding of the empty state."
+      },
+      "empty-gap": {
+        "name": "emptyGap",
+        "path": [
+          "empty",
+          "gap"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--empty-gap)",
+        "description": "Space between the parts of the empty state."
+      },
+      "empty-content-max-width": {
+        "name": "emptyContentMaxWidth",
+        "path": [
+          "empty",
+          "content-max-width"
+        ],
+        "value": "20rem",
+        "type": "spacing",
+        "variable": "var(--empty-content-max-width)",
+        "description": "Widest the text of the empty state grows."
+      },
+      "empty-icon-background": {
+        "name": "emptyIconBackground",
+        "path": [
+          "empty",
+          "icon",
+          "background"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-empty-icon-background)",
+        "description": "Fill of the empty state's icon tile. Pairs with `empty.icon.text`."
+      },
+      "empty-icon-text": {
+        "name": "emptyIconText",
+        "path": [
+          "empty",
+          "icon",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-empty-icon-text)",
+        "description": "Color of the glyph in the icon tile. Pairs with `empty.icon.background`."
+      },
+      "empty-icon-size": {
+        "name": "emptyIconSize",
+        "path": [
+          "empty",
+          "icon",
+          "size"
+        ],
+        "value": "3rem",
+        "type": "spacing",
+        "variable": "var(--empty-icon-size)",
+        "description": "Size of the icon tile."
+      },
+      "empty-icon-radius": {
+        "name": "emptyIconRadius",
+        "path": [
+          "empty",
+          "icon",
+          "radius"
+        ],
+        "value": "0.5rem",
+        "type": "dimension",
+        "variable": "var(--empty-icon-radius)",
+        "description": "Corner radius of the icon tile."
+      },
+      "empty-icon-glyph-size": {
+        "name": "emptyIconGlyphSize",
+        "path": [
+          "empty",
+          "icon",
+          "glyph-size"
+        ],
+        "value": "1.5rem",
+        "type": "dimension",
+        "variable": "var(--empty-icon-glyph-size)",
+        "description": "Size of the glyph inside the icon tile."
+      },
+      "empty-title-text": {
+        "name": "emptyTitleText",
+        "path": [
+          "empty",
+          "title",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-empty-title-text)",
+        "description": "Color of the empty state's title."
+      },
+      "empty-title-font-size": {
+        "name": "emptyTitleFontSize",
+        "path": [
+          "empty",
+          "title",
+          "font-size"
+        ],
+        "value": "1.125rem",
+        "type": "number",
+        "variable": "var(--empty-title-font-size)",
+        "description": "Font size of the empty state's title."
+      },
+      "empty-title-font-weight": {
+        "name": "emptyTitleFontWeight",
+        "path": [
+          "empty",
+          "title",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--empty-title-font-weight)",
+        "description": "Font weight of the empty state's title."
+      },
+      "empty-title-line-height": {
+        "name": "emptyTitleLineHeight",
+        "path": [
+          "empty",
+          "title",
+          "line-height"
+        ],
+        "value": 125,
+        "type": "number",
+        "variable": "var(--empty-title-line-height)",
+        "description": "Line height of the empty state's title."
+      },
+      "empty-description-text": {
+        "name": "emptyDescriptionText",
+        "path": [
+          "empty",
+          "description",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-empty-description-text)",
+        "description": "Color of the empty state's description."
+      },
+      "empty-description-font-size": {
+        "name": "emptyDescriptionFontSize",
+        "path": [
+          "empty",
+          "description",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--empty-description-font-size)",
+        "description": "Font size of the empty state's description."
+      },
+      "empty-description-line-height": {
+        "name": "emptyDescriptionLineHeight",
+        "path": [
+          "empty",
+          "description",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--empty-description-line-height)",
+        "description": "Line height of the empty state's description."
+      }
+    },
+    "kbd": {
+      "kbd-background": {
+        "name": "kbdBackground",
+        "path": [
+          "kbd",
+          "background"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-kbd-background)",
+        "description": "Fill of a key. Pairs with `kbd.text`."
+      },
+      "kbd-text": {
+        "name": "kbdText",
+        "path": [
+          "kbd",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-kbd-text)",
+        "description": "Text color of a key. Pairs with `kbd.background`."
+      },
+      "kbd-border": {
+        "name": "kbdBorder",
+        "path": [
+          "kbd",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-kbd-border)",
+        "description": "Border color of a key."
+      },
+      "kbd-border-width": {
+        "name": "kbdBorderWidth",
+        "path": [
+          "kbd",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--kbd-border-width)",
+        "description": "Border width of a key."
+      },
+      "kbd-radius": {
+        "name": "kbdRadius",
+        "path": [
+          "kbd",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--kbd-radius)",
+        "description": "Corner radius of a key."
+      },
+      "kbd-padding-x": {
+        "name": "kbdPaddingX",
+        "path": [
+          "kbd",
+          "padding-x"
+        ],
+        "value": "0.25rem",
+        "type": "spacing",
+        "variable": "var(--kbd-padding-x)",
+        "description": "Horizontal padding of a key."
+      },
+      "kbd-min-width": {
+        "name": "kbdMinWidth",
+        "path": [
+          "kbd",
+          "min-width"
+        ],
+        "value": "1.5rem",
+        "type": "dimension",
+        "variable": "var(--kbd-min-width)",
+        "description": "Narrowest a key gets, so a single character reads as a key cap."
+      },
+      "kbd-height": {
+        "name": "kbdHeight",
+        "path": [
+          "kbd",
+          "height"
+        ],
+        "value": "1.5rem",
+        "type": "dimension",
+        "variable": "var(--kbd-height)",
+        "description": "Height of a key."
+      },
+      "kbd-font-family": {
+        "name": "kbdFontFamily",
+        "path": [
+          "kbd",
+          "font-family"
+        ],
+        "value": "'JetBrains Mono'",
+        "type": "fontFamily",
+        "variable": "var(--kbd-font-family)",
+        "description": "Font family of a key's label."
+      },
+      "kbd-font-size": {
+        "name": "kbdFontSize",
+        "path": [
+          "kbd",
+          "font-size"
+        ],
+        "value": "0.75rem",
+        "type": "number",
+        "variable": "var(--kbd-font-size)",
+        "description": "Font size of a key's label."
+      },
+      "kbd-font-weight": {
+        "name": "kbdFontWeight",
+        "path": [
+          "kbd",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--kbd-font-weight)",
+        "description": "Font weight of a key's label."
+      },
+      "kbd-line-height": {
+        "name": "kbdLineHeight",
+        "path": [
+          "kbd",
+          "line-height"
+        ],
+        "value": 100,
+        "type": "number",
+        "variable": "var(--kbd-line-height)",
+        "description": "Line height of a key's label."
+      },
+      "kbd-group-gap": {
+        "name": "kbdGroupGap",
+        "path": [
+          "kbd",
+          "group-gap"
+        ],
+        "value": "0.25rem",
+        "type": "spacing",
+        "variable": "var(--kbd-group-gap)",
+        "description": "Space between the keys of a shortcut."
+      }
+    },
+    "button-group": {
+      "button-group-joint-radius": {
+        "name": "buttonGroupJointRadius",
+        "path": [
+          "button-group",
+          "joint-radius"
+        ],
+        "value": "0rem",
+        "type": "dimension",
+        "variable": "var(--button-group-joint-radius)",
+        "description": "Corner radius where two items of a group meet, so they read as one control."
+      },
+      "button-group-overlap": {
+        "name": "buttonGroupOverlap",
+        "path": [
+          "button-group",
+          "overlap"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--button-group-overlap)",
+        "description": "How far a joined item slides over its neighbour, so the two borders share one line."
+      },
+      "button-group-text-background": {
+        "name": "buttonGroupTextBackground",
+        "path": [
+          "button-group",
+          "text",
+          "background"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-button-group-text-background)",
+        "description": "Fill of a text label in a group. Pairs with `button-group.text.text`."
+      },
+      "button-group-text-text": {
+        "name": "buttonGroupTextText",
+        "path": [
+          "button-group",
+          "text",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-button-group-text-text)",
+        "description": "Color of a text label in a group. Pairs with `button-group.text.background`."
+      },
+      "button-group-text-border": {
+        "name": "buttonGroupTextBorder",
+        "path": [
+          "button-group",
+          "text",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-button-group-text-border)",
+        "description": "Border color of a text label in a group."
+      },
+      "button-group-text-border-width": {
+        "name": "buttonGroupTextBorderWidth",
+        "path": [
+          "button-group",
+          "text",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--button-group-text-border-width)",
+        "description": "Border width of a text label in a group."
+      },
+      "button-group-text-radius": {
+        "name": "buttonGroupTextRadius",
+        "path": [
+          "button-group",
+          "text",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--button-group-text-radius)",
+        "description": "Corner radius of a text label in a group."
+      },
+      "button-group-text-padding-x": {
+        "name": "buttonGroupTextPaddingX",
+        "path": [
+          "button-group",
+          "text",
+          "padding-x"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--button-group-text-padding-x)",
+        "description": "Horizontal padding of a text label in a group."
+      },
+      "button-group-text-font-size": {
+        "name": "buttonGroupTextFontSize",
+        "path": [
+          "button-group",
+          "text",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--button-group-text-font-size)",
+        "description": "Font size of a text label in a group."
+      },
+      "button-group-text-font-weight": {
+        "name": "buttonGroupTextFontWeight",
+        "path": [
+          "button-group",
+          "text",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--button-group-text-font-weight)",
+        "description": "Font weight of a text label in a group."
+      },
+      "button-group-text-line-height": {
+        "name": "buttonGroupTextLineHeight",
+        "path": [
+          "button-group",
+          "text",
+          "line-height"
+        ],
+        "value": 100,
+        "type": "number",
+        "variable": "var(--button-group-text-line-height)",
+        "description": "Line height of a text label in a group."
+      }
+    },
+    "input-group": {
+      "input-group-gap": {
+        "name": "inputGroupGap",
+        "path": [
+          "input-group",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--input-group-gap)",
+        "description": "Space between the field and its addons."
+      },
+      "input-group-addon-text": {
+        "name": "inputGroupAddonText",
+        "path": [
+          "input-group",
+          "addon-text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-input-group-addon-text)",
+        "description": "Color of an addon's text and icons. Pairs with `input.default.background`."
+      },
+      "input-group-addon-icon-size": {
+        "name": "inputGroupAddonIconSize",
+        "path": [
+          "input-group",
+          "addon-icon-size"
+        ],
+        "value": "1rem",
+        "type": "dimension",
+        "variable": "var(--input-group-addon-icon-size)",
+        "description": "Size of an icon in an addon."
+      },
+      "input-group-opacity-disabled": {
+        "name": "inputGroupOpacityDisabled",
+        "path": [
+          "input-group",
+          "opacity-disabled"
+        ],
+        "value": 0.6,
+        "type": "number",
+        "variable": "var(--input-group-opacity-disabled)",
+        "description": "Opacity of the group while its field is disabled."
+      }
+    },
+    "data-table": {
+      "data-table-toolbar-gap": {
+        "name": "dataTableToolbarGap",
+        "path": [
+          "data-table",
+          "toolbar-gap"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--data-table-toolbar-gap)",
+        "description": "Space between the controls in the toolbar."
+      },
+      "data-table-footer-gap": {
+        "name": "dataTableFooterGap",
+        "path": [
+          "data-table",
+          "footer-gap"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--data-table-footer-gap)",
+        "description": "Space between the parts of the footer."
+      },
+      "data-table-footer-text": {
+        "name": "dataTableFooterText",
+        "path": [
+          "data-table",
+          "footer-text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-data-table-footer-text)",
+        "description": "Color of the footer's selection and page summary. Pairs with `color.background.default`."
+      },
+      "data-table-footer-font-size": {
+        "name": "dataTableFooterFontSize",
+        "path": [
+          "data-table",
+          "footer-font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--data-table-footer-font-size)",
+        "description": "Font size of the footer's summary."
+      },
+      "data-table-footer-line-height": {
+        "name": "dataTableFooterLineHeight",
+        "path": [
+          "data-table",
+          "footer-line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--data-table-footer-line-height)",
+        "description": "Line height of the footer's summary."
+      },
+      "data-table-select-column-width": {
+        "name": "dataTableSelectColumnWidth",
+        "path": [
+          "data-table",
+          "select-column-width"
+        ],
+        "value": "2.5rem",
+        "type": "spacing",
+        "variable": "var(--data-table-select-column-width)",
+        "description": "Width of the row selection column."
+      }
     }
   }
 }

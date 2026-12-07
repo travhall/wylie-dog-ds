@@ -16,6 +16,36 @@
   ],
   "allow": [
     {
+      "component": "Spinner",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a ring with three sizes, built from the spinner tokens."
+    },
+    {
+      "component": "Empty",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a stack of icon tile, title, description and actions, built from the empty tokens."
+    },
+    {
+      "component": "Kbd",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a key cap built from the kbd tokens."
+    },
+    {
+      "component": "ButtonGroup",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; in Figma it is Buttons side by side with the joint-radius and overlap tokens applied."
+    },
+    {
+      "component": "InputGroup",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; it wears the Input look with addons inside the border."
+    },
+    {
+      "component": "DataTable",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a composition of Table, Input, Checkbox and Button, with its own footer tokens."
+    },
+    {
       "component": "DatePicker",
       "rule": "missing-in-figma",
       "reason": "New in code (2026-12). Not drawn in Figma yet; it reuses the Select trigger and Calendar looks, so the Figma component is a composition of those."

@@ -121,7 +121,7 @@ export default [
   // We disable ONLY the affected rule for ONLY these files — every other a11y
   // rule still applies — rather than excluding the whole file from a11y linting.
   {
-    files: ['src/alert.tsx', 'src/card.tsx'],
+    files: ['src/alert.tsx', 'src/card.tsx', 'src/empty.tsx'],
     rules: {
       'jsx-a11y/heading-has-content': 'off',
     },

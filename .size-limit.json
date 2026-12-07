@@ -2,7 +2,7 @@
   {
     "name": "Tokens Package",
     "path": "packages/tokens/dist/index.js",
-    "limit": "5.6 KB"
+    "limit": "5.8 KB"
   },
   {
     "name": "UI - Button",
@@ -290,6 +290,42 @@
     "name": "UI - DatePicker",
     "path": "packages/ui/dist/date-picker.js",
     "limit": "55 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Spinner",
+    "path": "packages/ui/dist/spinner.js",
+    "limit": "12 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Empty",
+    "path": "packages/ui/dist/empty.js",
+    "limit": "12 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Kbd",
+    "path": "packages/ui/dist/kbd.js",
+    "limit": "12 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - ButtonGroup",
+    "path": "packages/ui/dist/button-group.js",
+    "limit": "12 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - InputGroup",
+    "path": "packages/ui/dist/input-group.js",
+    "limit": "12 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - DataTable",
+    "path": "packages/ui/dist/data-table.js",
+    "limit": "36 KB",
     "ignore": ["react"]
   }
 ]
