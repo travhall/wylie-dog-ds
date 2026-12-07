@@ -86,7 +86,7 @@ export const InputGroupInput = React.forwardRef<
       aria-required={field?.isRequired || undefined}
       className={cn(
         "min-w-0 flex-1 bg-transparent text-(--color-input-default-text)",
-        "placeholder:text-(--color-input-placeholder) focus-visible:outline-none disabled:cursor-not-allowed",
+        "placeholder:text-(--color-input-placeholder) focus-visible:outline-hidden disabled:cursor-not-allowed",
         className
       )}
       {...props}
