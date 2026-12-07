@@ -326,14 +326,14 @@ describe("inferScopes: the real token files", () => {
   }));
   const key = (scopes: string[]) => (scopes.length ? scopes.join("+") : "[]");
 
-  it("reads all three collections (286, 1139 and 102 variables)", () => {
+  it("reads all three collections (286, 1141 and 102 variables)", () => {
     const count = (c: string) =>
       variables.filter((v) => v.collection === c).length;
     expect([
       count("primitive"),
       count("components"),
       count("semantic"),
-    ]).toEqual([286, 1139, 102]);
+    ]).toEqual([286, 1141, 102]);
   });
 
   it("leaves no variable on ALL_SCOPES", () => {

@@ -277,6 +277,11 @@
       "types": "./dist/combobox.d.ts",
       "import": "./dist/combobox.js",
       "require": "./dist/combobox.cjs"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker.d.ts",
+      "import": "./dist/date-picker.js",
+      "require": "./dist/date-picker.cjs"
     }
   },
   "files": [

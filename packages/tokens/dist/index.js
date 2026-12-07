@@ -1551,3 +1551,5 @@ export const iconStrokeWidthMd = "2px"; // Stroke width of a medium (24px) line 
 export const iconStrokeWidthLg = "2.5px"; // Stroke width of a large (32px) line icon, drawn at this width (not scaled with the icon).
 export const comboboxContentPadding = "0rem"; // Padding inside the combobox popover. None, so the search input and the options reach its edges.
 export const comboboxItemIndicatorSize = "1rem"; // Size of the selected-option check in a combobox option.
+export const datePickerContentPadding = "0rem"; // Padding inside the date picker popover. None, so the calendar reaches its edges and keeps its own padding.
+export const datePickerTriggerGap = "1rem"; // Gap between the date text and the calendar icon in the date picker trigger, so a long range never touches the icon.

@@ -301,6 +301,7 @@ export const spacing = {
   "item-sub-trigger-icon-size": "1.5rem",
   "separator-margin-y": "0.25rem",
   "sub-content-min-width": "10rem",
+  "trigger-gap": "1rem",
   "close-button-offset": "2rem",
   "close-button-radius": "0.25rem",
   "close-button-icon-size": "1rem",

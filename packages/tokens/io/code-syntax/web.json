@@ -599,6 +599,8 @@
     "contextmenu.separator-height": "var(--space-contextmenu-separator-height)",
     "contextmenu.shortcut": "var(--color-contextmenu-shortcut)",
     "contextmenu.text": "var(--color-contextmenu-text)",
+    "date-picker.content-padding": "var(--space-date-picker-content-padding)",
+    "date-picker.trigger-gap": "var(--space-date-picker-trigger-gap)",
     "dialog.background": "var(--color-dialog-background)",
     "dialog.border": "var(--color-dialog-border)",
     "dialog.border-width": "var(--space-dialog-border-width)",
