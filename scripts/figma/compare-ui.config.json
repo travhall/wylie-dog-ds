@@ -557,7 +557,7 @@
       "root": "#storybook-root > div",
       "args": {},
       "parts": {
-        "calendar-row": "#storybook-root > div > div > div:nth-child(1)",
+        "calendar-row": "#storybook-root > div > div > div > div:nth-child(1)",
         "calendar-row#1": "#storybook-root thead tr"
       }
     },
