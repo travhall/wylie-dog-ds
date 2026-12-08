@@ -135,6 +135,36 @@ describe("Chart", () => {
       expect(view.getByText("Mobile")).toBeInTheDocument();
     });
 
+    it("keeps the props Recharts injects off the DOM", () => {
+      const injected = {
+        chartWidth: 400,
+        wrapperStyle: { width: 10 },
+        iconSize: 14,
+        itemSorter: () => 0,
+      } as Record<string, unknown>;
+      const { container } = render(
+        <Inside>
+          <ChartTooltipContent
+            active
+            label="Jan"
+            payload={[{ dataKey: "desktop", name: "desktop", value: 186 }]}
+            aria-label="Tooltip"
+            {...injected}
+          />
+          <ChartLegendContent
+            payload={[{ dataKey: "desktop", value: "desktop" }]}
+            data-testid="legend"
+            {...injected}
+          />
+        </Inside>
+      );
+      expect(container.querySelector("[aria-label='Tooltip']")).not.toBeNull();
+      expect(screen.getByTestId("legend")).toBeInTheDocument();
+      expect(container.querySelector("[chartwidth]")).toBeNull();
+      expect(container.querySelector("[wrapperstyle]")).toBeNull();
+      expect(container.querySelector("[iconsize]")).toBeNull();
+    });
+
     it("renders nothing while inactive or empty", () => {
       const { container } = render(
         <Inside>

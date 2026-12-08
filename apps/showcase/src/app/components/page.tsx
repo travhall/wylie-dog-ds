@@ -60,6 +60,23 @@ import {
   SheetPreview,
   TooltipPreview,
 } from "./inputs/overlay-previews";
+import {
+  ButtonGroupPreview,
+  ChartPreview,
+  ComboboxPreview,
+  DataTablePreview,
+  DatePickerPreview,
+  DrawerPreview,
+  EmptyPreview,
+  IconPreview,
+  InputGroupPreview,
+  InputOTPPreview,
+  KbdPreview,
+  NativeSelectPreview,
+  SidebarPreview,
+  SpinnerPreview,
+  TypographyPreview,
+} from "./inputs/added-previews";
 import { SectionSubnav } from "@/components/section-subnav";
 import { getShowcaseMeta, getStoryDocsUrl } from "@/lib/showcase-metadata";
 
@@ -517,7 +534,7 @@ export default function ComponentsPage() {
       />
 
       {/* ══════════════════════════════════════════════════════════
-          01 — CONTENT DISPLAY (7)
+          01 — CONTENT DISPLAY (12)
           ══════════════════════════════════════════════════════════ */}
       <section
         id="content-display"
@@ -585,12 +602,52 @@ export default function ComponentsPage() {
               href="table"
               preview={<TablePreview />}
             />
+
+            <CompCard
+              live
+              name="Chart"
+              desc="Recharts with the system's tokens — a container, tooltip and legend, and five series colors."
+              href="chart"
+              preview={<ChartPreview />}
+            />
+
+            <CompCard
+              live
+              name="Data Table"
+              desc="Sorting, a search box, row selection and pages on top of the Table parts and TanStack Table."
+              href="data-table"
+              preview={<DataTablePreview />}
+            />
+
+            <CompCard
+              live
+              name="Icon"
+              desc="One wrapper for any Lucide glyph, with three sizes and a stroke width per size."
+              href="icon"
+              preview={<IconPreview />}
+            />
+
+            <CompCard
+              live
+              name="Kbd"
+              desc="A keyboard key, or a group of keys, in running text and menus."
+              href="kbd"
+              preview={<KbdPreview />}
+            />
+
+            <CompCard
+              live
+              name="Typography"
+              desc="Headings, paragraphs, a lead, muted and small text, a quotation, inline code and lists."
+              href="typography"
+              preview={<TypographyPreview />}
+            />
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          02 — FEEDBACK & STATUS (4)
+          02 — FEEDBACK & STATUS (6)
           ══════════════════════════════════════════════════════════ */}
       <section
         id="feedback"
@@ -634,12 +691,28 @@ export default function ComponentsPage() {
               href="toast"
               preview={<ToastPreview />}
             />
+
+            <CompCard
+              live
+              name="Empty"
+              desc="The empty state of a list, table or search — an icon, a title, a description and an action."
+              href="empty"
+              preview={<EmptyPreview />}
+            />
+
+            <CompCard
+              live
+              name="Spinner"
+              desc="A status indicator for work in progress, in three sizes, with an accessible label."
+              href="spinner"
+              preview={<SpinnerPreview />}
+            />
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          03 — INPUTS & CONTROLS (13)
+          03 — INPUTS & CONTROLS (18)
           ══════════════════════════════════════════════════════════ */}
       <section
         id="inputs"
@@ -748,6 +821,54 @@ export default function ComponentsPage() {
               href="toggle-group"
               preview={<ToggleGroupPreview />}
             />
+
+            <CompCard
+              live
+              name="Button Group"
+              desc="Buttons that join into one bar, sharing borders and corner radius."
+              href="button-group"
+              preview={<ButtonGroupPreview />}
+            />
+
+            <CompCard
+              live
+              name="Combobox"
+              desc="A searchable select — type to filter the list, pick with the keyboard or pointer."
+              href="combobox"
+              preview={<ComboboxPreview />}
+            />
+
+            <CompCard
+              live
+              name="Date Picker"
+              desc="A calendar in a popover, for one day or a range, with a native form value."
+              href="date-picker"
+              preview={<DatePickerPreview />}
+            />
+
+            <CompCard
+              live
+              name="Input Group"
+              desc="An input with text or buttons attached at either end."
+              href="input-group"
+              preview={<InputGroupPreview />}
+            />
+
+            <CompCard
+              live
+              name="Input OTP"
+              desc="A one-time code field: one real input drawn as a row of slots, with paste and autofill."
+              href="input-otp"
+              preview={<InputOTPPreview />}
+            />
+
+            <CompCard
+              live
+              name="Native Select"
+              desc="The select trigger look on a real select element, for the best mobile picker."
+              href="native-select"
+              preview={<NativeSelectPreview />}
+            />
           </div>
         </div>
       </section>
@@ -810,7 +931,7 @@ export default function ComponentsPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          05 — NAVIGATION (6)
+          05 — NAVIGATION (7)
           ══════════════════════════════════════════════════════════ */}
       <section
         id="navigation"
@@ -870,12 +991,20 @@ export default function ComponentsPage() {
               href="tabs"
               preview={<TabsPreview />}
             />
+
+            <CompCard
+              live
+              name="Sidebar"
+              desc="A column of grouped menu items that collapses to icons, with a sheet on small screens."
+              href="sidebar"
+              preview={<SidebarPreview />}
+            />
           </div>
         </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          06 — OVERLAYS & POPOVERS (8)
+          06 — OVERLAYS & POPOVERS (9)
           ══════════════════════════════════════════════════════════ */}
       <section
         id="overlays"
@@ -950,6 +1079,14 @@ export default function ComponentsPage() {
               desc="Keyboard and pointer-triggered label — never interactive content."
               href="tooltip"
               preview={<TooltipPreview />}
+            />
+
+            <CompCard
+              live
+              name="Drawer"
+              desc="A panel from any edge that can be dragged away, with snap points. Sheet's touch-first sibling."
+              href="drawer"
+              preview={<DrawerPreview />}
             />
           </div>
         </div>

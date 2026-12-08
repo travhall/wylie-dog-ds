@@ -119,6 +119,16 @@ const swatchColor = (key: string, fallback?: string) =>
 const swatchClass =
   "shrink-0 h-(--space-chart-legend-swatch-size) w-(--space-chart-legend-swatch-size) rounded-(--space-chart-legend-swatch-radius)";
 
+const DOM_PROP = /^(aria-|data-)|^(id|role|title|lang|dir|style|tabIndex)$/;
+
+// Recharts clones `content` with its own props (chartWidth, wrapperStyle, iconSize ...). Only real
+// DOM attributes may reach the element, or React warns about each of them on every render.
+function pickDomProps<T extends object>(props: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(props).filter(([key]) => DOM_PROP.test(key))
+  ) as Partial<T>;
+}
+
 export interface ChartTooltipContentProps extends React.ComponentPropsWithoutRef<"div"> {
   // These three arrive from Recharts' Tooltip, which clones its `content` element with them.
   active?: boolean;
@@ -164,7 +174,7 @@ export const ChartTooltipContent = React.forwardRef<
           "grid gap-(--space-chart-tooltip-gap) rounded-(--space-chart-tooltip-radius) border-(length:--space-chart-tooltip-border-width) border-(--color-chart-tooltip-border) bg-(--color-chart-tooltip-background) p-(--space-chart-tooltip-padding) text-(length:--font-size-chart-tooltip-font-size) text-(--color-chart-tooltip-text) shadow-(--shadow-chart-tooltip-shadow)",
           className
         )}
-        {...props}
+        {...pickDomProps(props)}
       >
         {!hideLabel && heading ? (
           <div className="font-(--font-weight-chart-tooltip-font-weight)">
@@ -229,7 +239,7 @@ export const ChartLegendContent = React.forwardRef<
         "flex items-center justify-center gap-(--space-chart-legend-gap) text-(length:--font-size-chart-legend-font-size) text-(--color-chart-legend-text)",
         className
       )}
-      {...props}
+      {...pickDomProps(props)}
     >
       {payload.map((item, index) => {
         const key = String(item.dataKey ?? item.value ?? index);
