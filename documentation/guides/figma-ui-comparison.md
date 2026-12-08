@@ -64,7 +64,7 @@ After the 14 new sets were drawn (62 of 63 sets mapped), every set was measured 
 Open after the pass, all drift between a drawn set and the current code, for the owner's next rebuild or Pull:
 
 - **Calendar** (dark and light), the weekday row (`calendar-row#1`): Figma draws 12px Regular, the real Calendar draws 14px Medium.
-- **Command** `State=Empty` (dark and light): font size 14 against 16, line height 21 against 24, and the text colour; the real Command renders no `role=status` empty message in its default story, so the `No results found.` part has no UI measurement.
+- **Command** `State=Empty` (dark and light): font size 14 against 16, line height 21 against 24, and the text colour; the default story draws results, so the `No results found.` part (`[cmdk-empty]`, the visible message in the list; the screen-reader announcement is a separate visually hidden live region) has no UI measurement. The `NoResults` story draws the empty state.
 - **Tabs** `tabs-stack` text colour (dark and light): the code's `TabsContent` sets no colour and inherits the strongest foreground, while Figma binds a muted one.
 - **Navigation Menu** `State=Open`, the open trigger row (`list-row#2`, dark, horizontal and vertical): fill `#1b1512` in Figma, `#2d241f` in the UI.
 

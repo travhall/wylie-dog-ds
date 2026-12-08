@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Command as CommandPrimitive } from "cmdk";
+import { createPortal } from "react-dom";
+import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import { SearchIcon } from "lucide-react";
 import { Icon } from "./icon";
 import { cn, focusRingInsetClasses } from "./lib/utils";
@@ -16,21 +17,41 @@ export type CommandProps = React.ComponentPropsWithoutRef<
   typeof CommandPrimitive
 >;
 
+// The element that announces the empty message. It lives in <Command>, outside the listbox,
+// because a listbox may only own options and groups: a status region inside it fails
+// `aria-required-children`, and so does any other child that carries `aria-live`.
+const CommandAnnouncerContext = React.createContext<HTMLElement | null>(null);
+
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
   CommandProps
->(({ className, label = "Search commands", ...props }, ref) => (
-  <CommandPrimitive
-    ref={ref}
-    // cmdk names the input from this label, so it is the one place to name the menu.
-    label={label}
-    className={cn(
-      "flex h-full w-full flex-col overflow-hidden rounded-(--space-command-content-radius) bg-(--color-command-background) text-(--color-command-text)",
-      className
-    )}
-    {...props}
-  />
-));
+>(({ className, label = "Search commands", children, ...props }, ref) => {
+  const [announcer, setAnnouncer] = React.useState<HTMLElement | null>(null);
+  return (
+    <CommandAnnouncerContext.Provider value={announcer}>
+      <CommandPrimitive
+        ref={ref}
+        // cmdk names the input from this label, so it is the one place to name the menu.
+        label={label}
+        className={cn(
+          "flex h-full w-full flex-col overflow-hidden rounded-(--space-command-content-radius) bg-(--color-command-background) text-(--color-command-text)",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        {/* Always mounted, so the message is a change to a live region and is announced. */}
+        <div
+          ref={setAnnouncer}
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="sr-only"
+        />
+      </CommandPrimitive>
+    </CommandAnnouncerContext.Provider>
+  );
+});
 Command.displayName = "Command";
 
 export type CommandInputProps = React.ComponentPropsWithoutRef<
@@ -91,22 +112,29 @@ export type CommandEmptyProps = React.ComponentPropsWithoutRef<
 const CommandEmpty = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Empty>,
   CommandEmptyProps
->(({ className, children, ...props }, ref) => (
-  // cmdk fixes the role of its empty element to "presentation", so the message sits in a child
-  // that is a polite status region and is announced when it appears.
-  <CommandPrimitive.Empty ref={ref} asChild {...props}>
-    <div
-      role="status"
-      aria-live="polite"
-      className={cn(
-        "py-(--space-command-empty-padding-y) text-center text-(length:--font-size-command-item-font-size) leading-(--line-height-command-item-line-height) text-(--color-command-empty)",
-        className
-      )}
-    >
-      {children}
-    </div>
-  </CommandPrimitive.Empty>
-));
+>(({ className, children, ...props }, ref) => {
+  const announcer = React.useContext(CommandAnnouncerContext);
+  const empty = useCommandState((state) => state.filtered.count === 0);
+  // cmdk's own empty element is the visible message. It sits in the listbox, which may not hold
+  // a status region, so it is hidden from assistive technology and the same message is
+  // announced from the live region in <Command> while nothing matches.
+  return (
+    <>
+      <CommandPrimitive.Empty
+        ref={ref}
+        aria-hidden="true"
+        className={cn(
+          "py-(--space-command-empty-padding-y) text-center text-(length:--font-size-command-item-font-size) leading-(--line-height-command-item-line-height) text-(--color-command-empty)",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </CommandPrimitive.Empty>
+      {announcer && empty ? createPortal(children, announcer) : null}
+    </>
+  );
+});
 CommandEmpty.displayName = "CommandEmpty";
 
 export type CommandGroupProps = React.ComponentPropsWithoutRef<

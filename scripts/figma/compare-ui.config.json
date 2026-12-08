@@ -291,7 +291,7 @@
       "args": {},
       "parts": {
         "command-row": "#storybook-root div:has(> input[role=combobox])",
-        "No results found.": "#storybook-root [role=status]"
+        "No results found.": "#storybook-root [cmdk-empty]"
       },
       "unrenderable": {
         "state": ["with-results"]
