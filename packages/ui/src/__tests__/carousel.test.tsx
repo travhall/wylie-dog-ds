@@ -276,7 +276,7 @@ describe("Carousel", () => {
       const button = screen.getByRole("button", { name: /previous slide/i });
       expect(button).toHaveClass(
         "absolute",
-        "-left-(--space-carousel-button-offset)"
+        "-start-(--space-carousel-button-offset)"
       );
     });
 
@@ -357,7 +357,7 @@ describe("Carousel", () => {
       const button = screen.getByRole("button", { name: /next slide/i });
       expect(button).toHaveClass(
         "absolute",
-        "-right-(--space-carousel-button-offset)"
+        "-end-(--space-carousel-button-offset)"
       );
     });
 
@@ -626,6 +626,53 @@ describe("Carousel scrolling", () => {
     expect(scrollBy).toHaveBeenCalledWith({ left: -320 });
   });
 
+  describe("right to left", () => {
+    const rtl = () =>
+      render(
+        <div dir="rtl">
+          <TestCarousel />
+        </div>
+      );
+
+    it("scrolls toward the start of the text when next is clicked", () => {
+      rtl();
+      fireEvent.click(screen.getByRole("button", { name: /next slide/i }));
+      expect(scrollBy).toHaveBeenCalledWith({ left: -320 });
+    });
+
+    it("scrolls back the other way when previous is clicked", () => {
+      const { container } = rtl();
+      scrollLeft = -320;
+      act(() => {
+        fireEvent.scroll(viewport(container));
+      });
+      fireEvent.click(screen.getByRole("button", { name: /previous slide/i }));
+      expect(scrollBy).toHaveBeenCalledWith({ left: 320 });
+    });
+
+    it("reads a negative scroll position as progress, not as the start", () => {
+      const { container } = rtl();
+      scrollLeft = -640;
+      act(() => {
+        fireEvent.scroll(viewport(container));
+      });
+      expect(
+        screen.getByRole("button", { name: /next slide/i })
+      ).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: /previous slide/i })
+      ).toBeEnabled();
+    });
+
+    it("moves forward with the left arrow and back with the right arrow", () => {
+      const { container } = rtl();
+      fireEvent.keyDown(viewport(container), { key: "ArrowLeft" });
+      expect(scrollBy).toHaveBeenLastCalledWith({ left: -320 });
+      fireEvent.keyDown(viewport(container), { key: "ArrowRight" });
+      expect(scrollBy).toHaveBeenLastCalledWith({ left: 320 });
+    });
+  });
+
   it("makes the scroll area keyboard focusable", () => {
     const { container } = render(<TestCarousel />);
     expect(viewport(container)).toHaveAttribute("tabindex", "0");
@@ -646,10 +693,10 @@ describe("Carousel scrolling", () => {
   it("spaces slides with the item-spacing token only", () => {
     const { container } = render(<TestCarousel />);
     const track = viewport(container).firstElementChild as HTMLElement;
-    expect(track).toHaveClass("-ml-(--space-carousel-item-spacing)");
+    expect(track).toHaveClass("-ms-(--space-carousel-item-spacing)");
     expect(track.className).not.toMatch(/\bgap-/);
     expect(screen.getByText("Slide 1")).toHaveClass(
-      "pl-(--space-carousel-item-spacing)",
+      "ps-(--space-carousel-item-spacing)",
       "snap-start"
     );
   });

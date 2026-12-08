@@ -100,6 +100,11 @@
       "file": "packages/ui/src/chart.tsx",
       "match": "style background: swatchColor(key",
       "reason": "A swatch takes its colour from the series' own CSS variable (var(--chart-<key>)), which the chart config sets at run time from the chart.series tokens or a colour the caller picks."
+    },
+    {
+      "file": "packages/ui/src/carousel.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
     }
   ]
 }

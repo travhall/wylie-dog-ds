@@ -24,6 +24,11 @@
 //      that belonged to a superseded naming or standard (config: vocabulary).
 //   G. "N scales" and "N palettes" in prose must match the palette count in
 //      the primitive tokens.
+//   H. Every component story under apps/storybook/stories/Components has a
+//      card on the showcase components page (an href="<story-name>"), and
+//      every card points at a story. The page's headers count components, so
+//      a component without a card makes the page say more than it shows.
+//      Pattern-level compositions are exempt (config: showcaseCards.exempt).
 //
 // Requires tokens to be built: pnpm --filter @wyliedog/tokens build
 // Usage: node scripts/check-docs.mjs
@@ -316,6 +321,43 @@ for (const file of proseFiles) {
         }
       }
     });
+}
+
+// ---------- H. showcase component cards ----------
+
+{
+  const cfg = config.showcaseCards;
+  const exempt = new Set(cfg.exempt);
+  const stories = new Set(
+    fs
+      .readdirSync("apps/storybook/stories/Components", { recursive: true })
+      .filter((f) => f.endsWith(".stories.tsx"))
+      .map((f) => path.basename(f, ".stories.tsx"))
+  );
+  const hrefs = new Set(
+    [...read(cfg.page).matchAll(/href="([a-z0-9-]+)"/g)].map((m) => m[1])
+  );
+  for (const name of [...stories].sort()) {
+    if (!hrefs.has(name) && !exempt.has(name)) {
+      fail(
+        cfg.page,
+        `component "${name}" has a story but no showcase card (add a CompCard with href="${name}", or list it in showcaseCards.exempt)`
+      );
+    }
+  }
+  for (const href of [...hrefs].sort()) {
+    if (!stories.has(href)) {
+      fail(cfg.page, `card href="${href}" has no story under Components`);
+    }
+  }
+  for (const name of exempt) {
+    if (!stories.has(name)) {
+      fail(
+        "scripts/check-docs.config.json",
+        `showcaseCards.exempt lists "${name}", which has no story`
+      );
+    }
+  }
 }
 
 // ---------- report ----------

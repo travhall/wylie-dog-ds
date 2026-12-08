@@ -60,5 +60,9 @@
         "reason": "the project target is WCAG 2.2"
       }
     ]
+  },
+  "showcaseCards": {
+    "page": "apps/showcase/src/app/components/page.tsx",
+    "exempt": ["card-grid", "feature-grid"]
   }
 }
