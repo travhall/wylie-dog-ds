@@ -2,7 +2,7 @@
 
 **Last Updated:** December 7, 2026
 **Overall Coverage:** 99.75% lines / 99.36% statements (exceeds 80% threshold)
-**Tests Passing:** 1,987 | **Tests Skipped:** 0
+**Tests Passing:** 1,988 | **Tests Skipped:** 0
 
 Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverage` runs it and rewrites the table, the percentages quoted below and the test file count in this file; review the diff and commit it. Re-run it rather than trusting this snapshot. `pnpm check:docs:coverage` runs it and fails if the four percentages in the table below no longer match; plain `pnpm check:docs` does the same comparison whenever a fresh coverage run is on disk. Passing and skipped test counts are not checked.
 

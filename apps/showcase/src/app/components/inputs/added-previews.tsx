@@ -1,0 +1,347 @@
+"use client";
+
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import {
+  BellIcon,
+  FolderOpenIcon,
+  HomeIcon,
+  InboxIcon,
+  SettingsIcon,
+  StarIcon,
+} from "lucide-react";
+import { Badge } from "@wyliedog/ui/badge";
+import { Button } from "@wyliedog/ui/button";
+import { ButtonGroup } from "@wyliedog/ui/button-group";
+import {
+  chartColor,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@wyliedog/ui/chart";
+import { Combobox } from "@wyliedog/ui/combobox";
+import { DataTable, type DataTableColumnDef } from "@wyliedog/ui/data-table";
+import { DatePicker } from "@wyliedog/ui/date-picker";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@wyliedog/ui/drawer";
+import {
+  Empty,
+  EmptyActions,
+  EmptyDescription,
+  EmptyIcon,
+  EmptyTitle,
+} from "@wyliedog/ui/empty";
+import { Icon } from "@wyliedog/ui/icon";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@wyliedog/ui/input-group";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@wyliedog/ui/input-otp";
+import { Kbd, KbdGroup } from "@wyliedog/ui/kbd";
+import { NativeSelect } from "@wyliedog/ui/native-select";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@wyliedog/ui/sidebar";
+import { Spinner } from "@wyliedog/ui/spinner";
+import {
+  TypographyH3,
+  TypographyMuted,
+  TypographyP,
+} from "@wyliedog/ui/typography";
+
+/* ─── Content display ────────────────────────────────────────── */
+
+const chartData = [
+  { month: "Jan", desktop: 186, mobile: 80 },
+  { month: "Feb", desktop: 305, mobile: 200 },
+  { month: "Mar", desktop: 237, mobile: 120 },
+  { month: "Apr", desktop: 273, mobile: 190 },
+];
+
+const chartConfig = {
+  desktop: { label: "Desktop" },
+  mobile: { label: "Mobile" },
+} satisfies ChartConfig;
+
+export function ChartPreview() {
+  return (
+    <ChartContainer
+      config={chartConfig}
+      aria-label="Visitors by month, desktop and mobile"
+      className="aspect-auto h-44 w-full"
+    >
+      <BarChart data={chartData} accessibilityLayer>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <ChartLegend content={<ChartLegendContent />} />
+        <Bar dataKey="desktop" fill={chartColor("desktop")} radius={4} />
+        <Bar dataKey="mobile" fill={chartColor("mobile")} radius={4} />
+      </BarChart>
+    </ChartContainer>
+  );
+}
+
+interface Member {
+  name: string;
+  role: string;
+}
+
+const members: Member[] = [
+  { name: "Ada Lovelace", role: "Admin" },
+  { name: "Grace Hopper", role: "Editor" },
+  { name: "Alan Turing", role: "Viewer" },
+];
+
+const memberColumns: DataTableColumnDef<Member>[] = [
+  { accessorKey: "name", header: "Name" },
+  {
+    accessorKey: "role",
+    header: "Role",
+    cell: ({ row }) => (
+      <Badge variant={row.original.role === "Admin" ? "default" : "outline"}>
+        {row.original.role}
+      </Badge>
+    ),
+  },
+];
+
+export function DataTablePreview() {
+  return (
+    <div className="w-full">
+      <DataTable
+        aria-label="Members"
+        columns={memberColumns}
+        data={members}
+        filterColumn="name"
+        filterPlaceholder="Filter members"
+        pageSize={3}
+      />
+    </div>
+  );
+}
+
+export function IconPreview() {
+  return (
+    <div className="flex items-center gap-4">
+      <Icon icon={HomeIcon} size="sm" aria-hidden="true" />
+      <Icon icon={BellIcon} size="md" aria-hidden="true" />
+      <Icon icon={StarIcon} size="lg" aria-hidden="true" />
+    </div>
+  );
+}
+
+export function KbdPreview() {
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <p className="text-sm">
+        Press <Kbd>Esc</Kbd> to close
+      </p>
+      <KbdGroup>
+        <Kbd>Ctrl</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>
+    </div>
+  );
+}
+
+export function TypographyPreview() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-2">
+      <TypographyH3>Taxing laughter</TypographyH3>
+      <TypographyP>A joke so good it needs a tax.</TypographyP>
+      <TypographyMuted>Collected at the castle gate.</TypographyMuted>
+    </div>
+  );
+}
+
+/* ─── Feedback and status ────────────────────────────────────── */
+
+export function EmptyPreview() {
+  return (
+    <Empty>
+      <EmptyIcon>
+        <Icon icon={FolderOpenIcon} size="md" aria-hidden="true" />
+      </EmptyIcon>
+      <EmptyTitle>No projects yet</EmptyTitle>
+      <EmptyDescription>Create a project to get started.</EmptyDescription>
+      <EmptyActions>
+        <Button size="sm">Create project</Button>
+      </EmptyActions>
+    </Empty>
+  );
+}
+
+export function SpinnerPreview() {
+  return (
+    <div className="flex items-center gap-4">
+      <Spinner size="sm" label="Loading, small" />
+      <Spinner label="Loading" />
+      <Spinner size="lg" label="Loading, large" />
+    </div>
+  );
+}
+
+/* ─── Inputs and controls ────────────────────────────────────── */
+
+export function ButtonGroupPreview() {
+  return (
+    <ButtonGroup aria-label="View">
+      <Button variant="outline">List</Button>
+      <Button variant="outline">Grid</Button>
+      <Button variant="outline">Board</Button>
+    </ButtonGroup>
+  );
+}
+
+const frameworks = [
+  { value: "astro", label: "Astro" },
+  { value: "next", label: "Next.js" },
+  { value: "remix", label: "Remix" },
+  { value: "svelte", label: "SvelteKit" },
+];
+
+export function ComboboxPreview() {
+  return (
+    <div className="w-full max-w-60">
+      <Combobox
+        aria-label="Framework"
+        options={frameworks}
+        placeholder="Select a framework"
+        searchPlaceholder="Search frameworks"
+        emptyText="No framework found."
+      />
+    </div>
+  );
+}
+
+export function DatePickerPreview() {
+  return (
+    <div className="w-full max-w-60">
+      <DatePicker />
+    </div>
+  );
+}
+
+export function InputGroupPreview() {
+  return (
+    <div className="w-full max-w-60">
+      <InputGroup>
+        <InputGroupAddon>
+          <InputGroupText>$</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupInput aria-label="Amount" inputMode="decimal" />
+      </InputGroup>
+    </div>
+  );
+}
+
+export function InputOTPPreview() {
+  return (
+    <InputOTP maxLength={4} aria-label="PIN">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
+
+export function NativeSelectPreview() {
+  return (
+    <div className="w-full max-w-60">
+      <NativeSelect aria-label="Plan" defaultValue="pro">
+        <option value="free">Free</option>
+        <option value="pro">Pro</option>
+        <option value="team">Team</option>
+      </NativeSelect>
+    </div>
+  );
+}
+
+/* ─── Navigation and overlays ────────────────────────────────── */
+
+export function SidebarPreview() {
+  return (
+    <div className="h-44 w-full overflow-hidden rounded-md border border-(--color-border-default)">
+      <SidebarProvider style={{ minHeight: 0, height: "100%" }}>
+        <Sidebar aria-label="Main" collapsible="none">
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive>
+                    <Icon icon={HomeIcon} size="md" aria-hidden="true" />
+                    <span>Home</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>
+                    <Icon icon={InboxIcon} size="md" aria-hidden="true" />
+                    <span>Inbox</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>
+                    <Icon icon={SettingsIcon} size="md" aria-hidden="true" />
+                    <span>Settings</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <p className="p-3 text-sm">Page content</p>
+        </SidebarInset>
+      </SidebarProvider>
+    </div>
+  );
+}
+
+export function DrawerPreview() {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button variant="outline">Open drawer</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Edit profile</DrawerTitle>
+          <DrawerDescription>
+            Change how you appear to others.
+          </DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter>
+          <Button>Save changes</Button>
+          <DrawerClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}

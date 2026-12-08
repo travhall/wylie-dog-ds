@@ -20,7 +20,8 @@
     "lucide-react": "^1.88.0",
     "next": "^16.5.1",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
