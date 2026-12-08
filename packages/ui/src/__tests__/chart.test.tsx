@@ -7,6 +7,7 @@ import {
   ChartContainer,
   ChartLegendContent,
   ChartTooltipContent,
+  chartColor,
   chartSeriesColors,
   useChart,
   type ChartConfig,
@@ -109,6 +110,7 @@ describe("Chart", () => {
     });
 
     it("lists the five series colours from the chart tokens", () => {
+      expect(chartColor("desktop")).toBe("var(--chart-desktop)");
       expect(chartSeriesColors).toHaveLength(5);
       expect(chartSeriesColors[4]).toBe("var(--color-chart-series-fill-5)");
     });

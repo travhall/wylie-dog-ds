@@ -19,6 +19,9 @@ export const chartSeriesColors = [
   "var(--color-chart-series-fill-5)",
 ] as const;
 
+/** The colour of the series named `key` in the chart's `config`, for a Recharts `fill` or `stroke`. */
+export const chartColor = (key: string) => `var(--chart-${key})`;
+
 export type ChartConfig = Record<
   string,
   {

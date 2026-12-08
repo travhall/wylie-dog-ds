@@ -12,6 +12,8 @@ import {
   YAxis,
 } from "recharts";
 import {
+  chartColor,
+  chartSeriesColors,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
@@ -24,12 +26,12 @@ import {
  * A thin layer over Recharts. You write the chart with Recharts' own parts (`BarChart`, `Line`,
  * `XAxis`...); `ChartContainer` sizes it and paints axes and grid from the chart tokens, and
  * `ChartTooltipContent` and `ChartLegendContent` draw the tooltip and legend in the system's look.
- * Series take their colours from the five `chart.series` tokens, and read them as `var(--chart-<key>)`.
+ * Series take their colours from the five `chart.series` tokens, and read them with `chartColor(key)`.
  *
  * ## Usage
  * ```tsx
  * import {
- *   ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig,
+ *   chartColor, ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig,
  * } from "@wyliedog/ui/chart";
  * import { Bar, BarChart, XAxis } from "recharts";
  *
@@ -39,7 +41,7 @@ import {
  *   <BarChart data={data} accessibilityLayer>
  *     <XAxis dataKey="month" />
  *     <ChartTooltip content={<ChartTooltipContent />} />
- *     <Bar dataKey="desktop" fill="var(--chart-desktop)" />
+ *     <Bar dataKey="desktop" fill={chartColor("desktop")} />
  *   </BarChart>
  * </ChartContainer>
  * ```
@@ -97,8 +99,8 @@ export const Bars: Story = {
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
         <ChartTooltip content={<ChartTooltipContent />} />
         <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" fill="var(--chart-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--chart-mobile)" radius={4} />
+        <Bar dataKey="desktop" fill={chartColor("desktop")} radius={4} />
+        <Bar dataKey="mobile" fill={chartColor("mobile")} radius={4} />
       </BarChart>
     </ChartContainer>
   ),
@@ -125,14 +127,14 @@ export const Lines: Story = {
         <Line
           dataKey="desktop"
           type="monotone"
-          stroke="var(--chart-desktop)"
+          stroke={chartColor("desktop")}
           strokeWidth={2}
           dot={false}
         />
         <Line
           dataKey="mobile"
           type="monotone"
-          stroke="var(--chart-mobile)"
+          stroke={chartColor("mobile")}
           strokeWidth={2}
           dot={false}
         />
@@ -154,17 +156,17 @@ export const Areas: Story = {
           dataKey="mobile"
           type="natural"
           stackId="a"
-          fill="var(--chart-mobile)"
+          fill={chartColor("mobile")}
           fillOpacity={0.4}
-          stroke="var(--chart-mobile)"
+          stroke={chartColor("mobile")}
         />
         <Area
           dataKey="desktop"
           type="natural"
           stackId="a"
-          fill="var(--chart-desktop)"
+          fill={chartColor("desktop")}
           fillOpacity={0.4}
-          stroke="var(--chart-desktop)"
+          stroke={chartColor("desktop")}
         />
       </AreaChart>
     </ChartContainer>
@@ -174,8 +176,8 @@ export const Areas: Story = {
 export const CustomColors: Story = {
   args: {
     config: {
-      desktop: { label: "Desktop", color: "var(--color-chart-series-fill-4)" },
-      mobile: { label: "Mobile", color: "var(--color-chart-series-fill-5)" },
+      desktop: { label: "Desktop", color: chartSeriesColors[3] },
+      mobile: { label: "Mobile", color: chartSeriesColors[4] },
     } satisfies ChartConfig,
     "aria-label": "Visitors by month with chosen series colours",
   },
@@ -184,8 +186,8 @@ export const CustomColors: Story = {
       <BarChart data={data} accessibilityLayer>
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
         <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-        <Bar dataKey="desktop" fill="var(--chart-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--chart-mobile)" radius={4} />
+        <Bar dataKey="desktop" fill={chartColor("desktop")} radius={4} />
+        <Bar dataKey="mobile" fill={chartColor("mobile")} radius={4} />
       </BarChart>
     </ChartContainer>
   ),
