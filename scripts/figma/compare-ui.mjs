@@ -234,7 +234,10 @@ export function compareMetrics(figma, code, tolerance = TOLERANCE) {
 }
 
 /** Split findings by the allow list; report entries that matched nothing. */
-export function applyAllow(findings, allow = []) {
+// An entry may carry `mode` ("dark" or "light") when the difference only exists in that mode (the
+// Figma overlay shadow is 40% black in dark, 10% in light). A run in the other mode does not
+// report it as stale; without `mode` an entry that matches nothing is stale in any run.
+export function applyAllow(findings, allow = [], mode = undefined) {
   // an entry's `variant` is written the code's way ("state=with-selection"); the Figma name is
   // Title Case ("State=With Selection"), so both sides are compared lower-cased with hyphens
   const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "-");
@@ -260,7 +263,9 @@ export function applyAllow(findings, allow = []) {
       allowed.push({ ...f, reason: allow[index].reason });
     } else open.push(f);
   }
-  const stale = allow.filter((_, i) => !used.has(i));
+  const stale = allow.filter(
+    (a, i) => !used.has(i) && !(a.mode && mode && a.mode !== mode)
+  );
   return { open, allowed, stale };
 }
 
@@ -292,7 +297,11 @@ function main() {
     ...TOLERANCE,
     ...(config.tolerance ?? {}),
   });
-  const { open, allowed, stale } = applyAllow(findings, config.allow);
+  const { open, allowed, stale } = applyAllow(
+    findings,
+    config.allow,
+    figma.mode
+  );
   const sets = new Set((figma.items ?? []).map((i) => i.set));
   console.log(
     `Compared ${figma.items?.length ?? 0} Figma variants in ${sets.size} sets (${figma.mode ?? "mode unknown"}): ${open.length} open, ${allowed.length} allowed, ${missing.length} with no UI measurement.`
