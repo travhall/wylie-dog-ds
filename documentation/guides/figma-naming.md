@@ -42,4 +42,4 @@ Then update `figma/manifest.json` (re-export with `scripts/figma/export-manifest
 
 ## The component builder
 
-`apps/figma-plugin/wylie-dog-figma-builder/code.js` is frozen and still creates lower-case property names and values. Do not rerun it over the library; if it is ever run in a fresh file, rename the result with the rule above.
+`apps/figma-plugin/wylie-dog-figma-builder/code.js` still creates lower-case property names and values. It is never re-run on the Wylie Dog Design System file, which is edited directly (owner decision, 2026-12-08). The generator is kept for a future fresh file; if it is run there, rename the result with the rule above.
