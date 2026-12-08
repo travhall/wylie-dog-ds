@@ -13,7 +13,7 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverag
 | Statements | 99.37%  | 80%    | ✅ Pass (+19.37%) |
 | Lines      | 99.75%  | 80%    | ✅ Pass (+19.75%) |
 | Functions  | 99.40%  | 80%    | ✅ Pass (+19.40%) |
-| Branches   | 92.68%  | 70%    | ✅ Pass (+22.68%) |
+| Branches   | 92.71%  | 70%    | ✅ Pass (+22.71%) |
 
 ### Component Coverage
 
@@ -33,7 +33,7 @@ Keep it at zero: fix a failing test or delete it; do not skip it.
 
 ## Lowest Branch Coverage
 
-Branch coverage (92.68%) trails line coverage because the gaps are untaken conditional branches in otherwise-tested files. The lowest files in the 2026-11-03 run:
+Branch coverage (92.71%) trails line coverage because the gaps are untaken conditional branches in otherwise-tested files. The lowest files in the 2026-11-03 run:
 
 | File               | Branches | Uncovered                                 |
 | ------------------ | -------- | ----------------------------------------- |
