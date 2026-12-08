@@ -3,7 +3,7 @@
   "fileKey": "tnVqOsygeKwyDH3BzWB1Yg",
   "file": "Wylie Dog Design System",
   "page": "Components",
-  "generatedAt": "2026-12-08T04:36:30.251Z",
+  "generatedAt": "2026-12-08T15:39:08.047Z",
   "count": 63,
   "components": [
     {
@@ -251,6 +251,14 @@
           "type": "VARIANT",
           "default": "horizontal",
           "options": ["horizontal", "vertical"]
+        },
+        "showText": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "text": {
+          "type": "TEXT",
+          "default": "Page 2 of 9"
         }
       },
       "variantCount": 2,
@@ -427,6 +435,11 @@
           "default": "false",
           "options": ["false", "true"]
         },
+        "filled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["true", "false"]
+        },
         "placeholder": {
           "type": "TEXT",
           "default": "Select a framework"
@@ -435,10 +448,14 @@
           "type": "VARIANT",
           "default": "md",
           "options": ["md", "sm", "lg"]
+        },
+        "value": {
+          "type": "TEXT",
+          "default": "Astro"
         }
       },
-      "variantCount": 12,
-      "expectedVariantCount": 12
+      "variantCount": 24,
+      "expectedVariantCount": 24
     },
     {
       "name": "Command",
@@ -485,11 +502,18 @@
         "state": {
           "type": "VARIANT",
           "default": "default",
-          "options": ["default", "with-filter", "with-selection"]
+          "options": [
+            "default",
+            "with-filter",
+            "with-selection",
+            "loading",
+            "loading-with-rows",
+            "no-results"
+          ]
         }
       },
-      "variantCount": 3,
-      "expectedVariantCount": 3
+      "variantCount": 6,
+      "expectedVariantCount": 6
     },
     {
       "name": "Date Picker",
@@ -509,6 +533,11 @@
           "default": "false",
           "options": ["false", "true"]
         },
+        "filled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["true", "false"]
+        },
         "placeholder": {
           "type": "TEXT",
           "default": "Pick a date"
@@ -517,10 +546,14 @@
           "type": "VARIANT",
           "default": "md",
           "options": ["md", "sm", "lg"]
+        },
+        "value": {
+          "type": "TEXT",
+          "default": "Jan 15, 2024"
         }
       },
-      "variantCount": 12,
-      "expectedVariantCount": 12
+      "variantCount": 24,
+      "expectedVariantCount": 24
     },
     {
       "name": "Dialog",
@@ -780,7 +813,8 @@
             "align-left",
             "align-center",
             "align-right",
-            "circle-alert"
+            "circle-alert",
+            "search-x"
           ]
         },
         "size": {
@@ -789,8 +823,8 @@
           "options": ["md", "sm", "lg"]
         }
       },
-      "variantCount": 108,
-      "expectedVariantCount": 108
+      "variantCount": 111,
+      "expectedVariantCount": 111
     },
     {
       "name": "Input",
@@ -854,6 +888,10 @@
           "type": "TEXT",
           "default": "Search"
         },
+        "prefix": {
+          "type": "TEXT",
+          "default": "$"
+        },
         "showButton": {
           "type": "BOOLEAN",
           "default": false
@@ -862,10 +900,22 @@
           "type": "BOOLEAN",
           "default": true
         },
+        "showPrefix": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "showSuffix": {
+          "type": "BOOLEAN",
+          "default": false
+        },
         "size": {
           "type": "VARIANT",
           "default": "sm",
           "options": ["md", "sm", "lg"]
+        },
+        "suffix": {
+          "type": "TEXT",
+          "default": "USD"
         }
       },
       "variantCount": 12,
@@ -910,11 +960,11 @@
         "state": {
           "type": "VARIANT",
           "default": "default",
-          "options": ["default"]
+          "options": ["default", "group"]
         }
       },
-      "variantCount": 1,
-      "expectedVariantCount": 1
+      "variantCount": 2,
+      "expectedVariantCount": 2
     },
     {
       "name": "Label",
