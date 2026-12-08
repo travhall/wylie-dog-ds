@@ -1740,12 +1740,6 @@
       "reason": "The story wraps the calendar in its own rounded, bordered container, wider than Figma's 248px frame; spacing between the header and the grid is margin in code and a gap of 16 in Figma."
     },
     {
-      "set": "Calendar",
-      "property": "color",
-      "scope": "text",
-      "reason": "The first text in the UI calendar is the month label in the foreground colour; Figma draws it muted."
-    },
-    {
       "set": "Table",
       "property": "w",
       "scope": "box",

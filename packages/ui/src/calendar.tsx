@@ -47,7 +47,7 @@ const baseClassNames: Record<string, string> = {
   month_caption:
     "flex h-(--space-calendar-nav-button-size) items-center justify-center",
   caption_label:
-    "text-(length:--font-size-calendar-header-font-size) leading-(--line-height-calendar-header-line-height) font-(--font-weight-calendar-header-font-weight)",
+    "text-(length:--font-size-calendar-header-font-size) leading-(--line-height-calendar-header-line-height) font-(--font-weight-calendar-header-font-weight) text-(--color-calendar-header-text)",
   month_grid: "border-collapse",
   weekday:
     "h-(--space-calendar-cell-size) w-(--space-calendar-cell-size) text-center text-(length:--font-size-calendar-day-font-size) leading-(--line-height-calendar-day-line-height) font-(--font-weight-calendar-day-header-font-weight) text-(--color-calendar-header-text)",

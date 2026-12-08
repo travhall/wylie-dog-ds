@@ -106,6 +106,13 @@ describe("Calendar", () => {
       expect(label.className).toContain("--font-size-calendar-header");
     });
 
+    it("draws the month label in the muted header colour, like the weekday row", () => {
+      render(<Calendar mode="single" defaultMonth={january} />);
+      expect(screen.getByText("January 2024").className).toContain(
+        "text-(--color-calendar-header-text)"
+      );
+    });
+
     it("starts the week on the day it is told to", () => {
       const { container } = render(
         <Calendar mode="single" defaultMonth={january} weekStartsOn={1} />
