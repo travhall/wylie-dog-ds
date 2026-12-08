@@ -719,7 +719,7 @@
     {
       "component": "Data Table",
       "rule": "state-axis",
-      "reason": "default, with-filter and with-selection are arrangements of the toolbar and rows (filterColumn, selectable), not one prop; Figma draws them as one axis."
+      "reason": "default, with-filter and with-selection are arrangements of the toolbar and rows (filterColumn, selectable), and loading, loading-with-rows and no-results are the loading prop and an empty data array, not one prop; Figma draws them as one axis."
     },
     {
       "component": "Empty",
@@ -729,7 +729,7 @@
     {
       "component": "Kbd",
       "rule": "state-axis",
-      "reason": "Kbd has no variant props in code. Figma keeps one State option (Default) because the Plugin API rejects setProperties on a set with no variant axis."
+      "reason": "Kbd has no variant props in code. Figma keeps a State axis because the Plugin API rejects setProperties on a set with no variant axis: Default is the key cap, Group is the KbdGroup (two key caps with the group gap)."
     },
     {
       "component": "Empty",
@@ -841,6 +841,54 @@
       "rule": "property-not-in-code",
       "property": "type",
       "reason": "Type picks which chart is drawn (bars, lines, areas) or the tooltip on its own; in code the chart kind is the Recharts child (BarChart, LineChart, AreaChart) inside ChartContainer, not a prop."
+    },
+    {
+      "component": "Combobox",
+      "rule": "property-not-in-code",
+      "property": "filled",
+      "reason": "Content, not a prop: a filled trigger shows the chosen option (the `defaultValue` or `value` of the Combobox). Figma draws it as a variant so the value colour shows next to the placeholder colour."
+    },
+    {
+      "component": "Date Picker",
+      "rule": "property-not-in-code",
+      "property": "filled",
+      "reason": "Content, not a prop: a filled trigger shows the chosen date (the `defaultValue` or `value` of the Date Picker). Figma draws it as a variant so the value colour shows next to the placeholder colour."
+    },
+    {
+      "component": "Button Group",
+      "rule": "content-property-not-in-code",
+      "property": "showText",
+      "reason": "ButtonGroupText is a child of ButtonGroup in code, not a prop; the Figma boolean shows or hides the text segment between the buttons."
+    },
+    {
+      "component": "Button Group",
+      "rule": "content-property-not-in-code",
+      "property": "text",
+      "reason": "The segment's text is the children of ButtonGroupText in code, not a prop of ButtonGroup; the Figma TEXT property edits it."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "showPrefix",
+      "reason": "The text before the field is an InputGroupAddon with an InputGroupText child in code, not a prop of InputGroup; the Figma boolean shows or hides it."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "prefix",
+      "reason": "The prefix text is the children of InputGroupText in code, not a prop of InputGroup; the Figma TEXT property edits it."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "showSuffix",
+      "reason": "The text after the field is an InputGroupAddon with align=\"end\" and an InputGroupText child in code, not a prop of InputGroup; the Figma boolean shows or hides it."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "suffix",
+      "reason": "The suffix text is the children of InputGroupText in code, not a prop of InputGroup; the Figma TEXT property edits it."
     }
   ]
 }

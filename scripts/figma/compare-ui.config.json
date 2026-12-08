@@ -678,7 +678,18 @@
     },
     "Kbd": {
       "story": "components-content-display-kbd--default",
-      "root": "#storybook-root kbd"
+      "root": "{state}",
+      "rootValues": {
+        "state": {
+          "default": "#storybook-root kbd",
+          "group": "#storybook-root > *"
+        }
+      },
+      "valueStories": {
+        "state": {
+          "group": "components-content-display-kbd--shortcut"
+        }
+      }
     },
     "Empty": {
       "story": "components-feedback-status-empty--default",
@@ -725,6 +736,9 @@
       "valueStories": {
         "orientation": {
           "vertical": "components-inputs-controls-button-group--vertical"
+        },
+        "show-text": {
+          "true": "components-inputs-controls-button-group--mixed"
         }
       }
     },
@@ -738,6 +752,9 @@
       "valueStories": {
         "disabled": {
           "true": "components-inputs-controls-input-group--disabled"
+        },
+        "show-prefix": {
+          "true": "components-inputs-controls-input-group--currency"
         }
       },
       "blur": true
@@ -764,7 +781,12 @@
         "error": "error",
         "disabled": "disabled"
       },
-      "blur": true
+      "blur": true,
+      "valueStories": {
+        "filled": {
+          "true": "components-inputs-controls-combobox--with-default-value"
+        }
+      }
     },
     "Date Picker": {
       "story": "components-inputs-controls-date-picker--default",
@@ -774,7 +796,12 @@
         "error": "error",
         "disabled": "disabled"
       },
-      "blur": true
+      "blur": true,
+      "valueStories": {
+        "filled": {
+          "true": "components-inputs-controls-date-picker--with-default-value"
+        }
+      }
     },
     "Data Table": {
       "story": "components-content-display-data-table--default",
@@ -784,6 +811,13 @@
         "state": {
           "with-filter": "filterColumn:name;filterPlaceholder:Filter+names",
           "with-selection": "enableRowSelection:!true"
+        }
+      },
+      "valueStories": {
+        "state": {
+          "loading": "components-content-display-data-table--loading",
+          "loading-with-rows": "components-content-display-data-table--loading-with-rows",
+          "no-results": "components-content-display-data-table--no-results"
         }
       }
     },
@@ -2241,6 +2275,41 @@
       "property": "stroke",
       "scope": "icon",
       "reason": "The chart has no icon. The UI's first stroked svg path is a 1px grid line; in Figma the grid lines are line nodes, so the first stroked vector is the series line, drawn 2px like the story's strokeWidth."
+    },
+    {
+      "set": "Data Table",
+      "property": "size",
+      "scope": "text",
+      "variant": "state=loading-with-rows",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Data Table",
+      "property": "weight",
+      "scope": "text",
+      "variant": "state=loading-with-rows",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Data Table",
+      "property": "lineHeight",
+      "scope": "text",
+      "variant": "state=loading-with-rows",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Data Table",
+      "property": "color",
+      "scope": "text",
+      "variant": "state=loading-with-rows",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Button Group",
+      "property": "w",
+      "scope": "box",
+      "variant": "show-text=true",
+      "reason": "The Figma bar is Left, the text segment, Center and Right (three Button instances and the segment, 378px); the Mixed story draws two buttons around the segment (304px). The segment itself is 106px in both."
     }
   ]
 }

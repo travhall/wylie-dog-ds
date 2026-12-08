@@ -72,6 +72,33 @@ The four sets were measured again in dark after the fix: 0 open, no stale entry.
 
 To repeat the run: set the sections' variable modes (the `components` and `semantic` collections) to Dark or Light, preload every font on the page plus Roboto, Besley and Noto Sans Symbols2, measure in chunks of about 150 rows, convert with `rows-to-metrics.mjs`, harvest against a running Storybook on :6006, then `pnpm compare:ui`. The Wylie Dog Design System file is the working file, and every fix is made directly in it, by hand or through Token Bridge, and then re-measured. The component generator (`apps/figma-plugin/wylie-dog-figma-builder/code.js`) is **never re-run on that file** (owner decision, 2026-12-08): the file has been worked well beyond what the generator draws, and a run would duplicate components and undo those edits. The generator is kept and updated for a future fresh file.
 
+## Missing states drawn on 2026-12-08
+
+The 14 sets drawn for PR 177 left out some states the code supports. They were listed against `packages/ui/src` and the stories, and the ones that change how the component looks were drawn straight into the Wylie Dog file (never through the generator), bound to the same variables and text styles as the existing variants, then measured in dark (43 rows) and light (23 rows, size `md`) with 0 open findings.
+
+Drawn:
+
+- **Data Table**: `State=Loading` (no rows: a spinner in the body, no pagination), `Loading With Rows` (the rows stay, a small spinner sits in the toolbar) and `No Results` (the default Empty message). Heights match the stories (246, 439 and 338px against 245.5, 438.5 and 337px). `Paged` is not a separate variant: every variant already draws the footer with "Page 1 of 5", Previous and Next.
+- **Combobox** and **Date Picker**: a `Filled` axis (`False` and `True`, the same name as Select, Input and Textarea) and a `Value` text property, so the selected text shows in the foreground colour next to the placeholder colour (the trigger text and the icon). Every size, error and disabled variant has a filled twin (24 variants each).
+- **Input Group**: `Show Prefix` and `Show Suffix` booleans, each with a text property (`$` and `USD`), for the text addons the Currency story draws.
+- **Button Group**: a `Show Text` boolean and `Text` property for the `ButtonGroupText` segment, drawn after the first button of the horizontal bar (106px, the same as the Mixed story).
+- **Kbd**: `State=Group`, two key caps with the `kbd.group-gap` (52 by 24px, as the Shortcut story).
+- **Icon**: `Search X` in all three sizes, the glyph the default Data Table message uses.
+
+How the new rows are measured: the booleans are `SHOW` rows (`measure-library.js`), which compare the instance with the story that draws the part (`show-prefix` with Currency, `show-text` with Mixed). Only `Show Prefix` is compared for the Input Group, because the first text of a `Show Suffix` instance is the placeholder, while the Currency story's first text is the prefix. The suffix is a copy of the prefix layer with the same bindings. One allow entry covers the Button Group width: Figma's bar is Left, the segment, Center and Right (378px) and the Mixed story has two buttons (304px).
+
+Not drawn, and why:
+
+- **Input OTP active slot**: the focus indicator and the caret exist only while the field has focus, and the focus ring is not drawn in Figma for any component (see Known limits).
+- **Typography ordered list**: the Figma list draws no bullet or number markers at all, so an ordered list would look the same.
+- **Native Select groups** (`optgroup`): the browser draws the picker.
+- **Sidebar hidden** (`collapsible="offcanvas"`): the sidebar draws nothing when it is away, as noted for the `view` axis.
+- **Drawer overlay and snap points**: the overlay is a full-screen scrim behind the sheet, not part of the sheet's own box, and the snap points move the sheet, they do not change how it looks at rest.
+- **Chart axes**: the axes are Recharts children of the chart, not props; the tooltip is drawn by the `Type=Tooltip` variant and has no story the harness can render.
+- **Data Table custom empty state and toolbar** (`emptyState`, `toolbar`): slots for the consumer's own content.
+- **Combobox and Date Picker open popover, a date range, a disabled option**: the open popover is the Popover with the Command or Calendar set inside it, and a range or a disabled option changes the text or an item, not the trigger.
+- **Spinner, Empty**: every state the code has is drawn.
+
 ## Known limits
 
 Not measured, and why:
