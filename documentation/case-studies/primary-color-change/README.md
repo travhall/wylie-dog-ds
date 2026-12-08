@@ -1,8 +1,7 @@
 # Changing the brand color in Figma, and everything that had to follow
 
 **Origin:** Figma/design decision — started from a change in the design file
-**Status:** Draft — one Figma-side screenshot (the Token Bridge Pull preview,
-see "Proof it works") is still to add
+**Status:** Final
 
 > Wylie Dog is a design system: a shared library of colors, spacing and
 > components that keeps a product's design file and its code in sync. It is
@@ -175,9 +174,18 @@ The last column is the same checks run on the system as it stands today. The
 system has grown since the first pass (it now has 57 components), which is why
 the counts are larger while the failures stay at zero.
 
-_TODO (needs Figma, from Travis):_ the Token Bridge Pull preview showing the
-changed and added variables, to close the loop that the color was changed in
-Figma and arrived in code.
+The arrival in code is in the repository's history. Commit `c49a3b75`
+(2026-10-31, "chore: update 3 collections (primitive, components, semantic)
+tokens", the message Token Bridge writes when it pushes) carried the Figma
+change in, and it moves exactly three semantic variables from blue to coral:
+`color.background.primary` and `color.border.primary` (blue 600 to coral 600),
+and `color.background.primary-emphasis` (blue 700 to coral 700 in Light and
+coral 500 in Dark). Not one component token changes value in that commit; the
+button, the badge and the rest re-theme through the tokens that point at those
+three. The commit also rewrites each token file's keys in a different order
+and shifts the last decimal of many primitive color values, which is why it is
+cited here instead of shown as a diff screenshot: the three real changes are
+buried in noise.
 
 ## Afterwards: what the new roles exposed
 
