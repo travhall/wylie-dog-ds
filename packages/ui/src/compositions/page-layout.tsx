@@ -52,7 +52,7 @@ export const SkipLink = React.forwardRef<HTMLAnchorElement, SkipLinkProps>(
       ref={ref}
       href={href}
       className={cn(
-        "sr-only focus:not-sr-only focus:absolute focus:top-(--space-page-layout-skip-link-offset) focus:left-(--space-page-layout-skip-link-offset) focus:z-(--page-layout-skip-link-z-index) focus:rounded-(--space-page-layout-skip-link-radius) focus:bg-(--color-page-layout-skip-link-background) focus:px-(--space-page-layout-skip-link-padding-x) focus:py-(--space-page-layout-skip-link-padding-y) focus:text-(--color-page-layout-skip-link-text) focus:outline-solid focus:outline-(length:--space-focus-width) focus:outline-(color:--color-focus-ring) focus:outline-offset-(length:--space-focus-offset) focus:shadow-[0_0_0_calc(var(--space-focus-offset)+var(--space-focus-width)+var(--space-focus-halo-width))_var(--color-focus-halo)] focus:transition-none",
+        "sr-only focus:not-sr-only focus:absolute focus:top-(--space-page-layout-skip-link-offset) focus:start-(--space-page-layout-skip-link-offset) focus:z-(--page-layout-skip-link-z-index) focus:rounded-(--space-page-layout-skip-link-radius) focus:bg-(--color-page-layout-skip-link-background) focus:px-(--space-page-layout-skip-link-padding-x) focus:py-(--space-page-layout-skip-link-padding-y) focus:text-(--color-page-layout-skip-link-text) focus:outline-solid focus:outline-(length:--space-focus-width) focus:outline-(color:--color-focus-ring) focus:outline-offset-(length:--space-focus-offset) focus:shadow-[0_0_0_calc(var(--space-focus-offset)+var(--space-focus-width)+var(--space-focus-halo-width))_var(--color-focus-halo)] focus:transition-none",
         className
       )}
       {...props}
@@ -95,7 +95,7 @@ export const PageLayout = React.forwardRef<HTMLDivElement, PageLayoutProps>(
           {sidebar && sidebarPosition === "left" && (
             <aside
               aria-label="Sidebar"
-              className="hidden lg:block w-(--space-page-layout-sidebar-width) shrink-0 border-r-(length:--space-page-layout-border-width) border-(--color-page-layout-sidebar-border)"
+              className="hidden lg:block w-(--space-page-layout-sidebar-width) shrink-0 border-e-(length:--space-page-layout-border-width) border-(--color-page-layout-sidebar-border)"
             >
               {sidebar}
             </aside>
@@ -117,7 +117,7 @@ export const PageLayout = React.forwardRef<HTMLDivElement, PageLayoutProps>(
           {sidebar && sidebarPosition === "right" && (
             <aside
               aria-label="Sidebar"
-              className="hidden lg:block w-(--space-page-layout-sidebar-width) shrink-0 border-l-(length:--space-page-layout-border-width) border-(--color-page-layout-sidebar-border)"
+              className="hidden lg:block w-(--space-page-layout-sidebar-width) shrink-0 border-s-(length:--space-page-layout-border-width) border-(--color-page-layout-sidebar-border)"
             >
               {sidebar}
             </aside>

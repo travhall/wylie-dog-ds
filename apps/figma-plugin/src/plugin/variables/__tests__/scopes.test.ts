@@ -326,14 +326,14 @@ describe("inferScopes: the real token files", () => {
   }));
   const key = (scopes: string[]) => (scopes.length ? scopes.join("+") : "[]");
 
-  it("reads all three collections (286, 1199 and 102 variables)", () => {
+  it("reads all three collections (286, 1336 and 102 variables)", () => {
     const count = (c: string) =>
       variables.filter((v) => v.collection === c).length;
     expect([
       count("primitive"),
       count("components"),
       count("semantic"),
-    ]).toEqual([286, 1199, 102]);
+    ]).toEqual([286, 1336, 102]);
   });
 
   it("leaves no variable on ALL_SCOPES", () => {
@@ -478,14 +478,14 @@ describe("inferScopes: the real token files", () => {
     });
     expect(all.components["color ALL_SCOPES"]).toBeUndefined();
     expect(all.components).toMatchObject({
-      "number FONT_SIZE": 88,
-      "number FONT_WEIGHT": 42,
-      "fontFamily FONT_FAMILY": 2,
-      "number []": 141,
+      "number FONT_SIZE": 106,
+      "number FONT_WEIGHT": 54,
+      "fontFamily FONT_FAMILY": 3,
+      "number []": 160,
       "dimension []": 16,
-      "shadow []": 19,
-      "duration []": 26,
-      "cubicBezier []": 18,
+      "shadow []": 21,
+      "duration []": 27,
+      "cubicBezier []": 19,
     });
   });
 });

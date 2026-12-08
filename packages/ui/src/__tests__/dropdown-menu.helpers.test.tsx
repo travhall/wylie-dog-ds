@@ -13,7 +13,7 @@ import {
   DropdownMenuSubContent,
 } from "../dropdown-menu";
 
-const INSET = "pl-(--space-dropdown-menu-item-inset)";
+const INSET = "ps-(--space-dropdown-menu-item-inset)";
 
 describe("DropdownMenu helper components", () => {
   it("renders labels, shortcuts, inset items and sub content", async () => {

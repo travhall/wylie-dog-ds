@@ -172,8 +172,8 @@ export const SelectItem = React.forwardRef<
         focusRingInsetClasses,
         "rounded-(--space-select-item-radius)",
         "py-(--space-select-item-padding-y)",
-        "pl-(--space-select-item-padding-left)",
-        "pr-(--space-select-item-padding-right)",
+        "ps-(--space-select-item-padding-left)",
+        "pe-(--space-select-item-padding-right)",
         selectItemFontSizes[size],
         "focus:bg-(--color-select-item-background-highlighted) focus:text-(--color-select-item-text-highlighted) hover:bg-(--color-select-item-background-highlighted) hover:text-(--color-select-item-text-highlighted)",
         "data-disabled:pointer-events-none data-disabled:opacity-(--select-opacity-disabled)",
@@ -181,7 +181,7 @@ export const SelectItem = React.forwardRef<
       )}
       {...props}
     >
-      <span className="absolute left-(--space-select-item-indicator-left) flex h-(--space-select-item-indicator-size) w-(--space-select-item-indicator-size) items-center justify-center">
+      <span className="absolute start-(--space-select-item-indicator-left) flex h-(--space-select-item-indicator-size) w-(--space-select-item-indicator-size) items-center justify-center">
         <SelectPrimitive.ItemIndicator>
           <Icon
             icon={CheckIcon}

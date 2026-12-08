@@ -17634,6 +17634,1642 @@
         "variable": "var(--data-table-select-column-width)",
         "description": "Width of the row selection column."
       }
+    },
+    "native-select": {
+      "native-select-padding-end-sm": {
+        "name": "nativeSelectPaddingEndSm",
+        "path": [
+          "native-select",
+          "padding-end-sm"
+        ],
+        "value": "2rem",
+        "type": "spacing",
+        "variable": "var(--native-select-padding-end-sm)",
+        "description": "Padding on the end of the sm native select, clearing the chevron."
+      },
+      "native-select-padding-end-md": {
+        "name": "nativeSelectPaddingEndMd",
+        "path": [
+          "native-select",
+          "padding-end-md"
+        ],
+        "value": "2rem",
+        "type": "spacing",
+        "variable": "var(--native-select-padding-end-md)",
+        "description": "Padding on the end of the md native select, clearing the chevron."
+      },
+      "native-select-padding-end-lg": {
+        "name": "nativeSelectPaddingEndLg",
+        "path": [
+          "native-select",
+          "padding-end-lg"
+        ],
+        "value": "2.5rem",
+        "type": "spacing",
+        "variable": "var(--native-select-padding-end-lg)",
+        "description": "Padding on the end of the lg native select, clearing the chevron."
+      },
+      "native-select-icon-inset": {
+        "name": "nativeSelectIconInset",
+        "path": [
+          "native-select",
+          "icon-inset"
+        ],
+        "value": "0.75rem",
+        "type": "spacing",
+        "variable": "var(--native-select-icon-inset)",
+        "description": "Distance of the chevron from the end edge of the native select."
+      }
+    },
+    "input-otp": {
+      "input-otp-slot-size": {
+        "name": "inputOtpSlotSize",
+        "path": [
+          "input-otp",
+          "slot",
+          "size"
+        ],
+        "value": "2.5rem",
+        "type": "spacing",
+        "variable": "var(--input-otp-slot-size)",
+        "description": "Width and height of one slot."
+      },
+      "input-otp-slot-radius": {
+        "name": "inputOtpSlotRadius",
+        "path": [
+          "input-otp",
+          "slot",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--input-otp-slot-radius)",
+        "description": "Corner radius of one slot."
+      },
+      "input-otp-slot-border-width": {
+        "name": "inputOtpSlotBorderWidth",
+        "path": [
+          "input-otp",
+          "slot",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--input-otp-slot-border-width)",
+        "description": "Border width of one slot."
+      },
+      "input-otp-slot-font-size": {
+        "name": "inputOtpSlotFontSize",
+        "path": [
+          "input-otp",
+          "slot",
+          "font-size"
+        ],
+        "value": "1.125rem",
+        "type": "number",
+        "variable": "var(--input-otp-slot-font-size)",
+        "description": "Font size of the character in a slot."
+      },
+      "input-otp-slot-font-weight": {
+        "name": "inputOtpSlotFontWeight",
+        "path": [
+          "input-otp",
+          "slot",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--input-otp-slot-font-weight)",
+        "description": "Font weight of the character in a slot."
+      },
+      "input-otp-slot-active-z-index": {
+        "name": "inputOtpSlotActiveZIndex",
+        "path": [
+          "input-otp",
+          "slot",
+          "active-z-index"
+        ],
+        "value": 1,
+        "type": "number",
+        "variable": "var(--input-otp-slot-active-z-index)",
+        "description": "Stacking order of the active slot, so its focus indicator shows over its neighbours."
+      },
+      "input-otp-slot-line-height": {
+        "name": "inputOtpSlotLineHeight",
+        "path": [
+          "input-otp",
+          "slot",
+          "line-height"
+        ],
+        "value": 100,
+        "type": "number",
+        "variable": "var(--input-otp-slot-line-height)",
+        "description": "Line height of the character in a slot."
+      },
+      "input-otp-group-gap": {
+        "name": "inputOtpGroupGap",
+        "path": [
+          "input-otp",
+          "group-gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--input-otp-group-gap)",
+        "description": "Gap between groups of slots, and the separator between them."
+      },
+      "input-otp-separator-text": {
+        "name": "inputOtpSeparatorText",
+        "path": [
+          "input-otp",
+          "separator",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-input-otp-separator-text)",
+        "description": "Color of the dash between groups of slots. Pairs with `input.default.background`."
+      },
+      "input-otp-separator-icon-size": {
+        "name": "inputOtpSeparatorIconSize",
+        "path": [
+          "input-otp",
+          "separator",
+          "icon-size"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--input-otp-separator-icon-size)",
+        "description": "Size of the dash between groups of slots."
+      },
+      "input-otp-caret-fill": {
+        "name": "inputOtpCaretFill",
+        "path": [
+          "input-otp",
+          "caret",
+          "fill"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-input-otp-caret-fill)",
+        "description": "Color of the caret in the active slot. Pairs with `input.default.background`."
+      },
+      "input-otp-caret-width": {
+        "name": "inputOtpCaretWidth",
+        "path": [
+          "input-otp",
+          "caret",
+          "width"
+        ],
+        "value": "2px",
+        "type": "dimension",
+        "variable": "var(--input-otp-caret-width)",
+        "description": "Width of the caret in the active slot."
+      },
+      "input-otp-caret-height": {
+        "name": "inputOtpCaretHeight",
+        "path": [
+          "input-otp",
+          "caret",
+          "height"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--input-otp-caret-height)",
+        "description": "Height of the caret in the active slot."
+      },
+      "input-otp-opacity-disabled": {
+        "name": "inputOtpOpacityDisabled",
+        "path": [
+          "input-otp",
+          "opacity-disabled"
+        ],
+        "value": 0.6,
+        "type": "number",
+        "variable": "var(--input-otp-opacity-disabled)",
+        "description": "Opacity of the disabled input."
+      }
+    },
+    "drawer": {
+      "drawer-content-background": {
+        "name": "drawerContentBackground",
+        "path": [
+          "drawer",
+          "content",
+          "background"
+        ],
+        "value": "oklch(0.991 0.003 264.36)",
+        "type": "color",
+        "variable": "var(--color-drawer-content-background)",
+        "description": "Fill of the drawer panel. Pairs with `drawer.title.text` and `drawer.description.text`."
+      },
+      "drawer-content-border": {
+        "name": "drawerContentBorder",
+        "path": [
+          "drawer",
+          "content",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-drawer-content-border)",
+        "description": "Border color of the drawer panel."
+      },
+      "drawer-content-border-width": {
+        "name": "drawerContentBorderWidth",
+        "path": [
+          "drawer",
+          "content",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--drawer-content-border-width)",
+        "description": "Border width of the drawer panel."
+      },
+      "drawer-content-radius": {
+        "name": "drawerContentRadius",
+        "path": [
+          "drawer",
+          "content",
+          "radius"
+        ],
+        "value": "0.75rem",
+        "type": "dimension",
+        "variable": "var(--drawer-content-radius)",
+        "description": "Corner radius of the drawer panel on the edges that face the page."
+      },
+      "drawer-content-shadow": {
+        "name": "drawerContentShadow",
+        "path": [
+          "drawer",
+          "content",
+          "shadow"
+        ],
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "type": "shadow",
+        "variable": "var(--drawer-content-shadow)",
+        "description": "Shadow of the drawer panel."
+      },
+      "drawer-content-z-index": {
+        "name": "drawerContentZIndex",
+        "path": [
+          "drawer",
+          "content",
+          "z-index"
+        ],
+        "value": 50,
+        "type": "number",
+        "variable": "var(--drawer-content-z-index)",
+        "description": "Stacking order of the drawer panel."
+      },
+      "drawer-content-padding": {
+        "name": "drawerContentPadding",
+        "path": [
+          "drawer",
+          "content",
+          "padding"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--drawer-content-padding)",
+        "description": "Padding inside the drawer panel."
+      },
+      "drawer-content-width": {
+        "name": "drawerContentWidth",
+        "path": [
+          "drawer",
+          "content",
+          "width"
+        ],
+        "value": "20rem",
+        "type": "spacing",
+        "variable": "var(--drawer-content-width)",
+        "description": "Width of a drawer that slides in from the left or right."
+      },
+      "drawer-overlay-background": {
+        "name": "drawerOverlayBackground",
+        "path": [
+          "drawer",
+          "overlay",
+          "background"
+        ],
+        "value": "oklch(0.138 0.008 60.23)",
+        "type": "color",
+        "variable": "var(--color-drawer-overlay-background)",
+        "description": "Fill of the scrim behind the drawer."
+      },
+      "drawer-overlay-opacity": {
+        "name": "drawerOverlayOpacity",
+        "path": [
+          "drawer",
+          "overlay",
+          "opacity"
+        ],
+        "value": 0.9,
+        "type": "number",
+        "variable": "var(--drawer-overlay-opacity)",
+        "description": "Opacity of the scrim behind the drawer."
+      },
+      "drawer-overlay-z-index": {
+        "name": "drawerOverlayZIndex",
+        "path": [
+          "drawer",
+          "overlay",
+          "z-index"
+        ],
+        "value": 40,
+        "type": "number",
+        "variable": "var(--drawer-overlay-z-index)",
+        "description": "Stacking order of the scrim behind the drawer."
+      },
+      "drawer-handle-background": {
+        "name": "drawerHandleBackground",
+        "path": [
+          "drawer",
+          "handle",
+          "background"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-drawer-handle-background)",
+        "description": "Fill of the grab handle. Pairs with `drawer.content.background`."
+      },
+      "drawer-handle-width": {
+        "name": "drawerHandleWidth",
+        "path": [
+          "drawer",
+          "handle",
+          "width"
+        ],
+        "value": "4rem",
+        "type": "spacing",
+        "variable": "var(--drawer-handle-width)",
+        "description": "Width of the grab handle."
+      },
+      "drawer-handle-height": {
+        "name": "drawerHandleHeight",
+        "path": [
+          "drawer",
+          "handle",
+          "height"
+        ],
+        "value": "0.25rem",
+        "type": "spacing",
+        "variable": "var(--drawer-handle-height)",
+        "description": "Height of the grab handle."
+      },
+      "drawer-handle-radius": {
+        "name": "drawerHandleRadius",
+        "path": [
+          "drawer",
+          "handle",
+          "radius"
+        ],
+        "value": "9999px",
+        "type": "dimension",
+        "variable": "var(--drawer-handle-radius)",
+        "description": "Corner radius of the grab handle."
+      },
+      "drawer-handle-margin-bottom": {
+        "name": "drawerHandleMarginBottom",
+        "path": [
+          "drawer",
+          "handle",
+          "margin-bottom"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--drawer-handle-margin-bottom)",
+        "description": "Space between the grab handle and the content below it."
+      },
+      "drawer-header-gap": {
+        "name": "drawerHeaderGap",
+        "path": [
+          "drawer",
+          "header",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--drawer-header-gap)",
+        "description": "Gap between the title and description."
+      },
+      "drawer-header-padding-bottom": {
+        "name": "drawerHeaderPaddingBottom",
+        "path": [
+          "drawer",
+          "header",
+          "padding-bottom"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--drawer-header-padding-bottom)",
+        "description": "Space below the header."
+      },
+      "drawer-title-font-size": {
+        "name": "drawerTitleFontSize",
+        "path": [
+          "drawer",
+          "title",
+          "font-size"
+        ],
+        "value": "1.25rem",
+        "type": "number",
+        "variable": "var(--drawer-title-font-size)",
+        "description": "Font size of the title."
+      },
+      "drawer-title-font-weight": {
+        "name": "drawerTitleFontWeight",
+        "path": [
+          "drawer",
+          "title",
+          "font-weight"
+        ],
+        "value": 600,
+        "type": "number",
+        "variable": "var(--drawer-title-font-weight)",
+        "description": "Font weight of the title."
+      },
+      "drawer-title-line-height": {
+        "name": "drawerTitleLineHeight",
+        "path": [
+          "drawer",
+          "title",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--drawer-title-line-height)",
+        "description": "Line height of the title."
+      },
+      "drawer-title-text": {
+        "name": "drawerTitleText",
+        "path": [
+          "drawer",
+          "title",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-drawer-title-text)",
+        "description": "Color of the title. Pairs with `drawer.content.background`."
+      },
+      "drawer-description-font-size": {
+        "name": "drawerDescriptionFontSize",
+        "path": [
+          "drawer",
+          "description",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--drawer-description-font-size)",
+        "description": "Font size of the description."
+      },
+      "drawer-description-line-height": {
+        "name": "drawerDescriptionLineHeight",
+        "path": [
+          "drawer",
+          "description",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--drawer-description-line-height)",
+        "description": "Line height of the description."
+      },
+      "drawer-description-text": {
+        "name": "drawerDescriptionText",
+        "path": [
+          "drawer",
+          "description",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-drawer-description-text)",
+        "description": "Color of the description. Pairs with `drawer.content.background`."
+      },
+      "drawer-footer-padding-top": {
+        "name": "drawerFooterPaddingTop",
+        "path": [
+          "drawer",
+          "footer",
+          "padding-top"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--drawer-footer-padding-top)",
+        "description": "Space above the footer."
+      },
+      "drawer-footer-gap": {
+        "name": "drawerFooterGap",
+        "path": [
+          "drawer",
+          "footer",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--drawer-footer-gap)",
+        "description": "Gap between the footer's actions."
+      }
+    },
+    "sidebar": {
+      "sidebar-background": {
+        "name": "sidebarBackground",
+        "path": [
+          "sidebar",
+          "background"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-sidebar-background)",
+        "description": "Fill of the sidebar. Pairs with `sidebar.item.text` and `sidebar.group-label.text`."
+      },
+      "sidebar-text": {
+        "name": "sidebarText",
+        "path": [
+          "sidebar",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-sidebar-text)",
+        "description": "Default text color of the sidebar."
+      },
+      "sidebar-border": {
+        "name": "sidebarBorder",
+        "path": [
+          "sidebar",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-sidebar-border)",
+        "description": "Border color on the edge of the sidebar that faces the page."
+      },
+      "sidebar-border-width": {
+        "name": "sidebarBorderWidth",
+        "path": [
+          "sidebar",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--sidebar-border-width)",
+        "description": "Border width on the edge of the sidebar that faces the page."
+      },
+      "sidebar-border-width-hidden": {
+        "name": "sidebarBorderWidthHidden",
+        "path": [
+          "sidebar",
+          "border-width-hidden"
+        ],
+        "value": "0px",
+        "type": "dimension",
+        "variable": "var(--sidebar-border-width-hidden)",
+        "description": "Border width on that edge while the sidebar is slid away, so nothing is left showing."
+      },
+      "sidebar-width": {
+        "name": "sidebarWidth",
+        "path": [
+          "sidebar",
+          "width"
+        ],
+        "value": "16rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-width)",
+        "description": "Width of the open sidebar."
+      },
+      "sidebar-width-icon": {
+        "name": "sidebarWidthIcon",
+        "path": [
+          "sidebar",
+          "width-icon"
+        ],
+        "value": "3rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-width-icon)",
+        "description": "Width of the sidebar collapsed to icons."
+      },
+      "sidebar-padding": {
+        "name": "sidebarPadding",
+        "path": [
+          "sidebar",
+          "padding"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-padding)",
+        "description": "Padding inside the sidebar's header, content and footer."
+      },
+      "sidebar-gap": {
+        "name": "sidebarGap",
+        "path": [
+          "sidebar",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-gap)",
+        "description": "Gap between groups and between menu items."
+      },
+      "sidebar-duration": {
+        "name": "sidebarDuration",
+        "path": [
+          "sidebar",
+          "duration"
+        ],
+        "value": "250ms",
+        "type": "duration",
+        "variable": "var(--sidebar-duration)",
+        "description": "Time the sidebar takes to open and collapse."
+      },
+      "sidebar-easing": {
+        "name": "sidebarEasing",
+        "path": [
+          "sidebar",
+          "easing"
+        ],
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "type": "cubicBezier",
+        "variable": "var(--sidebar-easing)",
+        "description": "Easing curve of the sidebar opening and collapsing."
+      },
+      "sidebar-item-height": {
+        "name": "sidebarItemHeight",
+        "path": [
+          "sidebar",
+          "item",
+          "height"
+        ],
+        "value": "2.25rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-item-height)",
+        "description": "Height of a menu item."
+      },
+      "sidebar-item-padding-x": {
+        "name": "sidebarItemPaddingX",
+        "path": [
+          "sidebar",
+          "item",
+          "padding-x"
+        ],
+        "value": "0.75rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-item-padding-x)",
+        "description": "Horizontal padding of a menu item."
+      },
+      "sidebar-item-gap": {
+        "name": "sidebarItemGap",
+        "path": [
+          "sidebar",
+          "item",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-item-gap)",
+        "description": "Gap between a menu item's icon and label."
+      },
+      "sidebar-item-radius": {
+        "name": "sidebarItemRadius",
+        "path": [
+          "sidebar",
+          "item",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--sidebar-item-radius)",
+        "description": "Corner radius of a menu item."
+      },
+      "sidebar-item-icon-size": {
+        "name": "sidebarItemIconSize",
+        "path": [
+          "sidebar",
+          "item",
+          "icon-size"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-item-icon-size)",
+        "description": "Size of a menu item's icon."
+      },
+      "sidebar-item-font-size": {
+        "name": "sidebarItemFontSize",
+        "path": [
+          "sidebar",
+          "item",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--sidebar-item-font-size)",
+        "description": "Font size of a menu item."
+      },
+      "sidebar-item-font-weight": {
+        "name": "sidebarItemFontWeight",
+        "path": [
+          "sidebar",
+          "item",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--sidebar-item-font-weight)",
+        "description": "Font weight of a menu item."
+      },
+      "sidebar-item-line-height": {
+        "name": "sidebarItemLineHeight",
+        "path": [
+          "sidebar",
+          "item",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--sidebar-item-line-height)",
+        "description": "Line height of a menu item."
+      },
+      "sidebar-item-text": {
+        "name": "sidebarItemText",
+        "path": [
+          "sidebar",
+          "item",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-sidebar-item-text)",
+        "description": "Color of a menu item's label. Pairs with `sidebar.background` and `sidebar.item.background-hover`."
+      },
+      "sidebar-item-background-hover": {
+        "name": "sidebarItemBackgroundHover",
+        "path": [
+          "sidebar",
+          "item",
+          "background-hover"
+        ],
+        "value": "oklch(0.893 0.018 72.82)",
+        "type": "color",
+        "variable": "var(--color-sidebar-item-background-hover)",
+        "description": "Fill of a menu item while hovered or focused."
+      },
+      "sidebar-item-background-active": {
+        "name": "sidebarItemBackgroundActive",
+        "path": [
+          "sidebar",
+          "item",
+          "background-active"
+        ],
+        "value": "oklch(0.962 0.017 39.66)",
+        "type": "color",
+        "variable": "var(--color-sidebar-item-background-active)",
+        "description": "Fill of the menu item for the current page. Pairs with `sidebar.item.text-active`."
+      },
+      "sidebar-item-text-active": {
+        "name": "sidebarItemTextActive",
+        "path": [
+          "sidebar",
+          "item",
+          "text-active"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-sidebar-item-text-active)",
+        "description": "Color of the label of the menu item for the current page. Pairs with `sidebar.item.background-active`."
+      },
+      "sidebar-item-opacity-disabled": {
+        "name": "sidebarItemOpacityDisabled",
+        "path": [
+          "sidebar",
+          "item",
+          "opacity-disabled"
+        ],
+        "value": 0.6,
+        "type": "number",
+        "variable": "var(--sidebar-item-opacity-disabled)",
+        "description": "Opacity of a disabled menu item."
+      },
+      "sidebar-group-label-text": {
+        "name": "sidebarGroupLabelText",
+        "path": [
+          "sidebar",
+          "group-label",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-sidebar-group-label-text)",
+        "description": "Color of a group's heading. Pairs with `sidebar.background`."
+      },
+      "sidebar-group-label-font-size": {
+        "name": "sidebarGroupLabelFontSize",
+        "path": [
+          "sidebar",
+          "group-label",
+          "font-size"
+        ],
+        "value": "0.75rem",
+        "type": "number",
+        "variable": "var(--sidebar-group-label-font-size)",
+        "description": "Font size of a group's heading."
+      },
+      "sidebar-group-label-font-weight": {
+        "name": "sidebarGroupLabelFontWeight",
+        "path": [
+          "sidebar",
+          "group-label",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--sidebar-group-label-font-weight)",
+        "description": "Font weight of a group's heading."
+      },
+      "sidebar-group-label-line-height": {
+        "name": "sidebarGroupLabelLineHeight",
+        "path": [
+          "sidebar",
+          "group-label",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--sidebar-group-label-line-height)",
+        "description": "Line height of a group's heading."
+      },
+      "sidebar-group-label-padding-x": {
+        "name": "sidebarGroupLabelPaddingX",
+        "path": [
+          "sidebar",
+          "group-label",
+          "padding-x"
+        ],
+        "value": "0.75rem",
+        "type": "spacing",
+        "variable": "var(--sidebar-group-label-padding-x)",
+        "description": "Horizontal padding of a group's heading."
+      },
+      "sidebar-inset-background": {
+        "name": "sidebarInsetBackground",
+        "path": [
+          "sidebar",
+          "inset-background"
+        ],
+        "value": "oklch(0.991 0.003 264.36)",
+        "type": "color",
+        "variable": "var(--color-sidebar-inset-background)",
+        "description": "Fill of the page area beside the sidebar."
+      }
+    },
+    "chart": {
+      "chart-series-fill-1": {
+        "name": "chartSeriesFill1",
+        "path": [
+          "chart",
+          "series",
+          "fill-1"
+        ],
+        "value": "oklch(0.508 0.139 37.8)",
+        "type": "color",
+        "variable": "var(--color-chart-series-fill-1)",
+        "description": "Color of the first data series. Pairs with `color.background.default`."
+      },
+      "chart-series-fill-2": {
+        "name": "chartSeriesFill2",
+        "path": [
+          "chart",
+          "series",
+          "fill-2"
+        ],
+        "value": "oklch(0.496 0.049 219.11)",
+        "type": "color",
+        "variable": "var(--color-chart-series-fill-2)",
+        "description": "Color of the second data series. Pairs with `color.background.default`."
+      },
+      "chart-series-fill-3": {
+        "name": "chartSeriesFill3",
+        "path": [
+          "chart",
+          "series",
+          "fill-3"
+        ],
+        "value": "oklch(0.543 0.152 149.35)",
+        "type": "color",
+        "variable": "var(--color-chart-series-fill-3)",
+        "description": "Color of the third data series. Pairs with `color.background.default`."
+      },
+      "chart-series-fill-4": {
+        "name": "chartSeriesFill4",
+        "path": [
+          "chart",
+          "series",
+          "fill-4"
+        ],
+        "value": "oklch(0.496 0.049 219.11)",
+        "type": "color",
+        "variable": "var(--color-chart-series-fill-4)",
+        "description": "Color of the fourth data series. Pairs with `color.background.default`."
+      },
+      "chart-series-fill-5": {
+        "name": "chartSeriesFill5",
+        "path": [
+          "chart",
+          "series",
+          "fill-5"
+        ],
+        "value": "oklch(0.496 0.049 219.11)",
+        "type": "color",
+        "variable": "var(--color-chart-series-fill-5)",
+        "description": "Color of the fifth data series. Pairs with `color.background.default`."
+      },
+      "chart-axis-text": {
+        "name": "chartAxisText",
+        "path": [
+          "chart",
+          "axis",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-chart-axis-text)",
+        "description": "Color of axis labels. Pairs with `color.background.default`."
+      },
+      "chart-axis-stroke": {
+        "name": "chartAxisStroke",
+        "path": [
+          "chart",
+          "axis",
+          "stroke"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-chart-axis-stroke)",
+        "description": "Color of the axis lines."
+      },
+      "chart-axis-font-size": {
+        "name": "chartAxisFontSize",
+        "path": [
+          "chart",
+          "axis",
+          "font-size"
+        ],
+        "value": "0.75rem",
+        "type": "number",
+        "variable": "var(--chart-axis-font-size)",
+        "description": "Font size of axis labels."
+      },
+      "chart-axis-grid-stroke": {
+        "name": "chartAxisGridStroke",
+        "path": [
+          "chart",
+          "axis",
+          "grid-stroke"
+        ],
+        "value": "oklch(0.882 0.009 66.93)",
+        "type": "color",
+        "variable": "var(--color-chart-axis-grid-stroke)",
+        "description": "Color of the grid lines."
+      },
+      "chart-tooltip-background": {
+        "name": "chartTooltipBackground",
+        "path": [
+          "chart",
+          "tooltip",
+          "background"
+        ],
+        "value": "oklch(0.991 0.003 264.36)",
+        "type": "color",
+        "variable": "var(--color-chart-tooltip-background)",
+        "description": "Fill of the tooltip. Pairs with `chart.tooltip.text`."
+      },
+      "chart-tooltip-text": {
+        "name": "chartTooltipText",
+        "path": [
+          "chart",
+          "tooltip",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-chart-tooltip-text)",
+        "description": "Color of the tooltip's text. Pairs with `chart.tooltip.background`."
+      },
+      "chart-tooltip-border": {
+        "name": "chartTooltipBorder",
+        "path": [
+          "chart",
+          "tooltip",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-chart-tooltip-border)",
+        "description": "Border color of the tooltip."
+      },
+      "chart-tooltip-border-width": {
+        "name": "chartTooltipBorderWidth",
+        "path": [
+          "chart",
+          "tooltip",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--chart-tooltip-border-width)",
+        "description": "Border width of the tooltip."
+      },
+      "chart-tooltip-radius": {
+        "name": "chartTooltipRadius",
+        "path": [
+          "chart",
+          "tooltip",
+          "radius"
+        ],
+        "value": "0.5rem",
+        "type": "dimension",
+        "variable": "var(--chart-tooltip-radius)",
+        "description": "Corner radius of the tooltip."
+      },
+      "chart-tooltip-padding": {
+        "name": "chartTooltipPadding",
+        "path": [
+          "chart",
+          "tooltip",
+          "padding"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--chart-tooltip-padding)",
+        "description": "Padding inside the tooltip."
+      },
+      "chart-tooltip-gap": {
+        "name": "chartTooltipGap",
+        "path": [
+          "chart",
+          "tooltip",
+          "gap"
+        ],
+        "value": "0.25rem",
+        "type": "spacing",
+        "variable": "var(--chart-tooltip-gap)",
+        "description": "Gap between rows of the tooltip."
+      },
+      "chart-tooltip-shadow": {
+        "name": "chartTooltipShadow",
+        "path": [
+          "chart",
+          "tooltip",
+          "shadow"
+        ],
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "type": "shadow",
+        "variable": "var(--chart-tooltip-shadow)",
+        "description": "Shadow of the tooltip."
+      },
+      "chart-tooltip-font-size": {
+        "name": "chartTooltipFontSize",
+        "path": [
+          "chart",
+          "tooltip",
+          "font-size"
+        ],
+        "value": "0.75rem",
+        "type": "number",
+        "variable": "var(--chart-tooltip-font-size)",
+        "description": "Font size of the tooltip."
+      },
+      "chart-tooltip-font-weight": {
+        "name": "chartTooltipFontWeight",
+        "path": [
+          "chart",
+          "tooltip",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--chart-tooltip-font-weight)",
+        "description": "Font weight of the tooltip's heading and values."
+      },
+      "chart-legend-text": {
+        "name": "chartLegendText",
+        "path": [
+          "chart",
+          "legend",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-chart-legend-text)",
+        "description": "Color of legend labels. Pairs with `color.background.default`."
+      },
+      "chart-legend-font-size": {
+        "name": "chartLegendFontSize",
+        "path": [
+          "chart",
+          "legend",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--chart-legend-font-size)",
+        "description": "Font size of legend labels."
+      },
+      "chart-legend-gap": {
+        "name": "chartLegendGap",
+        "path": [
+          "chart",
+          "legend",
+          "gap"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--chart-legend-gap)",
+        "description": "Gap between legend items."
+      },
+      "chart-legend-swatch-size": {
+        "name": "chartLegendSwatchSize",
+        "path": [
+          "chart",
+          "legend",
+          "swatch-size"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--chart-legend-swatch-size)",
+        "description": "Size of a legend swatch."
+      },
+      "chart-legend-swatch-radius": {
+        "name": "chartLegendSwatchRadius",
+        "path": [
+          "chart",
+          "legend",
+          "swatch-radius"
+        ],
+        "value": "0.125rem",
+        "type": "dimension",
+        "variable": "var(--chart-legend-swatch-radius)",
+        "description": "Corner radius of a legend swatch."
+      }
+    },
+    "typography": {
+      "typography-text": {
+        "name": "typographyText",
+        "path": [
+          "typography",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-typography-text)",
+        "description": "Color of headings and body text. Pairs with `color.background.default`."
+      },
+      "typography-text-muted": {
+        "name": "typographyTextMuted",
+        "path": [
+          "typography",
+          "text-muted"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-typography-text-muted)",
+        "description": "Color of lead and muted text. Pairs with `color.background.default`."
+      },
+      "typography-h1-font-size": {
+        "name": "typographyH1FontSize",
+        "path": [
+          "typography",
+          "h1",
+          "font-size"
+        ],
+        "value": "2.25rem",
+        "type": "number",
+        "variable": "var(--typography-h1-font-size)",
+        "description": "Font size of the page heading."
+      },
+      "typography-h1-font-weight": {
+        "name": "typographyH1FontWeight",
+        "path": [
+          "typography",
+          "h1",
+          "font-weight"
+        ],
+        "value": 700,
+        "type": "number",
+        "variable": "var(--typography-h1-font-weight)",
+        "description": "Font weight of the page heading."
+      },
+      "typography-h1-line-height": {
+        "name": "typographyH1LineHeight",
+        "path": [
+          "typography",
+          "h1",
+          "line-height"
+        ],
+        "value": 125,
+        "type": "number",
+        "variable": "var(--typography-h1-line-height)",
+        "description": "Line height of the page heading."
+      },
+      "typography-h2-font-size": {
+        "name": "typographyH2FontSize",
+        "path": [
+          "typography",
+          "h2",
+          "font-size"
+        ],
+        "value": "1.875rem",
+        "type": "number",
+        "variable": "var(--typography-h2-font-size)",
+        "description": "Font size of the section heading."
+      },
+      "typography-h2-font-weight": {
+        "name": "typographyH2FontWeight",
+        "path": [
+          "typography",
+          "h2",
+          "font-weight"
+        ],
+        "value": 600,
+        "type": "number",
+        "variable": "var(--typography-h2-font-weight)",
+        "description": "Font weight of the section heading."
+      },
+      "typography-h2-line-height": {
+        "name": "typographyH2LineHeight",
+        "path": [
+          "typography",
+          "h2",
+          "line-height"
+        ],
+        "value": 125,
+        "type": "number",
+        "variable": "var(--typography-h2-line-height)",
+        "description": "Line height of the section heading."
+      },
+      "typography-h3-font-size": {
+        "name": "typographyH3FontSize",
+        "path": [
+          "typography",
+          "h3",
+          "font-size"
+        ],
+        "value": "1.5rem",
+        "type": "number",
+        "variable": "var(--typography-h3-font-size)",
+        "description": "Font size of the subsection heading."
+      },
+      "typography-h3-font-weight": {
+        "name": "typographyH3FontWeight",
+        "path": [
+          "typography",
+          "h3",
+          "font-weight"
+        ],
+        "value": 600,
+        "type": "number",
+        "variable": "var(--typography-h3-font-weight)",
+        "description": "Font weight of the subsection heading."
+      },
+      "typography-h3-line-height": {
+        "name": "typographyH3LineHeight",
+        "path": [
+          "typography",
+          "h3",
+          "line-height"
+        ],
+        "value": 137.5,
+        "type": "number",
+        "variable": "var(--typography-h3-line-height)",
+        "description": "Line height of the subsection heading."
+      },
+      "typography-h4-font-size": {
+        "name": "typographyH4FontSize",
+        "path": [
+          "typography",
+          "h4",
+          "font-size"
+        ],
+        "value": "1.25rem",
+        "type": "number",
+        "variable": "var(--typography-h4-font-size)",
+        "description": "Font size of the minor heading."
+      },
+      "typography-h4-font-weight": {
+        "name": "typographyH4FontWeight",
+        "path": [
+          "typography",
+          "h4",
+          "font-weight"
+        ],
+        "value": 600,
+        "type": "number",
+        "variable": "var(--typography-h4-font-weight)",
+        "description": "Font weight of the minor heading."
+      },
+      "typography-h4-line-height": {
+        "name": "typographyH4LineHeight",
+        "path": [
+          "typography",
+          "h4",
+          "line-height"
+        ],
+        "value": 137.5,
+        "type": "number",
+        "variable": "var(--typography-h4-line-height)",
+        "description": "Line height of the minor heading."
+      },
+      "typography-p-font-size": {
+        "name": "typographyPFontSize",
+        "path": [
+          "typography",
+          "p",
+          "font-size"
+        ],
+        "value": "1rem",
+        "type": "number",
+        "variable": "var(--typography-p-font-size)",
+        "description": "Font size of a paragraph."
+      },
+      "typography-p-line-height": {
+        "name": "typographyPLineHeight",
+        "path": [
+          "typography",
+          "p",
+          "line-height"
+        ],
+        "value": 162.5,
+        "type": "number",
+        "variable": "var(--typography-p-line-height)",
+        "description": "Line height of a paragraph."
+      },
+      "typography-lead-font-size": {
+        "name": "typographyLeadFontSize",
+        "path": [
+          "typography",
+          "lead",
+          "font-size"
+        ],
+        "value": "1.25rem",
+        "type": "number",
+        "variable": "var(--typography-lead-font-size)",
+        "description": "Font size of the lead paragraph."
+      },
+      "typography-lead-line-height": {
+        "name": "typographyLeadLineHeight",
+        "path": [
+          "typography",
+          "lead",
+          "line-height"
+        ],
+        "value": 162.5,
+        "type": "number",
+        "variable": "var(--typography-lead-line-height)",
+        "description": "Line height of the lead paragraph."
+      },
+      "typography-large-font-size": {
+        "name": "typographyLargeFontSize",
+        "path": [
+          "typography",
+          "large",
+          "font-size"
+        ],
+        "value": "1.125rem",
+        "type": "number",
+        "variable": "var(--typography-large-font-size)",
+        "description": "Font size of large text."
+      },
+      "typography-large-font-weight": {
+        "name": "typographyLargeFontWeight",
+        "path": [
+          "typography",
+          "large",
+          "font-weight"
+        ],
+        "value": 600,
+        "type": "number",
+        "variable": "var(--typography-large-font-weight)",
+        "description": "Font weight of large text."
+      },
+      "typography-small-font-size": {
+        "name": "typographySmallFontSize",
+        "path": [
+          "typography",
+          "small",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--typography-small-font-size)",
+        "description": "Font size of small text."
+      },
+      "typography-small-font-weight": {
+        "name": "typographySmallFontWeight",
+        "path": [
+          "typography",
+          "small",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--typography-small-font-weight)",
+        "description": "Font weight of small text."
+      },
+      "typography-small-line-height": {
+        "name": "typographySmallLineHeight",
+        "path": [
+          "typography",
+          "small",
+          "line-height"
+        ],
+        "value": 100,
+        "type": "number",
+        "variable": "var(--typography-small-line-height)",
+        "description": "Line height of small text."
+      },
+      "typography-muted-font-size": {
+        "name": "typographyMutedFontSize",
+        "path": [
+          "typography",
+          "muted",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--typography-muted-font-size)",
+        "description": "Font size of muted text."
+      },
+      "typography-muted-line-height": {
+        "name": "typographyMutedLineHeight",
+        "path": [
+          "typography",
+          "muted",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--typography-muted-line-height)",
+        "description": "Line height of muted text."
+      },
+      "typography-blockquote-border": {
+        "name": "typographyBlockquoteBorder",
+        "path": [
+          "typography",
+          "blockquote",
+          "border"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-typography-blockquote-border)",
+        "description": "Color of the rule beside a quotation."
+      },
+      "typography-blockquote-border-width": {
+        "name": "typographyBlockquoteBorderWidth",
+        "path": [
+          "typography",
+          "blockquote",
+          "border-width"
+        ],
+        "value": "4px",
+        "type": "dimension",
+        "variable": "var(--typography-blockquote-border-width)",
+        "description": "Width of the rule beside a quotation."
+      },
+      "typography-blockquote-padding-start": {
+        "name": "typographyBlockquotePaddingStart",
+        "path": [
+          "typography",
+          "blockquote",
+          "padding-start"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--typography-blockquote-padding-start)",
+        "description": "Space between the rule and the quotation."
+      },
+      "typography-code-background": {
+        "name": "typographyCodeBackground",
+        "path": [
+          "typography",
+          "code",
+          "background"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-typography-code-background)",
+        "description": "Fill of inline code. Pairs with `typography.code.text`."
+      },
+      "typography-code-text": {
+        "name": "typographyCodeText",
+        "path": [
+          "typography",
+          "code",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-typography-code-text)",
+        "description": "Color of inline code. Pairs with `typography.code.background`."
+      },
+      "typography-code-radius": {
+        "name": "typographyCodeRadius",
+        "path": [
+          "typography",
+          "code",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--typography-code-radius)",
+        "description": "Corner radius of inline code."
+      },
+      "typography-code-padding-x": {
+        "name": "typographyCodePaddingX",
+        "path": [
+          "typography",
+          "code",
+          "padding-x"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--typography-code-padding-x)",
+        "description": "Horizontal padding of inline code."
+      },
+      "typography-code-padding-y": {
+        "name": "typographyCodePaddingY",
+        "path": [
+          "typography",
+          "code",
+          "padding-y"
+        ],
+        "value": "0.125rem",
+        "type": "spacing",
+        "variable": "var(--typography-code-padding-y)",
+        "description": "Vertical padding of inline code."
+      },
+      "typography-code-font-family": {
+        "name": "typographyCodeFontFamily",
+        "path": [
+          "typography",
+          "code",
+          "font-family"
+        ],
+        "value": "'JetBrains Mono'",
+        "type": "fontFamily",
+        "variable": "var(--typography-code-font-family)",
+        "description": "Font family of inline code."
+      },
+      "typography-code-font-size": {
+        "name": "typographyCodeFontSize",
+        "path": [
+          "typography",
+          "code",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--typography-code-font-size)",
+        "description": "Font size of inline code."
+      },
+      "typography-code-font-weight": {
+        "name": "typographyCodeFontWeight",
+        "path": [
+          "typography",
+          "code",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--typography-code-font-weight)",
+        "description": "Font weight of inline code."
+      },
+      "typography-list-gap": {
+        "name": "typographyListGap",
+        "path": [
+          "typography",
+          "list",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--typography-list-gap)",
+        "description": "Gap between list items."
+      },
+      "typography-list-indent": {
+        "name": "typographyListIndent",
+        "path": [
+          "typography",
+          "list",
+          "indent"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--typography-list-indent)",
+        "description": "Indent of a list."
+      }
     }
   }
 }

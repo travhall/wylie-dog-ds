@@ -107,7 +107,7 @@ const BreadcrumbSeparator = React.forwardRef<
       <Icon
         icon={ChevronRightIcon}
         size="sm"
-        className="h-(--space-breadcrumb-separator-size) w-(--space-breadcrumb-separator-size)"
+        className="h-(--space-breadcrumb-separator-size) w-(--space-breadcrumb-separator-size) rtl:rotate-180"
       />
     )}
   </li>

@@ -14,8 +14,8 @@ export const buttonGroupVariants = cva(
       orientation: {
         horizontal: [
           "flex-row",
-          "[&>*:not(:first-child)]:rounded-l-(--space-button-group-joint-radius) [&>*:not(:first-child)]:-ml-(--space-button-group-overlap)",
-          "[&>*:not(:last-child)]:rounded-r-(--space-button-group-joint-radius)",
+          "[&>*:not(:first-child)]:rounded-s-(--space-button-group-joint-radius) [&>*:not(:first-child)]:-ms-(--space-button-group-overlap)",
+          "[&>*:not(:last-child)]:rounded-e-(--space-button-group-joint-radius)",
         ],
         vertical: [
           "flex-col",

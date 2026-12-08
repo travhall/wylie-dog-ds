@@ -74,6 +74,8 @@ const CalendarChevron = ({ orientation = "left", className }: ChevronProps) => {
       size="sm"
       className={cn(
         "h-(--space-calendar-nav-icon-size) w-(--space-calendar-nav-icon-size)",
+        // Previous and next arrows point the other way when the page reads right to left
+        (orientation === "left" || orientation === "right") && "rtl:rotate-180",
         className
       )}
     />

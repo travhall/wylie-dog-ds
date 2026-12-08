@@ -85,7 +85,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-(--space-table-header-height) text-left align-middle font-(--font-weight-table-header-font-weight) [&:has([role=checkbox])]:pr-(--space-table-header-padding-right)",
+      "h-(--space-table-header-height) text-start align-middle font-(--font-weight-table-header-font-weight) [&:has([role=checkbox])]:pe-(--space-table-header-padding-right)",
       "px-(--space-table-cell-padding-x)",
       "text-(length:--font-size-table-header-font-size) leading-(--line-height-table-header-line-height)",
       "text-(--color-table-header-text)",
@@ -103,7 +103,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "px-(--space-table-cell-padding-x) py-(--space-table-cell-padding-y) align-middle [&:has([role=checkbox])]:pr-0",
+      "px-(--space-table-cell-padding-x) py-(--space-table-cell-padding-y) align-middle [&:has([role=checkbox])]:pe-0",
       className
     )}
     {...props}

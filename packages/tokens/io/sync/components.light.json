@@ -8394,5 +8394,933 @@
         }
       }
     }
+  },
+  "native-select": {
+    "padding-end-sm": {
+      "$type": "dimension",
+      "$value": "{space.400}",
+      "$description": "Padding on the end of the sm native select, clearing the chevron.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "padding-end-md": {
+      "$type": "dimension",
+      "$value": "{space.400}",
+      "$description": "Padding on the end of the md native select, clearing the chevron.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "padding-end-lg": {
+      "$type": "dimension",
+      "$value": "{space.500}",
+      "$description": "Padding on the end of the lg native select, clearing the chevron.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "icon-inset": {
+      "$type": "dimension",
+      "$value": "{space.150}",
+      "$description": "Distance of the chevron from the end edge of the native select.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    }
+  },
+  "input-otp": {
+    "slot": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{space.500}",
+        "$description": "Width and height of one slot.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.md}",
+        "$description": "Corner radius of one slot."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Border width of one slot."
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.lg}",
+        "$description": "Font size of the character in a slot."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.medium}",
+        "$description": "Font weight of the character in a slot."
+      },
+      "active-z-index": {
+        "$type": "number",
+        "$value": "{layer.local}",
+        "$description": "Stacking order of the active slot, so its focus indicator shows over its neighbours."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.none}",
+        "$description": "Line height of the character in a slot."
+      }
+    },
+    "group-gap": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Gap between groups of slots, and the separator between them.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "separator": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.muted}",
+        "$description": "Color of the dash between groups of slots. Pairs with `input.default.background`."
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{icon.size.sm}",
+        "$description": "Size of the dash between groups of slots.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "caret": {
+      "fill": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of the caret in the active slot. Pairs with `input.default.background`."
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{border-width.2}",
+        "$description": "Width of the caret in the active slot."
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{space.200}",
+        "$description": "Height of the caret in the active slot.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "opacity-disabled": {
+      "$type": "number",
+      "$value": "{opacity.60}",
+      "$description": "Opacity of the disabled input."
+    }
+  },
+  "drawer": {
+    "content": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.background.raised}",
+        "$description": "Fill of the drawer panel. Pairs with `drawer.title.text` and `drawer.description.text`."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Border color of the drawer panel."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Border width of the drawer panel."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.xl}",
+        "$description": "Corner radius of the drawer panel on the edges that face the page."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.lg}",
+        "$description": "Shadow of the drawer panel."
+      },
+      "z-index": {
+        "$type": "number",
+        "$value": "{layer.modal}",
+        "$description": "Stacking order of the drawer panel."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.300}",
+        "$description": "Padding inside the drawer panel.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{space.1500}",
+        "$description": "Width of a drawer that slides in from the left or right.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "overlay": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.background.overlay}",
+        "$description": "Fill of the scrim behind the drawer."
+      },
+      "opacity": {
+        "$type": "number",
+        "$value": "{opacity.90}",
+        "$description": "Opacity of the scrim behind the drawer."
+      },
+      "z-index": {
+        "$type": "number",
+        "$value": "{layer.modal-backdrop}",
+        "$description": "Stacking order of the scrim behind the drawer."
+      }
+    },
+    "handle": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.border.emphasis}",
+        "$description": "Fill of the grab handle. Pairs with `drawer.content.background`."
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{space.700}",
+        "$description": "Width of the grab handle.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{space.050}",
+        "$description": "Height of the grab handle.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.full}",
+        "$description": "Corner radius of the grab handle."
+      },
+      "margin-bottom": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Space between the grab handle and the content below it.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "header": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Gap between the title and description.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "padding-bottom": {
+        "$type": "dimension",
+        "$value": "{space.300}",
+        "$description": "Space below the header.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "title": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.heading.sm}",
+        "$description": "Font size of the title."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.semibold}",
+        "$description": "Font weight of the title."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.normal}",
+        "$description": "Line height of the title."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of the title. Pairs with `drawer.content.background`."
+      }
+    },
+    "description": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.sm}",
+        "$description": "Font size of the description."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.normal}",
+        "$description": "Line height of the description."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.muted}",
+        "$description": "Color of the description. Pairs with `drawer.content.background`."
+      }
+    },
+    "footer": {
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{space.300}",
+        "$description": "Space above the footer.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Gap between the footer's actions.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    }
+  },
+  "sidebar": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.background.muted}",
+      "$description": "Fill of the sidebar. Pairs with `sidebar.item.text` and `sidebar.group-label.text`."
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.foreground.default}",
+      "$description": "Default text color of the sidebar."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Border color on the edge of the sidebar that faces the page."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Border width on the edge of the sidebar that faces the page."
+    },
+    "border-width-hidden": {
+      "$type": "dimension",
+      "$value": "{border-width.0}",
+      "$description": "Border width on that edge while the sidebar is slid away, so nothing is left showing."
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{space.1400}",
+      "$description": "Width of the open sidebar.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "width-icon": {
+      "$type": "dimension",
+      "$value": "{space.600}",
+      "$description": "Width of the sidebar collapsed to icons.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Padding inside the sidebar's header, content and footer.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Gap between groups and between menu items.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{transition.duration.normal}",
+      "$description": "Time the sidebar takes to open and collapse."
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": "{transition.easing.out}",
+      "$description": "Easing curve of the sidebar opening and collapsing."
+    },
+    "item": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{space.450}",
+        "$description": "Height of a menu item.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.150}",
+        "$description": "Horizontal padding of a menu item.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Gap between a menu item's icon and label.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.md}",
+        "$description": "Corner radius of a menu item."
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{icon.size.md}",
+        "$description": "Size of a menu item's icon.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.sm}",
+        "$description": "Font size of a menu item."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.medium}",
+        "$description": "Font weight of a menu item."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.normal}",
+        "$description": "Line height of a menu item."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of a menu item's label. Pairs with `sidebar.background` and `sidebar.item.background-hover`."
+      },
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.background.emphasis}",
+        "$description": "Fill of a menu item while hovered or focused."
+      },
+      "background-active": {
+        "$type": "color",
+        "$value": "{color.background.primary-muted}",
+        "$description": "Fill of the menu item for the current page. Pairs with `sidebar.item.text-active`."
+      },
+      "text-active": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of the label of the menu item for the current page. Pairs with `sidebar.item.background-active`."
+      },
+      "opacity-disabled": {
+        "$type": "number",
+        "$value": "{opacity.60}",
+        "$description": "Opacity of a disabled menu item."
+      }
+    },
+    "group-label": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.muted}",
+        "$description": "Color of a group's heading. Pairs with `sidebar.background`."
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.xs}",
+        "$description": "Font size of a group's heading."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.medium}",
+        "$description": "Font weight of a group's heading."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.normal}",
+        "$description": "Line height of a group's heading."
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.150}",
+        "$description": "Horizontal padding of a group's heading.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "inset-background": {
+      "$type": "color",
+      "$value": "{color.background.default}",
+      "$description": "Fill of the page area beside the sidebar."
+    }
+  },
+  "chart": {
+    "series": {
+      "fill-1": {
+        "$type": "color",
+        "$value": "{color.background.primary}",
+        "$description": "Color of the first data series. Pairs with `color.background.default`."
+      },
+      "fill-2": {
+        "$type": "color",
+        "$value": "{color.background.info}",
+        "$description": "Color of the second data series. Pairs with `color.background.default`."
+      },
+      "fill-3": {
+        "$type": "color",
+        "$value": "{color.background.success}",
+        "$description": "Color of the third data series. Pairs with `color.background.default`."
+      },
+      "fill-4": {
+        "$type": "color",
+        "$value": "{color.background.secondary}",
+        "$description": "Color of the fourth data series. Pairs with `color.background.default`."
+      },
+      "fill-5": {
+        "$type": "color",
+        "$value": "{color.background.accent}",
+        "$description": "Color of the fifth data series. Pairs with `color.background.default`."
+      }
+    },
+    "axis": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.muted}",
+        "$description": "Color of axis labels. Pairs with `color.background.default`."
+      },
+      "stroke": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Color of the axis lines."
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.xs}",
+        "$description": "Font size of axis labels."
+      },
+      "grid-stroke": {
+        "$type": "color",
+        "$value": "{color.border.muted}",
+        "$description": "Color of the grid lines."
+      }
+    },
+    "tooltip": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.background.raised}",
+        "$description": "Fill of the tooltip. Pairs with `chart.tooltip.text`."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of the tooltip's text. Pairs with `chart.tooltip.background`."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Border color of the tooltip."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}",
+        "$description": "Border width of the tooltip."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.lg}",
+        "$description": "Corner radius of the tooltip."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Padding inside the tooltip.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.050}",
+        "$description": "Gap between rows of the tooltip.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.md}",
+        "$description": "Shadow of the tooltip."
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.xs}",
+        "$description": "Font size of the tooltip."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.medium}",
+        "$description": "Font weight of the tooltip's heading and values."
+      }
+    },
+    "legend": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of legend labels. Pairs with `color.background.default`."
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.sm}",
+        "$description": "Font size of legend labels."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.200}",
+        "$description": "Gap between legend items.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "swatch-size": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Size of a legend swatch.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "swatch-radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.sm}",
+        "$description": "Corner radius of a legend swatch."
+      }
+    }
+  },
+  "typography": {
+    "text": {
+      "$type": "color",
+      "$value": "{color.foreground.default}",
+      "$description": "Color of headings and body text. Pairs with `color.background.default`."
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "{color.foreground.muted}",
+      "$description": "Color of lead and muted text. Pairs with `color.background.default`."
+    },
+    "h1": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.display.sm}",
+        "$description": "Font size of the page heading."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.bold}",
+        "$description": "Font weight of the page heading."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.tight}",
+        "$description": "Line height of the page heading."
+      }
+    },
+    "h2": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.heading.lg}",
+        "$description": "Font size of the section heading."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.semibold}",
+        "$description": "Font weight of the section heading."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.tight}",
+        "$description": "Line height of the section heading."
+      }
+    },
+    "h3": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.heading.md}",
+        "$description": "Font size of the subsection heading."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.semibold}",
+        "$description": "Font weight of the subsection heading."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.snug}",
+        "$description": "Line height of the subsection heading."
+      }
+    },
+    "h4": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.heading.sm}",
+        "$description": "Font size of the minor heading."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.semibold}",
+        "$description": "Font weight of the minor heading."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.snug}",
+        "$description": "Line height of the minor heading."
+      }
+    },
+    "p": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.base}",
+        "$description": "Font size of a paragraph."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.relaxed}",
+        "$description": "Line height of a paragraph."
+      }
+    },
+    "lead": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.xl}",
+        "$description": "Font size of the lead paragraph."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.relaxed}",
+        "$description": "Line height of the lead paragraph."
+      }
+    },
+    "large": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.lg}",
+        "$description": "Font size of large text."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.semibold}",
+        "$description": "Font weight of large text."
+      }
+    },
+    "small": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.sm}",
+        "$description": "Font size of small text."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.medium}",
+        "$description": "Font weight of small text."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.none}",
+        "$description": "Line height of small text."
+      }
+    },
+    "muted": {
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.sm}",
+        "$description": "Font size of muted text."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{typography.line-height.normal}",
+        "$description": "Line height of muted text."
+      }
+    },
+    "blockquote": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.emphasis}",
+        "$description": "Color of the rule beside a quotation."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.4}",
+        "$description": "Width of the rule beside a quotation."
+      },
+      "padding-start": {
+        "$type": "dimension",
+        "$value": "{space.200}",
+        "$description": "Space between the rule and the quotation.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    },
+    "code": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.background.muted}",
+        "$description": "Fill of inline code. Pairs with `typography.code.text`."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.foreground.default}",
+        "$description": "Color of inline code. Pairs with `typography.code.background`."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{border-radius.md}",
+        "$description": "Corner radius of inline code."
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Horizontal padding of inline code.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "padding-y": {
+        "$type": "dimension",
+        "$value": "{space.025}",
+        "$description": "Vertical padding of inline code.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{typography.font-family.mono}",
+        "$description": "Font family of inline code."
+      },
+      "font-size": {
+        "$type": "number",
+        "$value": "{typography.font-size.sm}",
+        "$description": "Font size of inline code."
+      },
+      "font-weight": {
+        "$type": "number",
+        "$value": "{typography.font-weight.medium}",
+        "$description": "Font weight of inline code."
+      }
+    },
+    "list": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.100}",
+        "$description": "Gap between list items.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      },
+      "indent": {
+        "$type": "dimension",
+        "$value": "{space.300}",
+        "$description": "Indent of a list.",
+        "$extensions": {
+          "com.wyliedog.tokens": {
+            "category": "spacing"
+          }
+        }
+      }
+    }
   }
 }

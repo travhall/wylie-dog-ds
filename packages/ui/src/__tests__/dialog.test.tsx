@@ -603,7 +603,7 @@ describe("Dialog", () => {
         const closeButton = screen.getByRole("button", { name: "Close" });
         expect(closeButton).toHaveClass(
           "absolute",
-          "right-(--space-dialog-close-button-offset)",
+          "end-(--space-dialog-close-button-offset)",
           "top-(--space-dialog-close-button-offset)"
         );
         expect(closeButton.querySelector("svg")).toBeInTheDocument();

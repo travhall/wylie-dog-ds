@@ -68,9 +68,9 @@ describe("ButtonGroup", () => {
       const region = screen.getByRole("group");
       expect(region).toHaveClass("flex-row");
       expect(region.className).toContain(
-        "rounded-l-(--space-button-group-joint-radius)"
+        "rounded-s-(--space-button-group-joint-radius)"
       );
-      expect(region.className).toContain("-ml-(--space-button-group-overlap)");
+      expect(region.className).toContain("-ms-(--space-button-group-overlap)");
     });
 
     it("stacks and joins top and bottom when vertical", () => {

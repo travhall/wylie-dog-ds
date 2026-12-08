@@ -57,7 +57,7 @@ const MenubarSubTrigger = React.forwardRef<
       focusRingInsetClasses,
       "focus:bg-(--color-menubar-item-highlighted) focus:text-(--color-menubar-item-text-highlighted)",
       "data-[state=open]:bg-(--color-menubar-item-highlighted) data-[state=open]:text-(--color-menubar-item-text-highlighted)",
-      inset && "pl-(--space-menubar-item-inset)",
+      inset && "ps-(--space-menubar-item-inset)",
       className
     )}
     {...props}
@@ -66,7 +66,7 @@ const MenubarSubTrigger = React.forwardRef<
     <Icon
       icon={ChevronRightIcon}
       size="sm"
-      className="ml-auto h-(--space-menubar-item-icon-size) w-(--space-menubar-item-icon-size)"
+      className="ms-auto h-(--space-menubar-item-icon-size) w-(--space-menubar-item-icon-size) rtl:rotate-180"
     />
   </MenubarPrimitive.SubTrigger>
 ));
@@ -119,7 +119,7 @@ const MenubarItem = React.forwardRef<
       focusRingInsetClasses,
       "focus:bg-(--color-menubar-item-highlighted) focus:text-(--color-menubar-item-text-highlighted)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--menubar-item-opacity-disabled)",
-      inset && "pl-(--space-menubar-item-inset)",
+      inset && "ps-(--space-menubar-item-inset)",
       className
     )}
     {...props}
@@ -134,7 +134,7 @@ const MenubarCheckboxItem = React.forwardRef<
   <MenubarPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--space-menubar-item-radius) py-(--space-menubar-item-padding-y) pl-(--space-menubar-subitem-padding-left) pr-(--space-menubar-subitem-padding-right) text-(length:--font-size-menubar-item-font-size) leading-(--line-height-menubar-item-line-height) outline-hidden",
+      "relative flex cursor-default select-none items-center rounded-(--space-menubar-item-radius) py-(--space-menubar-item-padding-y) ps-(--space-menubar-subitem-padding-left) pe-(--space-menubar-subitem-padding-right) text-(length:--font-size-menubar-item-font-size) leading-(--line-height-menubar-item-line-height) outline-hidden",
       focusRingInsetClasses,
       "focus:bg-(--color-menubar-item-highlighted) focus:text-(--color-menubar-item-text-highlighted)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--menubar-item-opacity-disabled)",
@@ -143,7 +143,7 @@ const MenubarCheckboxItem = React.forwardRef<
     checked={checked}
     {...props}
   >
-    <span className="absolute left-(--space-menubar-item-indicator-left) flex h-(--space-menubar-item-indicator-size) w-(--space-menubar-item-indicator-size) items-center justify-center">
+    <span className="absolute start-(--space-menubar-item-indicator-left) flex h-(--space-menubar-item-indicator-size) w-(--space-menubar-item-indicator-size) items-center justify-center">
       <MenubarPrimitive.ItemIndicator>
         <Icon
           icon={CheckIcon}
@@ -164,7 +164,7 @@ const MenubarRadioItem = React.forwardRef<
   <MenubarPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--space-menubar-item-radius) py-(--space-menubar-item-padding-y) pl-(--space-menubar-subitem-padding-left) pr-(--space-menubar-subitem-padding-right) text-(length:--font-size-menubar-item-font-size) leading-(--line-height-menubar-item-line-height) outline-hidden",
+      "relative flex cursor-default select-none items-center rounded-(--space-menubar-item-radius) py-(--space-menubar-item-padding-y) ps-(--space-menubar-subitem-padding-left) pe-(--space-menubar-subitem-padding-right) text-(length:--font-size-menubar-item-font-size) leading-(--line-height-menubar-item-line-height) outline-hidden",
       focusRingInsetClasses,
       "focus:bg-(--color-menubar-item-highlighted) focus:text-(--color-menubar-item-text-highlighted)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--menubar-item-opacity-disabled)",
@@ -172,7 +172,7 @@ const MenubarRadioItem = React.forwardRef<
     )}
     {...props}
   >
-    <span className="absolute left-(--space-menubar-item-indicator-left) flex h-(--space-menubar-item-indicator-size) w-(--space-menubar-item-indicator-size) items-center justify-center">
+    <span className="absolute start-(--space-menubar-item-indicator-left) flex h-(--space-menubar-item-indicator-size) w-(--space-menubar-item-indicator-size) items-center justify-center">
       <MenubarPrimitive.ItemIndicator>
         <Icon
           icon={CircleIcon}
@@ -196,7 +196,7 @@ const MenubarLabel = React.forwardRef<
     ref={ref}
     className={cn(
       "px-(--space-menubar-item-padding-x) py-(--space-menubar-item-padding-y) text-(length:--font-size-menubar-item-font-size) leading-(--line-height-menubar-item-line-height) text-(--color-menubar-label) font-(--font-weight-menubar-label-font-weight)",
-      inset && "pl-(--space-menubar-item-inset)",
+      inset && "ps-(--space-menubar-item-inset)",
       className
     )}
     {...props}
@@ -226,7 +226,7 @@ const MenubarShortcut = ({
   return (
     <span
       className={cn(
-        "ml-auto text-(length:--font-size-menubar-shortcut-font-size) leading-(--line-height-menubar-shortcut-line-height) text-(--color-menubar-shortcut) tracking-(--space-menubar-shortcut-letter-spacing)",
+        "ms-auto text-(length:--font-size-menubar-shortcut-font-size) leading-(--line-height-menubar-shortcut-line-height) text-(--color-menubar-shortcut) tracking-(--space-menubar-shortcut-letter-spacing)",
         className
       )}
       {...props}

@@ -246,6 +246,19 @@ export const globalTypes: Preview["globalTypes"] = {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any,
   },
+  direction: {
+    name: "Direction",
+    description: "Reading direction: left to right, or right to left",
+    defaultValue: "ltr",
+    toolbar: {
+      icon: "transfer",
+      items: [
+        { value: "ltr", title: "Left to right" },
+        { value: "rtl", title: "Right to left" },
+      ],
+      dynamicTitle: true,
+    },
+  },
 };
 
 // Theme decorator - applies theme class to document root
@@ -274,6 +287,13 @@ export const decorators: Preview["decorators"] = [
       }
 
       syncGlobalsWithPreferredChoice(context, themeChoice);
+    }
+
+    // Reading direction: set `dir` on the document so logical classes (ms-, ps-, start-) and the
+    // rtl: variants follow it, the same as in an app that sets `dir` on <html>.
+    if (typeof document !== "undefined") {
+      document.documentElement.dir =
+        context.globals.direction === "rtl" ? "rtl" : "ltr";
     }
 
     return <Story />;

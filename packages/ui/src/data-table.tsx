@@ -245,7 +245,7 @@ export function DataTable<TData extends RowData>({
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="-ml-(--space-button-padding-x-sm)"
+                        className="-ms-(--space-button-padding-x-sm)"
                         onClick={header.column.getToggleSortingHandler()}
                       >
                         <table.FlexRender header={header} />

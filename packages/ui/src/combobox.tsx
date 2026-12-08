@@ -167,7 +167,7 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
                     onSelect={() => choose(option.value)}
                   >
                     <span
-                      className="mr-(--space-command-item-indicator-margin-right) flex h-(--space-combobox-item-indicator-size) w-(--space-combobox-item-indicator-size) shrink-0 items-center justify-center"
+                      className="me-(--space-command-item-indicator-margin-right) flex h-(--space-combobox-item-indicator-size) w-(--space-combobox-item-indicator-size) shrink-0 items-center justify-center"
                       aria-hidden="true"
                     >
                       {isSelected ? (
