@@ -1036,6 +1036,106 @@
       "foreground": "data-table.footer-text",
       "backgrounds": ["color.background.default"],
       "kind": "text"
+    },
+    {
+      "foreground": "input-otp.separator.text",
+      "backgrounds": ["input.default.background"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "input-otp.caret.fill",
+      "backgrounds": ["input.default.background"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "drawer.title.text",
+      "backgrounds": ["drawer.content.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "drawer.description.text",
+      "backgrounds": ["drawer.content.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "drawer.handle.background",
+      "backgrounds": ["drawer.content.background"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "sidebar.item.text",
+      "backgrounds": ["sidebar.background", "sidebar.item.background-hover"],
+      "kind": "text"
+    },
+    {
+      "foreground": "sidebar.item.text-active",
+      "backgrounds": ["sidebar.item.background-active"],
+      "kind": "text"
+    },
+    {
+      "foreground": "sidebar.group-label.text",
+      "backgrounds": ["sidebar.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "sidebar.text",
+      "backgrounds": ["sidebar.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "chart.series.fill-1",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "chart.series.fill-2",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "chart.series.fill-3",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "chart.series.fill-4",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "chart.series.fill-5",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "chart.axis.text",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
+    },
+    {
+      "foreground": "chart.tooltip.text",
+      "backgrounds": ["chart.tooltip.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "chart.legend.text",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
+    },
+    {
+      "foreground": "typography.text",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
+    },
+    {
+      "foreground": "typography.text-muted",
+      "backgrounds": ["color.background.default"],
+      "kind": "text"
+    },
+    {
+      "foreground": "typography.code.text",
+      "backgrounds": ["typography.code.background"],
+      "kind": "text"
     }
   ],
   "knownFailures": [],

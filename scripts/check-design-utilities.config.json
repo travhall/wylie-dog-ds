@@ -60,6 +60,46 @@
       "file": "packages/ui/src/styles/index.css",
       "match": "rotate: 360deg",
       "reason": "One full turn of the loading spinner: the geometry of a rotation, not a design value. Its time and curve are the button.spinner tokens."
+    },
+    {
+      "file": "packages/ui/src/breadcrumb.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/calendar.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/context-menu.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/dropdown-menu.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/menubar.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/pagination.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/sidebar.tsx",
+      "match": "rotate-180",
+      "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/chart.tsx",
+      "match": "style background: swatchColor(key",
+      "reason": "A swatch takes its colour from the series' own CSS variable (var(--chart-<key>)), which the chart config sets at run time from the chart.series tokens or a colour the caller picks."
     }
   ]
 }

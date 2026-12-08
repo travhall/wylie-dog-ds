@@ -49,7 +49,7 @@ const CommandInput = React.forwardRef<
     <Icon
       icon={SearchIcon}
       size="sm"
-      className="mr-(--space-command-item-indicator-margin-right) h-(--space-command-input-icon-size) w-(--space-command-input-icon-size) shrink-0 opacity-(--command-input-icon-opacity)"
+      className="me-(--space-command-item-indicator-margin-right) h-(--space-command-input-icon-size) w-(--space-command-input-icon-size) shrink-0 opacity-(--command-input-icon-opacity)"
       aria-hidden="true"
     />
     <CommandPrimitive.Input
@@ -177,7 +177,7 @@ const CommandShortcut = React.forwardRef<HTMLSpanElement, CommandShortcutProps>(
       <span
         ref={ref}
         className={cn(
-          "ml-auto text-(length:--font-size-command-shortcut-font-size) leading-(--line-height-command-shortcut-line-height) tracking-(--space-command-shortcut-letter-spacing) text-(--color-command-shortcut)",
+          "ms-auto text-(length:--font-size-command-shortcut-font-size) leading-(--line-height-command-shortcut-line-height) tracking-(--space-command-shortcut-letter-spacing) text-(--color-command-shortcut)",
           className
         )}
         aria-label="Keyboard shortcut"

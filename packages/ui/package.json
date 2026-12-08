@@ -312,6 +312,36 @@
       "types": "./dist/data-table.d.ts",
       "import": "./dist/data-table.js",
       "require": "./dist/data-table.cjs"
+    },
+    "./native-select": {
+      "types": "./dist/native-select.d.ts",
+      "import": "./dist/native-select.js",
+      "require": "./dist/native-select.cjs"
+    },
+    "./input-otp": {
+      "types": "./dist/input-otp.d.ts",
+      "import": "./dist/input-otp.js",
+      "require": "./dist/input-otp.cjs"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "import": "./dist/drawer.js",
+      "require": "./dist/drawer.cjs"
+    },
+    "./sidebar": {
+      "types": "./dist/sidebar.d.ts",
+      "import": "./dist/sidebar.js",
+      "require": "./dist/sidebar.cjs"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "import": "./dist/chart.js",
+      "require": "./dist/chart.cjs"
+    },
+    "./typography": {
+      "types": "./dist/typography.d.ts",
+      "import": "./dist/typography.js",
+      "require": "./dist/typography.cjs"
     }
   },
   "files": [
@@ -365,10 +395,14 @@
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
+    "input-otp": "^1.5.0",
     "lucide-react": "^1.88.0",
     "react-day-picker": "^10.0.2",
+    "react-is": "^19.3.1",
     "react-resizable-panels": "^3.0.6",
-    "tailwind-merge": "^3.7.3"
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "vaul": "^1.1.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

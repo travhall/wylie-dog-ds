@@ -159,6 +159,22 @@
       "letterSpacing": "card.title.letter-spacing"
     },
     {
+      "name": "chart/axis",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "chart.axis.font-size"
+    },
+    {
+      "name": "chart/legend",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "chart.legend.font-size"
+    },
+    {
+      "name": "chart/tooltip",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "chart.tooltip.font-size",
+      "fontWeight": "chart.tooltip.font-weight"
+    },
+    {
       "name": "command/group-heading",
       "fontFamily": "typography.font-family.sans",
       "fontSize": "command.group-heading-font-size",
@@ -211,6 +227,19 @@
       "letterSpacing": "dialog.title-letter-spacing"
     },
     {
+      "name": "drawer/description",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "drawer.description.font-size",
+      "lineHeight": "drawer.description.line-height"
+    },
+    {
+      "name": "drawer/title",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "drawer.title.font-size",
+      "fontWeight": "drawer.title.font-weight",
+      "lineHeight": "drawer.title.line-height"
+    },
+    {
       "name": "dropdown-menu/item",
       "fontFamily": "typography.font-family.sans",
       "fontSize": "dropdown-menu.item.font-size",
@@ -261,6 +290,13 @@
       "fontSize": "form.error-font-size",
       "fontWeight": "form.error-font-weight",
       "lineHeight": "form.error-line-height"
+    },
+    {
+      "name": "input-otp/slot",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "input-otp.slot.font-size",
+      "fontWeight": "input-otp.slot.font-weight",
+      "lineHeight": "input-otp.slot.line-height"
     },
     {
       "name": "input/lg",
@@ -440,6 +476,20 @@
       "lineHeight": "sheet.title.line-height"
     },
     {
+      "name": "sidebar/group-label",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "sidebar.group-label.font-size",
+      "fontWeight": "sidebar.group-label.font-weight",
+      "lineHeight": "sidebar.group-label.line-height"
+    },
+    {
+      "name": "sidebar/item",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "sidebar.item.font-size",
+      "fontWeight": "sidebar.item.font-weight",
+      "lineHeight": "sidebar.item.line-height"
+    },
+    {
       "name": "site-footer",
       "fontFamily": "typography.font-family.sans",
       "fontSize": "site-footer.font-size",
@@ -593,6 +643,71 @@
       "fontFamily": "typography.font-family.sans",
       "fontSize": "tooltip.font-size",
       "lineHeight": "tooltip.line-height"
+    },
+    {
+      "name": "typography/code",
+      "fontFamily": "typography.code.font-family",
+      "fontSize": "typography.code.font-size",
+      "fontWeight": "typography.code.font-weight"
+    },
+    {
+      "name": "typography/h1",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.h1.font-size",
+      "fontWeight": "typography.h1.font-weight",
+      "lineHeight": "typography.h1.line-height"
+    },
+    {
+      "name": "typography/h2",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.h2.font-size",
+      "fontWeight": "typography.h2.font-weight",
+      "lineHeight": "typography.h2.line-height"
+    },
+    {
+      "name": "typography/h3",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.h3.font-size",
+      "fontWeight": "typography.h3.font-weight",
+      "lineHeight": "typography.h3.line-height"
+    },
+    {
+      "name": "typography/h4",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.h4.font-size",
+      "fontWeight": "typography.h4.font-weight",
+      "lineHeight": "typography.h4.line-height"
+    },
+    {
+      "name": "typography/large",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.large.font-size",
+      "fontWeight": "typography.large.font-weight"
+    },
+    {
+      "name": "typography/lead",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.lead.font-size",
+      "lineHeight": "typography.lead.line-height"
+    },
+    {
+      "name": "typography/muted",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.muted.font-size",
+      "lineHeight": "typography.muted.line-height"
+    },
+    {
+      "name": "typography/p",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.p.font-size",
+      "lineHeight": "typography.p.line-height"
+    },
+    {
+      "name": "typography/small",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "typography.small.font-size",
+      "fontWeight": "typography.small.font-weight",
+      "lineHeight": "typography.small.line-height"
     }
   ]
 }

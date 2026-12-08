@@ -2,7 +2,7 @@
   {
     "name": "Tokens Package",
     "path": "packages/tokens/dist/index.js",
-    "limit": "5.8 KB"
+    "limit": "6.3 KB"
   },
   {
     "name": "UI - Button",
@@ -326,6 +326,42 @@
     "name": "UI - DataTable",
     "path": "packages/ui/dist/data-table.js",
     "limit": "36 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - NativeSelect",
+    "path": "packages/ui/dist/native-select.js",
+    "limit": "12 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - InputOtp",
+    "path": "packages/ui/dist/input-otp.js",
+    "limit": "15 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Drawer",
+    "path": "packages/ui/dist/drawer.js",
+    "limit": "33 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Sidebar",
+    "path": "packages/ui/dist/sidebar.js",
+    "limit": "30 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Chart",
+    "path": "packages/ui/dist/chart.js",
+    "limit": "88 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Typography",
+    "path": "packages/ui/dist/typography.js",
+    "limit": "10 KB",
     "ignore": ["react"]
   }
 ]

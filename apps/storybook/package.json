@@ -48,6 +48,7 @@
     "pngjs": "7.0.0",
     "postcss": "^8.5.34",
     "prettier-plugin-packagejson": "^3.1.0",
+    "recharts": "^3.11.3",
     "rollup-plugin-visualizer": "^7.3.0",
     "serve": "^14.2.8",
     "storybook": "^10.6.10",

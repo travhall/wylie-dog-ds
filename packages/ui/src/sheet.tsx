@@ -111,7 +111,7 @@ export const SheetContent = React.forwardRef<
       >
         {children}
         <DialogPrimitive.Close
-          className={`absolute right-(--space-sheet-close-button-offset) top-(--space-sheet-close-button-offset) rounded-(--space-sheet-close-button-radius) text-(--color-sheet-close-button-text) opacity-(--sheet-close-button-opacity) transition-opacity hover:opacity-(--sheet-close-button-opacity-hover) ${focusRingClasses}`}
+          className={`absolute end-(--space-sheet-close-button-offset) top-(--space-sheet-close-button-offset) rounded-(--space-sheet-close-button-radius) text-(--color-sheet-close-button-text) opacity-(--sheet-close-button-opacity) transition-opacity hover:opacity-(--sheet-close-button-opacity-hover) ${focusRingClasses}`}
         >
           <Icon
             icon={XIcon}
@@ -134,7 +134,7 @@ export const SheetHeader = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex flex-col text-center sm:text-left",
+      "flex flex-col text-center sm:text-start",
       "space-y-(--space-sheet-header-gap)",
       "pb-(--space-sheet-header-padding-bottom)",
       className

@@ -62,7 +62,7 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
       {required && (
         <span
           className={cn(
-            "text-(--color-label-required-text) ml-(--space-label-required-margin-left)",
+            "text-(--color-label-required-text) ms-(--space-label-required-margin-left)",
             requiredIndicatorSrOnly && "sr-only"
           )}
           aria-label="required"

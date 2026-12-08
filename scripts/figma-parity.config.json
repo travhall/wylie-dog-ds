@@ -16,6 +16,31 @@
   ],
   "allow": [
     {
+      "component": "NativeSelect",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a select field with a chevron, drawn like the Select trigger from the select and native-select tokens."
+    },
+    {
+      "component": "Drawer",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a panel from an edge with a grab handle, built from the drawer tokens."
+    },
+    {
+      "component": "Sidebar",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; a column of grouped menu items that can collapse to icons, built from the sidebar tokens."
+    },
+    {
+      "component": "ChartContainer",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; chart chrome (axes, grid, tooltip, legend) and five series colours, built from the chart tokens."
+    },
+    {
+      "component": "TypographyP",
+      "rule": "missing-in-figma",
+      "reason": "New in code (2026-12). Not drawn in Figma yet; headings, paragraphs, a lead, muted and small text, a quotation, inline code and lists, built from the typography tokens."
+    },
+    {
       "component": "Spinner",
       "rule": "missing-in-figma",
       "reason": "New in code (2026-12). Not drawn in Figma yet; a ring with three sizes, built from the spinner tokens."

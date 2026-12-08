@@ -55,7 +55,7 @@ export type AlertDialogHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 const AlertDialogHeader = ({ className, ...props }: AlertDialogHeaderProps) => (
   <div
     className={cn(
-      "flex flex-col space-y-(--space-alert-dialog-header-gap) text-center sm:text-left",
+      "flex flex-col space-y-(--space-alert-dialog-header-gap) text-center sm:text-start",
       className
     )}
     {...props}

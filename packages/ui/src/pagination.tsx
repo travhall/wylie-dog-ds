@@ -77,7 +77,7 @@ const PaginationPrevious = ({
   <PaginationLink
     aria-label="Go to previous page"
     className={cn(
-      "gap-(--space-pagination-list-gap) pl-(--space-pagination-ellipsis-padding-left)",
+      "gap-(--space-pagination-list-gap) ps-(--space-pagination-ellipsis-padding-left)",
       className
     )}
     {...props}
@@ -85,7 +85,7 @@ const PaginationPrevious = ({
     <Icon
       icon={ChevronLeftIcon}
       size="sm"
-      className="h-(--space-pagination-icon-size) w-(--space-pagination-icon-size)"
+      className="h-(--space-pagination-icon-size) w-(--space-pagination-icon-size) rtl:rotate-180"
     />
     <span>Previous</span>
   </PaginationLink>
@@ -99,7 +99,7 @@ const PaginationNext = ({
   <PaginationLink
     aria-label="Go to next page"
     className={cn(
-      "gap-(--space-pagination-list-gap) pr-(--space-pagination-ellipsis-padding-right)",
+      "gap-(--space-pagination-list-gap) pe-(--space-pagination-ellipsis-padding-right)",
       className
     )}
     {...props}
@@ -108,7 +108,7 @@ const PaginationNext = ({
     <Icon
       icon={ChevronRightIcon}
       size="sm"
-      className="h-(--space-pagination-icon-size) w-(--space-pagination-icon-size)"
+      className="h-(--space-pagination-icon-size) w-(--space-pagination-icon-size) rtl:rotate-180"
     />
   </PaginationLink>
 );

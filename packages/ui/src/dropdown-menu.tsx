@@ -46,7 +46,7 @@ export const DropdownMenuItem = React.forwardRef<
       focusRingInsetClasses,
       "focus:bg-(--color-dropdown-menu-item-background-hover) focus:text-(--color-dropdown-menu-item-text-hover)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--dropdown-menu-item-opacity-disabled)",
-      inset && "pl-(--space-dropdown-menu-item-inset)",
+      inset && "ps-(--space-dropdown-menu-item-inset)",
       className
     )}
     {...props}
@@ -62,7 +62,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
   <DropdownMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--space-dropdown-menu-item-radius) py-(--space-dropdown-menu-item-padding-y) pl-(--space-dropdown-menu-item-inset) pr-(--space-dropdown-menu-item-padding-x) text-(length:--font-size-dropdown-menu-item-font-size) leading-(--line-height-dropdown-menu-item-line-height) outline-hidden transition-colors",
+      "relative flex cursor-default select-none items-center rounded-(--space-dropdown-menu-item-radius) py-(--space-dropdown-menu-item-padding-y) ps-(--space-dropdown-menu-item-inset) pe-(--space-dropdown-menu-item-padding-x) text-(length:--font-size-dropdown-menu-item-font-size) leading-(--line-height-dropdown-menu-item-line-height) outline-hidden transition-colors",
       focusRingInsetClasses,
       "focus:bg-(--color-dropdown-menu-item-background-hover) focus:text-(--color-dropdown-menu-item-text-hover)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--dropdown-menu-item-opacity-disabled)",
@@ -71,7 +71,7 @@ export const DropdownMenuCheckboxItem = React.forwardRef<
     checked={checked}
     {...props}
   >
-    <span className="absolute left-(--space-dropdown-menu-item-indicator-left) flex h-(--space-dropdown-menu-item-indicator-size) w-(--space-dropdown-menu-item-indicator-size) items-center justify-center">
+    <span className="absolute start-(--space-dropdown-menu-item-indicator-left) flex h-(--space-dropdown-menu-item-indicator-size) w-(--space-dropdown-menu-item-indicator-size) items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
         <Icon
           icon={CheckIcon}
@@ -94,7 +94,7 @@ export const DropdownMenuRadioItem = React.forwardRef<
   <DropdownMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--space-dropdown-menu-item-radius) py-(--space-dropdown-menu-item-padding-y) pl-(--space-dropdown-menu-item-inset) pr-(--space-dropdown-menu-item-padding-x) text-(length:--font-size-dropdown-menu-item-font-size) leading-(--line-height-dropdown-menu-item-line-height) outline-hidden transition-colors",
+      "relative flex cursor-default select-none items-center rounded-(--space-dropdown-menu-item-radius) py-(--space-dropdown-menu-item-padding-y) ps-(--space-dropdown-menu-item-inset) pe-(--space-dropdown-menu-item-padding-x) text-(length:--font-size-dropdown-menu-item-font-size) leading-(--line-height-dropdown-menu-item-line-height) outline-hidden transition-colors",
       focusRingInsetClasses,
       "focus:bg-(--color-dropdown-menu-item-background-hover) focus:text-(--color-dropdown-menu-item-text-hover)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--dropdown-menu-item-opacity-disabled)",
@@ -102,7 +102,7 @@ export const DropdownMenuRadioItem = React.forwardRef<
     )}
     {...props}
   >
-    <span className="absolute left-(--space-dropdown-menu-item-indicator-left) flex h-(--space-dropdown-menu-item-indicator-size) w-(--space-dropdown-menu-item-indicator-size) items-center justify-center">
+    <span className="absolute start-(--space-dropdown-menu-item-indicator-left) flex h-(--space-dropdown-menu-item-indicator-size) w-(--space-dropdown-menu-item-indicator-size) items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
         <div className="h-(--space-dropdown-menu-item-radio-indicator-size) w-(--space-dropdown-menu-item-radio-indicator-size) rounded-(--space-dropdown-menu-item-radio-indicator-radius) bg-current" />
       </DropdownMenuPrimitive.ItemIndicator>
@@ -123,7 +123,7 @@ export const DropdownMenuLabel = React.forwardRef<
     ref={ref}
     className={cn(
       "px-(--space-dropdown-menu-item-padding-x) py-(--space-dropdown-menu-item-padding-y) text-(length:--font-size-dropdown-menu-item-font-size) leading-(--line-height-dropdown-menu-item-line-height) font-(--font-weight-dropdown-menu-label-font-weight)",
-      inset && "pl-(--space-dropdown-menu-item-inset)",
+      inset && "ps-(--space-dropdown-menu-item-inset)",
       className
     )}
     {...props}
@@ -162,7 +162,7 @@ export const DropdownMenuSubTrigger = React.forwardRef<
       "focus:bg-(--color-dropdown-menu-item-background-hover) focus:text-(--color-dropdown-menu-item-text-hover)",
       "data-[state=open]:bg-(--color-dropdown-menu-item-background-hover)",
       "data-disabled:pointer-events-none data-disabled:opacity-(--dropdown-menu-item-opacity-disabled)",
-      inset && "pl-(--space-dropdown-menu-item-inset)",
+      inset && "ps-(--space-dropdown-menu-item-inset)",
       className
     )}
     {...props}
@@ -171,7 +171,7 @@ export const DropdownMenuSubTrigger = React.forwardRef<
     <Icon
       icon={ChevronRight}
       size="sm"
-      className="ml-auto h-(--space-dropdown-menu-item-icon-size) w-(--space-dropdown-menu-item-icon-size)"
+      className="ms-auto h-(--space-dropdown-menu-item-icon-size) w-(--space-dropdown-menu-item-icon-size) rtl:rotate-180"
     />
   </DropdownMenuPrimitive.SubTrigger>
 ));
@@ -204,7 +204,7 @@ export const DropdownMenuShortcut = React.forwardRef<
   <span
     ref={ref}
     className={cn(
-      "ml-auto text-(length:--font-size-dropdown-menu-shortcut-font-size) leading-(--line-height-dropdown-menu-shortcut-line-height) tracking-(--space-dropdown-menu-shortcut-letter-spacing) opacity-(--dropdown-menu-shortcut-opacity)",
+      "ms-auto text-(length:--font-size-dropdown-menu-shortcut-font-size) leading-(--line-height-dropdown-menu-shortcut-line-height) tracking-(--space-dropdown-menu-shortcut-letter-spacing) opacity-(--dropdown-menu-shortcut-opacity)",
       className
     )}
     {...props}

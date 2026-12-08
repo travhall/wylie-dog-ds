@@ -14,7 +14,7 @@ import {
   MenubarSubContent,
 } from "../menubar";
 
-const INSET = "pl-(--space-menubar-item-inset)";
+const INSET = "ps-(--space-menubar-item-inset)";
 
 describe("Menubar helper components", () => {
   it("renders labels, shortcuts, inset items and sub content", async () => {

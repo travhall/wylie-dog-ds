@@ -22,7 +22,7 @@ const ContextMenuSubTrigger = React.forwardRef<
     className={cn(
       "flex cursor-default select-none items-center rounded-(--space-context-menu-item-radius) px-(--space-context-menu-item-padding-x) py-(--space-context-menu-item-padding-y) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) outline-hidden focus:bg-(--color-contextmenu-item-hover) data-[state=open]:bg-(--color-contextmenu-item-hover)",
       focusRingInsetClasses,
-      inset && "pl-(--space-context-menu-item-inset)",
+      inset && "ps-(--space-context-menu-item-inset)",
       className
     )}
     {...props}
@@ -31,7 +31,7 @@ const ContextMenuSubTrigger = React.forwardRef<
     <Icon
       icon={ChevronRightIcon}
       size="md"
-      className="ml-auto h-(--space-context-menu-item-sub-trigger-icon-size) w-(--space-context-menu-item-sub-trigger-icon-size)"
+      className="ms-auto h-(--space-context-menu-item-sub-trigger-icon-size) w-(--space-context-menu-item-sub-trigger-icon-size) rtl:rotate-180"
     />
   </ContextMenuPrimitive.SubTrigger>
 ));
@@ -80,7 +80,7 @@ const ContextMenuItem = React.forwardRef<
     className={cn(
       "relative flex cursor-default select-none items-center rounded-(--space-context-menu-item-radius) px-(--space-context-menu-item-padding-x) py-(--space-context-menu-item-padding-y) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) outline-hidden focus:bg-(--color-contextmenu-item-hover) focus:text-(--color-contextmenu-item-text-hover) data-disabled:pointer-events-none data-disabled:opacity-(--contextmenu-item-opacity-disabled)",
       focusRingInsetClasses,
-      inset && "pl-(--space-context-menu-item-inset)",
+      inset && "ps-(--space-context-menu-item-inset)",
       className
     )}
     {...props}
@@ -95,14 +95,14 @@ const ContextMenuCheckboxItem = React.forwardRef<
   <ContextMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--space-context-menu-item-radius) py-(--space-context-menu-item-padding-y) pl-(--space-context-menu-item-inset) pr-(--space-context-menu-item-padding-x) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) outline-hidden focus:bg-(--color-contextmenu-item-hover) focus:text-(--color-contextmenu-item-text-hover) data-disabled:pointer-events-none data-disabled:opacity-(--contextmenu-item-opacity-disabled)",
+      "relative flex cursor-default select-none items-center rounded-(--space-context-menu-item-radius) py-(--space-context-menu-item-padding-y) ps-(--space-context-menu-item-inset) pe-(--space-context-menu-item-padding-x) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) outline-hidden focus:bg-(--color-contextmenu-item-hover) focus:text-(--color-contextmenu-item-text-hover) data-disabled:pointer-events-none data-disabled:opacity-(--contextmenu-item-opacity-disabled)",
       focusRingInsetClasses,
       className
     )}
     checked={checked}
     {...props}
   >
-    <span className="absolute left-(--space-context-menu-item-indicator-left) flex h-(--space-context-menu-item-indicator-size) w-(--space-context-menu-item-indicator-size) items-center justify-center">
+    <span className="absolute start-(--space-context-menu-item-indicator-left) flex h-(--space-context-menu-item-indicator-size) w-(--space-context-menu-item-indicator-size) items-center justify-center">
       <ContextMenuPrimitive.ItemIndicator>
         <Icon
           icon={CheckIcon}
@@ -124,13 +124,13 @@ const ContextMenuRadioItem = React.forwardRef<
   <ContextMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-(--space-context-menu-item-radius) py-(--space-context-menu-item-padding-y) pl-(--space-context-menu-item-inset) pr-(--space-context-menu-item-padding-x) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) outline-hidden focus:bg-(--color-contextmenu-item-hover) focus:text-(--color-contextmenu-item-text-hover) data-disabled:pointer-events-none data-disabled:opacity-(--contextmenu-item-opacity-disabled)",
+      "relative flex cursor-default select-none items-center rounded-(--space-context-menu-item-radius) py-(--space-context-menu-item-padding-y) ps-(--space-context-menu-item-inset) pe-(--space-context-menu-item-padding-x) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) outline-hidden focus:bg-(--color-contextmenu-item-hover) focus:text-(--color-contextmenu-item-text-hover) data-disabled:pointer-events-none data-disabled:opacity-(--contextmenu-item-opacity-disabled)",
       focusRingInsetClasses,
       className
     )}
     {...props}
   >
-    <span className="absolute left-(--space-context-menu-item-indicator-left) flex h-(--space-context-menu-item-indicator-size) w-(--space-context-menu-item-indicator-size) items-center justify-center">
+    <span className="absolute start-(--space-context-menu-item-indicator-left) flex h-(--space-context-menu-item-indicator-size) w-(--space-context-menu-item-indicator-size) items-center justify-center">
       <ContextMenuPrimitive.ItemIndicator>
         <Icon
           icon={CircleIcon}
@@ -154,7 +154,7 @@ const ContextMenuLabel = React.forwardRef<
     ref={ref}
     className={cn(
       "px-(--space-context-menu-item-padding-x) py-(--space-context-menu-item-padding-y) text-(length:--font-size-context-menu-item-font-size) leading-(--line-height-context-menu-item-line-height) font-(--font-weight-context-menu-label-font-weight) text-(--color-contextmenu-label)",
-      inset && "pl-(--space-context-menu-item-inset)",
+      inset && "ps-(--space-context-menu-item-inset)",
       className
     )}
     {...props}
@@ -184,7 +184,7 @@ const ContextMenuShortcut = ({
   return (
     <span
       className={cn(
-        "ml-auto text-(length:--font-size-context-menu-shortcut-font-size) leading-(--line-height-context-menu-shortcut-line-height) tracking-(--space-context-menu-shortcut-letter-spacing) text-(--color-contextmenu-shortcut)",
+        "ms-auto text-(length:--font-size-context-menu-shortcut-font-size) leading-(--line-height-context-menu-shortcut-line-height) tracking-(--space-context-menu-shortcut-letter-spacing) text-(--color-contextmenu-shortcut)",
         className
       )}
       {...props}

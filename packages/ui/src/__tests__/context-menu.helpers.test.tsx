@@ -13,7 +13,7 @@ import {
   ContextMenuSubContent,
 } from "../context-menu";
 
-const INSET = "pl-(--space-context-menu-item-inset)";
+const INSET = "ps-(--space-context-menu-item-inset)";
 
 async function openMenu() {
   const user = userEvent.setup();
@@ -60,7 +60,7 @@ describe("ContextMenu helper components", () => {
     await openMenu();
     const shortcut = screen.getByText("⌘C");
     expect(shortcut).toHaveClass("custom-shortcut");
-    expect(shortcut).toHaveClass("ml-auto");
+    expect(shortcut).toHaveClass("ms-auto");
   });
 
   it("applies inset to items and sub triggers, and renders sub content", async () => {

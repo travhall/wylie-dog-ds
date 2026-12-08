@@ -29,9 +29,9 @@ export const switchVariants = cva(
 );
 
 const thumbSizes = {
-  sm: "h-(--space-switch-thumb-size-sm) w-(--space-switch-thumb-size-sm) data-[state=checked]:translate-x-(--space-switch-thumb-translate-sm) data-[state=unchecked]:translate-x-0",
-  md: "h-(--space-switch-thumb-size-md) w-(--space-switch-thumb-size-md) data-[state=checked]:translate-x-(--space-switch-thumb-translate-md) data-[state=unchecked]:translate-x-0",
-  lg: "h-(--space-switch-thumb-size-lg) w-(--space-switch-thumb-size-lg) data-[state=checked]:translate-x-(--space-switch-thumb-translate-lg) data-[state=unchecked]:translate-x-0",
+  sm: "h-(--space-switch-thumb-size-sm) w-(--space-switch-thumb-size-sm) ltr:data-[state=checked]:translate-x-(--space-switch-thumb-translate-sm) rtl:data-[state=checked]:-translate-x-(--space-switch-thumb-translate-sm) data-[state=unchecked]:translate-x-0",
+  md: "h-(--space-switch-thumb-size-md) w-(--space-switch-thumb-size-md) ltr:data-[state=checked]:translate-x-(--space-switch-thumb-translate-md) rtl:data-[state=checked]:-translate-x-(--space-switch-thumb-translate-md) data-[state=unchecked]:translate-x-0",
+  lg: "h-(--space-switch-thumb-size-lg) w-(--space-switch-thumb-size-lg) ltr:data-[state=checked]:translate-x-(--space-switch-thumb-translate-lg) rtl:data-[state=checked]:-translate-x-(--space-switch-thumb-translate-lg) data-[state=unchecked]:translate-x-0",
 } as const;
 
 export interface SwitchProps
