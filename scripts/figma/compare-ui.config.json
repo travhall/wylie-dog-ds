@@ -293,6 +293,11 @@
         "command-row": "#storybook-root div:has(> input[role=combobox])",
         "No results found.": "#storybook-root [cmdk-empty]"
       },
+      "valueStories": {
+        "state": {
+          "empty": "components-navigation-command--no-results"
+        }
+      },
       "unrenderable": {
         "state": ["with-results"]
       }
@@ -1137,6 +1142,13 @@
     },
     {
       "set": "Command",
+      "property": "pad",
+      "scope": "box",
+      "variant": ":: No results found.",
+      "reason": "The UI measures cmdk's empty element, which carries the 24px vertical padding; Figma measures the text layer and puts the same 48px on its wrapper (the variant is 109px: 40px search row, 21px message, 2 x 24px padding)."
+    },
+    {
+      "set": "Command",
       "property": "gap",
       "scope": "box",
       "variant": ":: command-row",
@@ -1167,6 +1179,7 @@
       "property": "shadow",
       "scope": "box",
       "variant": "state=empty",
+      "mode": "dark",
       "reason": "The story passes className=\"shadow-md\", Tailwind's 10% black shadow; the component's root has no shadow of its own (it sits inside a popover or dialog). Figma draws shadow/md on its overlay surface, which is 40% black in dark. The two shadows are not meant to match."
     },
     {
@@ -1247,6 +1260,7 @@
       "property": "fill",
       "scope": "box",
       "variant": "state=open :: list-row#2",
+      "mode": "dark",
       "reason": "The harness opens the menu with a click and leaves the pointer on the trigger, so it measures the hover fill; moving the pointer away closes the menu. The resting open fill (`navigation.open`, `color.background.muted`) is what Figma draws, and Storybook draws the same with the pointer away."
     },
     {

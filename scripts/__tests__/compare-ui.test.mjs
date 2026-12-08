@@ -215,6 +215,30 @@ test("an allow entry moves a finding aside, and one that matches nothing is stal
   );
 });
 
+test("a mode-scoped allow entry is stale only in a run of its own mode", () => {
+  const { findings } = files(item(), item());
+  const allow = [
+    { set: "Badge", property: "fill", mode: "dark", reason: "dark only" },
+    { set: "Badge", property: "radius", reason: "any mode" },
+  ];
+  const light = applyAllow(findings, allow, "light");
+  assert.deepEqual(
+    light.stale.map((a) => a.property),
+    ["radius"],
+    "the dark entry is not stale in light"
+  );
+  const dark = applyAllow(findings, allow, "dark");
+  assert.deepEqual(
+    dark.stale.map((a) => a.property),
+    ["fill", "radius"]
+  );
+  assert.equal(
+    applyAllow(findings, allow).stale.length,
+    2,
+    "without a mode every unmatched entry is stale"
+  );
+});
+
 test("an allow entry whose variant ends in $ matches only the end of the variant name", () => {
   const { findings } = files(
     item({ variant: "Size=md :: select-stack" }),
