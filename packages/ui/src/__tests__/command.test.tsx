@@ -194,7 +194,42 @@ describe("Command", () => {
       expect(screen.queryByText("No results found.")).not.toBeInTheDocument();
       await user.type(screen.getByRole("combobox"), "zzzz");
       expect(optionNames()).toHaveLength(0);
+      // Once in the list, hidden from assistive technology, and once in the live region.
+      expect(screen.getAllByText("No results found.")).toHaveLength(2);
       expect(screen.getByRole("status")).toHaveTextContent("No results found.");
+    });
+
+    it("announces the empty message from a live region outside the listbox", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      const status = screen.getByRole("status");
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toBeEmptyDOMElement();
+      await user.type(screen.getByRole("combobox"), "zzzz");
+      expect(status).toHaveTextContent("No results found.");
+      expect(screen.getByRole("listbox")).not.toContainElement(status);
+      const visible = screen
+        .getAllByText("No results found.")
+        .find((el) => el !== status) as HTMLElement;
+      expect(screen.getByRole("listbox")).toContainElement(visible);
+      expect(visible.closest("[aria-hidden=true]")).toBe(visible);
+    });
+
+    it("clears the announcement when matches return", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      const input = screen.getByRole("combobox");
+      await user.type(input, "zzzz");
+      await user.clear(input);
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+      expect(screen.queryByText("No results found.")).not.toBeInTheDocument();
+    });
+
+    it("passes an accessibility audit while nothing matches", async () => {
+      const user = userEvent.setup();
+      const { container } = render(<Palette />);
+      await user.type(screen.getByRole("combobox"), "zzzz");
+      expect(await axe(container)).toHaveNoViolations();
     });
 
     it("restores the list when the search is cleared", async () => {

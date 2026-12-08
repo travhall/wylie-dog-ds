@@ -162,6 +162,50 @@ export const Default: Story = {
   ),
 };
 
+export const NoResults: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The empty state. A search that matches nothing shows the message in the list, and the same message is announced to screen readers from a visually hidden live region in the command (the listbox itself may only hold options, so it cannot carry the live region).",
+      },
+    },
+  },
+  render: () => (
+    <Command className="rounded-lg border shadow-md w-112.5">
+      <CommandInput placeholder="Type a command or search..." />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem>
+            <CalendarIcon className="mr-2 h-4 w-4" />
+            Calendar
+          </CommandItem>
+          <CommandItem>
+            <SearchIcon className="mr-2 h-4 w-4" />
+            Search Emoji
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    expect(canvas.queryByRole("status")).toBeEmptyDOMElement();
+    const input = canvas.getByRole("combobox");
+    await userEvent.click(input);
+    await userEvent.type(input, "zzzz");
+    expect(canvas.queryAllByRole("option")).toHaveLength(0);
+    // The live region announces it; the copy in the list is hidden from assistive technology.
+    expect(canvas.getByRole("status")).toHaveTextContent("No results found.");
+    expect(canvas.getAllByText("No results found.")).toHaveLength(2);
+    await userEvent.clear(input);
+    expect(canvas.getAllByRole("option")).toHaveLength(2);
+    expect(canvas.getByRole("status")).toBeEmptyDOMElement();
+    await userEvent.type(input, "zzzz");
+  },
+};
+
 export const FileSearch: Story = {
   render: () => (
     <Command className="rounded-lg border shadow-md w-125">
