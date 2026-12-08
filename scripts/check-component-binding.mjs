@@ -57,7 +57,7 @@ const ALLOWLIST = [
   {
     name: "--radix-",
     reason:
-      "Variables Radix sets at runtime (trigger and viewport sizes, swipe offsets): measurements, not design tokens.",
+      "Variables Radix sets at runtime (trigger, viewport and content sizes): measurements, not design tokens.",
   },
 ];
 

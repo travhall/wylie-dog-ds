@@ -16,8 +16,7 @@ export const toastVariants = cva(
     "w-(--space-toast-width)",
     "gap-x-(--space-toast-gap)",
     "rounded-(--space-toast-radius)",
-    "p-(--space-toast-padding)",
-    "data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:transition-none"
+    "p-(--space-toast-padding)"
   ),
   {
     variants: {

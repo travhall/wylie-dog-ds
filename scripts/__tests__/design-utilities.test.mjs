@@ -71,7 +71,6 @@ test("classify passes a token reference, a reset, a centring fraction and struct
   for (const cls of [
     "scale-(--card-grid-item-hover-scale)",
     "translate-x-(--space-switch-thumb-translate-md)",
-    "translate-x-(--radix-toast-swipe-move-x)",
     "translate-x-0",
     "scale-100",
     "rotate-0",
