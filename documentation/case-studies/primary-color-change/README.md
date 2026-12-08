@@ -153,16 +153,51 @@ are in the same two folders (`showcase-home-*`, `showcase-components-*`,
 
 Measured:
 
-| Check                                                                | Before            | During the edits     | After           |
-| -------------------------------------------------------------------- | ----------------- | -------------------- | --------------- |
-| Contrast check (declared text and boundary pairs)                    | 0 failures of 404 | 31, then 39 failures | 0 of 466        |
-| Storybook tests, including automated accessibility in Light and Dark | passing           | —                    | 860 of 860 pass |
-| Hard-coded palette colors in the public site's pages                 | 164               | —                    | 0, and guarded  |
+| Check                                                                | Before            | During the edits     | After (2026-11-01) | Today (2026-12-08)            |
+| -------------------------------------------------------------------- | ----------------- | -------------------- | ------------------ | ----------------------------- |
+| Contrast check (declared text and boundary pairs)                    | 0 failures of 404 | 31, then 39 failures | 0 of 466           | 0 of 590                      |
+| Storybook tests, including automated accessibility in Light and Dark | passing           | —                    | 860 of 860 pass    | 1094 of 1094 pass             |
+| Hard-coded palette colors in the public site's pages                 | 164               | —                    | 0, and guarded     | 0, still guarded in the build |
+
+The last column is the same checks run on the system as it stands today. The
+system has grown since the first pass (it now has 57 components), which is why
+the counts are larger while the failures stay at zero.
 
 _TODO (needs Figma, from Travis):_ the primary variables in the design file
 before and after, and the Token Bridge Pull preview showing the changed and
 added variables, to close the loop that the color was changed in Figma and
 arrived in code.
+
+## Afterwards: what the new roles exposed
+
+The work did not stop at the first pass. Giving each color role its own job
+made it easy to see where a role was missing or doubled up, and three more
+things turned up over the next few days.
+
+**A hovered toast button was unreadable, and no story showed it.** A toast is
+the small pop-up message that confirms an action. Its Action and Close buttons
+turned a pale neutral gray on hover, which is fine on a plain toast. On the
+solid colored variants, whose text is white, it left white text on a near-white
+patch: a contrast ratio of 1.21 to 1 in Light, and 1.09 to 1 on the warning
+toast in Dark, with the Close icon between 2.05 and 3.40 to 1. It surfaced
+while hunting for every other place that used the new roles, not from a failing
+check, because the stories for the solid toasts had no buttons to hover. The
+fix gave each solid variant its own hover and pressed colors, taken from the
+role's own darker tones, and a new story puts the buttons on every solid toast
+so the state is now part of what the automated tests see.
+
+**Two badges looked identical.** With the secondary and info roles both
+resolving to slate, the Secondary and Info badges were the same color. The
+Secondary badge became neutral warm gray, so the slate badge now means exactly
+one thing: info. The Secondary button stays slate, so the badge and the button
+differ on purpose. In the same pass the Destructive badge, which had been a
+tint with no hover or pressed state, became a solid red fill with both.
+
+**One variant was deliberately not built.** The Progress bar looked like a
+candidate for an Info variant, but its default fill is the accent role, which
+is the same slate as info, so a variant would have duplicated the default
+rather than added a choice. A role existing in the system does not mean every
+component needs a variant for it.
 
 ## Why this matters
 
