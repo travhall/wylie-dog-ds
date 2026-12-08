@@ -553,7 +553,7 @@
       "args": {},
       "parts": {
         "calendar-row": "#storybook-root > div > div > div:nth-child(1)",
-        "calendar-row#1": "#storybook-root > div > div > div:nth-child(2) > div:nth-child(1)"
+        "calendar-row#1": "#storybook-root thead tr"
       }
     },
     "Carousel": {
@@ -1186,6 +1186,34 @@
       "scope": "text",
       "variant": ":: tabs-stack",
       "reason": "The story's tab panel starts with a 16px label; Figma's panel text has a 21px line height."
+    },
+    {
+      "set": "Command",
+      "property": "size",
+      "scope": "text",
+      "variant": "state=empty$",
+      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is cmdk's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
+    },
+    {
+      "set": "Command",
+      "property": "lineHeight",
+      "scope": "text",
+      "variant": "state=empty$",
+      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is cmdk's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
+    },
+    {
+      "set": "Command",
+      "property": "color",
+      "scope": "text",
+      "variant": "state=empty$",
+      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is cmdk's visually hidden label (`Search commands`, foreground); Figma's first text is the `Search...` placeholder."
+    },
+    {
+      "set": "Navigation Menu",
+      "property": "fill",
+      "scope": "box",
+      "variant": "state=open :: list-row#2",
+      "reason": "The harness opens the menu with a click and leaves the pointer on the trigger, so it measures the hover fill; moving the pointer away closes the menu. The resting open fill (`navigation.open`, `color.background.muted`) is what Figma draws, and Storybook draws the same with the pointer away."
     },
     {
       "set": "Accordion",
