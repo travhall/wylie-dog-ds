@@ -3,8 +3,8 @@
   "fileKey": "tnVqOsygeKwyDH3BzWB1Yg",
   "file": "Wylie Dog Design System",
   "page": "Components",
-  "generatedAt": "2026-11-16T04:04:44.382Z",
-  "count": 49,
+  "generatedAt": "2026-12-08T04:36:30.251Z",
+  "count": 63,
   "components": [
     {
       "name": "Accordion",
@@ -240,6 +240,23 @@
       "expectedVariantCount": 288
     },
     {
+      "name": "Button Group",
+      "type": "COMPONENT_SET",
+      "description": "Joins buttons, and the labels that sit with them, into one control. Horizontal by default; orientation=\"vertical\" stacks them.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-button-group--docs"
+      ],
+      "properties": {
+        "orientation": {
+          "type": "VARIANT",
+          "default": "horizontal",
+          "options": ["horizontal", "vertical"]
+        }
+      },
+      "variantCount": 2,
+      "expectedVariantCount": 2
+    },
+    {
       "name": "Calendar",
       "type": "COMPONENT_SET",
       "description": "A flexible calendar component for date selection with support for single dates, multiple dates, and date ranges.",
@@ -324,6 +341,23 @@
       "expectedVariantCount": 3
     },
     {
+      "name": "Chart",
+      "type": "COMPONENT_SET",
+      "description": "Recharts with the system's tokens: a container, a tooltip and a legend. config names and colours each series by its dataKey.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-content-display-chart--docs"
+      ],
+      "properties": {
+        "type": {
+          "type": "VARIANT",
+          "default": "bars",
+          "options": ["bars", "lines", "areas", "tooltip"]
+        }
+      },
+      "variantCount": 4,
+      "expectedVariantCount": 4
+    },
+    {
       "name": "Checkbox",
       "type": "COMPONENT_SET",
       "description": "Checkbox component built on Radix UI primitives with full accessibility support, keyboard navigation, and customizable styling.",
@@ -376,6 +410,37 @@
       "expectedVariantCount": 2
     },
     {
+      "name": "Combobox",
+      "type": "COMPONENT_SET",
+      "description": "A select you can search, built from the Select trigger, Popover and Command. One value at a time, from a plain list of options, with keyboard navigation and full accessibility support.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-combobox--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "placeholder": {
+          "type": "TEXT",
+          "default": "Select a framework"
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        }
+      },
+      "variantCount": 12,
+      "expectedVariantCount": 12
+    },
+    {
       "name": "Command",
       "type": "COMPONENT_SET",
       "description": "Command palette interface for quick actions and navigation. Features search, keyboard shortcuts, and grouped commands. Built on cmdk with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes.",
@@ -408,6 +473,54 @@
       },
       "variantCount": 2,
       "expectedVariantCount": 2
+    },
+    {
+      "name": "Data Table",
+      "type": "COMPONENT_SET",
+      "description": "Sorting, a search box, row selection and pages on top of the Table parts. Sorting, filtering and paging run in the browser on the data you pass; for server data, load a page at a time and pass it with loading while it arrives.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-content-display-data-table--docs"
+      ],
+      "properties": {
+        "state": {
+          "type": "VARIANT",
+          "default": "default",
+          "options": ["default", "with-filter", "with-selection"]
+        }
+      },
+      "variantCount": 3,
+      "expectedVariantCount": 3
+    },
+    {
+      "name": "Date Picker",
+      "type": "COMPONENT_SET",
+      "description": "A date field that picks from a calendar. Single mode picks one day and closes on the click; range mode picks a start and an end and closes on the second click. The grid itself (disabled days, month limits, week start) is set through calendarProps.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-date-picker--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "placeholder": {
+          "type": "TEXT",
+          "default": "Pick a date"
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        }
+      },
+      "variantCount": 12,
+      "expectedVariantCount": 12
     },
     {
       "name": "Dialog",
@@ -470,6 +583,23 @@
       "expectedVariantCount": 3
     },
     {
+      "name": "Drawer",
+      "type": "COMPONENT_SET",
+      "description": "A draggable panel from any edge, built on vaul. direction picks the edge; snapPoints lets a bottom drawer rest at partial heights.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-drawer--docs"
+      ],
+      "properties": {
+        "direction": {
+          "type": "VARIANT",
+          "default": "bottom",
+          "options": ["bottom", "top", "left", "right"]
+        }
+      },
+      "variantCount": 4,
+      "expectedVariantCount": 4
+    },
+    {
       "name": "Dropdown Menu",
       "type": "COMPONENT_SET",
       "description": "Dropdown menu component for displaying a menu of actions or options. Supports checkboxes, radio groups, and keyboard navigation.",
@@ -485,6 +615,43 @@
       },
       "variantCount": 2,
       "expectedVariantCount": 2
+    },
+    {
+      "name": "Empty",
+      "type": "COMPONENT_SET",
+      "description": "The empty state of a list, table or search: say what is missing and what to do about it.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-feedback-status-empty--docs"
+      ],
+      "properties": {
+        "description": {
+          "type": "TEXT",
+          "default": "Projects hold your files and your team. Create the first one to get started."
+        },
+        "showActions": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "showDescription": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "showIcon": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "state": {
+          "type": "VARIANT",
+          "default": "default",
+          "options": ["default"]
+        },
+        "title": {
+          "type": "TEXT",
+          "default": "No projects yet"
+        }
+      },
+      "variantCount": 1,
+      "expectedVariantCount": 1
     },
     {
       "name": "Feature Grid",
@@ -666,6 +833,90 @@
       "expectedVariantCount": 48
     },
     {
+      "name": "Input Group",
+      "type": "COMPONENT_SET",
+      "description": "A field with addons inside its border. Addons go before or after the field with align; sizes match the Input.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-input-group--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "placeholder": {
+          "type": "TEXT",
+          "default": "Search"
+        },
+        "showButton": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "showIcon": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "sm",
+          "options": ["md", "sm", "lg"]
+        }
+      },
+      "variantCount": 12,
+      "expectedVariantCount": 12
+    },
+    {
+      "name": "Input OTP",
+      "type": "COMPONENT_SET",
+      "description": "A one-time-code field: one real input drawn as a row of slots, with groups split by a separator. Slots wear the Input's look and join into a single bar.",
+      "documentationLinks": [],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "showCode": {
+          "type": "BOOLEAN",
+          "default": true
+        }
+      },
+      "variantCount": 4,
+      "expectedVariantCount": 4
+    },
+    {
+      "name": "Kbd",
+      "type": "COMPONENT_SET",
+      "description": "A keyboard key cap. Single keys, combinations in a KbdGroup, and keys inline in text.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-content-display-kbd--docs"
+      ],
+      "properties": {
+        "label": {
+          "type": "TEXT",
+          "default": "K"
+        },
+        "state": {
+          "type": "VARIANT",
+          "default": "default",
+          "options": ["default"]
+        }
+      },
+      "variantCount": 1,
+      "expectedVariantCount": 1
+    },
+    {
       "name": "Label",
       "type": "COMPONENT_SET",
       "description": "Label component provides accessible labels for form controls with support for required indicators and error states.",
@@ -712,6 +963,37 @@
       },
       "variantCount": 2,
       "expectedVariantCount": 2
+    },
+    {
+      "name": "Native Select",
+      "type": "COMPONENT_SET",
+      "description": "A native select that wears the Select trigger's look. Takes <option> and <optgroup> children and every attribute a <select> does.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-native-select--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        },
+        "value": {
+          "type": "TEXT",
+          "default": "Choose a plan"
+        }
+      },
+      "variantCount": 12,
+      "expectedVariantCount": 12
     },
     {
       "name": "Navigation Menu",
@@ -999,6 +1281,28 @@
       "expectedVariantCount": 3
     },
     {
+      "name": "Sidebar",
+      "type": "COMPONENT_SET",
+      "description": "Compose SidebarProvider, Sidebar and SidebarInset. collapsible picks what closing does: offcanvas slides it away, icon leaves a rail of icons, none keeps it open.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-navigation-sidebar--docs"
+      ],
+      "properties": {
+        "side": {
+          "type": "VARIANT",
+          "default": "left",
+          "options": ["left", "right"]
+        },
+        "view": {
+          "type": "VARIANT",
+          "default": "expanded",
+          "options": ["expanded", "icon"]
+        }
+      },
+      "variantCount": 4,
+      "expectedVariantCount": 4
+    },
+    {
       "name": "Site Footer",
       "type": "COMPONENT_SET",
       "description": "Real-world site footer composition for page footers with logo, navigation columns, social links, and copyright. Supports default and minimal variants with responsive grid layout.",
@@ -1075,6 +1379,23 @@
       },
       "variantCount": 2,
       "expectedVariantCount": 2
+    },
+    {
+      "name": "Spinner",
+      "type": "COMPONENT_SET",
+      "description": "A turning ring for a short, indeterminate wait. Three sizes; its colour and speed come from the spinner tokens.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-feedback-status-spinner--docs"
+      ],
+      "properties": {
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        }
+      },
+      "variantCount": 3,
+      "expectedVariantCount": 3
     },
     {
       "name": "Switch",
@@ -1292,6 +1613,36 @@
       },
       "variantCount": 1,
       "expectedVariantCount": 1
+    },
+    {
+      "name": "Typography",
+      "type": "COMPONENT_SET",
+      "description": "Headings, paragraphs and inline text styles from the typography tokens. Each is a plain element with a className escape hatch.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-content-display-typography--docs"
+      ],
+      "properties": {
+        "variant": {
+          "type": "VARIANT",
+          "default": "h1",
+          "options": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "p",
+            "lead",
+            "large",
+            "small",
+            "muted",
+            "blockquote",
+            "inline-code",
+            "list"
+          ]
+        }
+      },
+      "variantCount": 12,
+      "expectedVariantCount": 12
     }
   ]
 }

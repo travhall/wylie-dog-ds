@@ -316,7 +316,12 @@ async function main() {
     }
     // a root may name a Figma property in braces, e.g. [data-variant={variant}], for a story that
     // draws every variant side by side
-    const root = component.root.replace(/\{(\w+)\}/g, (_, k) => props[k] ?? "");
+    // `rootValues` maps a Figma value to the selector that stands for it (Typography: one story
+    // draws several elements, so each variant names its own)
+    const root = component.root.replace(
+      /\{(\w+)\}/g,
+      (_, k) => component.rootValues?.[k]?.[props[k]] ?? props[k] ?? ""
+    );
     // An overlay is closed until something opens it. Motion is reduced for the run so the
     // settled style is measured rather than a frame of the enter animation.
     await page.emulateMedia({
@@ -373,6 +378,12 @@ async function main() {
       continue;
     }
     await page.waitForTimeout(250);
+    // `blur`: a story whose play function focuses a field leaves its focus ring drawn; drop the
+    // focus so the resting look is measured
+    if (component.blur) {
+      await page.evaluate(() => document.activeElement?.blur?.());
+      await page.waitForTimeout(250);
+    }
     if (state === "hover" || state === "pressed") {
       // `stateTarget`: hover or press this element instead of the root (a menu's first item)
       await page.hover(component.stateTarget ?? root);
