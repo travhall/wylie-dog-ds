@@ -33,7 +33,7 @@ const ScrollBar = React.forwardRef<
     className={cn(
       "flex touch-none select-none transition-colors rounded-(--space-scrollbar-radius)",
       orientation === "vertical" &&
-        "h-full w-(--space-scrollbar-width) border-l-(length:--space-scrollbar-border-width) border-l-transparent p-(--space-scrollbar-padding)",
+        "h-full w-(--space-scrollbar-width) border-s-(length:--space-scrollbar-border-width) border-s-transparent p-(--space-scrollbar-padding)",
       orientation === "horizontal" &&
         "h-(--space-scrollbar-width) flex-col border-t-(length:--space-scrollbar-border-width) border-t-transparent p-(--space-scrollbar-padding)",
       className

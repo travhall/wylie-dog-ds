@@ -21,6 +21,12 @@ type CarouselContextValue = {
 
 const CarouselContext = React.createContext<CarouselContextValue | null>(null);
 
+// A browser's scrollLeft runs negative to the left in right-to-left text, and "next" points left.
+// The `dir` attribute is read as well as the computed style, which jsdom does not inherit.
+const isRtl = (element: HTMLElement) =>
+  element.closest("[dir]")?.getAttribute("dir") === "rtl" ||
+  getComputedStyle(element).direction === "rtl";
+
 export type CarouselProps = React.HTMLAttributes<HTMLDivElement>;
 
 const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
@@ -33,9 +39,10 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     const update = React.useCallback(() => {
       if (!viewport) return;
       const max = viewport.scrollWidth - viewport.clientWidth;
+      const position = Math.abs(viewport.scrollLeft);
       const next = {
-        prev: viewport.scrollLeft > 1,
-        next: viewport.scrollLeft < max - 1,
+        prev: position > 1,
+        next: position < max - 1,
       };
       setScrollState((current) =>
         current && current.prev === next.prev && current.next === next.next
@@ -61,7 +68,9 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
         );
         const distance = slide?.offsetWidth || viewport.clientWidth;
         // scrollBy is missing in jsdom; every browser has it
-        viewport.scrollBy?.({ left: direction * distance });
+        viewport.scrollBy?.({
+          left: (isRtl(viewport) ? -direction : direction) * distance,
+        });
       },
       [viewport]
     );
@@ -119,17 +128,20 @@ const CarouselContent = React.forwardRef<HTMLDivElement, CarouselContentProps>(
           onKeyDown?.(event);
           if (event.defaultPrevented || event.target !== event.currentTarget)
             return;
-          if (event.key === "ArrowRight") {
+          // Arrows point where the slides go: right for next in left-to-right text, left in right-to-left
+          const next = isRtl(event.currentTarget) ? "ArrowLeft" : "ArrowRight";
+          const previous = next === "ArrowRight" ? "ArrowLeft" : "ArrowRight";
+          if (event.key === next) {
             event.preventDefault();
             context?.scrollByPage(1);
-          } else if (event.key === "ArrowLeft") {
+          } else if (event.key === previous) {
             event.preventDefault();
             context?.scrollByPage(-1);
           }
         }}
         {...props}
       >
-        <div className="flex -ml-(--space-carousel-item-spacing)">
+        <div className="flex -ms-(--space-carousel-item-spacing)">
           {children}
         </div>
       </div>
@@ -148,7 +160,7 @@ const CarouselItem = React.forwardRef<HTMLDivElement, CarouselItemProps>(
       aria-roledescription="slide"
       data-carousel-item=""
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full snap-start -scroll-ml-(--space-carousel-item-spacing) pl-(--space-carousel-item-spacing)",
+        "min-w-0 shrink-0 grow-0 basis-full snap-start -scroll-ms-(--space-carousel-item-spacing) ps-(--space-carousel-item-spacing)",
         className
       )}
       {...props}
@@ -176,7 +188,7 @@ const CarouselPrevious = React.forwardRef<
       disabled={disabled ?? atStart}
       className={cn(
         navButtonClasses,
-        "-left-(--space-carousel-button-offset)",
+        "-start-(--space-carousel-button-offset)",
         focusRingClasses,
         className
       )}
@@ -189,7 +201,7 @@ const CarouselPrevious = React.forwardRef<
       <Icon
         icon={ChevronLeftIcon}
         size="sm"
-        className="h-(--space-carousel-button-icon-size) w-(--space-carousel-button-icon-size)"
+        className="h-(--space-carousel-button-icon-size) w-(--space-carousel-button-icon-size) rtl:rotate-180"
       />
       <span className="sr-only">Previous slide</span>
     </button>
@@ -210,7 +222,7 @@ const CarouselNext = React.forwardRef<HTMLButtonElement, CarouselNextProps>(
         disabled={disabled ?? atEnd}
         className={cn(
           navButtonClasses,
-          "-right-(--space-carousel-button-offset)",
+          "-end-(--space-carousel-button-offset)",
           focusRingClasses,
           className
         )}
@@ -223,7 +235,7 @@ const CarouselNext = React.forwardRef<HTMLButtonElement, CarouselNextProps>(
         <Icon
           icon={ChevronRightIcon}
           size="sm"
-          className="h-(--space-carousel-button-icon-size) w-(--space-carousel-button-icon-size)"
+          className="h-(--space-carousel-button-icon-size) w-(--space-carousel-button-icon-size) rtl:rotate-180"
         />
         <span className="sr-only">Next slide</span>
       </button>
