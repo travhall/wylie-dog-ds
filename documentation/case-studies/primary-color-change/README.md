@@ -1,8 +1,8 @@
 # Changing the brand color in Figma, and everything that had to follow
 
 **Origin:** Figma/design decision — started from a change in the design file
-**Status:** Draft — the Figma-side screenshots (see "Proof it works") are still
-to add
+**Status:** Draft — one Figma-side screenshot (the Token Bridge Pull preview,
+see "Proof it works") is still to add
 
 > Wylie Dog is a design system: a shared library of colors, spacing and
 > components that keeps a product's design file and its code in sync. It is
@@ -141,6 +141,18 @@ consumers, so the role was wired in instead).
 _Before and after, same method, same viewport (1280 by 900), in `before/` and
 `after/`._
 
+The change itself, in Figma's Variables panel (the `semantic` collection, the
+`background` group, Light and Dark columns). Before, primary is `blue/600` in
+both modes and its hover shade, `primary-emphasis`, is `blue/700`. After the
+first swap, primary is `fiery-coral/600` in both modes and the hover shade is
+`fiery-coral/700` in Light and `fiery-coral/500` in Dark. The `primary-muted`
+row is still blue in this shot: it was not part of the first swap, and moved
+to coral in a later pass.
+
+|                          | Before                                        | After the first swap                        |
+| ------------------------ | --------------------------------------------- | ------------------------------------------- |
+| Primary background roles | ![before](before/figma-primary-variables.png) | ![after](after/figma-primary-variables.png) |
+
 Storybook, the six button variants, Light:
 
 |                                                       | Before                                                | After                                               |
@@ -163,10 +175,9 @@ The last column is the same checks run on the system as it stands today. The
 system has grown since the first pass (it now has 57 components), which is why
 the counts are larger while the failures stay at zero.
 
-_TODO (needs Figma, from Travis):_ the primary variables in the design file
-before and after, and the Token Bridge Pull preview showing the changed and
-added variables, to close the loop that the color was changed in Figma and
-arrived in code.
+_TODO (needs Figma, from Travis):_ the Token Bridge Pull preview showing the
+changed and added variables, to close the loop that the color was changed in
+Figma and arrived in code.
 
 ## Afterwards: what the new roles exposed
 
