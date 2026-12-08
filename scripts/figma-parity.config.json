@@ -3,7 +3,9 @@
   "names": {
     "Radio": "RadioGroup",
     "Resizable": "ResizablePanelGroup",
-    "Scrollbar": "ScrollArea"
+    "Scrollbar": "ScrollArea",
+    "Chart": "ChartContainer",
+    "Typography": "TypographyP"
   },
   "aliases": [
     {
@@ -15,71 +17,6 @@
     }
   ],
   "allow": [
-    {
-      "component": "NativeSelect",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a select field with a chevron, drawn like the Select trigger from the select and native-select tokens."
-    },
-    {
-      "component": "Drawer",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a panel from an edge with a grab handle, built from the drawer tokens."
-    },
-    {
-      "component": "Sidebar",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a column of grouped menu items that can collapse to icons, built from the sidebar tokens."
-    },
-    {
-      "component": "ChartContainer",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; chart chrome (axes, grid, tooltip, legend) and five series colours, built from the chart tokens."
-    },
-    {
-      "component": "TypographyP",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; headings, paragraphs, a lead, muted and small text, a quotation, inline code and lists, built from the typography tokens."
-    },
-    {
-      "component": "Spinner",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a ring with three sizes, built from the spinner tokens."
-    },
-    {
-      "component": "Empty",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a stack of icon tile, title, description and actions, built from the empty tokens."
-    },
-    {
-      "component": "Kbd",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a key cap built from the kbd tokens."
-    },
-    {
-      "component": "ButtonGroup",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; in Figma it is Buttons side by side with the joint-radius and overlap tokens applied."
-    },
-    {
-      "component": "InputGroup",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; it wears the Input look with addons inside the border."
-    },
-    {
-      "component": "DataTable",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; a composition of Table, Input, Checkbox and Button, with its own footer tokens."
-    },
-    {
-      "component": "DatePicker",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; it reuses the Select trigger and Calendar looks, so the Figma component is a composition of those."
-    },
-    {
-      "component": "Combobox",
-      "rule": "missing-in-figma",
-      "reason": "New in code (2026-12). Not drawn in Figma yet; it reuses the Select trigger, Popover and Command looks, so the Figma component is a composition of those."
-    },
     {
       "component": "AspectRatio",
       "rule": "missing-in-figma",
@@ -773,6 +710,137 @@
       "rule": "content-property-not-in-code",
       "property": "showDescription",
       "reason": "FormDescription is an optional child in code, not a prop; the Figma boolean shows or hides it."
+    },
+    {
+      "component": "Input OTP",
+      "rule": "missing-in-code",
+      "reason": "The code component is InputOTP (packages/ui/src/input-otp.tsx), but its story is not in the Storybook manifest, so the check cannot match it; Figma draws it with disabled, error and show-code variants of the same names as the code."
+    },
+    {
+      "component": "Data Table",
+      "rule": "state-axis",
+      "reason": "default, with-filter and with-selection are arrangements of the toolbar and rows (filterColumn, selectable), not one prop; Figma draws them as one axis."
+    },
+    {
+      "component": "Empty",
+      "rule": "state-axis",
+      "reason": "Empty has no variant props in code. Figma keeps one State option (Default) because the Plugin API rejects setProperties on a set with no variant axis."
+    },
+    {
+      "component": "Kbd",
+      "rule": "state-axis",
+      "reason": "Kbd has no variant props in code. Figma keeps one State option (Default) because the Plugin API rejects setProperties on a set with no variant axis."
+    },
+    {
+      "component": "Empty",
+      "rule": "props-unreadable",
+      "reason": "No props or cva variants in the component's source file (compound root: EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent); compared by name and variant structure only."
+    },
+    {
+      "component": "Kbd",
+      "rule": "props-unreadable",
+      "reason": "The component's source file declares no variants (a plain element); compared by name and variant structure only."
+    },
+    {
+      "component": "Combobox",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The HTML `disabled` attribute on Radix Popover trigger button."
+    },
+    {
+      "component": "Date Picker",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The HTML `disabled` attribute on the trigger button."
+    },
+    {
+      "component": "Input Group",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The HTML `disabled` attribute on the field inside the group."
+    },
+    {
+      "component": "Native Select",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The HTML `disabled` attribute on the native select element."
+    },
+    {
+      "component": "Sidebar",
+      "rule": "property-not-in-code",
+      "property": "view",
+      "reason": "Figma draws the code's `collapsible` choice as view: expanded, or icon (collapsible=\"icon\" after the toggle). offcanvas slides it away and is not drawn."
+    },
+    {
+      "component": "Date Picker",
+      "rule": "property-not-in-figma",
+      "property": "calendarProps",
+      "reason": "calendarProps (mode, selected, onSelect, required) sets the calendar grid inside the popover; the trigger drawn here has no state for it. The open calendar is the Calendar set."
+    },
+    {
+      "component": "Empty",
+      "rule": "content-property-not-in-code",
+      "property": "title",
+      "reason": "EmptyTitle is a sub-component in code, not a prop of Empty; the Figma TEXT property edits its text."
+    },
+    {
+      "component": "Empty",
+      "rule": "content-property-not-in-code",
+      "property": "description",
+      "reason": "EmptyDescription is a sub-component in code, not a prop of Empty; the Figma TEXT property edits its text."
+    },
+    {
+      "component": "Empty",
+      "rule": "content-property-not-in-code",
+      "property": "showIcon",
+      "reason": "EmptyMedia is an optional child in code, not a prop of Empty; the Figma boolean shows or hides the icon tile. The icon itself is the exposed nested Icon instance."
+    },
+    {
+      "component": "Empty",
+      "rule": "content-property-not-in-code",
+      "property": "showDescription",
+      "reason": "EmptyDescription is an optional child in code, not a prop of Empty; the Figma boolean shows or hides it."
+    },
+    {
+      "component": "Empty",
+      "rule": "content-property-not-in-code",
+      "property": "showActions",
+      "reason": "EmptyContent is an optional child in code, not a prop of Empty; the Figma boolean shows or hides the action buttons."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "placeholder",
+      "reason": "`placeholder` is an attribute of the InputGroupInput child in code, not a prop of InputGroup; the Figma TEXT property edits it."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "showIcon",
+      "reason": "The leading icon is an InputGroupAddon child in code, not a prop of InputGroup; the Figma boolean shows or hides it."
+    },
+    {
+      "component": "Input Group",
+      "rule": "content-property-not-in-code",
+      "property": "showButton",
+      "reason": "The trailing button is an InputGroupAddon child in code, not a prop of InputGroup; the Figma boolean shows or hides it."
+    },
+    {
+      "component": "Native Select",
+      "rule": "content-property-not-in-code",
+      "property": "value",
+      "reason": "`value` is an inherited HTML attribute of the select in code; the Figma TEXT property edits the selected text shown."
+    },
+    {
+      "component": "Typography",
+      "rule": "props-unreadable",
+      "reason": "Typography is a family of plain elements in code (TypographyH1 to TypographyH4, TypographyP, TypographyLead, TypographyLarge, TypographySmall, TypographyMuted, TypographyBlockquote, TypographyInlineCode, TypographyList), none with variant props. Figma draws them as one set with a Variant axis; compared by name and variant structure only."
+    },
+    {
+      "component": "Chart",
+      "rule": "property-not-in-code",
+      "property": "type",
+      "reason": "Type picks which chart is drawn (bars, lines, areas) or the tooltip on its own; in code the chart kind is the Recharts child (BarChart, LineChart, AreaChart) inside ChartContainer, not a prop."
     }
   ]
 }

@@ -667,6 +667,178 @@
         "body": "#storybook-root > div > div:nth-child(3)",
         "Footer": "#storybook-root > div > div:nth-child(4)"
       }
+    },
+    "Spinner": {
+      "story": "components-feedback-status-spinner--default",
+      "root": "#storybook-root [role=status]",
+      "args": {
+        "size": "size"
+      },
+      "open": []
+    },
+    "Kbd": {
+      "story": "components-content-display-kbd--default",
+      "root": "#storybook-root kbd"
+    },
+    "Empty": {
+      "story": "components-feedback-status-empty--default",
+      "root": "#storybook-root > div > div"
+    },
+    "Typography": {
+      "story": "components-content-display-typography--headings",
+      "root": "{variant}",
+      "rootValues": {
+        "variant": {
+          "h1": "#storybook-root .flex > :nth-child(1)",
+          "h2": "#storybook-root .flex > :nth-child(2)",
+          "h3": "#storybook-root .flex > :nth-child(3)",
+          "h4": "#storybook-root .flex > :nth-child(4)",
+          "lead": "#storybook-root .flex > :nth-child(1)",
+          "p": "#storybook-root .flex > :nth-child(2)",
+          "large": "#storybook-root .flex > :nth-child(3)",
+          "small": "#storybook-root .flex > :nth-child(4)",
+          "muted": "#storybook-root .flex > :nth-child(5)",
+          "blockquote": "#storybook-root article blockquote",
+          "inline-code": "#storybook-root article code",
+          "list": "#storybook-root ul"
+        }
+      },
+      "valueStories": {
+        "variant": {
+          "lead": "components-content-display-typography--body-text",
+          "p": "components-content-display-typography--body-text",
+          "large": "components-content-display-typography--body-text",
+          "small": "components-content-display-typography--body-text",
+          "muted": "components-content-display-typography--body-text",
+          "blockquote": "components-content-display-typography--article",
+          "inline-code": "components-content-display-typography--article",
+          "list": "components-content-display-typography--lists"
+        }
+      }
+    },
+    "Button Group": {
+      "story": "components-inputs-controls-button-group--default",
+      "root": "#storybook-root [role=group]",
+      "args": {
+        "orientation": "orientation"
+      },
+      "valueStories": {
+        "orientation": {
+          "vertical": "components-inputs-controls-button-group--vertical"
+        }
+      }
+    },
+    "Input Group": {
+      "story": "components-inputs-controls-input-group--default",
+      "root": "#storybook-root [role=group]",
+      "args": {
+        "size": "size",
+        "error": "error"
+      },
+      "valueStories": {
+        "disabled": {
+          "true": "components-inputs-controls-input-group--disabled"
+        }
+      },
+      "blur": true
+    },
+    "Native Select": {
+      "story": "components-inputs-controls-native-select--default",
+      "root": "#storybook-root select",
+      "args": {
+        "size": "size",
+        "error": "error"
+      },
+      "valueStories": {
+        "disabled": {
+          "true": "components-inputs-controls-native-select--disabled"
+        }
+      },
+      "blur": true
+    },
+    "Combobox": {
+      "story": "components-inputs-controls-combobox--default",
+      "root": "#storybook-root button[role=combobox]",
+      "args": {
+        "size": "size",
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "blur": true
+    },
+    "Date Picker": {
+      "story": "components-inputs-controls-date-picker--default",
+      "root": "#storybook-root button",
+      "args": {
+        "size": "size",
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "blur": true
+    },
+    "Data Table": {
+      "story": "components-content-display-data-table--default",
+      "root": "#storybook-root > div",
+      "args": {},
+      "valueArgs": {
+        "state": {
+          "with-filter": "filterColumn:name;filterPlaceholder:Filter+names",
+          "with-selection": "enableRowSelection:!true"
+        }
+      }
+    },
+    "Sidebar": {
+      "story": "components-navigation-sidebar--always-open",
+      "root": "#storybook-root aside",
+      "args": {
+        "side": "side"
+      },
+      "valueStories": {
+        "view": {
+          "icon": "components-navigation-sidebar--collapse-to-icons"
+        }
+      }
+    },
+    "Chart": {
+      "story": "components-content-display-chart--bars",
+      "root": "#storybook-root > div > div",
+      "args": {},
+      "valueStories": {
+        "type": {
+          "lines": "components-content-display-chart--lines",
+          "areas": "components-content-display-chart--areas"
+        }
+      },
+      "unrenderable": {
+        "type": ["tooltip"]
+      }
+    },
+    "Drawer": {
+      "story": "components-overlays-popovers-drawer--default",
+      "root": "[role=dialog]",
+      "args": {
+        "direction": "direction"
+      },
+      "open": {
+        "click": "#storybook-root button",
+        "wait": 400
+      }
+    },
+    "Input OTP": {
+      "story": "components-inputs-controls-input-otp--default",
+      "root": "#storybook-root [data-input-otp-container]",
+      "args": {
+        "error": "error"
+      },
+      "valueStories": {
+        "disabled": {
+          "true": "components-inputs-controls-input-otp--disabled"
+        }
+      },
+      "blur": true,
+      "parts": {
+        "slot": "#storybook-root [data-input-otp-container] > div:first-child > div:first-child"
+      }
     }
   },
   "allow": [
@@ -1047,7 +1219,7 @@
       "property": "radius",
       "scope": "box",
       "variant": ":: close-button",
-      "reason": "Figma draws the × glyph with no button box, so dialog.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
+      "reason": "Figma draws the \u00d7 glyph with no button box, so dialog.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
     },
     {
       "set": "Dialog",
@@ -1247,7 +1419,7 @@
       "property": "radius",
       "scope": "box",
       "variant": ":: close-button",
-      "reason": "Figma draws the × glyph with no button box, so sheet.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
+      "reason": "Figma draws the \u00d7 glyph with no button box, so sheet.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
     },
     {
       "set": "Sheet",
@@ -2046,6 +2218,106 @@
       "scope": "box",
       "variant": "Orientation=Vertical, State=Open :: list-row",
       "reason": "Same as the Default state: the vertical rows fill a list that Figma hugs without the 4px item spacing (109) and the code counts it (114.64)."
+    },
+    {
+      "set": "Spinner",
+      "property": "border",
+      "scope": "box",
+      "reason": "Code draws the ring as a 2px border with a transparent top edge. Figma cannot colour one side of a border, so the ring is an open 270 degree arc layer (a vector stroked with spinner.stroke, 2px from spinner.border-width) inside a frame with no border of its own."
+    },
+    {
+      "set": "Typography",
+      "property": "h",
+      "variant": "variant=large",
+      "scope": "box",
+      "reason": "TypographyLarge has no line-height token; the UI takes the page's inherited 1.5 (27px at 18px), while the typography/large text style has auto line height (25px in Manrope)."
+    },
+    {
+      "set": "Typography",
+      "property": "lineHeight",
+      "variant": "variant=large",
+      "scope": "text",
+      "reason": "TypographyLarge has no line-height token; the UI takes the page's inherited 1.5 (27px at 18px), while the typography/large text style has auto line height (25px in Manrope)."
+    },
+    {
+      "set": "Typography",
+      "property": "lineHeight",
+      "variant": "variant=inline-code",
+      "scope": "text",
+      "reason": "TypographyInlineCode has no line-height token; in the UI it takes the line height of the paragraph around it (22.75px), while the typography/code text style has auto line height (18px in JetBrains Mono)."
+    },
+    {
+      "set": "Input Group",
+      "property": "layer",
+      "scope": "text",
+      "reason": "Code shows the placeholder attribute, which is not a text node; Figma draws a text layer so the placeholder can be edited and styled (as for the Input)."
+    },
+    {
+      "set": "Input OTP",
+      "property": "layer",
+      "scope": "text",
+      "variant": "disabled=true",
+      "reason": "The disabled story leaves the slots empty; Figma draws the sample code 1 to 6 in every variant so the digits can be edited and styled."
+    },
+    {
+      "set": "Button Group",
+      "property": "w",
+      "scope": "box",
+      "variant": "orientation=horizontal",
+      "reason": "The three buttons are Button instances. Figma measures their labels about 0.9px wider each than the browser does, so the bar is 273px against 270.33px; each button on its own matches in the Button comparison."
+    },
+    {
+      "set": "Data Table",
+      "property": "w",
+      "scope": "box",
+      "reason": "The table fills its container. The story container is 868px wide at the harvest viewport; the library draws it at 960px so the columns read at a normal width."
+    },
+    {
+      "set": "Data Table",
+      "property": "h",
+      "scope": "box",
+      "variant": "state=with-selection",
+      "reason": "The code's checkbox cell is 3px taller than the 24px checkbox (an inline line box), which makes each row 60px, not 57px. Figma centres the checkbox in the same row height as the other variants."
+    },
+    {
+      "set": "Data Table",
+      "property": "size",
+      "scope": "text",
+      "variant": "state=with-filter",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Data Table",
+      "property": "weight",
+      "scope": "text",
+      "variant": "state=with-filter",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Data Table",
+      "property": "lineHeight",
+      "scope": "text",
+      "variant": "state=with-filter",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Data Table",
+      "property": "color",
+      "scope": "text",
+      "variant": "state=with-filter",
+      "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Chart",
+      "property": "lineHeight",
+      "scope": "text",
+      "reason": "The legend text inherits a 1.5 line height in the UI (21px); the chart/legend text style Token Bridge draws is 135% (19px). The chart has no line-height token, so the UI value is the container's inherited one."
+    },
+    {
+      "set": "Chart",
+      "property": "stroke",
+      "scope": "icon",
+      "reason": "The chart has no icon. The UI's first stroked svg path is a 1px grid line; in Figma the grid lines are line nodes, so the first stroked vector is the series line, drawn 2px like the story's strokeWidth."
     }
   ]
 }
