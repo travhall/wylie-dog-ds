@@ -114,9 +114,18 @@ export const Multiple: Story = {
 export const States: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
-      <FileUpload {...args} />
-      <FileUpload {...args} error title="Something is wrong with this file" />
-      <FileUpload {...args} disabled />
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Default</span>
+        <FileUpload {...args} />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Error</span>
+        <FileUpload {...args} error title="Something is wrong with this file" />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Disabled</span>
+        <FileUpload {...args} disabled />
+      </div>
     </div>
   ),
   parameters: {

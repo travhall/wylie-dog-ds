@@ -248,10 +248,22 @@ export const WithValidation: Story = {
 export const States: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
-      <TagInput {...args} aria-label="Skills, default" />
-      <TagInput {...args} aria-label="Skills, error" error />
-      <TagInput {...args} aria-label="Skills, read-only" readOnly />
-      <TagInput {...args} aria-label="Skills, disabled" disabled />
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Default</span>
+        <TagInput {...args} aria-label="Skills, default" />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Error</span>
+        <TagInput {...args} aria-label="Skills, error" error />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Read-only</span>
+        <TagInput {...args} aria-label="Skills, read-only" readOnly />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Disabled</span>
+        <TagInput {...args} aria-label="Skills, disabled" disabled />
+      </div>
     </div>
   ),
 };

@@ -168,10 +168,22 @@ export const States: Story = {
   args: { swatches: ["#ff6b57", "#1f3a5f"] },
   render: (args) => (
     <div className="flex flex-col gap-6">
-      <ColorPicker {...args} aria-label="Color, default" />
-      <ColorPicker {...args} aria-label="Color, error" error />
-      <ColorPicker {...args} aria-label="Color, read-only" readOnly />
-      <ColorPicker {...args} aria-label="Color, disabled" disabled />
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Default</span>
+        <ColorPicker {...args} aria-label="Color, default" />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Error</span>
+        <ColorPicker {...args} aria-label="Color, error" error />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Read-only</span>
+        <ColorPicker {...args} aria-label="Color, read-only" readOnly />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Disabled</span>
+        <ColorPicker {...args} aria-label="Color, disabled" disabled />
+      </div>
     </div>
   ),
 };

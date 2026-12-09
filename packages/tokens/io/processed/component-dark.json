@@ -6901,8 +6901,8 @@
   },
   "color-picker.preset.border-selected": {
     "$type": "color",
-    "$value": "{color.border.primary}",
-    "$description": "Outline of the preset color button that matches the value."
+    "$value": "{color.foreground.default}",
+    "$description": "Outline of the preset color button that matches the value. Foreground tone, so it reads against any swatch and the page in both modes."
   },
   "color-picker.preset.border-width": {
     "$type": "dimension",

@@ -169,7 +169,14 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
     };
 
     const locked = disabled || readOnly;
+    // The tags keep the small Badge padding so the field stays the Input's height, and take the
+    // text size of the field, so a tag never reads as smaller print than what you type.
     const badgeSize = size === "lg" ? "md" : "sm";
+    const tagTextSize = {
+      sm: "text-(length:--font-size-input-font-size-sm)",
+      md: "text-(length:--font-size-input-font-size-md)",
+      lg: "text-(length:--font-size-input-font-size-lg)",
+    }[size ?? "md"];
 
     return (
       <InputGroup
@@ -187,6 +194,7 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
                 <Badge
                   variant="secondary"
                   size={badgeSize}
+                  className={tagTextSize}
                   aria-disabled={disabled || undefined}
                   dismissLabel={text.remove(tag)}
                   onDismiss={locked ? undefined : () => removeAt(index)}
