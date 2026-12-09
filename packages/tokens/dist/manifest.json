@@ -19797,10 +19797,10 @@
           "preset",
           "border-selected"
         ],
-        "value": "oklch(0.61 0.169 37.68)",
+        "value": "oklch(0.202 0.011 47.84)",
         "type": "color",
         "variable": "var(--color-picker-preset-border-selected)",
-        "description": "Outline of the preset color button that matches the value."
+        "description": "Outline of the preset color button that matches the value. Foreground tone, so it reads against any swatch and the page in both modes."
       },
       "color-picker-preset-border-width": {
         "name": "colorPickerPresetBorderWidth",

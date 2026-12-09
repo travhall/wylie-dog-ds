@@ -185,10 +185,22 @@ export const WithoutSteppers: Story = {
 export const States: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">
-      <NumberField {...args} aria-label="Quantity, default" />
-      <NumberField {...args} aria-label="Quantity, error" error />
-      <NumberField {...args} aria-label="Quantity, read-only" readOnly />
-      <NumberField {...args} aria-label="Quantity, disabled" disabled />
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Default</span>
+        <NumberField {...args} aria-label="Quantity, default" />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Error</span>
+        <NumberField {...args} aria-label="Quantity, error" error />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Read-only</span>
+        <NumberField {...args} aria-label="Quantity, read-only" readOnly />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium">Disabled</span>
+        <NumberField {...args} aria-label="Quantity, disabled" disabled />
+      </div>
     </div>
   ),
 };

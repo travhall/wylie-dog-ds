@@ -1770,7 +1770,7 @@ export declare const colorPickerSwatchBorderWidth: "1px";
 export declare const colorPickerPresetSize: "2rem";
 export declare const colorPickerPresetRadius: "0.25rem";
 export declare const colorPickerPresetBorder: "oklch(0.602 0.03 68.92)";
-export declare const colorPickerPresetBorderSelected: "oklch(0.61 0.169 37.68)";
+export declare const colorPickerPresetBorderSelected: "oklch(0.202 0.011 47.84)";
 export declare const colorPickerPresetBorderWidth: "1px";
 export declare const colorPickerPresetBorderWidthSelected: "2px";
 export declare const colorPickerPresetGap: "0.5rem";

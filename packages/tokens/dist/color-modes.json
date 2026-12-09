@@ -1564,8 +1564,8 @@
     "dark": "oklch(0.563 0.028 71.1)"
   },
   "color-picker-preset-border-selected": {
-    "light": "oklch(0.61 0.169 37.68)",
-    "dark": "oklch(0.61 0.169 37.68)"
+    "light": "oklch(0.202 0.011 47.84)",
+    "dark": "oklch(0.977 0.003 65.02)"
   },
   "color-picker-swatch-border": {
     "light": "oklch(0.602 0.03 68.92)",
