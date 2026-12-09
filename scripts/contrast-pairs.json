@@ -950,6 +950,12 @@
     },
     {
       "foreground": "color.focus.ring",
+      "backgrounds": ["command.background"],
+      "kind": "non-text",
+      "note": "The inset underline on the search field sits on the menu surface."
+    },
+    {
+      "foreground": "color.focus.ring",
       "backgrounds": ["menubar.trigger-highlighted"],
       "kind": "non-text",
       "note": "The inset indicator on a highlighted item sits on the item surface."
