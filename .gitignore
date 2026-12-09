@@ -23,12 +23,9 @@ dist-ssr
 .serena
 .vscode
 *.tsbuildinfo
-server/dist
-public/dist
 storybook-static/
 packages/tokens/src/debug-tokens.json
 packages/tokens/src/tokens.generated.ts
-debug-storybook.log
 apps/figma-plugin/coverage
 apps/storybook/coverage
 packages/ui/coverage
@@ -39,6 +36,5 @@ apps/figma-plugin/wylie-dog-figma-builder/*.tar.gz
 plans
 apps/showcase/CLAUDE.md
 apps/showcase/AGENTS.md
-# Generated impeccable critique output
-apps/showcase/.impeccable/
+# Generated impeccable critique output (any depth)
 .impeccable
