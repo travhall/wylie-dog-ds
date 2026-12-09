@@ -71,10 +71,14 @@ const variables = Object.assign(
   {},
   ...readSyncCollection(SYNC_DIR, "components")
 ).components.variables;
+// The token build does not double the prefix: a component named "color-picker" is
+// --color-picker-*, not --color-color-picker-*.
+const colorVarName = (key) =>
+  key.startsWith("color-") ? `--${key}` : `--color-${key}`;
 const componentColors = new Set(
   Object.entries(variables)
     .filter(([, token]) => token.$type === "color")
-    .map(([name]) => `--color-${name.replaceAll(".", "-")}`)
+    .map(([name]) => colorVarName(name.replaceAll(".", "-")))
 );
 
 // CSS variable name of every component token, by the naming of the token build
@@ -83,7 +87,7 @@ const componentColors = new Set(
 // --line-height-* by name, and any other number is unprefixed (z-index).
 const cssVarName = (name, type) => {
   const key = name.replaceAll(".", "-");
-  if (type === "color") return `--color-${key}`;
+  if (type === "color") return colorVarName(key);
   if (type === "spacing" || type === "dimension") return `--space-${key}`;
   if (type === "duration") return `--duration-${key}`;
   if (type === "shadow") return `--shadow-${key}`;
