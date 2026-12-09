@@ -60,13 +60,14 @@ export type CommandInputProps = React.ComponentPropsWithoutRef<
 
 // The search field takes focus the moment a menu opens, so the full focus ring (outline plus halo)
 // would show every time. Focus here is drawn as an inset underline on the field's row instead,
-// from the same centralized focus width and color, so it stays visible but quiet.
+// in the quieter command.input.focus-border tone at the shared focus width, so it stays visible
+// (3:1 against the menu) without the harsh black.
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
   CommandInputProps
 >(({ className, ...props }, ref) => (
   <div
-    className="flex items-center border-b-(length:--space-command-border-width) border-(--color-command-border) px-(--space-command-item-padding-x) focus-within:shadow-[inset_0_calc(-1*var(--space-focus-width))_0_0_var(--color-focus-ring)]"
+    className="flex items-center border-b-(length:--space-command-border-width) border-(--color-command-border) px-(--space-command-item-padding-x) focus-within:shadow-[inset_0_calc(-1*var(--space-focus-width))_0_0_var(--color-command-input-focus-border)]"
     // eslint-disable-next-line react/no-unknown-property -- cmdk's own DOM attribute selector, not a typo
     cmdk-input-wrapper=""
   >

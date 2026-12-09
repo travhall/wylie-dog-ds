@@ -240,6 +240,7 @@ export type CssVarName =
   | "--color-command-border"
   | "--color-command-empty"
   | "--color-command-group-heading"
+  | "--color-command-input-focus-border"
   | "--color-command-item-selected"
   | "--color-command-item-text-selected"
   | "--color-command-placeholder"
@@ -360,6 +361,8 @@ export type CssVarName =
   | "--color-input-default-background"
   | "--color-input-default-text"
   | "--color-input-group-addon-text"
+  | "--color-input-group-button-background-active"
+  | "--color-input-group-button-background-hover"
   | "--color-input-otp-caret-fill"
   | "--color-input-otp-separator-text"
   | "--color-input-placeholder"
@@ -569,6 +572,7 @@ export type CssVarName =
   | "--color-tabs-trigger-indicator-color"
   | "--color-tabs-trigger-text-active"
   | "--color-tabs-trigger-text-hover"
+  | "--color-tag-input-tag-border"
   | "--color-toast-action-hover"
   | "--color-toast-close"
   | "--color-toast-close-hover"
@@ -2018,6 +2022,7 @@ export declare const cssVars: Readonly<{
   "colorCommandBorder": "--color-command-border";
   "colorCommandEmpty": "--color-command-empty";
   "colorCommandGroupHeading": "--color-command-group-heading";
+  "colorCommandInputFocusBorder": "--color-command-input-focus-border";
   "colorCommandItemSelected": "--color-command-item-selected";
   "colorCommandItemTextSelected": "--color-command-item-text-selected";
   "colorCommandPlaceholder": "--color-command-placeholder";
@@ -2138,6 +2143,8 @@ export declare const cssVars: Readonly<{
   "colorInputDefaultBackground": "--color-input-default-background";
   "colorInputDefaultText": "--color-input-default-text";
   "colorInputGroupAddonText": "--color-input-group-addon-text";
+  "colorInputGroupButtonBackgroundActive": "--color-input-group-button-background-active";
+  "colorInputGroupButtonBackgroundHover": "--color-input-group-button-background-hover";
   "colorInputOtpCaretFill": "--color-input-otp-caret-fill";
   "colorInputOtpSeparatorText": "--color-input-otp-separator-text";
   "colorInputPlaceholder": "--color-input-placeholder";
@@ -2347,6 +2354,7 @@ export declare const cssVars: Readonly<{
   "colorTabsTriggerIndicatorColor": "--color-tabs-trigger-indicator-color";
   "colorTabsTriggerTextActive": "--color-tabs-trigger-text-active";
   "colorTabsTriggerTextHover": "--color-tabs-trigger-text-hover";
+  "colorTagInputTagBorder": "--color-tag-input-tag-border";
   "colorToastActionHover": "--color-toast-action-hover";
   "colorToastClose": "--color-toast-close";
   "colorToastCloseHover": "--color-toast-close-hover";

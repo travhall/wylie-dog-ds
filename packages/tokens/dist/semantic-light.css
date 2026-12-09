@@ -665,6 +665,7 @@
   --space-command-input-padding-y: 0.75rem;
   --space-command-input-icon-size: 1rem;
   --command-input-icon-opacity: 0.5;
+  --color-command-input-focus-border: oklch(0.602 0.03 68.92);
   --space-command-group-padding: 0.25rem;
   --font-weight-command-group-heading-font-weight: 500;
   --space-command-item-padding-x: 0.75rem;
@@ -1594,6 +1595,8 @@
   --color-input-group-addon-text: oklch(0.33 0.024 47.79);
   --space-input-group-addon-icon-size: 1rem;
   --input-group-opacity-disabled: 0.6;
+  --color-input-group-button-background-hover: oklch(0.893 0.018 72.82);
+  --color-input-group-button-background-active: oklch(0.843 0.027 71);
   --space-data-table-toolbar-gap: 1rem;
   --space-data-table-footer-gap: 1rem;
   --color-data-table-footer-text: oklch(0.33 0.024 47.79);
@@ -1739,6 +1742,7 @@
   --space-typography-list-indent: 1.5rem;
   --space-tag-input-gap: 0.5rem;
   --space-tag-input-field-min-width: 6rem;
+  --color-tag-input-tag-border: oklch(0.74 0.019 69.96);
   --color-file-upload-default-background: oklch(0.991 0.003 264.36);
   --color-file-upload-default-text: oklch(0.202 0.011 47.84);
   --color-file-upload-default-border: oklch(0.602 0.03 68.92);
