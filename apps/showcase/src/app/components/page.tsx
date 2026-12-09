@@ -63,18 +63,22 @@ import {
 import {
   ButtonGroupPreview,
   ChartPreview,
+  ColorPickerPreview,
   ComboboxPreview,
   DataTablePreview,
   DatePickerPreview,
   DrawerPreview,
   EmptyPreview,
+  FileUploadPreview,
   IconPreview,
   InputGroupPreview,
   InputOTPPreview,
   KbdPreview,
   NativeSelectPreview,
+  NumberFieldPreview,
   SidebarPreview,
   SpinnerPreview,
+  TagInputPreview,
   TypographyPreview,
 } from "./inputs/added-previews";
 import { SectionSubnav } from "@/components/section-subnav";
@@ -712,7 +716,7 @@ export default function ComponentsPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════
-          03 — INPUTS & CONTROLS (18)
+          03 — INPUTS & CONTROLS (22)
           ══════════════════════════════════════════════════════════ */}
       <section
         id="inputs"
@@ -868,6 +872,38 @@ export default function ComponentsPage() {
               desc="The select trigger look on a real select element, for the best mobile picker."
               href="native-select"
               preview={<NativeSelectPreview />}
+            />
+
+            <CompCard
+              live
+              name="Number Field"
+              desc="A number input with minus and plus buttons; the arrow keys, limits and decimals are the browser's."
+              href="number-field"
+              preview={<NumberFieldPreview />}
+            />
+
+            <CompCard
+              live
+              name="Tag Input"
+              desc="Type and press Enter or a comma to turn text into removable tags; paste a list and it splits."
+              href="tag-input"
+              preview={<TagInputPreview />}
+            />
+
+            <CompCard
+              live
+              name="File Upload"
+              desc="A labelled drop zone around a real file input, with a list of files, progress and remove buttons."
+              href="file-upload"
+              preview={<FileUploadPreview />}
+            />
+
+            <CompCard
+              live
+              name="Color Picker"
+              desc="The browser's color picker as a swatch, a hex field that stays in step, and optional presets."
+              href="color-picker"
+              preview={<ColorPickerPreview />}
             />
           </div>
         </div>

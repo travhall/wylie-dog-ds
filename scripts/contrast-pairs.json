@@ -1136,6 +1136,63 @@
       "foreground": "typography.code.text",
       "backgrounds": ["typography.code.background"],
       "kind": "text"
+    },
+    {
+      "foreground": "file-upload.default.text",
+      "backgrounds": [
+        "file-upload.default.background",
+        "file-upload.background-hover",
+        "file-upload.background-drag"
+      ],
+      "kind": "text"
+    },
+    {
+      "foreground": "file-upload.description.text",
+      "backgrounds": [
+        "file-upload.default.background",
+        "file-upload.background-hover",
+        "file-upload.background-drag"
+      ],
+      "kind": "text"
+    },
+    {
+      "foreground": "file-upload.icon-text",
+      "backgrounds": [
+        "file-upload.default.background",
+        "file-upload.background-hover",
+        "file-upload.background-drag"
+      ],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "file-upload.item.text",
+      "backgrounds": ["file-upload.item.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "file-upload.item.meta-text",
+      "backgrounds": ["file-upload.item.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "file-upload.item.error-text",
+      "backgrounds": ["file-upload.item.background"],
+      "kind": "text"
+    },
+    {
+      "foreground": "color-picker.preset.border-selected",
+      "backgrounds": ["input.default.background"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "color-picker.swatch.border",
+      "backgrounds": ["input.default.background", "input.background-hover"],
+      "kind": "non-text"
+    },
+    {
+      "foreground": "color-picker.preset.border",
+      "backgrounds": ["color.background.default"],
+      "kind": "non-text"
     }
   ],
   "knownFailures": [],

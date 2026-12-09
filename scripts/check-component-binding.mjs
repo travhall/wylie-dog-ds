@@ -140,7 +140,10 @@ for (const file of files) {
     )) {
       const ref = match[0];
       checked++;
-      if (componentColors.has(ref) || isAllowed(ref)) continue;
+      // A component whose name starts with "color-" (Color Picker) also has number tokens such as
+      // --color-picker-opacity-disabled, which the pattern above reads as a color reference.
+      if (componentColors.has(ref) || componentVars.has(ref) || isAllowed(ref))
+        continue;
       problems.push(`${file}:${index + 1}  ${ref}`);
     }
   });

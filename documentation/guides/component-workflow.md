@@ -46,11 +46,11 @@ For a primitive named `my-component` (compositions use `src/compositions/` and `
 | `.size-limit.json` (primitives only)                                   | A `UI - My Component` budget entry at a 12 KB starting limit (see "Size budget" below)            |
 | `packages/ui/src/index.ts` (compositions: `src/compositions/index.ts`) | New export line                                                                                   |
 
-Then it runs Prettier and ESLint on the generated files, rebuilds the tokens (`pnpm --filter @wyliedog/tokens build`) and runs `pnpm check:tokens`. It stops and prints the output if either fails.
+Then it runs Prettier and ESLint on the generated files, rebuilds the tokens (`pnpm --filter @wyliedog/tokens build`), regenerates the code syntax (`pnpm generate:code-syntax`) and runs `pnpm check:tokens`. It stops and prints the output if any of them fails.
 
 The tokens it adds, so the scaffold passes `pnpm check:tokens` with no hand edits:
 
-- `<name>.default.background`, `<name>.default.text` and `<name>.default.border`, aliasing `color.background.default`, `color.foreground.default` and `color.border.default`.
+- `<name>.default.background`, `<name>.default.text`, `<name>.default.border` and `<name>.default.border-width`, aliasing `color.background.default`, `color.foreground.default`, `color.border.default` and `border-width.1`. The scaffold draws its border with the width token, because a bare `border` class fails `pnpm check:tokens`.
 - For a composition, also `<name>.padding-x`, `<name>.padding-y` and `<name>.gap`, aliasing `space.200`. The scaffold uses them as `px-(--space-<name>-padding-x)` and so on, so a composition starts with no Tailwind scale values.
 
 The aliases are placeholders to adjust. Rename or extend the tokens in `components.json` together with the classes.
@@ -69,7 +69,8 @@ The export map entry looks like this (the build emits ESM `.js`, CommonJS `.cjs`
 
 The scaffold is a starting point, not a finished component. It marks the gaps with `TODO` comments.
 
-- **Tokens.** The generator added a starting set (`my-component.default.background`, `.text`, `.border`, and spacing for a composition). Add the rest to the components token files in `packages/tokens/io/sync` with a `$description` and rebuild (`pnpm --filter @wyliedog/tokens build`); a component binds only to component tokens (`documentation/tokens/component-token-grammar.md`). Always write token-backed values as `-(--token-name)` (font sizes as `text-(length:--font-size-...)`) and never hardcode colors or spacing. See `documentation/tokens/naming-convention.md`.
+- **Tokens.** The generator added a starting set (`my-component.default.background`, `.text`, `.border`, `.border-width`, and spacing for a composition). Add the rest to the components token files in `packages/tokens/io/sync` with a `$description` and rebuild (`pnpm --filter @wyliedog/tokens build`); a component binds only to component tokens (`documentation/tokens/component-token-grammar.md`). Always write token-backed values as `-(--token-name)` (font sizes as `text-(length:--font-size-...)`) and never hardcode colors or spacing. See `documentation/tokens/naming-convention.md`. After you change a token, rebuild and run `pnpm generate:code-syntax`; `pnpm check:tokens` fails on a stale code-syntax file. Colors that sit on a background need a pair in `scripts/contrast-pairs.json`.
+- **A component built from existing parts needs no generated tokens.** `NumberField` and `TagInput` are an `InputGroup` plus a `Button` or a `Badge`, so they take their border, fill, focus ring and sizes from those. For a component like that, delete the generated `<name>.default.*` tokens, their pair in `scripts/contrast-pairs.json` and the classes that use them, then rebuild the tokens and run `pnpm generate:code-syntax`. Add a token only where the new component draws something of its own, as `TagInput` does for its gap and the least width of its text field.
 - **Role and semantics.** The scaffold renders a `div` with `role="group"` only so it passes the axe audit. Replace it with the right element or WAI-ARIA role, and add keyboard and state tests for that pattern. See `documentation/guides/accessibility-guide.md` (WCAG 2.2).
 - **Variants and sizes.** Replace the single `default` variant. Look at `packages/ui/src/badge.tsx` and `button.tsx` for the house style: `cva` variants, token-backed classes, `compoundVariants` for interactive states, `Slot` for `asChild`. Sizes are per component (for example `sm`/`md`/`lg`); there is no shared pixel-height scale.
 - **Sub-components** are separate named exports (`Card`, `CardHeader`, `CardTitle`, ...), not dot notation.

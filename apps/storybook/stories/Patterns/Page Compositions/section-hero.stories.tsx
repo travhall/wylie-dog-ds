@@ -86,7 +86,7 @@ export const WithImage: Story = {
     badge: "Production Ready",
     title: "Design System Excellence",
     description:
-      "59 components with OKLCH color science and design tokens. Built for production with comprehensive testing and documentation.",
+      "63 components with OKLCH color science and design tokens. Built for production with comprehensive testing and documentation.",
     primaryAction: {
       label: "View Components",
       href: "#components",

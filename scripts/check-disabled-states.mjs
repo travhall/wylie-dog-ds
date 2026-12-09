@@ -79,7 +79,7 @@ for (const name of opacityTokens) {
 const disabledVariant =
   "(?:disabled|data-disabled|data-\\[disabled(?:=true)?\\]|peer-disabled|group-disabled|aria-disabled)";
 const colourUnderDisabled = new RegExp(
-  `(?:[\\w\\[\\]=-]+:)*${disabledVariant}:(?:[\\w-]+-)\\((?:length:)?--color-[a-z0-9-]+\\)`,
+  `(?:[\\w\\[\\]=-]+:)*${disabledVariant}:(?:[\\w-]+-)\\((?:length:)?--color-(?![a-z0-9-]*-opacity-disabled\\))[a-z0-9-]+\\)`,
   "g"
 );
 const pointerOffUnderDisabled = /(?<![\w-])disabled:pointer-events-none/g;

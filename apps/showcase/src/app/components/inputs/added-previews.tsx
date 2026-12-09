@@ -21,6 +21,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@wyliedog/ui/chart";
+import { ColorPicker } from "@wyliedog/ui/color-picker";
 import { Combobox } from "@wyliedog/ui/combobox";
 import { DataTable, type DataTableColumnDef } from "@wyliedog/ui/data-table";
 import { DatePicker } from "@wyliedog/ui/date-picker";
@@ -41,6 +42,7 @@ import {
   EmptyIcon,
   EmptyTitle,
 } from "@wyliedog/ui/empty";
+import { FileUpload } from "@wyliedog/ui/file-upload";
 import { Icon } from "@wyliedog/ui/icon";
 import {
   InputGroup,
@@ -51,6 +53,8 @@ import {
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@wyliedog/ui/input-otp";
 import { Kbd, KbdGroup } from "@wyliedog/ui/kbd";
 import { NativeSelect } from "@wyliedog/ui/native-select";
+import { NumberField } from "@wyliedog/ui/number-field";
+import { TagInput } from "@wyliedog/ui/tag-input";
 import {
   Sidebar,
   SidebarContent,
@@ -277,6 +281,52 @@ export function NativeSelectPreview() {
         <option value="pro">Pro</option>
         <option value="team">Team</option>
       </NativeSelect>
+    </div>
+  );
+}
+
+export function NumberFieldPreview() {
+  return (
+    <div className="w-full max-w-48">
+      <NumberField aria-label="Quantity" defaultValue={2} min={0} max={10} />
+    </div>
+  );
+}
+
+export function TagInputPreview() {
+  return (
+    <div className="w-full max-w-64">
+      <TagInput
+        aria-label="Skills"
+        defaultValue={["Design", "Tokens"]}
+        placeholder="Add a skill"
+      />
+    </div>
+  );
+}
+
+export function FileUploadPreview() {
+  return (
+    <div className="w-full max-w-64">
+      <FileUpload
+        title="Drop a file here or choose a file"
+        description="PDF or PNG, up to 5 MB"
+      />
+    </div>
+  );
+}
+
+// palette-guard: allow sample colors a user might pick, shown as data in the picker, not UI color
+const SAMPLE_COLORS = ["#ff6b57", "#1f3a5f", "#2e7d5b", "#f2b134"];
+
+export function ColorPickerPreview() {
+  return (
+    <div className="w-full max-w-60">
+      <ColorPicker
+        aria-label="Brand color"
+        defaultValue={SAMPLE_COLORS[0]}
+        swatches={SAMPLE_COLORS}
+      />
     </div>
   );
 }

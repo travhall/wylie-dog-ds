@@ -363,5 +363,29 @@
     "path": "packages/ui/dist/typography.js",
     "limit": "10 KB",
     "ignore": ["react"]
+  },
+  {
+    "name": "UI - NumberField",
+    "path": "packages/ui/dist/number-field.js",
+    "limit": "13.8 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - TagInput",
+    "path": "packages/ui/dist/tag-input.js",
+    "limit": "16 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - FileUpload",
+    "path": "packages/ui/dist/file-upload.js",
+    "limit": "14.2 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - ColorPicker",
+    "path": "packages/ui/dist/color-picker.js",
+    "limit": "12.5 KB",
+    "ignore": ["react"]
   }
 ]

@@ -31,7 +31,9 @@ const cssVar = (name, token) =>
     : `--space-${name.replaceAll(".", "-")}`;
 
 const scaffoldVars = (content) =>
-  new Set([...content.matchAll(/\((--[a-z0-9-]+)\)/g)].map((m) => m[1]));
+  new Set(
+    [...content.matchAll(/\((?:length:)?(--[a-z0-9-]+)\)/g)].map((m) => m[1])
+  );
 
 for (const [label, args] of [
   ["primitive", ["zz-sample-card", "--category=content-display"]],

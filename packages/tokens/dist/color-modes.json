@@ -1019,6 +1019,66 @@
     "light": "oklch(0.223 0.049 38.4)",
     "dark": "oklch(0.223 0.049 38.4)"
   },
+  "color-file-upload-background-drag": {
+    "light": "oklch(0.962 0.017 39.66)",
+    "dark": "oklch(0.354 0.091 38.03)"
+  },
+  "color-file-upload-background-hover": {
+    "light": "oklch(0.927 0.012 75.07)",
+    "dark": "oklch(0.202 0.011 47.84)"
+  },
+  "color-file-upload-border-drag": {
+    "light": "oklch(0.61 0.169 37.68)",
+    "dark": "oklch(0.61 0.169 37.68)"
+  },
+  "color-file-upload-border-error": {
+    "light": "oklch(0.546 0.215 27.28)",
+    "dark": "oklch(0.546 0.215 27.28)"
+  },
+  "color-file-upload-default-background": {
+    "light": "oklch(0.991 0.003 264.36)",
+    "dark": "oklch(0.138 0.008 60.23)"
+  },
+  "color-file-upload-default-border": {
+    "light": "oklch(0.602 0.03 68.92)",
+    "dark": "oklch(0.563 0.028 71.1)"
+  },
+  "color-file-upload-default-text": {
+    "light": "oklch(0.202 0.011 47.84)",
+    "dark": "oklch(0.977 0.003 65.02)"
+  },
+  "color-file-upload-description-text": {
+    "light": "oklch(0.33 0.024 47.79)",
+    "dark": "oklch(0.843 0.027 71)"
+  },
+  "color-file-upload-icon-text": {
+    "light": "oklch(0.33 0.024 47.79)",
+    "dark": "oklch(0.843 0.027 71)"
+  },
+  "color-file-upload-item-background": {
+    "light": "oklch(0.991 0.003 264.36)",
+    "dark": "oklch(0.138 0.008 60.23)"
+  },
+  "color-file-upload-item-border": {
+    "light": "oklch(0.74 0.019 69.96)",
+    "dark": "oklch(0.397 0.018 63.78)"
+  },
+  "color-file-upload-item-border-error": {
+    "light": "oklch(0.546 0.215 27.28)",
+    "dark": "oklch(0.546 0.215 27.28)"
+  },
+  "color-file-upload-item-error-text": {
+    "light": "oklch(0.488 0.19 27.46)",
+    "dark": "oklch(0.714 0.166 22.17)"
+  },
+  "color-file-upload-item-meta-text": {
+    "light": "oklch(0.33 0.024 47.79)",
+    "dark": "oklch(0.843 0.027 71)"
+  },
+  "color-file-upload-item-text": {
+    "light": "oklch(0.202 0.011 47.84)",
+    "dark": "oklch(0.977 0.003 65.02)"
+  },
   "color-focus-halo": {
     "light": "oklch(0.991 0.003 264.36)",
     "dark": "oklch(0.149 0.012 259.75)"
@@ -1494,6 +1554,22 @@
   "color-petrified-wood-950": {
     "light": "oklch(0.261 0.016 71.3)",
     "dark": "oklch(0.261 0.016 71.3)"
+  },
+  "color-picker-opacity-disabled": {
+    "light": "0.6",
+    "dark": "0.6"
+  },
+  "color-picker-preset-border": {
+    "light": "oklch(0.602 0.03 68.92)",
+    "dark": "oklch(0.563 0.028 71.1)"
+  },
+  "color-picker-preset-border-selected": {
+    "light": "oklch(0.61 0.169 37.68)",
+    "dark": "oklch(0.61 0.169 37.68)"
+  },
+  "color-picker-swatch-border": {
+    "light": "oklch(0.602 0.03 68.92)",
+    "dark": "oklch(0.563 0.028 71.1)"
   },
   "color-pink-100": {
     "light": "oklch(0.932 0.027 353.67)",

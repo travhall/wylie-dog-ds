@@ -19270,6 +19270,596 @@
         "variable": "var(--typography-list-indent)",
         "description": "Indent of a list."
       }
+    },
+    "tag-input": {
+      "tag-input-gap": {
+        "name": "tagInputGap",
+        "path": [
+          "tag-input",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--tag-input-gap)",
+        "description": "Space between the tags, and between the tags and the text field."
+      },
+      "tag-input-field-min-width": {
+        "name": "tagInputFieldMinWidth",
+        "path": [
+          "tag-input",
+          "field-min-width"
+        ],
+        "value": "6rem",
+        "type": "spacing",
+        "variable": "var(--tag-input-field-min-width)",
+        "description": "Narrowest the text field gets before it wraps below the tags."
+      }
+    },
+    "file-upload": {
+      "file-upload-default-background": {
+        "name": "fileUploadDefaultBackground",
+        "path": [
+          "file-upload",
+          "default",
+          "background"
+        ],
+        "value": "oklch(0.991 0.003 264.36)",
+        "type": "color",
+        "variable": "var(--color-file-upload-default-background)",
+        "description": "Fill of the drop zone. Pairs with `file-upload.default.text`."
+      },
+      "file-upload-default-text": {
+        "name": "fileUploadDefaultText",
+        "path": [
+          "file-upload",
+          "default",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-file-upload-default-text)",
+        "description": "Text color of the drop zone's title. Pairs with `file-upload.default.background`."
+      },
+      "file-upload-default-border": {
+        "name": "fileUploadDefaultBorder",
+        "path": [
+          "file-upload",
+          "default",
+          "border"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-file-upload-default-border)",
+        "description": "Dashed border of the drop zone."
+      },
+      "file-upload-default-border-width": {
+        "name": "fileUploadDefaultBorderWidth",
+        "path": [
+          "file-upload",
+          "default",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--file-upload-default-border-width)",
+        "description": "Border width of the drop zone."
+      },
+      "file-upload-background-hover": {
+        "name": "fileUploadBackgroundHover",
+        "path": [
+          "file-upload",
+          "background-hover"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-file-upload-background-hover)",
+        "description": "Fill of the drop zone under the pointer."
+      },
+      "file-upload-background-drag": {
+        "name": "fileUploadBackgroundDrag",
+        "path": [
+          "file-upload",
+          "background-drag"
+        ],
+        "value": "oklch(0.962 0.017 39.66)",
+        "type": "color",
+        "variable": "var(--color-file-upload-background-drag)",
+        "description": "Fill of the drop zone while files are dragged over it."
+      },
+      "file-upload-border-drag": {
+        "name": "fileUploadBorderDrag",
+        "path": [
+          "file-upload",
+          "border-drag"
+        ],
+        "value": "oklch(0.61 0.169 37.68)",
+        "type": "color",
+        "variable": "var(--color-file-upload-border-drag)",
+        "description": "Border of the drop zone while files are dragged over it."
+      },
+      "file-upload-border-error": {
+        "name": "fileUploadBorderError",
+        "path": [
+          "file-upload",
+          "border-error"
+        ],
+        "value": "oklch(0.546 0.215 27.28)",
+        "type": "color",
+        "variable": "var(--color-file-upload-border-error)",
+        "description": "Border of the drop zone when it has an error."
+      },
+      "file-upload-icon-text": {
+        "name": "fileUploadIconText",
+        "path": [
+          "file-upload",
+          "icon-text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-file-upload-icon-text)",
+        "description": "Color of the upload icon."
+      },
+      "file-upload-icon-size": {
+        "name": "fileUploadIconSize",
+        "path": [
+          "file-upload",
+          "icon-size"
+        ],
+        "value": "2rem",
+        "type": "dimension",
+        "variable": "var(--file-upload-icon-size)",
+        "description": "Size of the upload icon."
+      },
+      "file-upload-padding-x": {
+        "name": "fileUploadPaddingX",
+        "path": [
+          "file-upload",
+          "padding-x"
+        ],
+        "value": "2rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-padding-x)",
+        "description": "Horizontal padding of the drop zone."
+      },
+      "file-upload-padding-y": {
+        "name": "fileUploadPaddingY",
+        "path": [
+          "file-upload",
+          "padding-y"
+        ],
+        "value": "3rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-padding-y)",
+        "description": "Vertical padding of the drop zone."
+      },
+      "file-upload-gap": {
+        "name": "fileUploadGap",
+        "path": [
+          "file-upload",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-gap)",
+        "description": "Space between the icon, the title and the description."
+      },
+      "file-upload-radius": {
+        "name": "fileUploadRadius",
+        "path": [
+          "file-upload",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--file-upload-radius)",
+        "description": "Corner radius of the drop zone."
+      },
+      "file-upload-list-gap": {
+        "name": "fileUploadListGap",
+        "path": [
+          "file-upload",
+          "list-gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-list-gap)",
+        "description": "Space between the files in a list."
+      },
+      "file-upload-opacity-disabled": {
+        "name": "fileUploadOpacityDisabled",
+        "path": [
+          "file-upload",
+          "opacity-disabled"
+        ],
+        "value": 0.6,
+        "type": "number",
+        "variable": "var(--file-upload-opacity-disabled)",
+        "description": "Opacity of the drop zone while its input is disabled."
+      },
+      "file-upload-title-font-size": {
+        "name": "fileUploadTitleFontSize",
+        "path": [
+          "file-upload",
+          "title",
+          "font-size"
+        ],
+        "value": "1rem",
+        "type": "number",
+        "variable": "var(--file-upload-title-font-size)",
+        "description": "Font size of the drop zone's title."
+      },
+      "file-upload-title-font-weight": {
+        "name": "fileUploadTitleFontWeight",
+        "path": [
+          "file-upload",
+          "title",
+          "font-weight"
+        ],
+        "value": 500,
+        "type": "number",
+        "variable": "var(--file-upload-title-font-weight)",
+        "description": "Font weight of the drop zone's title."
+      },
+      "file-upload-title-line-height": {
+        "name": "fileUploadTitleLineHeight",
+        "path": [
+          "file-upload",
+          "title",
+          "line-height"
+        ],
+        "value": 137.5,
+        "type": "number",
+        "variable": "var(--file-upload-title-line-height)",
+        "description": "Line height of the drop zone's title."
+      },
+      "file-upload-description-text": {
+        "name": "fileUploadDescriptionText",
+        "path": [
+          "file-upload",
+          "description",
+          "text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-file-upload-description-text)",
+        "description": "Text color of the drop zone's description. Pairs with `file-upload.default.background`."
+      },
+      "file-upload-description-font-size": {
+        "name": "fileUploadDescriptionFontSize",
+        "path": [
+          "file-upload",
+          "description",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--file-upload-description-font-size)",
+        "description": "Font size of the drop zone's description."
+      },
+      "file-upload-description-line-height": {
+        "name": "fileUploadDescriptionLineHeight",
+        "path": [
+          "file-upload",
+          "description",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--file-upload-description-line-height)",
+        "description": "Line height of the drop zone's description."
+      },
+      "file-upload-item-background": {
+        "name": "fileUploadItemBackground",
+        "path": [
+          "file-upload",
+          "item",
+          "background"
+        ],
+        "value": "oklch(0.991 0.003 264.36)",
+        "type": "color",
+        "variable": "var(--color-file-upload-item-background)",
+        "description": "Fill of a file row. Pairs with `file-upload.item.text`, `file-upload.item.meta-text` and `file-upload.item.error-text`."
+      },
+      "file-upload-item-text": {
+        "name": "fileUploadItemText",
+        "path": [
+          "file-upload",
+          "item",
+          "text"
+        ],
+        "value": "oklch(0.202 0.011 47.84)",
+        "type": "color",
+        "variable": "var(--color-file-upload-item-text)",
+        "description": "Color of a file's name."
+      },
+      "file-upload-item-meta-text": {
+        "name": "fileUploadItemMetaText",
+        "path": [
+          "file-upload",
+          "item",
+          "meta-text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-file-upload-item-meta-text)",
+        "description": "Color of a file's size and its icon."
+      },
+      "file-upload-item-error-text": {
+        "name": "fileUploadItemErrorText",
+        "path": [
+          "file-upload",
+          "item",
+          "error-text"
+        ],
+        "value": "oklch(0.488 0.19 27.46)",
+        "type": "color",
+        "variable": "var(--color-file-upload-item-error-text)",
+        "description": "Color of a file's error message."
+      },
+      "file-upload-item-border": {
+        "name": "fileUploadItemBorder",
+        "path": [
+          "file-upload",
+          "item",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-file-upload-item-border)",
+        "description": "Border of a file row."
+      },
+      "file-upload-item-border-error": {
+        "name": "fileUploadItemBorderError",
+        "path": [
+          "file-upload",
+          "item",
+          "border-error"
+        ],
+        "value": "oklch(0.546 0.215 27.28)",
+        "type": "color",
+        "variable": "var(--color-file-upload-item-border-error)",
+        "description": "Border of a file row that failed."
+      },
+      "file-upload-item-border-width": {
+        "name": "fileUploadItemBorderWidth",
+        "path": [
+          "file-upload",
+          "item",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--file-upload-item-border-width)",
+        "description": "Border width of a file row."
+      },
+      "file-upload-item-radius": {
+        "name": "fileUploadItemRadius",
+        "path": [
+          "file-upload",
+          "item",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--file-upload-item-radius)",
+        "description": "Corner radius of a file row."
+      },
+      "file-upload-item-padding-x": {
+        "name": "fileUploadItemPaddingX",
+        "path": [
+          "file-upload",
+          "item",
+          "padding-x"
+        ],
+        "value": "1rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-item-padding-x)",
+        "description": "Horizontal padding of a file row."
+      },
+      "file-upload-item-padding-y": {
+        "name": "fileUploadItemPaddingY",
+        "path": [
+          "file-upload",
+          "item",
+          "padding-y"
+        ],
+        "value": "0.75rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-item-padding-y)",
+        "description": "Vertical padding of a file row."
+      },
+      "file-upload-item-gap": {
+        "name": "fileUploadItemGap",
+        "path": [
+          "file-upload",
+          "item",
+          "gap"
+        ],
+        "value": "0.75rem",
+        "type": "spacing",
+        "variable": "var(--file-upload-item-gap)",
+        "description": "Space between the parts of a file row."
+      },
+      "file-upload-item-font-size": {
+        "name": "fileUploadItemFontSize",
+        "path": [
+          "file-upload",
+          "item",
+          "font-size"
+        ],
+        "value": "0.875rem",
+        "type": "number",
+        "variable": "var(--file-upload-item-font-size)",
+        "description": "Font size of a file row."
+      },
+      "file-upload-item-line-height": {
+        "name": "fileUploadItemLineHeight",
+        "path": [
+          "file-upload",
+          "item",
+          "line-height"
+        ],
+        "value": 150,
+        "type": "number",
+        "variable": "var(--file-upload-item-line-height)",
+        "description": "Line height of a file row."
+      }
+    },
+    "color-picker": {
+      "color-picker-swatch-size": {
+        "name": "colorPickerSwatchSize",
+        "path": [
+          "color-picker",
+          "swatch",
+          "size"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--picker-swatch-size)",
+        "description": "Size of the color swatch inside the field."
+      },
+      "color-picker-swatch-radius": {
+        "name": "colorPickerSwatchRadius",
+        "path": [
+          "color-picker",
+          "swatch",
+          "radius"
+        ],
+        "value": "0.125rem",
+        "type": "dimension",
+        "variable": "var(--picker-swatch-radius)",
+        "description": "Corner radius of the swatch."
+      },
+      "color-picker-swatch-border": {
+        "name": "colorPickerSwatchBorder",
+        "path": [
+          "color-picker",
+          "swatch",
+          "border"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-picker-swatch-border)",
+        "description": "Outline of the swatch, so a pale color still shows against the field."
+      },
+      "color-picker-swatch-border-width": {
+        "name": "colorPickerSwatchBorderWidth",
+        "path": [
+          "color-picker",
+          "swatch",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--picker-swatch-border-width)",
+        "description": "Outline width of the swatch."
+      },
+      "color-picker-preset-size": {
+        "name": "colorPickerPresetSize",
+        "path": [
+          "color-picker",
+          "preset",
+          "size"
+        ],
+        "value": "2rem",
+        "type": "spacing",
+        "variable": "var(--picker-preset-size)",
+        "description": "Size of a preset color button."
+      },
+      "color-picker-preset-radius": {
+        "name": "colorPickerPresetRadius",
+        "path": [
+          "color-picker",
+          "preset",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--picker-preset-radius)",
+        "description": "Corner radius of a preset color button."
+      },
+      "color-picker-preset-border": {
+        "name": "colorPickerPresetBorder",
+        "path": [
+          "color-picker",
+          "preset",
+          "border"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-picker-preset-border)",
+        "description": "Outline of a preset color button."
+      },
+      "color-picker-preset-border-selected": {
+        "name": "colorPickerPresetBorderSelected",
+        "path": [
+          "color-picker",
+          "preset",
+          "border-selected"
+        ],
+        "value": "oklch(0.61 0.169 37.68)",
+        "type": "color",
+        "variable": "var(--color-picker-preset-border-selected)",
+        "description": "Outline of the preset color button that matches the value."
+      },
+      "color-picker-preset-border-width": {
+        "name": "colorPickerPresetBorderWidth",
+        "path": [
+          "color-picker",
+          "preset",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--picker-preset-border-width)",
+        "description": "Outline width of a preset color button."
+      },
+      "color-picker-preset-border-width-selected": {
+        "name": "colorPickerPresetBorderWidthSelected",
+        "path": [
+          "color-picker",
+          "preset",
+          "border-width-selected"
+        ],
+        "value": "2px",
+        "type": "dimension",
+        "variable": "var(--picker-preset-border-width-selected)",
+        "description": "Outline width of the selected preset color button."
+      },
+      "color-picker-preset-gap": {
+        "name": "colorPickerPresetGap",
+        "path": [
+          "color-picker",
+          "preset",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--picker-preset-gap)",
+        "description": "Space between preset color buttons."
+      },
+      "color-picker-gap": {
+        "name": "colorPickerGap",
+        "path": [
+          "color-picker",
+          "gap"
+        ],
+        "value": "0.75rem",
+        "type": "spacing",
+        "variable": "var(--picker-gap)",
+        "description": "Space between the field and the preset colors."
+      },
+      "color-picker-opacity-disabled": {
+        "name": "colorPickerOpacityDisabled",
+        "path": [
+          "color-picker",
+          "opacity-disabled"
+        ],
+        "value": 0.6,
+        "type": "number",
+        "variable": "var(--picker-opacity-disabled)",
+        "description": "Opacity of the preset color buttons while the picker is disabled."
+      }
     }
   }
 }

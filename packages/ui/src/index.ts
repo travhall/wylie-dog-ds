@@ -65,3 +65,7 @@ export * from "./drawer";
 export * from "./sidebar";
 export * from "./chart";
 export * from "./typography";
+export * from "./number-field";
+export * from "./tag-input";
+export * from "./file-upload";
+export * from "./color-picker";

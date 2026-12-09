@@ -105,6 +105,16 @@
       "file": "packages/ui/src/carousel.tsx",
       "match": "rotate-180",
       "reason": "Mirrors a directional icon when the page reads right to left (rtl:): orientation geometry, not a design value."
+    },
+    {
+      "file": "packages/ui/src/color-picker.tsx",
+      "match": "style backgroundColor: color",
+      "reason": "The swatch shows the color the user picked: a runtime value of the component, not a design value."
+    },
+    {
+      "file": "packages/ui/src/color-picker.tsx",
+      "match": "style backgroundColor: hex",
+      "reason": "A preset button shows the color it sets: a runtime value passed in by the caller, not a design value."
     }
   ]
 }

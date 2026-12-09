@@ -193,6 +193,13 @@ function tokenSpec(name, composition = false) {
       "{color.border.default}",
       `Border color of the default ${title}.`
     ),
+    // A border width is a token too: the raw-values check fails a bare `border` class.
+    {
+      name: `${name}.default.border-width`,
+      type: "dimension",
+      alias: "{border-width.1}",
+      description: `Border width of the ${title}.`,
+    },
   ];
   if (composition) {
     const spacing = (property, alias, description) => ({
@@ -314,7 +321,7 @@ const ${pascalName.charAt(0).toLowerCase() + pascalName.slice(1)}Variants = cva(
     variants: {
       variant: {
         default:
-          "bg-(${tokenCssVar({ name: `${name}.default.background`, type: "color" })}) text-(${tokenCssVar({ name: `${name}.default.text`, type: "color" })}) border border-(${tokenCssVar({ name: `${name}.default.border`, type: "color" })})",
+          "bg-(${tokenCssVar({ name: `${name}.default.background`, type: "color" })}) text-(${tokenCssVar({ name: `${name}.default.text`, type: "color" })}) border-(length:${tokenCssVar({ name: `${name}.default.border-width`, type: "dimension" })}) border-(${tokenCssVar({ name: `${name}.default.border`, type: "color" })})",
       },
     },
     defaultVariants: {
@@ -1018,6 +1025,8 @@ async function main() {
 
   // Validate the tokens: rebuild, then run the token checks (refs, structure, binding)
   runCheck("Rebuilding tokens", "pnpm --filter @wyliedog/tokens build");
+  // The Figma code-syntax file lists every token's CSS variable; check:tokens fails while it lags.
+  runCheck("Code syntax (pnpm generate:code-syntax)", "pnpm generate:code-syntax");
   runCheck("Token checks (pnpm check:tokens)", "pnpm check:tokens");
   runCheck("Contrast check (pnpm check:contrast)", "pnpm check:contrast");
 

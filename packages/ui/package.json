@@ -342,6 +342,26 @@
       "types": "./dist/typography.d.ts",
       "import": "./dist/typography.js",
       "require": "./dist/typography.cjs"
+    },
+    "./number-field": {
+      "types": "./dist/number-field.d.ts",
+      "import": "./dist/number-field.js",
+      "require": "./dist/number-field.cjs"
+    },
+    "./tag-input": {
+      "types": "./dist/tag-input.d.ts",
+      "import": "./dist/tag-input.js",
+      "require": "./dist/tag-input.cjs"
+    },
+    "./file-upload": {
+      "types": "./dist/file-upload.d.ts",
+      "import": "./dist/file-upload.js",
+      "require": "./dist/file-upload.cjs"
+    },
+    "./color-picker": {
+      "types": "./dist/color-picker.d.ts",
+      "import": "./dist/color-picker.js",
+      "require": "./dist/color-picker.cjs"
     }
   },
   "files": [

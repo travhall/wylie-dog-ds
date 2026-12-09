@@ -279,6 +279,25 @@
       "lineHeight": "feature-grid.title.line-height"
     },
     {
+      "name": "file-upload/description",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "file-upload.description.font-size",
+      "lineHeight": "file-upload.description.line-height"
+    },
+    {
+      "name": "file-upload/item",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "file-upload.item.font-size",
+      "lineHeight": "file-upload.item.line-height"
+    },
+    {
+      "name": "file-upload/title",
+      "fontFamily": "typography.font-family.sans",
+      "fontSize": "file-upload.title.font-size",
+      "fontWeight": "file-upload.title.font-weight",
+      "lineHeight": "file-upload.title.line-height"
+    },
+    {
       "name": "form/description",
       "fontFamily": "typography.font-family.sans",
       "fontSize": "form.description-font-size",
