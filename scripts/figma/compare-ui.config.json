@@ -1367,7 +1367,7 @@
       "property": "radius",
       "scope": "box",
       "variant": ":: close-button",
-      "reason": "Figma draws the \u00d7 glyph with no button box, so dialog.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
+      "reason": "Figma draws the × glyph with no button box, so dialog.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
     },
     {
       "set": "Dialog",
@@ -1532,7 +1532,7 @@
       "property": "radius",
       "scope": "box",
       "variant": ":: close-button",
-      "reason": "Figma draws the \u00d7 glyph with no button box, so sheet.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
+      "reason": "Figma draws the × glyph with no button box, so sheet.close-button-radius has nothing to round; in the UI it only shapes the focus ring."
     },
     {
       "set": "Sheet",
@@ -2421,6 +2421,27 @@
       "property": "fill",
       "scope": "box",
       "reason": "The Default story's play function types 1f3a5f into the field before the harvest, so the UI swatch shows #1f3a5f; Figma draws the story's starting value #ff6b57 (the colour comes from the value, not from a token)."
+    },
+    {
+      "set": "Data Table",
+      "property": "stroke",
+      "scope": "icon",
+      "variant": "state=loading-with-rows",
+      "reason": "The first stroked glyph in Figma is the toolbar spinner's open-arc vector (2px, from spinner.border-width); in code the spinner is a bordered ring, not an icon, so the first icon is the sort button's chevrons (1.5px)."
+    },
+    {
+      "set": "Color Picker",
+      "property": "opacity",
+      "scope": "box",
+      "variant": ":: swatches",
+      "reason": "Disabled dims each preset button in code (opacity-disabled on the button); Figma dims the swatch row as one layer. Same pixels, one opacity node instead of six."
+    },
+    {
+      "set": "Button Group",
+      "property": "h",
+      "scope": "box",
+      "variant": "orientation=vertical, show-text=true",
+      "reason": "The Mixed story is the only code render of the text segment, and it is a horizontal bar (98px tall at the harvest width). The vertical Figma variant is a plain stack with the segment hidden, so there is no matching code render; the horizontal Show Text row is compared on its own."
     }
   ]
 }
