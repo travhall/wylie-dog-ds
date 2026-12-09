@@ -122,7 +122,7 @@ const coreFeatures = [
     icon: <Gauge className="h-6 w-6" />,
     title: "Production Ready",
     description:
-      "1400+ tests, visual regression coverage, and dual CJS/ESM output with proper exports-map conditions.",
+      "Thousands of unit, interaction and accessibility tests run in light and dark, with dual CJS/ESM output and proper exports-map conditions.",
   },
 ];
 

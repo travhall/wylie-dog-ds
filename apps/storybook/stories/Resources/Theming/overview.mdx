@@ -87,12 +87,12 @@ The design system uses a three-layer token architecture:
 Raw OKLCH color scales (50-950):
 
 ```css
---color-gray-500: oklch(0.711 0.035 256.79);
---color-fiery-coral-600: oklch(0.61 0.169 37.69);
---color-green-600: oklch(0.627 0.17 149.21);
---color-red-600: oklch(0.577 0.215 27.33);
---color-orange-600: oklch(0.646 0.194 41.12);
---color-purple-600: oklch(0.558 0.252 302.32);
+--color-gray-500: oklch(0.613 0.005 258.6);
+--color-fiery-coral-600: oklch(0.61 0.169 37.68);
+--color-green-600: oklch(0.543 0.152 149.35);
+--color-red-600: oklch(0.546 0.215 27.28);
+--color-orange-600: oklch(0.546 0.162 41.97);
+--color-purple-600: oklch(0.546 0.252 302.25);
 ```
 
 #### Layer 2: Semantic Tokens
@@ -100,11 +100,11 @@ Raw OKLCH color scales (50-950):
 Purpose-driven tokens:
 
 ```css
---color-background-default: oklch(1 0 0);
---color-background-primary: oklch(0.546 0.215 262.88);
---color-foreground-default: oklch(0.208 0.04 265.75);
---color-foreground-primary-muted: oklch(0.546 0.215 262.88);
---color-border-default: oklch(0.929 0.013 255.51);
+--color-background-default: oklch(0.991 0.003 264.36);
+--color-background-primary: oklch(0.508 0.139 37.8);
+--color-foreground-default: oklch(0.202 0.011 47.84);
+--color-foreground-primary-muted: oklch(0.508 0.139 37.8);
+--color-border-default: oklch(0.74 0.019 69.96);
 ```
 
 #### Layer 3: Component Tokens
@@ -124,7 +124,7 @@ Override semantic tokens by redefining CSS variables in your app. Always target 
 @import "@wyliedog/ui/styles";
 
 :root {
-  /* Change brand color from blue to purple at the semantic layer */
+  /* Change brand color from coral to purple at the semantic layer */
   --color-background-primary: oklch(0.558 0.252 302.32);
   --color-background-primary-emphasis: oklch(0.541 0.247 293.01);
   --color-foreground-primary: oklch(1 0 0);
@@ -191,10 +191,10 @@ Dark mode is achieved by overriding tokens in a `.dark` class:
 ```css
 /* Dark mode tokens — included automatically via @wyliedog/ui/styles */
 .dark {
-  --color-background-default: oklch(0.208 0.04 265.75);
-  --color-background-muted: oklch(0.279 0.037 260.03);
-  --color-foreground-default: oklch(0.984 0.003 247.86);
-  --color-border-default: oklch(0.446 0.037 257.28);
+  --color-background-default: oklch(0.138 0.008 60.23);
+  --color-background-muted: oklch(0.202 0.011 47.84);
+  --color-foreground-default: oklch(0.977 0.003 65.02);
+  --color-border-default: oklch(0.397 0.018 63.78);
   /* ... all semantic tokens inverted */
 }
 ```
@@ -379,8 +379,8 @@ OKLCH makes it easier to maintain contrast by controlling lightness:
 ✅ **Maintain consistent lightness** across color families
 
 ```css
---color-blue-600: oklch(0.55 0.2 240);
---color-green-600: oklch(0.55 0.18 150); /* Same L value */
+--color-blue-600: oklch(0.546 0.215 262.93);
+--color-green-600: oklch(0.543 0.152 149.35); /* Nearly the same L value */
 ```
 
 ✅ **Test in both light and dark modes**

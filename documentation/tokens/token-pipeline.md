@@ -87,7 +87,7 @@ The CSS is emitted in tiers:
 ```css
 @theme inline static {
   /* primitives: static scales that generate Tailwind utilities */
-  --color-gray-50: oklch(0.991 0.003 264.45);
+  --color-gray-50: oklch(0.991 0.003 264.36);
 }
 @theme static {
   /* semantic tokens: themeable, utilities use var() so .dark works */
@@ -96,7 +96,7 @@ The CSS is emitted in tiers:
   /* component tokens: internal, not exposed as utilities */
 }
 .dark {
-  --color-background-default: oklch(0.149 0.012 259.72);
+  --color-background-default: oklch(0.138 0.008 60.23);
 }
 ```
 

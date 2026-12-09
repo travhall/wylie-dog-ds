@@ -6,8 +6,8 @@ Interactive documentation and component explorer for the Wylie Dog Design System
 
 This Storybook application serves as the primary documentation and development environment for the design system. It provides:
 
-- **44 component stories** demonstrating UI components and their variants
-- **17 MDX documentation pages** covering design principles, tokens, and usage guidelines
+- **63 component stories** demonstrating UI components and their variants
+- **16 MDX documentation pages** covering design principles, tokens, and usage guidelines
 - **Interactive playgrounds** for exploring typography, spacing, and color tokens
 - **Automated interaction tests** using Storybook's play functions
 - **Accessibility testing** with the axe-core addon
