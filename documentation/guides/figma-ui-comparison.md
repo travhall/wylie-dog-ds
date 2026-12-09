@@ -99,6 +99,31 @@ Not drawn, and why:
 - **Combobox and Date Picker open popover, a date range, a disabled option**: the open popover is the Popover with the Command or Calendar set inside it, and a range or a disabled option changes the text or an item, not the trigger.
 - **Spinner, Empty**: every state the code has is drawn.
 
+## Missing states drawn on 2026-12-09 (tier-1 components)
+
+The four components added on 2026-12-09 (63 components in code) were drawn straight into the Wylie Dog file, never through the generator, bound to the same variables and text styles as the existing sets, with a description and a Storybook link on every set. Naming follows `figma-naming.md` (Title Case properties, lower-case sizes, `Show` booleans).
+
+Drawn:
+
+- **Number Field** (24 variants: Size × Error × Disabled × Show Steppers, text property `Value`): the group is an Input Group look (`input/radius`, 1px border, 42/58/66px with steppers), the steppers are Ghost icon-only Button copies with a 16px glyph at stroke 2. They are detached from the Button set, because a nested Icon instance inside a Button instance cannot take another size.
+- **Tag Input** (27 variants: Size × Error × Disabled × Filled × Read Only, text property `Placeholder`): the tags are Secondary small Badge instances with the `tag-input/tag-border` outline, a nested X icon, and no X when Read Only. Heights 34/44/54 filled and 31/42/53 empty, as the stories.
+- **File Upload** (7 variants: State Default, Hover and Dragging × Error × Disabled; properties `Title`, `Description`, `Show Description`) and **File Upload Item** (3 variants: Default, Uploading with a Progress instance, Error; properties `Name`, `Meta`, `Show Remove`). The item has no code story of its own, so it maps to the File Upload story's list.
+- **Color Picker** (18 variants: Size × Error × Disabled × Swatches None and Selected, text property `Value`): the swatch is 24px with a 2px radius, the preset row has 32px presets, and the selected preset draws `color-picker/preset/border-selected` at 2px.
+- **Icon**: `Upload` in all three sizes, the glyph the File Upload drop zone uses (added to `GLYPHS` in the Icon story, and to the manifest).
+
+Measured, dark (37 rows, every set, sizes and parts sampled) and light (24 rows, size `md`), and compared with the UI from a Storybook on :6007: 0 open. The Input Group, Combobox, Date Picker, Command and Calendar sets (the existing sets whose code or tokens changed since the 2026-12-08 pass) were measured again, in dark (31 rows) and light (8 rows, `md`): 0 open. The comparison found one real drift, fixed in the file: the Number Field and Tag Input variants had a radius of 0 after `combineAsVariants` (code uses `input/radius`, 4px); both are bound now. The other findings were the comparison measuring the wrong thing, and the config says so: the value and placeholder of the three fields are attributes of an `input`, not text nodes (`layer` allow entries); the Color Picker swatch reads `#1f3a5f` because the Default story's play function retypes the value; and the File Upload Item `Error` row is `unrenderable`, because the list story's play function removes the error row.
+
+The other sets were not measured again: nothing that draws them changed since the pass of 2026-12-08, and the Figma MCP cannot write a file, so the rows of a full pass have to be copied by hand.
+
+Not drawn, and why:
+
+- **Input Group button hover and pressed** (`input-group.button.background-hover` and `background-active`): the Input Group draws no button reactions, and the buttons inside it are drawn at rest. The two variables exist in the file.
+- **Command and Combobox 2px focus underline** (`command.input.focus-border`): both only draw it while the field has focus, and no set draws a focus ring (see Known limits).
+- **Tag hover, tag remove hover, stepper hover and pressed, preset hover and focus**: states that only exist while the pointer or focus is on the part.
+- **Tag Input minimum width of the text field**: Figma cannot bind a minimum width on a text layer.
+- **Color Picker selected preset with Error**: the preset row looks the same with or without Error, so it is not drawn.
+- **File Upload hover and dragging with Disabled**: a disabled zone takes neither.
+
 ## Known limits
 
 Not measured, and why:

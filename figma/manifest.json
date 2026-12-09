@@ -3,8 +3,8 @@
   "fileKey": "tnVqOsygeKwyDH3BzWB1Yg",
   "file": "Wylie Dog Design System",
   "page": "Components",
-  "generatedAt": "2026-12-08T15:39:08.047Z",
-  "count": 63,
+  "generatedAt": "2026-12-09T20:01:05.920Z",
+  "count": 68,
   "components": [
     {
       "name": "Accordion",
@@ -418,6 +418,42 @@
       "expectedVariantCount": 2
     },
     {
+      "name": "Color Picker",
+      "type": "COMPONENT_SET",
+      "description": "Hex colors only. While the hex is incomplete the field keeps what was typed; when it loses focus it fills in a short code like #abc or goes back to the last good color.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-color-picker--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        },
+        "swatches": {
+          "type": "VARIANT",
+          "default": "none",
+          "options": ["none", "selected"]
+        },
+        "value": {
+          "type": "TEXT",
+          "default": "#ff6b57"
+        }
+      },
+      "variantCount": 18,
+      "expectedVariantCount": 24
+    },
+    {
       "name": "Combobox",
       "type": "COMPONENT_SET",
       "description": "A select you can search, built from the Select trigger, Popover and Command. One value at a time, from a plain list of options, with keyboard navigation and full accessibility support.",
@@ -704,6 +740,74 @@
       "expectedVariantCount": 2
     },
     {
+      "name": "File Upload",
+      "type": "COMPONENT_SET",
+      "description": "A labelled drop zone around a file input, plus a list of files with progress and remove buttons. Wire the upload itself in your code.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-file-upload--docs"
+      ],
+      "properties": {
+        "description": {
+          "type": "TEXT",
+          "default": "PDF or PNG, up to 5 MB"
+        },
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "showDescription": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "state": {
+          "type": "VARIANT",
+          "default": "default",
+          "options": ["default", "hover", "dragging"]
+        },
+        "title": {
+          "type": "TEXT",
+          "default": "Drop a file here or choose a file"
+        }
+      },
+      "variantCount": 7,
+      "expectedVariantCount": 12
+    },
+    {
+      "name": "File Upload Item",
+      "type": "COMPONENT_SET",
+      "description": "One file in the list under a File Upload drop zone: its name, its size or its error, an optional progress bar and a remove button.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-file-upload--docs"
+      ],
+      "properties": {
+        "meta": {
+          "type": "TEXT",
+          "default": "2.3 MB"
+        },
+        "name": {
+          "type": "TEXT",
+          "default": "brand-guidelines.pdf"
+        },
+        "showRemove": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "state": {
+          "type": "VARIANT",
+          "default": "default",
+          "options": ["default", "uploading", "error"]
+        }
+      },
+      "variantCount": 3,
+      "expectedVariantCount": 3
+    },
+    {
       "name": "Form",
       "type": "COMPONENT_SET",
       "description": "The Form system provides composable primitives for building accessible, consistently styled forms. Each primitive reads from a shared FormField context so label wiring, error state, and description IDs are handled automatically.",
@@ -814,7 +918,8 @@
             "align-center",
             "align-right",
             "circle-alert",
-            "search-x"
+            "search-x",
+            "upload"
           ]
         },
         "size": {
@@ -823,8 +928,8 @@
           "options": ["md", "sm", "lg"]
         }
       },
-      "variantCount": 111,
-      "expectedVariantCount": 111
+      "variantCount": 114,
+      "expectedVariantCount": 114
     },
     {
       "name": "Input",
@@ -1066,6 +1171,42 @@
       },
       "variantCount": 6,
       "expectedVariantCount": 6
+    },
+    {
+      "name": "Number Field",
+      "type": "COMPONENT_SET",
+      "description": "A number input with minus and plus buttons. Sizes match the Input; className goes on the group, so width classes work.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-number-field--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "showSteppers": {
+          "type": "VARIANT",
+          "default": "true",
+          "options": ["true", "false"]
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        },
+        "value": {
+          "type": "TEXT",
+          "default": "2"
+        }
+      },
+      "variantCount": 24,
+      "expectedVariantCount": 24
     },
     {
       "name": "Page Layout",
@@ -1507,6 +1648,47 @@
       },
       "variantCount": 3,
       "expectedVariantCount": 3
+    },
+    {
+      "name": "Tag Input",
+      "type": "COMPONENT_SET",
+      "description": "Turns typed text into removable tags. Sizes match the Input; className goes on the group, so width classes work.",
+      "documentationLinks": [
+        "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-tag-input--docs"
+      ],
+      "properties": {
+        "disabled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "error": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "filled": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "placeholder": {
+          "type": "TEXT",
+          "default": "Add a skill"
+        },
+        "readOnly": {
+          "type": "VARIANT",
+          "default": "false",
+          "options": ["false", "true"]
+        },
+        "size": {
+          "type": "VARIANT",
+          "default": "md",
+          "options": ["md", "sm", "lg"]
+        }
+      },
+      "variantCount": 27,
+      "expectedVariantCount": 48
     },
     {
       "name": "Textarea",
