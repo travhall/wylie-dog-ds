@@ -310,6 +310,8 @@ For people working on it:
 - **[API](docs/API.md)** - Message contract between the UI and the plugin thread
 - **[Testing](docs/TESTING.md)** - Test setup, writing tests, CI/CD configuration
 - **[Source control providers](docs/SOURCE_CONTROL_PROVIDERS.md)** - Provider design (GitHub only today)
+- **[Release readiness](docs/RELEASE.md)** - What a Community listing needs, network access, the name check, token storage, the draft support policy
+- **[Usability test](docs/USABILITY_TEST.md)** - The script for the three-person exit test
 - **[Changelog](CHANGELOG.md)** - Version history and release notes
 
 ---
