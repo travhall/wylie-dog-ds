@@ -1720,6 +1720,11 @@
           "$value": "{opacity.50}",
           "$description": "Opacity of the search icon in the command menu input."
         }
+      },
+      "focus-border": {
+        "$type": "color",
+        "$value": "{color.border.emphasis}",
+        "$description": "Underline under the command menu search field while it has focus. A quiet border tone, so the field's focus does not draw the full keyboard ring; still at least 3:1 against the menu."
       }
     },
     "group": {
@@ -8346,6 +8351,18 @@
       "$type": "number",
       "$value": "{opacity.60}",
       "$description": "Opacity of the group while its field is disabled."
+    },
+    "button": {
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.background.emphasis}",
+        "$description": "Fill of a button inside an input group (stepper, clear, show password) on hover. One step stronger than the group's own hover fill, so the button's hover stays visible."
+      },
+      "background-active": {
+        "$type": "color",
+        "$value": "{color.background.intense}",
+        "$description": "Fill of a button inside an input group while pressed."
+      }
     }
   },
   "data-table": {
@@ -9343,6 +9360,11 @@
           "category": "spacing"
         }
       }
+    },
+    "tag-border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Outline of a tag. Separates the tag from the field's hover fill, which is close to the tag's own fill."
     }
   },
   "file-upload": {

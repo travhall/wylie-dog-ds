@@ -6714,6 +6714,18 @@
         "variable": "var(--command-input-icon-opacity)",
         "description": "Opacity of the search icon in the command menu input."
       },
+      "command-input-focus-border": {
+        "name": "commandInputFocusBorder",
+        "path": [
+          "command",
+          "input",
+          "focus-border"
+        ],
+        "value": "oklch(0.602 0.03 68.92)",
+        "type": "color",
+        "variable": "var(--color-command-input-focus-border)",
+        "description": "Underline under the command menu search field while it has focus. A quiet border tone, so the field's focus does not draw the full keyboard ring; still at least 3:1 against the menu."
+      },
       "command-group-padding": {
         "name": "commandGroupPadding",
         "path": [
@@ -17565,6 +17577,30 @@
         "type": "number",
         "variable": "var(--input-group-opacity-disabled)",
         "description": "Opacity of the group while its field is disabled."
+      },
+      "input-group-button-background-hover": {
+        "name": "inputGroupButtonBackgroundHover",
+        "path": [
+          "input-group",
+          "button",
+          "background-hover"
+        ],
+        "value": "oklch(0.893 0.018 72.82)",
+        "type": "color",
+        "variable": "var(--color-input-group-button-background-hover)",
+        "description": "Fill of a button inside an input group (stepper, clear, show password) on hover. One step stronger than the group's own hover fill, so the button's hover stays visible."
+      },
+      "input-group-button-background-active": {
+        "name": "inputGroupButtonBackgroundActive",
+        "path": [
+          "input-group",
+          "button",
+          "background-active"
+        ],
+        "value": "oklch(0.843 0.027 71)",
+        "type": "color",
+        "variable": "var(--color-input-group-button-background-active)",
+        "description": "Fill of a button inside an input group while pressed."
       }
     },
     "data-table": {
@@ -19293,6 +19329,17 @@
         "type": "spacing",
         "variable": "var(--tag-input-field-min-width)",
         "description": "Narrowest the text field gets before it wraps below the tags."
+      },
+      "tag-input-tag-border": {
+        "name": "tagInputTagBorder",
+        "path": [
+          "tag-input",
+          "tag-border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-tag-input-tag-border)",
+        "description": "Outline of a tag. Separates the tag from the field's hover fill, which is close to the tag's own fill."
       }
     },
     "file-upload": {

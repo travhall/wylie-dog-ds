@@ -811,6 +811,10 @@
     "light": "oklch(0.33 0.024 47.79)",
     "dark": "oklch(0.843 0.027 71)"
   },
+  "color-command-input-focus-border": {
+    "light": "oklch(0.602 0.03 68.92)",
+    "dark": "oklch(0.563 0.028 71.1)"
+  },
   "color-command-item-selected": {
     "light": "oklch(0.927 0.012 75.07)",
     "dark": "oklch(0.269 0.016 50.49)"
@@ -1290,6 +1294,14 @@
   "color-input-group-addon-text": {
     "light": "oklch(0.33 0.024 47.79)",
     "dark": "oklch(0.843 0.027 71)"
+  },
+  "color-input-group-button-background-active": {
+    "light": "oklch(0.843 0.027 71)",
+    "dark": "oklch(0.312 0.021 51.72)"
+  },
+  "color-input-group-button-background-hover": {
+    "light": "oklch(0.893 0.018 72.82)",
+    "dark": "oklch(0.269 0.016 50.49)"
   },
   "color-input-otp-caret-fill": {
     "light": "oklch(0.202 0.011 47.84)",
@@ -2126,6 +2138,10 @@
   "color-tabs-trigger-text-hover": {
     "light": "oklch(0.202 0.011 47.84)",
     "dark": "oklch(0.977 0.003 65.02)"
+  },
+  "color-tag-input-tag-border": {
+    "light": "oklch(0.74 0.019 69.96)",
+    "dark": "oklch(0.397 0.018 63.78)"
   },
   "color-toast-action-hover": {
     "light": "oklch(0.927 0.012 75.07)",

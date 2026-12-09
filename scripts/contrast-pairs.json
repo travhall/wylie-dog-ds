@@ -112,6 +112,15 @@
       "kind": "text"
     },
     {
+      "foreground": "button.ghost.text",
+      "backgrounds": [
+        "input-group.button.background-hover",
+        "input-group.button.background-active"
+      ],
+      "kind": "text",
+      "note": "A button inside an input group fills with these on hover and press."
+    },
+    {
       "foreground": "button.destructive.text",
       "backgrounds": [
         "button.destructive.background",
@@ -949,7 +958,7 @@
       "note": "The outline is flanked by the halo on both sides, so the halo is the color adjacent to it on every surface."
     },
     {
-      "foreground": "color.focus.ring",
+      "foreground": "command.input.focus-border",
       "backgrounds": ["command.background"],
       "kind": "non-text",
       "note": "The inset underline on the search field sits on the menu surface."

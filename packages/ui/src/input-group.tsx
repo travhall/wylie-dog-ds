@@ -135,7 +135,18 @@ export type InputGroupButtonProps = ButtonProps;
 export const InputGroupButton = React.forwardRef<
   HTMLButtonElement,
   InputGroupButtonProps
->(({ variant = "ghost", size = "sm", ...props }, ref) => (
-  <Button ref={ref} variant={variant} size={size} {...props} />
+>(({ variant = "ghost", size = "sm", className, ...props }, ref) => (
+  <Button
+    ref={ref}
+    variant={variant}
+    size={size}
+    // The group fills on hover with the same tone a ghost Button fills with, so the button's own
+    // hover would vanish into it. These two fills sit one step stronger.
+    className={cn(
+      "not-disabled:hover:bg-(--color-input-group-button-background-hover) not-disabled:active:bg-(--color-input-group-button-background-active)",
+      className
+    )}
+    {...props}
+  />
 ));
 InputGroupButton.displayName = "InputGroupButton";

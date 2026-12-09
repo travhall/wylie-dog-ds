@@ -1319,6 +1319,11 @@
     "$value": "{opacity.50}",
     "$description": "Opacity of the search icon in the command menu input."
   },
+  "command.input.focus-border": {
+    "$type": "color",
+    "$value": "{color.border.emphasis}",
+    "$description": "Underline under the command menu search field while it has focus. A quiet border tone, so the field's focus does not draw the full keyboard ring; still at least 3:1 against the menu."
+  },
   "command.group.padding": {
     "$type": "spacing",
     "$value": "{space.050}",
@@ -5964,6 +5969,16 @@
     "$value": "{opacity.60}",
     "$description": "Opacity of the group while its field is disabled."
   },
+  "input-group.button.background-hover": {
+    "$type": "color",
+    "$value": "{color.background.emphasis}",
+    "$description": "Fill of a button inside an input group (stepper, clear, show password) on hover. One step stronger than the group's own hover fill, so the button's hover stays visible."
+  },
+  "input-group.button.background-active": {
+    "$type": "color",
+    "$value": "{color.background.intense}",
+    "$description": "Fill of a button inside an input group while pressed."
+  },
   "data-table.toolbar-gap": {
     "$type": "spacing",
     "$value": "{space.200}",
@@ -6688,6 +6703,11 @@
     "$type": "spacing",
     "$value": "{space.900}",
     "$description": "Narrowest the text field gets before it wraps below the tags."
+  },
+  "tag-input.tag-border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Outline of a tag. Separates the tag from the field's hover fill, which is close to the tag's own fill."
   },
   "file-upload.default.background": {
     "$type": "color",

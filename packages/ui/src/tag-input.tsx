@@ -194,7 +194,10 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
                 <Badge
                   variant="secondary"
                   size={badgeSize}
-                  className={tagTextSize}
+                  className={cn(
+                    tagTextSize,
+                    "border-(--color-tag-input-tag-border)"
+                  )}
                   aria-disabled={disabled || undefined}
                   dismissLabel={text.remove(tag)}
                   onDismiss={locked ? undefined : () => removeAt(index)}
