@@ -878,6 +878,85 @@
       "parts": {
         "slot": "#storybook-root [data-input-otp-container] > div:first-child > div:first-child"
       }
+    },
+    "Number Field": {
+      "story": "components-inputs-controls-number-field--default",
+      "root": "#storybook-root [role=group]",
+      "args": {
+        "size": "size",
+        "error": "error",
+        "disabled": "disabled",
+        "show-steppers": "showSteppers"
+      },
+      "blur": true
+    },
+    "Tag Input": {
+      "story": "components-inputs-controls-tag-input--empty",
+      "root": "#storybook-root [role=group]",
+      "args": {
+        "size": "size",
+        "error": "error",
+        "disabled": "disabled",
+        "read-only": "readOnly"
+      },
+      "valueArgs": {
+        "filled": {
+          "true": "defaultValue[0]:Design;defaultValue[1]:Tokens"
+        }
+      },
+      "blur": true
+    },
+    "File Upload": {
+      "story": "components-inputs-controls-file-upload--default",
+      "root": "#storybook-root label",
+      "args": {
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "state": "state",
+      "stateArgs": {
+        "dragging": "error:!false"
+      },
+      "valueStories": {
+        "state": {
+          "dragging": "components-inputs-controls-file-upload--dragging-over"
+        }
+      },
+      "blur": true
+    },
+    "File Upload Item": {
+      "story": "components-inputs-controls-file-upload--with-file-list",
+      "root": "{state}",
+      "rootValues": {
+        "state": {
+          "default": "#storybook-root li:nth-child(1)",
+          "uploading": "#storybook-root li:nth-child(2)",
+          "error": "#storybook-root li:nth-child(3)"
+        }
+      },
+      "unrenderable": {
+        "state": ["error"]
+      }
+    },
+    "Color Picker": {
+      "story": "components-inputs-controls-color-picker--default",
+      "root": "#storybook-root > div > div",
+      "args": {
+        "size": "size",
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "valueStories": {
+        "swatches": {
+          "selected": "components-inputs-controls-color-picker--with-presets"
+        }
+      },
+      "parts": {
+        "field": "#storybook-root [role=group]:not([aria-label])",
+        "swatch": "#storybook-root [role=group]:not([aria-label]) span[aria-hidden=true]",
+        "swatches": "#storybook-root [role=group][aria-label]"
+      },
+      "blur": true
     }
   },
   "allow": [
@@ -2318,6 +2397,30 @@
       "scope": "box",
       "variant": "show-text=true",
       "reason": "The Figma bar is Left, the text segment, Center and Right (three Button instances and the segment, 378px); the Mixed story draws two buttons around the segment (304px). The segment itself is 106px in both."
+    },
+    {
+      "set": "Number Field",
+      "property": "layer",
+      "scope": "text",
+      "reason": "Code shows the value in an input element, which is not a text node; Figma draws a text layer so the value can be edited and styled."
+    },
+    {
+      "set": "Tag Input",
+      "property": "layer",
+      "scope": "text",
+      "reason": "Code shows the placeholder attribute of the inner input, which is not a text node; Figma draws a text layer so the placeholder can be edited and styled."
+    },
+    {
+      "set": "Color Picker",
+      "property": "layer",
+      "scope": "text",
+      "reason": "Code shows the colour value in an input element, which is not a text node; Figma draws a text layer so the value can be edited and styled."
+    },
+    {
+      "set": "Color Picker",
+      "property": "fill",
+      "scope": "box",
+      "reason": "The Default story's play function types 1f3a5f into the field before the harvest, so the UI swatch shows #1f3a5f; Figma draws the story's starting value #ff6b57 (the colour comes from the value, not from a token)."
     }
   ]
 }

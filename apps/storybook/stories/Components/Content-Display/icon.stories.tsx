@@ -36,6 +36,7 @@ import {
   SettingsIcon,
   SlashIcon,
   TriangleAlertIcon,
+  UploadIcon,
   UserIcon,
   XIcon,
 } from "lucide-react";
@@ -83,6 +84,7 @@ const GLYPHS = {
   "Align Center": AlignCenterIcon,
   "Align Right": AlignRightIcon,
   "Circle Alert": CircleAlertIcon,
+  Upload: UploadIcon,
 } as const;
 
 const meta: Meta<typeof Icon> = {

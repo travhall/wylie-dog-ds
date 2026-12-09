@@ -889,6 +889,79 @@
       "rule": "content-property-not-in-code",
       "property": "suffix",
       "reason": "The suffix text is the children of InputGroupText in code, not a prop of InputGroup; the Figma TEXT property edits it."
+    },
+    {
+      "component": "File Upload Item",
+      "rule": "missing-in-code",
+      "reason": "FileUploadItem is a sub-component of FileUpload (packages/ui/src/file-upload.tsx) with no story of its own; Figma draws it as a separate set so the file list can be composed under the drop zone."
+    },
+    {
+      "component": "File Upload",
+      "rule": "state-axis",
+      "reason": "Hover is the CSS :hover look and dragging is internal state while files are dragged over the zone; code has no prop for either, so Figma draws them as one State axis."
+    },
+    {
+      "component": "Color Picker",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The native `disabled` attribute, passed through to the input (or, on File Upload, to the file input); Figma draws it as a variant so the look can be shown."
+    },
+    {
+      "component": "File Upload",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The native `disabled` attribute, passed through to the input (or, on File Upload, to the file input); Figma draws it as a variant so the look can be shown."
+    },
+    {
+      "component": "Number Field",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The native `disabled` attribute, passed through to the input (or, on File Upload, to the file input); Figma draws it as a variant so the look can be shown."
+    },
+    {
+      "component": "Tag Input",
+      "rule": "inherited-property",
+      "property": "disabled",
+      "reason": "The native `disabled` attribute, passed through to the input (or, on File Upload, to the file input); Figma draws it as a variant so the look can be shown."
+    },
+    {
+      "component": "Tag Input",
+      "rule": "property-not-in-code",
+      "property": "filled",
+      "reason": "Filled shows the field with tags, which in code is the value (an array of strings), not a prop; Figma needs it to draw the tag look."
+    },
+    {
+      "component": "Tag Input",
+      "rule": "property-not-in-code",
+      "property": "readOnly",
+      "reason": "`readOnly` is the native input attribute, passed through; Figma draws it to show that the tags lose their remove buttons."
+    },
+    {
+      "component": "Color Picker",
+      "rule": "partial-set",
+      "reason": "The preset swatch row is drawn without error, because the row looks the same with or without it; every other size, error and disabled combination is drawn (builder rule, kept by the owner 2026-11-04)."
+    },
+    {
+      "component": "File Upload",
+      "rule": "partial-set",
+      "reason": "Hover is drawn without disabled, and dragging only without error and disabled: a disabled zone takes no hover or drag, and the drag highlight replaces the error look (builder rule, kept by the owner 2026-11-04)."
+    },
+    {
+      "component": "Tag Input",
+      "rule": "partial-set",
+      "reason": "Read Only is drawn only filled and without error or disabled: an empty read-only field looks like the default, and a read-only tag differs only by its missing remove button (builder rule, kept by the owner 2026-11-04)."
+    },
+    {
+      "component": "File Upload",
+      "rule": "content-property-not-in-code",
+      "property": "showDescription",
+      "reason": "The description is shown when the `description` prop is set; the Figma boolean toggles that line."
+    },
+    {
+      "component": "Tag Input",
+      "rule": "content-property-not-in-code",
+      "property": "placeholder",
+      "reason": "`placeholder` is the native attribute on the inner input, passed through; the Figma property edits its text."
     }
   ]
 }
