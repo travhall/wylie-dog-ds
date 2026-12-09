@@ -47,7 +47,7 @@ export interface ColorPickerProps extends Omit<
 }
 
 const swatchClasses =
-  "block h-(--space-color-picker-swatch-size) w-(--space-color-picker-swatch-size) rounded-(--space-color-picker-swatch-radius) border-(length:--space-color-picker-swatch-border-width) border-(--color-color-picker-swatch-border)";
+  "block h-(--space-color-picker-swatch-size) w-(--space-color-picker-swatch-size) rounded-(--space-color-picker-swatch-radius) border-(length:--space-color-picker-swatch-border-width) border-(--color-picker-swatch-border)";
 
 /**
  * A color field: a swatch that opens the browser's color picker, and a text field for the hex code.
@@ -180,8 +180,8 @@ export const ColorPicker = React.forwardRef<HTMLInputElement, ColorPickerProps>(
                     "h-(--space-color-picker-preset-size) w-(--space-color-picker-preset-size) cursor-pointer rounded-(--space-color-picker-preset-radius) transition-colors",
                     "disabled:cursor-not-allowed disabled:opacity-(--color-picker-opacity-disabled)",
                     selected
-                      ? "border-(length:--space-color-picker-preset-border-width-selected) border-(--color-color-picker-preset-border-selected)"
-                      : "border-(length:--space-color-picker-preset-border-width) border-(--color-color-picker-preset-border)",
+                      ? "border-(length:--space-color-picker-preset-border-width-selected) border-(--color-picker-preset-border-selected)"
+                      : "border-(length:--space-color-picker-preset-border-width) border-(--color-picker-preset-border)",
                     "focus-visible:outline-solid focus-visible:outline-(length:--space-focus-width) focus-visible:outline-(color:--color-focus-ring) focus-visible:outline-offset-(length:--space-focus-offset)"
                   )}
                   style={{ backgroundColor: hex }}

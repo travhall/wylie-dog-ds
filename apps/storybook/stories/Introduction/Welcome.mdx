@@ -15,7 +15,7 @@ The Wylie Dog Design System provides a comprehensive set of reusable components,
 - **OKLCH Color Science** — Perceptually uniform color space with P3 wide gamut support. Colors look consistent across lightness levels and render beautifully on modern displays.
 - **Three-Tier Token Architecture** — Primitives, semantic aliases, and component-level tokens. Synced bidirectionally with Figma via Token Bridge in W3C DTCG format.
 - **Accessibility First** — Built on Radix UI primitives with ARIA patterns, keyboard navigation, and focus management baked into every component.
-- **59 Components** — 57 components, from inputs and dialogs to navigation and overlays, plus the CardGrid and FeatureGrid layout compositions that the Showcase lists under Patterns. All of them share the same token foundation.
+- **63 Components** — 61 components, from inputs and dialogs to navigation and overlays, plus the CardGrid and FeatureGrid layout compositions that the Showcase lists under Patterns. All of them share the same token foundation.
 - **Modern Stack** — React 19, TypeScript 6, Tailwind CSS v4, Vite 8, and Storybook 10.
 
 ## Quick Links
@@ -46,27 +46,27 @@ The Wylie Dog Design System provides a comprehensive set of reusable components,
 
 ## Design Tokens
 
-The system is powered by over 1,000 tokens organized in three tiers:
+The system is powered by over 1,700 tokens organized in three tiers:
 
 **Primitive tokens** define the raw values — color scales, font sizes, spacing steps:
 
 ```css
---color-fiery-coral-600: oklch(0.61 0.169 37.69);
---color-gray-900: oklch(0.279 0.037 260.04);
---space-200: 16px;
---font-size-lg: 18px;
+--color-fiery-coral-600: oklch(0.61 0.169 37.68);
+--color-gray-900: oklch(0.209 0.01 268.18);
+--space-200: 1rem; /* 16px */
+--font-size-lg: 1.125rem; /* 18px */
 ```
 
 **Semantic tokens** map primitives to intent, with automatic light/dark mode switching:
 
 ```css
 /* Light mode */
---color-background-default: oklch(1 0 0); /* gray-50 */
---color-foreground-default: oklch(0.279 0.037 260.04); /* gray-900 */
+--color-background-default: oklch(0.991 0.003 264.36); /* gray-50 */
+--color-foreground-default: oklch(0.202 0.011 47.84); /* black-bear-900 */
 
 /* Dark mode */
---color-background-default: oklch(0.208 0.04 265.75); /* gray-950 */
---color-foreground-default: oklch(0.984 0.003 248.29); /* gray-100 */
+--color-background-default: oklch(0.138 0.008 60.23); /* black-bear-950 */
+--color-foreground-default: oklch(0.977 0.003 65.02); /* sandcastle-50 */
 ```
 
 **Component tokens** tie everything together at the component level:

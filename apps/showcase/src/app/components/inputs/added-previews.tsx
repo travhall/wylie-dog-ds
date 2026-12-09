@@ -60,7 +60,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -364,9 +363,10 @@ export function SidebarPreview() {
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
-        <SidebarInset>
+        {/* SidebarInset renders <main>; the showcase page already has one, so the preview uses a div with the same tokens. */}
+        <div className="flex min-w-0 flex-1 flex-col bg-(--color-sidebar-inset-background)">
           <p className="p-3 text-sm">Page content</p>
-        </SidebarInset>
+        </div>
       </SidebarProvider>
     </div>
   );
