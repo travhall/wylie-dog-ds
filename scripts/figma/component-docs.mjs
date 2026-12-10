@@ -68,14 +68,18 @@ export const docsUrl = (id) => `${STORYBOOK_URL}/?path=/docs/${id}--docs`;
 export function componentDocs(manifest, readFile) {
   const out = new Map();
   for (const entry of Object.values(manifest.components)) {
-    if (entry.error) continue;
+    // The description is read from the story file, so a story whose component Storybook cannot
+    // resolve still counts (Input OTP casts its component, `InputOTP as unknown as ...`). Any
+    // other manifest error means the story did not load: skip it.
+    if (entry.error && entry.error.name !== "No component import found") continue;
     const raw = readStoryDescription(readFile(entry.path) ?? "");
     if (!raw) continue;
-    const key = norm(entry.name);
+    const name = entry.name.split(" as ")[0];
+    const key = norm(name);
     // CardGrid and FeatureGrid have a Components and a Patterns story: keep the component one.
     if (out.has(key) && !entry.id.startsWith("components-")) continue;
     out.set(key, {
-      name: entry.name,
+      name,
       description: figmaDescription(raw),
       url: docsUrl(entry.id),
     });
