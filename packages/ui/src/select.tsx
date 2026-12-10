@@ -3,10 +3,15 @@
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Icon } from "./icon";
 import React from "react";
-import * as SelectPrimitive from "@radix-ui/react-select";
+import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn, focusRingInsetClasses } from "./lib/utils";
 import { selectTriggerVariants } from "./lib/select-trigger";
 import { useOptionalFormField } from "./form-field-context";
+import { popupMinAnchorWidth, popupOrigin } from "./lib/popup";
+import { splitPositioner, type PositionerProps } from "./lib/positioner";
+
+// Base UI lets className be a function of state; our wrappers take a string so cn() can merge it.
+type WithStringClass<P> = Omit<P, "className"> & { className?: string };
 
 const selectItemFontSizes = {
   sm: "text-(length:--font-size-select-trigger-font-size-sm) leading-(--line-height-select-trigger-line-height)",
@@ -26,21 +31,84 @@ const SelectContext = React.createContext<SelectContextValue>({
 const useSelectContext = () => React.useContext(SelectContext);
 
 // Select Root
-export interface SelectProps extends React.ComponentProps<
-  typeof SelectPrimitive.Root
+type RootProps = SelectPrimitive.Root.Props<string, false>;
+
+export interface SelectProps extends Omit<
+  RootProps,
+  "value" | "defaultValue" | "onValueChange" | "multiple"
 > {
   size?: "sm" | "md" | "lg";
+  /** The chosen value; an empty string means none, and the placeholder shows. */
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (
+    value: string,
+    eventDetails: SelectPrimitive.Root.ChangeEventDetails
+  ) => void;
+}
+
+// Base UI shows the label of the chosen item only when it knows the items before the popup is
+// open (its `items` prop). Our items are JSX children, so read each SelectItem's value and text
+// from the tree; pass `items` yourself when the items are drawn by a component of your own.
+function textOf(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node))
+    return textOf(node.props.children);
+  return "";
+}
+
+function collectItems(
+  node: React.ReactNode,
+  out: { value: string; label: string }[] = []
+) {
+  React.Children.forEach(node, (child) => {
+    if (
+      !React.isValidElement<{ value?: string; children?: React.ReactNode }>(
+        child
+      )
+    )
+      return;
+    if (child.type === SelectItem && child.props.value !== undefined) {
+      out.push({
+        value: child.props.value,
+        label: textOf(child.props.children),
+      });
+    } else {
+      collectItems(child.props.children, out);
+    }
+  });
+  return out;
 }
 
 export const Select: React.FC<SelectProps> = ({
   size = "md",
   children,
+  value,
+  defaultValue,
+  onValueChange,
+  items,
   ...props
-}) => (
-  <SelectContext.Provider value={{ size }}>
-    <SelectPrimitive.Root {...props}>{children}</SelectPrimitive.Root>
-  </SelectContext.Provider>
-);
+}) => {
+  const derivedItems = React.useMemo(
+    () => items ?? collectItems(children),
+    [items, children]
+  );
+  return (
+    <SelectContext.Provider value={{ size }}>
+      <SelectPrimitive.Root<string>
+        items={derivedItems}
+        // Radix used "" for no value; Base UI uses null.
+        value={value === undefined ? undefined : value === "" ? null : value}
+        defaultValue={defaultValue === "" ? null : defaultValue}
+        onValueChange={(next, details) => onValueChange?.(next ?? "", details)}
+        {...props}
+      >
+        {children}
+      </SelectPrimitive.Root>
+    </SelectContext.Provider>
+  );
+};
 
 export { selectTriggerVariants };
 
@@ -48,8 +116,8 @@ export const SelectGroup = SelectPrimitive.Group;
 export const SelectValue = SelectPrimitive.Value;
 
 // Select Trigger
-export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.Trigger
+export interface SelectTriggerProps extends WithStringClass<
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
 > {
   /** @deprecated Size should be passed to the Select root component */
   size?: "sm" | "md" | "lg";
@@ -77,7 +145,7 @@ const triggerIcons = {
 } as const;
 
 export const SelectTrigger = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Trigger>,
+  HTMLButtonElement,
   SelectTriggerProps
 >(({ className, size: propSize, error, children, ...props }, ref) => {
   const context = useSelectContext();
@@ -86,7 +154,7 @@ export const SelectTrigger = React.forwardRef<
   const size = propSize || context.size;
   // Inside a FormField the trigger takes its id, error state, description and required state
   // from the field, so the label points at it without a wrapper; any prop set here wins. Only
-  // what the field provides is passed, so Radix keeps its own aria-required from the root.
+  // what the field provides is passed, so the select keeps its own aria-required from the root.
   const isError = error ?? field?.isInvalid ?? false;
   const describedBy = field
     ? [field.descriptionId, field.errorId].filter(Boolean).join(" ")
@@ -110,7 +178,7 @@ export const SelectTrigger = React.forwardRef<
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon asChild>
+      <SelectPrimitive.Icon className="inline-flex">
         <Icon
           icon={ChevronDownIcon}
           size={triggerIcon.size}
@@ -120,47 +188,61 @@ export const SelectTrigger = React.forwardRef<
     </SelectPrimitive.Trigger>
   );
 });
-SelectTrigger.displayName = SelectPrimitive.Trigger.displayName;
+SelectTrigger.displayName = "SelectTrigger";
 
 // Select Content
+export interface SelectContentProps
+  extends
+    WithStringClass<
+      React.ComponentPropsWithoutRef<typeof SelectPrimitive.Popup>
+    >,
+    PositionerProps {
+  /** `popper` sits below the trigger; `item-aligned` puts the chosen item over the trigger. */
+  position?: "popper" | "item-aligned";
+}
+
 export const SelectContent = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
->(({ className, children, position = "popper", ...props }, ref) => (
-  <SelectPrimitive.Portal>
-    <SelectPrimitive.Content
-      ref={ref}
-      className={cn(
-        "wd-motion-float [--wd-motion-duration:var(--duration-select-content-duration)] [--wd-motion-easing:var(--select-content-easing)] [--wd-motion-distance:var(--space-select-content-distance)] [--wd-motion-scale:var(--select-content-scale)] relative z-(--select-content-z-index) overflow-hidden border-(length:--space-select-border-width) border-(--color-input-border)",
-        "max-h-(--space-select-content-max-height)",
-        "min-w-(--space-select-content-min-width)",
-        "rounded-(--space-select-content-radius)",
-        "bg-(--color-select-content-background) text-(--color-select-content-text) shadow-(--shadow-select-content-shadow)",
-        position === "popper" &&
-          "data-[side=bottom]:mt-(--space-select-content-side-offset) data-[side=top]:mb-(--space-select-content-side-offset) data-[side=left]:mr-(--space-select-content-side-offset) data-[side=right]:ml-(--space-select-content-side-offset)",
-        className
-      )}
-      position={position}
-      {...props}
-    >
-      <SelectPrimitive.Viewport
-        className={cn(
-          "p-(--space-select-content-padding)",
-          position === "popper" &&
-            "h-(--radix-select-trigger-height) w-full min-w-(--radix-select-trigger-width)"
-        )}
+  HTMLDivElement,
+  SelectContentProps
+>(({ className, children, position = "popper", ...props }, ref) => {
+  const [positioner, popup] = splitPositioner(props);
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Positioner
+        {...positioner}
+        alignItemWithTrigger={position === "item-aligned"}
+        className="z-(--select-content-z-index)"
       >
-        {children}
-      </SelectPrimitive.Viewport>
-    </SelectPrimitive.Content>
-  </SelectPrimitive.Portal>
-));
-SelectContent.displayName = SelectPrimitive.Content.displayName;
+        <SelectPrimitive.Popup
+          ref={ref}
+          className={cn(
+            "wd-motion-float [--wd-motion-duration:var(--duration-select-content-duration)] [--wd-motion-easing:var(--select-content-easing)] [--wd-motion-distance:var(--space-select-content-distance)] [--wd-motion-scale:var(--select-content-scale)] relative overflow-y-auto border-(length:--space-select-border-width) border-(--color-input-border)",
+            popupOrigin,
+            "max-h-(--space-select-content-max-height)",
+            "min-w-(--space-select-content-min-width)",
+            popupMinAnchorWidth,
+            "rounded-(--space-select-content-radius)",
+            "bg-(--color-select-content-background) text-(--color-select-content-text) shadow-(--shadow-select-content-shadow)",
+            position === "popper" &&
+              "data-[side=bottom]:mt-(--space-select-content-side-offset) data-[side=top]:mb-(--space-select-content-side-offset) data-[side=left]:mr-(--space-select-content-side-offset) data-[side=right]:ml-(--space-select-content-side-offset)",
+            className
+          )}
+          {...popup}
+        >
+          <SelectPrimitive.List className="p-(--space-select-content-padding)">
+            {children}
+          </SelectPrimitive.List>
+        </SelectPrimitive.Popup>
+      </SelectPrimitive.Positioner>
+    </SelectPrimitive.Portal>
+  );
+});
+SelectContent.displayName = "SelectContent";
 
 // Select Item
 export const SelectItem = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
+  HTMLDivElement,
+  WithStringClass<React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>>
 >(({ className, children, ...props }, ref) => {
   const { size } = useSelectContext();
 
@@ -175,7 +257,7 @@ export const SelectItem = React.forwardRef<
         "ps-(--space-select-item-padding-left)",
         "pe-(--space-select-item-padding-right)",
         selectItemFontSizes[size],
-        "focus:bg-(--color-select-item-background-highlighted) focus:text-(--color-select-item-text-highlighted) hover:bg-(--color-select-item-background-highlighted) hover:text-(--color-select-item-text-highlighted)",
+        "data-highlighted:bg-(--color-select-item-background-highlighted) data-highlighted:text-(--color-select-item-text-highlighted)",
         "data-disabled:pointer-events-none data-disabled:opacity-(--select-opacity-disabled)",
         className
       )}
@@ -194,12 +276,14 @@ export const SelectItem = React.forwardRef<
     </SelectPrimitive.Item>
   );
 });
-SelectItem.displayName = SelectPrimitive.Item.displayName;
+SelectItem.displayName = "SelectItem";
 
 // Select Separator
 export const SelectSeparator = React.forwardRef<
-  React.ComponentRef<typeof SelectPrimitive.Separator>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
+  HTMLDivElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>
+  >
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
     ref={ref}
@@ -211,4 +295,4 @@ export const SelectSeparator = React.forwardRef<
     {...props}
   />
 ));
-SelectSeparator.displayName = SelectPrimitive.Separator.displayName;
+SelectSeparator.displayName = "SelectSeparator";

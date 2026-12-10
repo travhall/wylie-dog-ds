@@ -95,6 +95,11 @@ const ALLOWLIST = [
       "Where a drawer rests between its snap points, written by Base UI: a measurement, not a design token (plan 226).",
   },
   {
+    name: "--popup-",
+    reason:
+      "Size of a navigation menu's popup for the content showing, set by Base UI so the panel can animate between items: a measurement, not a design token (plan 226).",
+  },
+  {
     name: "--positioner-",
     reason:
       "Size of a popup's Positioner, set by Base UI: measurements, not design tokens (plan 226).",

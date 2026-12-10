@@ -8603,6 +8603,21 @@
             "category": "spacing"
           }
         }
+      },
+      "duration-open": {
+        "$type": "duration",
+        "$value": "{transition.duration.slow}",
+        "$description": "Transition duration when the drawer slides in."
+      },
+      "duration-closed": {
+        "$type": "duration",
+        "$value": "{transition.duration.normal}",
+        "$description": "Transition duration when the drawer slides out."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{transition.easing.out}",
+        "$description": "Easing curve of the drawer sliding in and out, and of its scrim."
       }
     },
     "overlay": {

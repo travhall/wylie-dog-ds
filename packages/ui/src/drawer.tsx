@@ -83,8 +83,8 @@ export const DrawerOverlay = React.forwardRef<
   <DrawerPrimitive.Backdrop
     ref={ref}
     className={cn(
+      "wd-motion-fade [--wd-motion-duration:var(--duration-drawer-content-duration-open)] [--wd-motion-duration-closed:var(--duration-drawer-content-duration-closed)] [--wd-motion-easing:var(--drawer-content-easing)]",
       "fixed inset-0 z-(--drawer-overlay-z-index) bg-(--color-drawer-overlay-background) opacity-(--drawer-overlay-opacity)",
-      "transition-opacity motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0",
       className
     )}
     {...props}
@@ -114,19 +114,19 @@ DrawerHandle.displayName = "DrawerHandle";
 const contentByDirection: Record<Direction, string> = {
   bottom: cn(
     "inset-x-0 bottom-0 max-h-dvh rounded-t-(--space-drawer-content-radius) border-t-(length:--space-drawer-content-border-width)",
-    "translate-y-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px))] data-starting-style:translate-y-full data-ending-style:translate-y-full"
+    "translate-y-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px))] [--wd-motion-y:100%]"
   ),
   top: cn(
     "inset-x-0 top-0 max-h-dvh rounded-b-(--space-drawer-content-radius) border-b-(length:--space-drawer-content-border-width)",
-    "translate-y-[var(--drawer-swipe-movement-y,0px)] data-starting-style:-translate-y-full data-ending-style:-translate-y-full"
+    "translate-y-[var(--drawer-swipe-movement-y,0px)] [--wd-motion-y:-100%]"
   ),
   left: cn(
     "inset-y-0 start-0 h-full w-(--space-drawer-content-width) max-w-full rounded-e-(--space-drawer-content-radius) border-e-(length:--space-drawer-content-border-width)",
-    "translate-x-[var(--drawer-swipe-movement-x,0px)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full"
+    "translate-x-[var(--drawer-swipe-movement-x,0px)] [--wd-motion-x:-100%]"
   ),
   right: cn(
     "inset-y-0 end-0 h-full w-(--space-drawer-content-width) max-w-full rounded-s-(--space-drawer-content-radius) border-s-(length:--space-drawer-content-border-width)",
-    "translate-x-[var(--drawer-swipe-movement-x,0px)] data-starting-style:translate-x-full data-ending-style:translate-x-full"
+    "translate-x-[var(--drawer-swipe-movement-x,0px)] [--wd-motion-x:100%]"
   ),
 };
 
@@ -146,7 +146,7 @@ export const DrawerContent = React.forwardRef<
             "absolute flex flex-col",
             "border-(--color-drawer-content-border) bg-(--color-drawer-content-background) shadow-(--shadow-drawer-content-shadow)",
             "p-(--space-drawer-content-padding)",
-            "transition-transform motion-reduce:transition-none data-swiping:transition-none",
+            "wd-motion-slide [--wd-motion-duration:var(--duration-drawer-content-duration-open)] [--wd-motion-duration-closed:var(--duration-drawer-content-duration-closed)] [--wd-motion-easing:var(--drawer-content-easing)]",
             contentByDirection[direction],
             // Base UI offsets the popup from its own height to reach a snap point, so with snap
             // points the popup is as tall as the screen and the offset leaves the right part showing.

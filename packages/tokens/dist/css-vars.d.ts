@@ -642,6 +642,7 @@ export type CssVarName =
   | "--dialog-content-z-index"
   | "--dialog-overlay-opacity"
   | "--dialog-overlay-z-index"
+  | "--drawer-content-easing"
   | "--drawer-content-z-index"
   | "--drawer-overlay-opacity"
   | "--drawer-overlay-z-index"
@@ -670,6 +671,8 @@ export type CssVarName =
   | "--duration-collapsible-content-duration"
   | "--duration-context-menu-content-duration"
   | "--duration-dialog-content-duration"
+  | "--duration-drawer-content-duration-closed"
+  | "--duration-drawer-content-duration-open"
   | "--duration-dropdown-menu-content-duration"
   | "--duration-fast"
   | "--duration-feature-grid-icon-duration"
@@ -2424,6 +2427,7 @@ export declare const cssVars: Readonly<{
   "dialogContentZIndex": "--dialog-content-z-index";
   "dialogOverlayOpacity": "--dialog-overlay-opacity";
   "dialogOverlayZIndex": "--dialog-overlay-z-index";
+  "drawerContentEasing": "--drawer-content-easing";
   "drawerContentZIndex": "--drawer-content-z-index";
   "drawerOverlayOpacity": "--drawer-overlay-opacity";
   "drawerOverlayZIndex": "--drawer-overlay-z-index";
@@ -2452,6 +2456,8 @@ export declare const cssVars: Readonly<{
   "durationCollapsibleContentDuration": "--duration-collapsible-content-duration";
   "durationContextMenuContentDuration": "--duration-context-menu-content-duration";
   "durationDialogContentDuration": "--duration-dialog-content-duration";
+  "durationDrawerContentDurationClosed": "--duration-drawer-content-duration-closed";
+  "durationDrawerContentDurationOpen": "--duration-drawer-content-duration-open";
   "durationDropdownMenuContentDuration": "--duration-dropdown-menu-content-duration";
   "durationFast": "--duration-fast";
   "durationFeatureGridIconDuration": "--duration-feature-grid-icon-duration";

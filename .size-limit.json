@@ -62,7 +62,7 @@
     "name": "UI - Select",
     "path": "packages/ui/dist/select.js",
     "limit": "15 KB",
-    "ignore": ["react", "@radix-ui/react-select"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Dialog",
@@ -170,25 +170,25 @@
     "name": "UI - DropdownMenu",
     "path": "packages/ui/dist/dropdown-menu.js",
     "limit": "18 KB",
-    "ignore": ["react", "@radix-ui/react-dropdown-menu"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - ContextMenu",
     "path": "packages/ui/dist/context-menu.js",
     "limit": "18 KB",
-    "ignore": ["react", "@radix-ui/react-context-menu"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Menubar",
     "path": "packages/ui/dist/menubar.js",
     "limit": "20 KB",
-    "ignore": ["react", "@radix-ui/react-menubar"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - NavigationMenu",
     "path": "packages/ui/dist/navigation-menu.js",
     "limit": "24.5 KB",
-    "ignore": ["react", "@radix-ui/react-navigation-menu"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Command",
@@ -278,7 +278,7 @@
     "name": "UI - Compositions",
     "path": "packages/ui/dist/compositions/index.js",
     "limit": "42 KB",
-    "ignore": ["react"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Combobox",
@@ -391,8 +391,8 @@
   {
     "name": "Base UI floor (every migrated component together)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, AlertDialog, AlertDialogContent, Sheet, SheetContent, Popover, PopoverContent, HoverCard, HoverCardContent, Drawer, DrawerContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator }",
-    "limit": "100 KB",
+    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, AlertDialog, AlertDialogContent, Sheet, SheetContent, Popover, PopoverContent, HoverCard, HoverCardContent, Drawer, DrawerContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator, Select, SelectTrigger, SelectContent, SelectItem, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, ContextMenu, ContextMenuTrigger, ContextMenuContent, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent }",
+    "limit": "135 KB",
     "ignore": ["react"]
   }
 ]

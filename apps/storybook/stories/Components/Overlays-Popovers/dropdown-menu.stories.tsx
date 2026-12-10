@@ -76,8 +76,8 @@ export const Default: Story = {
   },
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Open
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -102,8 +102,8 @@ export const WithCheckboxes: Story = {
   },
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Settings</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Settings
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>Display Settings</DropdownMenuLabel>
@@ -129,8 +129,8 @@ export const WithRadioGroup: Story = {
   },
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Theme</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Theme
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>Choose Theme</DropdownMenuLabel>
@@ -148,8 +148,8 @@ export const WithRadioGroup: Story = {
 export const WithInteractions: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Menu</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Menu
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>Account Options</DropdownMenuLabel>
@@ -275,8 +275,8 @@ export const WithIcons: Story = {
   },
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Account</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Account
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -320,8 +320,8 @@ export const WithDestructiveItem: Story = {
   },
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Actions</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Actions
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48">
         <DropdownMenuItem>
@@ -345,8 +345,8 @@ export const WithDestructiveItem: Story = {
 export const WithSubMenuNavigation: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Options</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        Options
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48">
         <DropdownMenuItem>Profile</DropdownMenuItem>
@@ -379,11 +379,11 @@ export const WithSubMenuNavigation: Story = {
     );
 
     // Close the (sub)menu so the story settles back to its resting state —
-    // Radix aria-hides background content while open, and leaving it open
+    // Base UI marks background content inert while a menu is open, and leaving it open
     // at test end trips aria-hidden-focus on the still-tabbable trigger.
     await userEvent.keyboard("{Escape}");
     await userEvent.keyboard("{Escape}");
-    // The menus animate out; Radix releases aria-hidden once they have gone
+    // The menus animate out; Base UI releases it once they have gone
     await waitFor(() =>
       expect(document.querySelector('[role="menu"]')).toBeNull()
     );
@@ -409,8 +409,8 @@ export const WithDisabledItems: Story = {
   },
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">File</Button>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        File
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48">
         <DropdownMenuItem>

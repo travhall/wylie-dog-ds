@@ -158,10 +158,8 @@ function DialogDemo() {
 function DropdownMenuDemo() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
-          Open menu
-        </Button>
+      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+        Open menu
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>My account</DropdownMenuLabel>

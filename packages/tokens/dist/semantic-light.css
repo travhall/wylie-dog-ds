@@ -1629,6 +1629,9 @@
   --drawer-content-z-index: 50;
   --space-drawer-content-padding: 1.5rem;
   --space-drawer-content-width: 20rem;
+  --duration-drawer-content-duration-open: 400ms;
+  --duration-drawer-content-duration-closed: 250ms;
+  --drawer-content-easing: cubic-bezier(0, 0, 0.2, 1);
   --color-drawer-overlay-background: oklch(0.138 0.008 60.23);
   --drawer-overlay-opacity: 0.9;
   --drawer-overlay-z-index: 40;

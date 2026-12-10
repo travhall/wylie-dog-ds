@@ -1618,6 +1618,9 @@ export declare const drawerContentShadow: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 
 export declare const drawerContentZIndex: number;
 export declare const drawerContentPadding: "1.5rem";
 export declare const drawerContentWidth: "20rem";
+export declare const drawerContentDurationOpen: "400ms";
+export declare const drawerContentDurationClosed: "250ms";
+export declare const drawerContentEasing: "cubic-bezier(0, 0, 0.2, 1)";
 export declare const drawerOverlayBackground: "oklch(0.138 0.008 60.23)";
 export declare const drawerOverlayOpacity: number;
 export declare const drawerOverlayZIndex: number;

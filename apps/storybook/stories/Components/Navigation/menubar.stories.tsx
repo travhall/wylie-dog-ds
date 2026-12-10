@@ -26,7 +26,7 @@ const meta: Meta<typeof Menubar> = {
     docs: {
       description: {
         component:
-          "A horizontal menu bar with dropdown menus, commonly used for application navigation and actions. Built on Radix UI primitives with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes. Includes MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, and MenubarRadioItem subcomponents for creating rich, desktop-style menu experiences similar to native applications.",
+          "A horizontal menu bar with dropdown menus, commonly used for application navigation and actions. Built on Base UI primitives with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes. Includes MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, and MenubarRadioItem subcomponents for creating rich, desktop-style menu experiences similar to native applications.",
       },
     },
   },
@@ -40,13 +40,13 @@ const meta: Meta<typeof Menubar> = {
         category: "Styling",
       },
     },
-    loop: {
+    loopFocus: {
       control: "boolean",
       description:
         "Whether keyboard navigation should loop from last to first item",
       table: {
         type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
+        defaultValue: { summary: "true" },
         category: "Behavior",
       },
     },
@@ -425,12 +425,17 @@ export const WithInteractions: Story = {
     ).toBeInTheDocument();
 
     // Test 4: Arrow Down navigates to first item
+    // (Base UI hands focus from the trigger to the menu after it has opened)
     await userEvent.keyboard("{ArrowDown}");
-    expect(screen.getByRole("menuitem", { name: /undo/i })).toHaveFocus();
+    await waitFor(() =>
+      expect(screen.getByRole("menuitem", { name: /undo/i })).toHaveFocus()
+    );
 
     // Test 5: Arrow Down again moves focus
     await userEvent.keyboard("{ArrowDown}");
-    expect(screen.getByRole("menuitem", { name: /redo/i })).toHaveFocus();
+    await waitFor(() =>
+      expect(screen.getByRole("menuitem", { name: /redo/i })).toHaveFocus()
+    );
 
     // Test 6: Escape closes the menu
     await userEvent.keyboard("{Escape}");

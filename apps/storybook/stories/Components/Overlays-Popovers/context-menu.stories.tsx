@@ -33,38 +33,17 @@ const meta: Meta<typeof ContextMenu> = {
     docs: {
       description: {
         component:
-          "Right-click context menus with support for submenus, checkboxes, radio groups, and keyboard shortcuts. Built on Radix UI primitives with full accessibility support including ARIA attributes, focus management, and keyboard navigation (Arrow keys, Enter, Escape). Includes ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, and ContextMenuShortcut subcomponents for creating rich contextual action menus.",
+          "Right-click context menus with support for submenus, checkboxes, radio groups, and keyboard shortcuts. Built on Base UI primitives with full accessibility support including ARIA attributes, focus management, and keyboard navigation (Arrow keys, Enter, Escape). Includes ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, and ContextMenuShortcut subcomponents for creating rich contextual action menus.",
       },
     },
   },
   tags: ["autodocs"],
   argTypes: {
-    modal: {
-      control: "boolean",
-      description:
-        "Whether the context menu should be modal (blocking interaction with other elements)",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "true" },
-        category: "Behavior",
-      },
-    },
-    dir: {
-      control: "radio",
-      options: ["ltr", "rtl"],
-      description:
-        "The reading direction for the context menu (left-to-right or right-to-left)",
-      table: {
-        type: { summary: "string" },
-        defaultValue: { summary: "ltr" },
-        category: "Appearance",
-      },
-    },
     onOpenChange: {
       control: false,
       description: "Callback fired when the context menu open state changes",
       table: {
-        type: { summary: "(open: boolean) => void" },
+        type: { summary: "(open: boolean, eventDetails) => void" },
         category: "Behavior",
       },
     },
@@ -424,12 +403,10 @@ export const DataTable: Story = {
           </TableHeader>
           <TableBody>
             <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <TableRow>
-                  <TableCell>John Doe</TableCell>
-                  <TableCell>john@example.com</TableCell>
-                  <TableCell>Active</TableCell>
-                </TableRow>
+              <ContextMenuTrigger render={<TableRow />}>
+                <TableCell>John Doe</TableCell>
+                <TableCell>john@example.com</TableCell>
+                <TableCell>Active</TableCell>
               </ContextMenuTrigger>
               <ContextMenuContent>
                 <ContextMenuItem>View Profile</ContextMenuItem>
@@ -446,12 +423,10 @@ export const DataTable: Story = {
             </ContextMenu>
 
             <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <TableRow>
-                  <TableCell>Jane Smith</TableCell>
-                  <TableCell>jane@example.com</TableCell>
-                  <TableCell>Inactive</TableCell>
-                </TableRow>
+              <ContextMenuTrigger render={<TableRow />}>
+                <TableCell>Jane Smith</TableCell>
+                <TableCell>jane@example.com</TableCell>
+                <TableCell>Inactive</TableCell>
               </ContextMenuTrigger>
               <ContextMenuContent>
                 <ContextMenuItem>View Profile</ContextMenuItem>

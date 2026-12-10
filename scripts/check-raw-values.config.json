@@ -75,11 +75,6 @@
       "file": "packages/ui/src/styles/index.css",
       "match": "1px solid ButtonText",
       "reason": "Forced-colors (Windows High Contrast) outline: the system sets the colours and the mode is not designer-owned."
-    },
-    {
-      "file": "packages/ui/src/drawer.tsx",
-      "match": "opacity-0",
-      "reason": "The overlay fades from and to fully transparent: 0 is the end point of the motion, not a design value. Drawer has no motion tokens yet (follow-up of plan 226 phase 3)."
     }
   ]
 }

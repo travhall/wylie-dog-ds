@@ -57,3 +57,12 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
 - Popover and HoverCard content take the Positioner's props; `PopoverAnchor` is replaced by the `anchor` prop.
 - Tooltip's Provider is optional.
 - Combined floor for every migrated component so far: 98.6 kB brotli, limit 100 kB.
+
+### Phase 4 additions (menus and Select)
+
+- Menu items use `onClick` and `closeOnClick`; Radix's `onSelect` is gone. Labels are plain divs.
+- Select reads each item's value and text from its children so the trigger shows the chosen label before first open.
+- NavigationMenu places its panel against the open trigger; the panel is mounted only while open.
+- Base UI Select keeps a hidden list in the page after the trigger has had focus.
+- Menubar `loop` is `loopFocus`; ContextMenu has no `modal` or `dir`.
+- Combined floor for every migrated component so far: 132.5 kB brotli, limit 135 kB.
