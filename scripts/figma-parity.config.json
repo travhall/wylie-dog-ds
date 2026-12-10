@@ -318,12 +318,6 @@
       "reason": "Collapsible prop `open`."
     },
     {
-      "component": "Select",
-      "rule": "property-not-in-figma",
-      "property": "error",
-      "reason": "Figma draws the code's `error` prop as state=error, next to closed and open."
-    },
-    {
       "component": "Card",
       "rule": "content-property-not-in-code",
       "property": "title",
