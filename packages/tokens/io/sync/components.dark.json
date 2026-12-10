@@ -8524,28 +8524,6 @@
         }
       }
     },
-    "caret": {
-      "fill": {
-        "$type": "color",
-        "$value": "{color.foreground.default}",
-        "$description": "Color of the caret in the active slot. Pairs with `input.default.background`."
-      },
-      "width": {
-        "$type": "dimension",
-        "$value": "{border-width.2}",
-        "$description": "Width of the caret in the active slot."
-      },
-      "height": {
-        "$type": "dimension",
-        "$value": "{space.200}",
-        "$description": "Height of the caret in the active slot.",
-        "$extensions": {
-          "com.wyliedog.tokens": {
-            "category": "spacing"
-          }
-        }
-      }
-    },
     "opacity-disabled": {
       "$type": "number",
       "$value": "{opacity.60}",

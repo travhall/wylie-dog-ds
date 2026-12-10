@@ -1058,11 +1058,6 @@
       "kind": "non-text"
     },
     {
-      "foreground": "input-otp.caret.fill",
-      "backgrounds": ["input.default.background"],
-      "kind": "non-text"
-    },
-    {
       "foreground": "drawer.title.text",
       "backgrounds": ["drawer.content.background"],
       "kind": "text"

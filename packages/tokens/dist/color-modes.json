@@ -1303,10 +1303,6 @@
     "light": "oklch(0.893 0.018 72.82)",
     "dark": "oklch(0.269 0.016 50.49)"
   },
-  "color-input-otp-caret-fill": {
-    "light": "oklch(0.202 0.011 47.84)",
-    "dark": "oklch(0.977 0.003 65.02)"
-  },
   "color-input-otp-separator-text": {
     "light": "oklch(0.33 0.024 47.79)",
     "dark": "oklch(0.843 0.027 71)"
