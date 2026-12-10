@@ -89,12 +89,12 @@ describe("getTokenMeta error guarding (loadSync)", () => {
 });
 
 describe("getStackMeta", () => {
-  it("counts Radix-backed components and reads installed toolchain versions", async () => {
+  it("counts Base UI-backed components and reads installed toolchain versions", async () => {
     const { getStackMeta, getComponentMeta } =
       await import("../showcase-metadata");
     const stack = getStackMeta();
-    expect(stack.radixBackedComponents).toBeGreaterThan(10);
-    expect(stack.radixBackedComponents).toBeLessThanOrEqual(
+    expect(stack.baseUiBackedComponents).toBeGreaterThan(10);
+    expect(stack.baseUiBackedComponents).toBeLessThanOrEqual(
       getComponentMeta().count
     );
     for (const v of [

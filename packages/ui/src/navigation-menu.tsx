@@ -12,9 +12,10 @@ type WithStringClass<P> = Omit<P, "className"> & { className?: string };
 
 type Orientation = "horizontal" | "vertical";
 
-// Base UI puts no orientation attribute on its parts; the styles below key off `data-orientation`
-// (as Radix's did), so the root hands its orientation down and each part sets the attribute.
-const OrientationContext = React.createContext<Orientation>("horizontal");
+// Base UI puts no orientation attribute on its parts. The root carries `data-orientation` and is the
+// named group `nav`, so the list and triggers key off `group-data-[orientation=vertical]/nav` and
+// need no context: a hook here would break the site header, a server component that reaches
+// these parts through a shared build chunk (no "use client" there).
 
 const NavigationMenu = React.forwardRef<
   HTMLElement,
@@ -22,21 +23,19 @@ const NavigationMenu = React.forwardRef<
     React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
   >
 >(({ className, children, orientation = "horizontal", ...props }, ref) => (
-  <OrientationContext.Provider value={orientation}>
-    <NavigationMenuPrimitive.Root
-      ref={ref}
-      orientation={orientation}
-      data-orientation={orientation}
-      className={cn(
-        "relative z-(--navigation-menu-z-index) flex max-w-max flex-1 items-center justify-center data-[orientation=vertical]:items-start data-[orientation=vertical]:justify-start",
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <NavigationMenuViewport />
-    </NavigationMenuPrimitive.Root>
-  </OrientationContext.Provider>
+  <NavigationMenuPrimitive.Root
+    ref={ref}
+    orientation={orientation}
+    data-orientation={orientation}
+    className={cn(
+      "group/nav relative z-(--navigation-menu-z-index) flex max-w-max flex-1 items-center justify-center data-[orientation=vertical]:items-start data-[orientation=vertical]:justify-start",
+      className
+    )}
+    {...props}
+  >
+    {children}
+    <NavigationMenuViewport orientation={orientation} />
+  </NavigationMenuPrimitive.Root>
 ));
 NavigationMenu.displayName = "NavigationMenu";
 
@@ -48,11 +47,10 @@ const NavigationMenuList = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <NavigationMenuPrimitive.List
     ref={ref}
-    data-orientation={React.useContext(OrientationContext)}
     className={cn(
       "group flex flex-1 list-none items-center justify-center space-x-(--space-navigation-menu-list-gap)",
       // vertical: the items stack, spaced by the same gap
-      "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:justify-start data-[orientation=vertical]:space-x-0 data-[orientation=vertical]:space-y-(--space-navigation-menu-list-gap)",
+      "group-data-[orientation=vertical]/nav:flex-col group-data-[orientation=vertical]/nav:items-stretch group-data-[orientation=vertical]/nav:justify-start group-data-[orientation=vertical]/nav:space-x-0 group-data-[orientation=vertical]/nav:space-y-(--space-navigation-menu-list-gap)",
       className
     )}
     {...props}
@@ -76,7 +74,7 @@ const navigationMenuTriggerStyle = cn(
   "disabled:cursor-not-allowed disabled:opacity-(--navigation-opacity-disabled)",
   "data-[active]:bg-(--color-navigation-active) data-popup-open:bg-(--color-navigation-open)",
   // in a vertical list each item fills the row, its label first and its chevron last
-  "group-data-[orientation=vertical]:w-full group-data-[orientation=vertical]:justify-between"
+  "group-data-[orientation=vertical]/nav:w-full group-data-[orientation=vertical]/nav:justify-between"
 );
 
 // A link inside an open menu: a padded row with the trigger's hover, highlight and
@@ -97,7 +95,6 @@ const NavigationMenuTrigger = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <NavigationMenuPrimitive.Trigger
     ref={ref}
-    data-orientation={React.useContext(OrientationContext)}
     className={cn(navigationMenuTriggerStyle, "group", className)}
     {...props}
   >
@@ -105,7 +102,7 @@ const NavigationMenuTrigger = React.forwardRef<
     <Icon
       icon={ChevronDownIcon}
       size="sm"
-      className="relative top-(--space-navigation-menu-trigger-icon-offset-top) ms-(--space-navigation-menu-indicator-margin-left) h-(--space-navigation-menu-trigger-icon-size) w-(--space-navigation-menu-trigger-icon-size) transition duration-(--duration-navigation-menu-indicator-duration) group-data-popup-open:rotate-180 group-data-[orientation=vertical]:-rotate-90 group-data-[orientation=vertical]:group-data-popup-open:-rotate-90"
+      className="relative top-(--space-navigation-menu-trigger-icon-offset-top) ms-(--space-navigation-menu-indicator-margin-left) h-(--space-navigation-menu-trigger-icon-size) w-(--space-navigation-menu-trigger-icon-size) transition duration-(--duration-navigation-menu-indicator-duration) group-data-popup-open:rotate-180 group-data-[orientation=vertical]/nav:-rotate-90 group-data-[orientation=vertical]/nav:group-data-popup-open:-rotate-90"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
@@ -139,7 +136,10 @@ NavigationMenuLink.displayName = "NavigationMenuLink";
 
 export type NavigationMenuViewportProps = WithStringClass<
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Popup>
->;
+> & {
+  /** Which side the panel opens on: below a horizontal menu, beside a vertical one. NavigationMenu sets it. */
+  orientation?: Orientation;
+};
 
 // Like the popover, dropdown menu and hover card, the panel is portalled to the body, so an
 // ancestor with overflow, a transform or its own stacking context (a docs canvas, a header)
@@ -151,8 +151,7 @@ export type NavigationMenuViewportProps = WithStringClass<
 const NavigationMenuViewport = React.forwardRef<
   HTMLDivElement,
   NavigationMenuViewportProps
->(({ className, children, ...props }, ref) => {
-  const orientation = React.useContext(OrientationContext);
+>(({ className, children, orientation = "horizontal", ...props }, ref) => {
   return (
     <NavigationMenuPrimitive.Portal>
       <NavigationMenuPrimitive.Positioner

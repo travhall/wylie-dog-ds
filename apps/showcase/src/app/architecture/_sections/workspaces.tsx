@@ -208,13 +208,13 @@ export function WorkspacesSection() {
                     <rect x="14" y="14" width="7" height="7" rx="1.5" />
                   </svg>
                 ),
-                desc: `${meta.components.count} typed React components with CVA variants: ${meta.stack.radixBackedComponents} are built on Radix primitives and the rest are plain forwardRef components. Compiles Tailwind and tokens.css into @wyliedog/ui/styles.`,
+                desc: `${meta.components.count} typed React components with CVA variants: ${meta.stack.baseUiBackedComponents} are built on Base UI primitives and the rest are plain forwardRef components. Compiles Tailwind and tokens.css into @wyliedog/ui/styles.`,
                 meta: [
                   [
                     "Stack",
                     `React ${meta.stack.react} · TypeScript ${meta.stack.typescript} · tsup`,
                   ],
-                  ["Foundation", "Radix UI · CVA · Slot"],
+                  ["Foundation", "Base UI · CVA"],
                   ["Depended on by", "storybook · showcase"],
                 ],
                 footer: "tree-shakeable · subpath exports",

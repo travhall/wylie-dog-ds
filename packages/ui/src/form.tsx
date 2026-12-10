@@ -117,6 +117,7 @@ const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
         render={(labelProps) => (
           <Label
             {...(labelProps as LabelProps)}
+            htmlFor={id}
             error={isInvalid}
             required={isRequired}
           />

@@ -87,11 +87,15 @@ describe("NavigationMenu", () => {
         </NavigationMenu>
       );
 
+      // The root carries the orientation and is the group the list's vertical classes key off.
       const list = screen.getByRole("list");
-      expect(list).toHaveAttribute("data-orientation", "vertical");
+      expect(list.closest("[data-orientation]")).toHaveAttribute(
+        "data-orientation",
+        "vertical"
+      );
       expect(list).toHaveClass(
-        "data-[orientation=vertical]:flex-col",
-        "data-[orientation=vertical]:space-y-(--space-navigation-menu-list-gap)"
+        "group-data-[orientation=vertical]/nav:flex-col",
+        "group-data-[orientation=vertical]/nav:space-y-(--space-navigation-menu-list-gap)"
       );
 
       await user.click(screen.getByText("More"));
