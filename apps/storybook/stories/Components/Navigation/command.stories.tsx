@@ -33,7 +33,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Command palette interface for quick actions and navigation. Features search, keyboard shortcuts, and grouped commands. Built on cmdk with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes. Includes CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, and CommandShortcut subcomponents for building powerful command-k style interfaces similar to Spotlight, VS Code Command Palette, or Raycast. Perfect for application-wide search and action execution.",
+          "Command palette interface for quick actions and navigation. Features search, keyboard shortcuts, and grouped commands. Built on Base UI's Autocomplete with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes. Includes CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, and CommandShortcut subcomponents for building powerful command-k style interfaces similar to Spotlight, VS Code Command Palette, or Raycast. Perfect for application-wide search and action execution.",
       },
     },
   },
@@ -47,26 +47,10 @@ const meta: Meta = {
         category: "Styling",
       },
     },
-    value: {
-      control: "text",
-      description: "The controlled selected value of the command item",
-      table: {
-        type: { summary: "string" },
-        category: "State",
-      },
-    },
-    defaultValue: {
-      control: "text",
-      description:
-        "The default selected value of the command item (uncontrolled)",
-      table: {
-        type: { summary: "string" },
-        category: "State",
-      },
-    },
     onValueChange: {
       control: false,
-      description: "Callback fired when the selected value changes",
+      description:
+        "Callback fired with the value of the highlighted item as the arrow keys or pointer move",
       table: {
         type: { summary: "(value: string) => void" },
         category: "Behavior",
@@ -75,9 +59,12 @@ const meta: Meta = {
     filter: {
       control: false,
       description:
-        "Custom filter function for command items, receives (value, search) and returns a score (0-1)",
+        "Custom filter function for command items, receives (value, search, keywords) and returns 0 to hide an item or more than 0 to show it",
       table: {
-        type: { summary: "(value: string, search: string) => number" },
+        type: {
+          summary:
+            "(value: string, search: string, keywords?: string[]) => number",
+        },
         category: "Behavior",
       },
     },
@@ -94,7 +81,7 @@ const meta: Meta = {
     loop: {
       control: "boolean",
       description:
-        "Whether keyboard navigation should loop from last to first item",
+        "Whether the arrow keys wrap from the last item to the first, and from the first to the last",
       table: {
         type: { summary: "boolean" },
         defaultValue: { summary: "false" },
@@ -561,19 +548,19 @@ export const KeyboardNavigation: Story = {
     await userEvent.clear(input);
     const allItems = canvas.getAllByRole("option");
     expect(allItems).toHaveLength(3);
-    expect(allItems[0]).toHaveAttribute("aria-selected", "true");
+    expect(allItems[0]).toHaveAttribute("data-highlighted");
     await userEvent.keyboard("{ArrowDown}");
-    expect(allItems[1]).toHaveAttribute("aria-selected", "true");
+    expect(allItems[1]).toHaveAttribute("data-highlighted");
     await userEvent.keyboard("{ArrowDown}");
-    expect(allItems[2]).toHaveAttribute("aria-selected", "true");
+    expect(allItems[2]).toHaveAttribute("data-highlighted");
     await userEvent.keyboard("{Home}");
-    expect(allItems[0]).toHaveAttribute("aria-selected", "true");
+    expect(allItems[0]).toHaveAttribute("data-highlighted");
   },
   parameters: {
     docs: {
       description: {
         story:
-          "Type to filter and rank results. The arrow keys move the highlight, Home and End jump to the first and last item, and Enter chooses the highlighted one.",
+          "Type to filter the results. The arrow keys move the highlight, Home and End jump to the first and last item, and Enter chooses the highlighted one.",
       },
     },
   },

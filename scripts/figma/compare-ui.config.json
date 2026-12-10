@@ -291,7 +291,7 @@
       "args": {},
       "parts": {
         "command-row": "#storybook-root div:has(> input[role=combobox])",
-        "No results found.": "#storybook-root [cmdk-empty]"
+        "No results found.": "#storybook-root [data-slot=command-empty]"
       },
       "valueStories": {
         "state": {
@@ -1224,7 +1224,7 @@
       "property": "pad",
       "scope": "box",
       "variant": ":: No results found.",
-      "reason": "The UI measures cmdk's empty element, which carries the 24px vertical padding; Figma measures the text layer and puts the same 48px on its wrapper (the variant is 109px: 40px search row, 21px message, 2 x 24px padding)."
+      "reason": "The UI measures Command's empty element, which carries the 24px vertical padding; Figma measures the text layer and puts the same 48px on its wrapper (the variant is 109px: 40px search row, 21px message, 2 x 24px padding)."
     },
     {
       "set": "Command",
@@ -1318,21 +1318,21 @@
       "property": "size",
       "scope": "text",
       "variant": "state=empty$",
-      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is cmdk's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
+      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is Command's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
     },
     {
       "set": "Command",
       "property": "lineHeight",
       "scope": "text",
       "variant": "state=empty$",
-      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is cmdk's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
+      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is Command's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
     },
     {
       "set": "Command",
       "property": "color",
       "scope": "text",
       "variant": "state=empty$",
-      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is cmdk's visually hidden label (`Search commands`, foreground); Figma's first text is the `Search...` placeholder."
+      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is Command's visually hidden label (`Search commands`, foreground); Figma's first text is the `Search...` placeholder."
     },
     {
       "set": "Navigation Menu",

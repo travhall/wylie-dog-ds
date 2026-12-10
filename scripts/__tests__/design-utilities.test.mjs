@@ -22,7 +22,7 @@ test("stripVariants removes plain, bracketed and nested-bracket variants", () =>
     "rotate-180"
   );
   assert.equal(
-    stripVariants("**:[[cmdk-group-heading]]:px-(--space-x)"),
+    stripVariants("**:[[data-slot=group-label]]:px-(--space-x)"),
     "px-(--space-x)"
   );
   assert.equal(stripVariants("[&:has([role=checkbox])]:pr-0"), "pr-0");

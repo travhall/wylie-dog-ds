@@ -9,7 +9,9 @@ import { fileURLToPath } from "node:url";
 import {
   radixDependencies,
   radixImports,
+  radixInLockfile,
   scan,
+  scanLockfile,
   scanManifests,
 } from "../check-primitives.mjs";
 
@@ -119,7 +121,41 @@ test("scanManifests names each manifest that lists Radix and skips missing ones"
   }
 });
 
-test("the repository has no Radix import or dependency", () => {
+test("finds Radix packages anywhere in a lockfile, direct or underneath", () => {
+  const lock = `
+packages:
+  '@radix-ui/react-dialog@1.3.4':
+    resolution: {integrity: sha512-x}
+  '@base-ui/react@1.9.0':
+    resolution: {integrity: sha512-y}
+  radix-ui@1.4.3:
+    resolution: {integrity: sha512-z}
+  cmdk@1.1.1:
+    dependencies:
+      '@radix-ui/react-dialog': 1.3.4
+`;
+  assert.deepEqual(radixInLockfile(lock), [
+    "@radix-ui/react-dialog",
+    "radix-ui",
+  ]);
+  assert.deepEqual(radixInLockfile("'@base-ui/react@1.9.0':\n"), []);
+});
+
+test("scanLockfile reads the file and treats a missing one as clean", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "primitives-"));
+  try {
+    assert.deepEqual(scanLockfile(dir), []);
+    fs.writeFileSync(
+      path.join(dir, "pnpm-lock.yaml"),
+      "'@radix-ui/react-slot@1.5.3':\n  resolution: {}\n"
+    );
+    assert.deepEqual(scanLockfile(dir), ["@radix-ui/react-slot"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the repository has no Radix import, dependency or locked package", () => {
   const out = execFileSync(
     process.execPath,
     [path.join(root, "scripts/check-primitives.mjs")],

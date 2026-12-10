@@ -3,10 +3,14 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const root = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../.."
+);
 
 const generate = (...args) =>
   spawnSync("node", ["scripts/generate-component.js", ...args], {
@@ -37,7 +41,10 @@ const scaffoldVars = (content) =>
 
 for (const [label, args] of [
   ["primitive", ["zz-sample-card", "--category=content-display"]],
-  ["composition", ["zz-sample-band", "--composition", "--category=Layout Patterns"]],
+  [
+    "composition",
+    ["zz-sample-band", "--composition", "--category=Layout Patterns"],
+  ],
 ]) {
   test(`${label}: token names follow the grammar`, () => {
     const { tokens } = plan(...args);
@@ -61,7 +68,10 @@ for (const [label, args] of [
     // focus ring color is the one documented semantic exception (focusRingClasses)
     assert.ok(used.size > 0);
     for (const variable of used) {
-      assert.ok(known.has(variable), `${variable} is not in the dry-run tokens`);
+      assert.ok(
+        known.has(variable),
+        `${variable} is not in the dry-run tokens`
+      );
     }
     for (const variable of known) {
       assert.ok(used.has(variable), `${variable} is added but unused`);
@@ -94,7 +104,11 @@ test("a primitive gets a size budget, a composition does not (one aggregate entr
 });
 
 test("the scaffold has no Tailwind scale literal", () => {
-  const { files } = plan("zz-sample-band", "--composition", "--category=Layout Patterns");
+  const { files } = plan(
+    "zz-sample-band",
+    "--composition",
+    "--category=Layout Patterns"
+  );
   assert.doesNotMatch(
     files[0].content,
     /\b(?:p[xy]?|m[xytblr]?|gap|space-[xy]|h|w|max-w)-\d/
@@ -102,14 +116,24 @@ test("the scaffold has no Tailwind scale literal", () => {
 });
 
 test("a dry run writes nothing", () => {
-  const before = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
+  const before = spawnSync("git", ["status", "--porcelain"], {
+    cwd: root,
+    encoding: "utf8",
+  });
   plan("zz-sample-card", "--category=content-display");
-  const after = spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" });
+  const after = spawnSync("git", ["status", "--porcelain"], {
+    cwd: root,
+    encoding: "utf8",
+  });
   assert.equal(after.stdout, before.stdout);
 });
 
 test("Bad_Name is rejected", () => {
-  const result = generate("Bad_Name", "--category=content-display", "--dry-run");
+  const result = generate(
+    "Bad_Name",
+    "--category=content-display",
+    "--dry-run"
+  );
   assert.notEqual(result.status, 0);
   assert.match(result.stdout + result.stderr, /lowercase/);
 });
@@ -132,6 +156,36 @@ test("the generated story binds to no token and uses no scale value", () => {
   ]) {
     const story = plan(...args).files[2].content;
     assert.doesNotMatch(story, /--(?:color|space|font|shadow|border-radius)-/);
-    assert.doesNotMatch(story, /\b(?:p[xy]?|m[xytblr]?|space-[xy])-\d|\btext-(?:xs|sm|lg|xl)\b/);
+    assert.doesNotMatch(
+      story,
+      /\b(?:p[xy]?|m[xytblr]?|space-[xy])-\d|\btext-(?:xs|sm|lg|xl)\b/
+    );
   }
+});
+
+test("the generator scaffolds Base UI's `render`, never Radix, Slot or asChild", () => {
+  for (const args of [
+    ["zz-sample-card", "--category=content-display"],
+    ["zz-sample-band", "--composition", "--category=Layout Patterns"],
+  ]) {
+    const { files } = plan(...args);
+    for (const file of files) {
+      assert.doesNotMatch(
+        file.content,
+        /radix|\bSlot\b|asChild|data-state/i,
+        `${file.path} mentions a Radix idiom`
+      );
+    }
+    const component = files[0].content;
+    assert.match(component, /renderElement/);
+    assert.match(component, /render\?: RenderProp/);
+  }
+});
+
+test("the generator's own source holds no Radix idiom", () => {
+  const source = fs.readFileSync(
+    path.join(root, "scripts/generate-component.js"),
+    "utf8"
+  );
+  assert.doesNotMatch(source, /@radix-ui|\bSlot\b|asChild/);
 });

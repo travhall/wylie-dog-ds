@@ -496,7 +496,7 @@
     {
       "name": "Command",
       "type": "COMPONENT_SET",
-      "description": "Command palette interface for quick actions and navigation. Features search, keyboard shortcuts, and grouped commands. Built on cmdk with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes.",
+      "description": "Command palette interface for quick actions and navigation. Features search, keyboard shortcuts, and grouped commands. Built on Base UI's Autocomplete with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-navigation-command--docs"
       ],

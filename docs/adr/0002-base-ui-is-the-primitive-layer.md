@@ -17,7 +17,7 @@ The accessible behaviour under every Wylie Dog component (focus, keyboard, dismi
 - `asChild` becomes `render`. There is no `asChild` shim: the packages are workspace-only, so there are no consumers to protect.
 - Wrappers hide Base UI's extra parts (`Portal`, `Positioner`, `Backdrop`, `Popup`) so an adopter still writes `<TooltipContent>` and `<DialogContent>`. No sub-part dot notation.
 - Pin `@base-ui/react` to an exact version and read the release notes on every bump.
-- Keep the libraries Base UI does not replace: `cmdk`, `react-day-picker`, `react-resizable-panels`, `recharts`, `@tanstack/react-table`.
+- Keep the libraries Base UI does not replace: `react-day-picker`, `react-resizable-panels`, `recharts`, `@tanstack/react-table`.
 
 ## Consequences
 
@@ -79,6 +79,6 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
 
 - All 24 `@radix-ui/*` dependencies are out of `packages/ui/package.json`. `pnpm check:primitives` now fails on any `@radix-ui` import (source, stories, tests, showcase) or dependency entry in any package manifest; the old baseline ratchet and its file are gone.
 - `check:docs` rejects the word "Radix" in prose, stories and token descriptions outside this folder, dated history (`testing-coverage.md`, the archive, case studies) and one competitor list; `scripts/check-docs.config.json` names the exceptions.
-- Radix is still in `node_modules` as a transitive dependency of `cmdk` (Command): cmdk 1.1.1 depends on `@radix-ui/react-dialog`, `react-id`, `react-primitive` and `react-compose-refs`. Nothing in this repo imports them. Replacing cmdk with Base UI's Autocomplete would remove them; that is a separate decision, not part of the migration.
+- Command was the last holdout: `cmdk` pulled four Radix packages underneath (`@radix-ui/react-dialog`, `react-id`, `react-primitive`, `react-compose-refs`). It is replaced by Base UI's Autocomplete drawn inline, so `pnpm-lock.yaml` holds no `@radix-ui` package at all. `pnpm check:primitives` also reads the lockfile, so a library that brings Radix back underneath fails the check.
 - State helpers in `lib/test-utils.ts` read Base UI attributes only. The shared motion kinds, the forced-colors switch rules, the `--radix-*` allowances in the token and binding checks, and the `data-state` classes in the docs lost their Radix forms. The component generator scaffolds `render` (through `lib/render.ts`) instead of `asChild` and `Slot`.
 - The compare tool's selectors for Hover Card and Navigation Menu moved from `[data-radix-popper-content-wrapper]` to Base UI's `[data-base-ui-portal]` and `[role=presentation]` structure. They were checked against the rendered DOM, not by a `compare:ui` run.

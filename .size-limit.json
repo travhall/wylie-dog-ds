@@ -193,8 +193,8 @@
   {
     "name": "UI - Command",
     "path": "packages/ui/dist/command.js",
-    "limit": "30 KB",
-    "ignore": ["react"]
+    "limit": "15 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Form",
