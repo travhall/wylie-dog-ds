@@ -13,7 +13,7 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverag
 | Statements | 97.93%  | 80%    | ✅ Pass (+17.93%) |
 | Lines      | 98.77%  | 80%    | ✅ Pass (+18.77%) |
 | Functions  | 98.66%  | 80%    | ✅ Pass (+18.66%) |
-| Branches   | 90.05%  | 70%    | ✅ Pass (+20.05%) |
+| Branches   | 89.95%  | 70%    | ✅ Pass (+19.95%) |
 
 ### Component Coverage
 
@@ -23,7 +23,7 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverag
 
 ## Skipped Tests
 
-None. The UI suite runs 2,189 tests and skips 0.
+None. The UI suite runs 2,188 tests and skips 0.
 
 Until 2026-11-09, 62 tests were skipped (tooltip 31, select 15, sheet 9, popover 6, navigation-menu 1) with the note "portal rendering needs async test infrastructure". That reason did not hold: Radix portals render fine under jsdom with `user-event` and `waitFor`, and the accessibility tests next to the skips had always passed with the same pattern. The skips were removed in PRs 78 and 79. Of the 62, 46 passed as soon as the skips came off, and 16 were ordinary test bugs, not component bugs (see "Testing Radix Portals in jsdom" below).
 
@@ -72,13 +72,13 @@ exclude: [
 
 ---
 
-## Testing Radix Portals in jsdom
+## Testing Popup Portals in jsdom
 
-Radix renders Tooltip, Select, Sheet, Popover and similar content in a portal appended to `document.body`. Query it with `screen`, not the render container: open it with `user.click` or `user.hover`, then `await waitFor(...)`. The gotchas that had hidden behind the old skips:
+Tooltip, Select, Sheet, Popover and similar content render in a portal appended to `document.body`. Query it with `screen`, not the render container: open it with `user.click` or `user.hover`, then `await waitFor(...)`. The gotchas that had hidden behind the old skips:
 
-- **Closing a tooltip.** Radix keeps a tooltip open while the pointer is inside its hover grace area, and jsdom has no layout (every rect is 0,0), so `user.unhover` alone never leaves it. Follow it with `fireEvent.pointerMove(document.body, { clientX: 500, clientY: 500 })` (the `leave()` helper in `tooltip.test.tsx`).
+- **Closing a tooltip.** A tooltip can stay open while the pointer is inside the hover area around it, and jsdom has no layout (every rect is 0,0), so `user.unhover` alone never leaves it. Follow it with `fireEvent.pointerMove(document.body, { clientX: 500, clientY: 500 })` (the `leave()` helper in `tooltip.test.tsx`).
 - **Duplicate accessible names.** A Select trigger shows the selected value, so `getByText("Apple")` matches the trigger and the option: use `getByRole("option", { name: "Apple" })`. Sheet and Dialog have a built-in X button named "Close", so do not name your own control "Close".
-- **Separators.** Radix Select's separator has no `role="separator"`: give it a `data-testid`.
+- **Separators.** The Select's separator has no `role="separator"`: give it a `data-testid`.
 - **Keyboard selection.** Opening a Select focuses the first item, so one ArrowDown then Enter selects the second.
 - **Navigation menu.** With one item open, hover the next one to switch; a click on top of the hover appears to toggle it closed again.
 - **Wrapper elements.** `getByText(...)` returns the element that directly contains the text, not its parent.
@@ -183,7 +183,7 @@ TEST_PATTERN="Accessibility" pnpm test
 
 1. Keep zero skipped tests: fix a failing test or delete it, do not skip it.
 2. Keep 95%+ coverage; `pnpm check:docs:coverage` fails when the figures above drift from a real run.
-3. Test portal components with the patterns in "Testing Radix Portals in jsdom". Storybook is still the place to check how they look and feel.
+3. Test portal components with the patterns in "Testing Popup Portals in jsdom". Storybook is still the place to check how they look and feel.
 
 ### If Time Permits
 

@@ -1,4 +1,4 @@
-// Plan 226: the primitive-library ratchet. Run with: pnpm test:scripts
+// Plan 226: the Radix guard. Run with: pnpm test:scripts
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -6,7 +6,12 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { evaluate, radixImports, scan } from "../check-primitives.mjs";
+import {
+  radixDependencies,
+  radixImports,
+  scan,
+  scanManifests,
+} from "../check-primitives.mjs";
 
 const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -62,7 +67,7 @@ test("scan lists only files that import Radix, skipping node_modules and dist", 
       path.join(dir, "src/node_modules/x.js"),
       'require("@radix-ui/react-slot");\n'
     );
-    const files = scan(dir, ["src"]);
+    const files = scan(dir, ["src", "missing"]);
     assert.deepEqual(
       [...files.keys()].sort(),
       [
@@ -75,16 +80,46 @@ test("scan lists only files that import Radix, skipping node_modules and dist", 
   }
 });
 
-test("a rise fails, equal and lower pass", () => {
-  assert.equal(evaluate(26, 25).ok, false);
-  assert.match(evaluate(26, 25).message, /Use Base UI/);
-  assert.equal(evaluate(25, 25).ok, true);
-  const lower = evaluate(20, 25);
-  assert.equal(lower.ok, true);
-  assert.match(lower.message, /--update/);
+test("finds @radix-ui in every dependency field and the radix-ui umbrella package", () => {
+  assert.deepEqual(
+    radixDependencies({
+      dependencies: { "@radix-ui/react-slot": "^1", "@base-ui/react": "1.9.0" },
+      devDependencies: { "radix-ui": "^1" },
+      peerDependencies: { "@radix-ui/react-popper": "^1" },
+      optionalDependencies: { "@radix-ui/react-portal": "^1" },
+    }),
+    [
+      "@radix-ui/react-popper",
+      "@radix-ui/react-portal",
+      "@radix-ui/react-slot",
+      "radix-ui",
+    ]
+  );
+  assert.deepEqual(radixDependencies({ dependencies: { react: "^19" } }), []);
+  assert.deepEqual(radixDependencies({}), []);
 });
 
-test("the repository is at or below its baseline", () => {
+test("scanManifests names each manifest that lists Radix and skips missing ones", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "primitives-"));
+  try {
+    fs.writeFileSync(
+      path.join(dir, "a.json"),
+      JSON.stringify({ dependencies: { "@radix-ui/react-tabs": "^1" } })
+    );
+    fs.writeFileSync(
+      path.join(dir, "b.json"),
+      JSON.stringify({ dependencies: { "@base-ui/react": "1.9.0" } })
+    );
+    assert.deepEqual(
+      [...scanManifests(dir, ["a.json", "b.json", "c.json"])],
+      [["a.json", ["@radix-ui/react-tabs"]]]
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the repository has no Radix import or dependency", () => {
   const out = execFileSync(
     process.execPath,
     [path.join(root, "scripts/check-primitives.mjs")],

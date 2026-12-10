@@ -104,7 +104,7 @@ const coreFeatures = [
     icon: <Accessibility className="h-6 w-6" />,
     title: "Accessible by Default",
     description:
-      "Built on Radix UI primitives. Full keyboard nav, screen-reader support, and WCAG AA contrast out of the box.",
+      "Built on Base UI primitives. Full keyboard nav, screen-reader support, and WCAG AA contrast out of the box.",
   },
   {
     icon: <Shield className="h-6 w-6" />,
@@ -143,7 +143,7 @@ export const Default: Story = {
         <SectionHero
           badge="v1.0 — Now Available"
           title="The design system that ships with you"
-          description="A production-grade component library built on OKLCH tokens, Radix primitives, and Tailwind 4. Themeable, accessible, and fully type-safe."
+          description="A production-grade component library built on OKLCH tokens, Base UI primitives, and Tailwind 4. Themeable, accessible, and fully type-safe."
           primaryAction={{ label: "Get Started", href: "#get-started" }}
           secondaryAction={{ label: "View on GitHub", href: "#github" }}
         />

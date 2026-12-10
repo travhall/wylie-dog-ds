@@ -43,7 +43,7 @@ describe("Popover", () => {
 
       await user.click(screen.getByText("Open Popover"));
 
-      // Radix portals the content to document.body; audit the open content
+      // The content is portalled to document.body; audit the open content
       // subtree directly rather than the (empty) render container.
       const heading = await screen.findByText("Popover Heading");
       const content = heading.closest("div") as HTMLElement;

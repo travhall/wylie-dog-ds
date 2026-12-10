@@ -25,7 +25,7 @@ import { ToggleGroup, ToggleGroupItem } from "@wyliedog/ui/toggle-group";
  * Live previews for the Inputs & Controls cards on /components. Every control
  * is the real @wyliedog/ui component, so a token or variant change shows up
  * here with no second copy to edit. They are client components because the
- * Radix primitives need state and generated ids.
+ * The primitives need state and generated ids.
  */
 
 export function ButtonPreview() {

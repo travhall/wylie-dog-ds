@@ -9,7 +9,7 @@
     {
       "name": "Accordion",
       "type": "COMPONENT_SET",
-      "description": "Collapsible content sections built on Radix UI primitives with full accessibility support, and keyboard navigation. The chevron turns as a panel opens; the panel itself opens without animation.",
+      "description": "Collapsible content sections built on Base UI with full accessibility support, and keyboard navigation. The chevron turns as a panel opens; the panel itself opens without animation.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-content-display-accordion--docs"
       ],
@@ -368,7 +368,7 @@
     {
       "name": "Checkbox",
       "type": "COMPONENT_SET",
-      "description": "Checkbox component built on Radix UI primitives with full accessibility support, keyboard navigation, and customizable styling.",
+      "description": "Checkbox component built on Base UI with full accessibility support, keyboard navigation, and customizable styling.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-checkbox--docs"
       ],
@@ -395,7 +395,7 @@
     {
       "name": "Collapsible",
       "type": "COMPONENT_SET",
-      "description": "Collapsible component for showing and hiding content sections. Built on Radix UI primitives with flexible trigger options. It opens and closes without animation.",
+      "description": "Collapsible component for showing and hiding content sections. Built on Base UI with flexible trigger options. It opens and closes without animation.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-layout-structure-collapsible--docs"
       ],
@@ -1292,7 +1292,7 @@
     {
       "name": "Radio",
       "type": "COMPONENT_SET",
-      "description": "Radio button group for single selection from multiple options. Built on Radix UI primitives with full accessibility support and keyboard navigation.",
+      "description": "Radio button group for single selection from multiple options. Built on Base UI with full accessibility support and keyboard navigation.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-radiogroup--docs"
       ],
@@ -1336,7 +1336,7 @@
     {
       "name": "Scrollbar",
       "type": "COMPONENT_SET",
-      "description": "Custom scrollable area with styled scrollbars that works consistently across platforms. Built on Radix UI ScrollArea primitive with full accessibility and native scrolling behavior.",
+      "description": "Custom scrollable area with styled scrollbars that works consistently across platforms. Built on the Base UI ScrollArea primitive with full accessibility and native scrolling behavior.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-layout-structure-scrollarea--docs"
       ],
@@ -1432,7 +1432,7 @@
     {
       "name": "Separator",
       "type": "COMPONENT_SET",
-      "description": "Visual divider for separating content sections. Built on Radix UI with proper ARIA role handling for decorative and semantic separators.",
+      "description": "Visual divider for separating content sections. Built on Base UI with proper ARIA role handling for decorative and semantic separators.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-layout-structure-separator--docs"
       ],
@@ -1591,7 +1591,7 @@
     {
       "name": "Switch",
       "type": "COMPONENT_SET",
-      "description": "Switch component for binary choices, built on Radix UI with smooth animations and full accessibility support. Perfect for settings and feature toggles.",
+      "description": "Switch component for binary choices, built on Base UI with smooth animations and full accessibility support. Perfect for settings and feature toggles.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-switch--docs"
       ],
@@ -1635,7 +1635,7 @@
     {
       "name": "Tabs",
       "type": "COMPONENT_SET",
-      "description": "Tabbed navigation component for organizing content into switchable panels. Built on Radix UI primitives with full keyboard navigation and ARIA support.",
+      "description": "Tabbed navigation component for organizing content into switchable panels. Built on Base UI with full keyboard navigation and ARIA support.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-navigation-tabs--docs"
       ],
@@ -1766,7 +1766,7 @@
     {
       "name": "Toggle",
       "type": "COMPONENT_SET",
-      "description": "Boolean toggle button for on/off states. Built on Radix UI primitives with support for variants, sizes, and icons.",
+      "description": "Boolean toggle button for on/off states. Built on Base UI with support for variants, sizes, and icons.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-toggle--docs"
       ],
@@ -1811,7 +1811,7 @@
     {
       "name": "Toggle Group",
       "type": "COMPONENT_SET",
-      "description": "Toggle button groups for selecting one or multiple options. Built on Radix UI primitives with full accessibility support and keyboard navigation.",
+      "description": "Toggle button groups for selecting one or multiple options. Built on Base UI with full accessibility support and keyboard navigation.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-togglegroup--docs"
       ],

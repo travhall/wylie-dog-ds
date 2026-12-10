@@ -11,7 +11,7 @@
 // the components collection (a semantic or primitive such as --space-icon-size-md,
 // --shadow-md, --layer-modal, --duration-normal, --border-radius-md,
 // --line-height-none) is a violation. The exceptions are the focus indicator and
-// the variables Radix sets at runtime. A font family is a component token too (Plan 217:
+// the variables Base UI sets at runtime. A font family is a component token too (Plan 217:
 // the Badge's mono family was a primitive reference that Figma never saw).
 //
 // Compositions are components too (Plan 196): the files in
@@ -53,11 +53,6 @@ const ALLOWLIST = [
     name: "--space-icon-size-",
     reason:
       "The Icon component exists to expose the semantic icon.size scale (sm to lg); component tokens such as dialog.close-button.icon-size alias the same scale for their own icons (Plan 217).",
-  },
-  {
-    name: "--radix-",
-    reason:
-      "Variables Radix sets at runtime (trigger, viewport and content sizes): measurements, not design tokens.",
   },
   {
     name: "--transform-origin",

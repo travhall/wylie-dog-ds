@@ -25,7 +25,7 @@ beforeAll(() => {
   // interactions don't warn about missing act wrappers.
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-  // Mock ResizeObserver (used by some Radix components)
+  // Mock ResizeObserver (used by some components)
   globalThis.ResizeObserver = class ResizeObserver {
     observe() {}
     unobserve() {}
@@ -55,7 +55,7 @@ beforeAll(() => {
     }),
   });
 
-  // Mock hasPointerCapture (needed for Radix Select in jsdom)
+  // Mock hasPointerCapture (needed for Select in jsdom)
   if (!Element.prototype.hasPointerCapture) {
     Element.prototype.hasPointerCapture = function () {
       return false;
@@ -70,7 +70,7 @@ beforeAll(() => {
     Element.prototype.releasePointerCapture = function () {};
   }
 
-  // Mock scrollIntoView (needed for Radix Select)
+  // Mock scrollIntoView (needed for Select)
   if (!Element.prototype.scrollIntoView) {
     Element.prototype.scrollIntoView = function () {};
   }

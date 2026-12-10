@@ -2,7 +2,7 @@
 
 Status: accepted on 2026-12-10. The owner read the Phase 0 findings of plan 226 and chose the full migration.
 
-The accessible behaviour under every Wylie Dog component (focus, keyboard, dismissal, positioning, state attributes) comes from one headless primitive library. Today that is Radix UI, through 26 `@radix-ui/*` packages in 27 files of `packages/ui/src`. The decision is to move to Base UI (`@base-ui/react`, one package, pinned to an exact version) and remove Radix at the end of the migration. Components keep their own API, tokens and look; the primitive is an implementation detail, as Radix is today.
+The accessible behaviour under every Wylie Dog component (focus, keyboard, dismissal, positioning, state attributes) comes from one headless primitive library. When this was decided that was Radix UI, through 26 `@radix-ui/*` packages in 27 files of `packages/ui/src`. The decision is to move to Base UI (`@base-ui/react`, one package, pinned to an exact version) and remove Radix at the end of the migration. Components keep their own API, tokens and look; the primitive is an implementation detail, as Radix was.
 
 ## Context
 
@@ -74,3 +74,11 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
   field; Combobox puts its search field in the popup.
 - New components: Meter, Toolbar, Fieldset and Autocomplete.
 - Combined floor for every migrated component: 162.3 kB brotli, limit 165 kB.
+
+### Phase 6 additions (Radix removed)
+
+- All 24 `@radix-ui/*` dependencies are out of `packages/ui/package.json`. `pnpm check:primitives` now fails on any `@radix-ui` import (source, stories, tests, showcase) or dependency entry in any package manifest; the old baseline ratchet and its file are gone.
+- `check:docs` rejects the word "Radix" in prose, stories and token descriptions outside this folder, dated history (`testing-coverage.md`, the archive, case studies) and one competitor list; `scripts/check-docs.config.json` names the exceptions.
+- Radix is still in `node_modules` as a transitive dependency of `cmdk` (Command): cmdk 1.1.1 depends on `@radix-ui/react-dialog`, `react-id`, `react-primitive` and `react-compose-refs`. Nothing in this repo imports them. Replacing cmdk with Base UI's Autocomplete would remove them; that is a separate decision, not part of the migration.
+- State helpers in `lib/test-utils.ts` read Base UI attributes only. The shared motion kinds, the forced-colors switch rules, the `--radix-*` allowances in the token and binding checks, and the `data-state` classes in the docs lost their Radix forms. The component generator scaffolds `render` (through `lib/render.ts`) instead of `asChild` and `Slot`.
+- The compare tool's selectors for Hover Card and Navigation Menu moved from `[data-radix-popper-content-wrapper]` to Base UI's `[data-base-ui-portal]` and `[role=presentation]` structure. They were checked against the rendered DOM, not by a `compare:ui` run.

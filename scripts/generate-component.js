@@ -301,14 +301,15 @@ async function addContrastPair(name) {
 function generateComponentTemplate(name, composition = false) {
   const pascalName = toPascalCase(name);
   const utilsPath = composition ? "../lib/utils" : "./lib/utils";
+  const renderPath = composition ? "../lib/render" : "./lib/render";
   const primitiveImportComment = composition
     ? '\n// Import primitives as needed\n// import { Button } from "../button";\n// import { Card } from "../card";\n'
     : "";
 
   return `import React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, focusRingClasses } from "${utilsPath}";
+import { renderElement, type RenderProp } from "${renderPath}";
 ${primitiveImportComment}
 const ${pascalName.charAt(0).toLowerCase() + pascalName.slice(1)}Variants = cva(
   cn(
@@ -333,25 +334,25 @@ const ${pascalName.charAt(0).toLowerCase() + pascalName.slice(1)}Variants = cva(
 export interface ${pascalName}Props
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof ${pascalName.charAt(0).toLowerCase() + pascalName.slice(1)}Variants> {
-  /** Render the component's styles on a child element (e.g. \`<a>\` or \`<button>\`). */
-  asChild?: boolean;
+  /** Render the component's styles on another element, e.g. \`render={<a href="/docs" />}\`. */
+  render?: RenderProp<Record<string, unknown>>;
 }
 
 export const ${pascalName} = React.forwardRef<HTMLDivElement, ${pascalName}Props>(
-  ({ className, variant, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "div";
+  ({ className, variant, render, ...props }, ref) => {
     // TODO: "group" is a neutral placeholder so this scaffold passes an a11y
     // audit out of the box — replace it with the correct WAI-ARIA role (or a
-    // semantic element) for this component's actual pattern. Omitted for
-    // asChild so it never overrides the slotted element's own semantics.
-    return (
-      <Comp
-        ref={ref}
-        role={asChild ? undefined : "group"}
-        className={cn(${pascalName.charAt(0).toLowerCase() + pascalName.slice(1)}Variants({ variant }), className)}
-        {...props}
-      />
-    );
+    // semantic element) for this component's actual pattern. Omitted when
+    // \`render\` is set so it never overrides the rendered element's own semantics.
+    return renderElement<Record<string, unknown>>("div", {
+      render,
+      ref,
+      props: {
+        role: render ? undefined : "group",
+        className: cn(${pascalName.charAt(0).toLowerCase() + pascalName.slice(1)}Variants({ variant }), className),
+        ...props,
+      },
+    });
   }
 );
 
@@ -1026,7 +1027,10 @@ async function main() {
   // Validate the tokens: rebuild, then run the token checks (refs, structure, binding)
   runCheck("Rebuilding tokens", "pnpm --filter @wyliedog/tokens build");
   // The Figma code-syntax file lists every token's CSS variable; check:tokens fails while it lags.
-  runCheck("Code syntax (pnpm generate:code-syntax)", "pnpm generate:code-syntax");
+  runCheck(
+    "Code syntax (pnpm generate:code-syntax)",
+    "pnpm generate:code-syntax"
+  );
   runCheck("Token checks (pnpm check:tokens)", "pnpm check:tokens");
   runCheck("Contrast check (pnpm check:contrast)", "pnpm check:contrast");
 

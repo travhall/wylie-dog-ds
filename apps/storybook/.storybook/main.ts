@@ -107,9 +107,9 @@ const config: StorybookConfig = {
                 if (id.includes("axe-core")) {
                   return "vendor-axe";
                 }
-                // Separate Radix UI primitives
-                if (id.includes("@radix-ui")) {
-                  return "vendor-radix";
+                // Separate Base UI primitives
+                if (id.includes("@base-ui")) {
+                  return "vendor-base-ui";
                 }
                 // Lucide icons
                 if (id.includes("lucide-react")) {
@@ -134,10 +134,10 @@ const config: StorybookConfig = {
         },
       },
       // Optimize dependency pre-bundling.
-      // Radix packages are omitted here — they're transitive deps of
-      // @wyliedog/ui and Vite discovers them automatically. Listing them
-      // explicitly causes "Failed to resolve dependency" warnings in pnpm
-      // workspaces because the packages aren't in Storybook's own node_modules.
+      // Base UI is listed in vite.config.ts; the other @wyliedog/ui dependencies
+      // are not listed here. They are not in Storybook's own node_modules, so
+      // listing them causes "Failed to resolve dependency" warnings in pnpm
+      // workspaces.
       optimizeDeps: {
         include: ["react", "react-dom", "aria-query"],
         exclude: ["axe-core"], // Lazy load a11y testing

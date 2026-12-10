@@ -425,15 +425,15 @@
     },
     "Hover Card": {
       "story": "components-overlays-popovers-hovercard--default",
-      "root": "[data-radix-popper-content-wrapper] > [data-state=open]",
+      "root": "[data-base-ui-portal] [role=presentation] > [data-open]",
       "args": {},
       "open": {
         "hover": "#storybook-root button",
         "wait": 900
       },
       "parts": {
-        "title": "[data-radix-popper-content-wrapper] h4",
-        "content": "[data-radix-popper-content-wrapper] p"
+        "title": "[data-base-ui-portal] h4",
+        "content": "[data-base-ui-portal] p"
       }
     },
     "Tooltip": {
@@ -516,7 +516,7 @@
         "list-row": "#storybook-root nav ul > li:nth-child(1) > a",
         "list-row#2": "#storybook-root nav ul > li:nth-child(2) > button",
         "list-row#3": "#storybook-root nav ul > li:nth-child(4) > a",
-        "viewport": "[data-radix-popper-content-wrapper] div[data-state=open][data-orientation]"
+        "viewport": "[data-base-ui-portal] [role=presentation] > nav[data-open]"
       }
     },
     "Card Grid": {

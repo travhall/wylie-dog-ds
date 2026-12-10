@@ -17,7 +17,7 @@ Each exception is an entry with a reason in the allowlist of `scripts/check-comp
 1. **The focus indicator colors.** Components use the two centralized semantic tokens `color.focus.ring` and `color.focus.halo` directly (through `focusRingClasses`). The indicator must look the same everywhere, so there is no per-component focus color token. The width and offset are component tokens where a component defines them (`checkbox.focus-ring.width`); they alias `focus.width` and `focus.offset`. See `focus-states.md`.
 2. **Font family.** Text may bind the primitive `typography/font-family/sans` (and serif and mono) directly. In code no component sets a font family: text inherits it from the page (`font-sans` on the body, which aliases the primitive). The exception matters in Figma, where the generated text layers bind the primitive.
 
-Everything else, a color or not, including a composition, needs a component token. The `--radix-*` variables are not design tokens: Radix sets them at runtime and the allowlist lets them through.
+Everything else, a color or not, including a composition, needs a component token. The variables Base UI sets at runtime on a popup (`--anchor-*`, `--available-*`, `--positioner-*`, `--popup-*`) are not design tokens: the allowlist lets them through.
 
 ## Stories never bind to tokens
 
@@ -27,7 +27,7 @@ The goal is always to tokenise the Wylie Dog UI package. It is the contract betw
 
 `check-component-binding.mjs` covers all of `packages/ui/src` (tests excluded), the base components, the compositions and the pattern-level compositions `card-grid.tsx` and `feature-grid.tsx`.
 
-**Every file.** A color reference must be a component token, and so must every other variable reference: the check fails, naming the file and line, on a reference to a token that is not in the components collection (`--space-icon-size-md`, `--shadow-md`, `--layer-modal`, `--duration-normal`, `--opacity-90`, `--border-radius-md`, `--line-height-none`, `--font-weight-bold`, `--font-size-lg`, `--space-200`). The allowlist holds the documented exceptions only: the focus indicator, the font family, and `--radix-*`, the measurements Radix sets at runtime (trigger, viewport and content sizes).
+**Every file.** A color reference must be a component token, and so must every other variable reference: the check fails, naming the file and line, on a reference to a token that is not in the components collection (`--space-icon-size-md`, `--shadow-md`, `--layer-modal`, `--duration-normal`, `--opacity-90`, `--border-radius-md`, `--line-height-none`, `--font-weight-bold`, `--font-size-lg`, `--space-200`). The allowlist holds the documented exceptions only: the focus indicator, the font family, and the measurements Base UI sets at runtime on a popup (`--anchor-*`, `--available-*`, `--positioner-*`, `--popup-*`: trigger, viewport and content sizes).
 
 **Compositions** (the `compositions/` folder, `card-grid.tsx`, `feature-grid.tsx`). A composition is a component, so the check also fails on a hardcoded Tailwind scale utility for spacing, sizing, gap, inset, typography, radius, shadow, z-index, duration, opacity or ring (`px-4`, `gap-8`, `h-16`, `max-w-4xl`, `text-lg`, `font-bold`, `rounded-md`, `z-50`). Layout keywords are not literals: `w-full`, `min-h-screen`, `top-0`, `grid-cols-*`, `order-*`, `col-span-*` carry no design decision. There is no literal exception any more: the focus ring width became a token with Plan 197.
 
@@ -77,7 +77,7 @@ The focus ring parts follow the same shape: `checkbox.focus-ring.width` and `che
 
 ## Disabled states dim
 
-A disabled control keeps its normal colours and dims. Each component that can be disabled has one number token, `<component>.<part>.opacity-disabled` (for example `button.opacity-disabled`, `tabs.trigger.opacity-disabled`), that aliases a primitive opacity (`{opacity.60}`). The class is `disabled:opacity-(--button-opacity-disabled)`, or the matching `data-disabled:`, `aria-disabled:` or `peer-disabled:` form where a Radix attribute or a sibling control drives the state. Because the control keeps its own colours, a disabled Primary is still recognisably the Primary button, only switched off, and one value re-tunes every control.
+A disabled control keeps its normal colours and dims. Each component that can be disabled has one number token, `<component>.<part>.opacity-disabled` (for example `button.opacity-disabled`, `tabs.trigger.opacity-disabled`), that aliases a primitive opacity (`{opacity.60}`). The class is `disabled:opacity-(--button-opacity-disabled)`, or the matching `data-disabled:`, `aria-disabled:` or `peer-disabled:` form where a primitive's attribute or a sibling control drives the state. Because the control keeps its own colours, a disabled Primary is still recognisably the Primary button, only switched off, and one value re-tunes every control.
 
 - There are no disabled colour tokens (`*-disabled` colours) and no `disabled:` colour classes. `scripts/check-disabled-states.mjs` (part of `check:tokens`) fails if either comes back.
 - Opacity is a separate number token, never an alpha channel on a colour token. Opacity tokens are hidden from Figma because a bound opacity variable is read as a percent, so the builder sets the node opacity to the resolved value.

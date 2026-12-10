@@ -120,7 +120,7 @@ All performance monitoring runs automatically in GitHub Actions:
 
 1. **Keep components small**: Target < 5KB for simple components
 2. **Lazy load when possible**: Use dynamic imports for heavy components
-3. **Minimize dependencies**: Only import what you need from Radix UI
+3. **Minimize dependencies**: Only import what you need from Base UI (`@base-ui/react/<part>`)
 4. **Test bundle impact**: Run `pnpm size` before committing
 5. **Profile performance**: Use React DevTools Profiler for runtime performance
 

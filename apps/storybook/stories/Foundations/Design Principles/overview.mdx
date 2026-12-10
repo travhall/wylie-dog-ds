@@ -12,7 +12,7 @@ The Wylie Dog Design System is built on core principles that guide every design 
 
 **Every component must be accessible to all users, regardless of ability.**
 
-- Built on Radix UI primitives with comprehensive ARIA support
+- Built on Base UI primitives with comprehensive ARIA support
 - Full keyboard navigation for all interactive elements
 - Screen reader compatible with proper semantic HTML
 - WCAG 2.2 AA compliant color contrasts
@@ -230,13 +230,11 @@ Support both patterns for flexibility:
 Components that adapt to their context:
 
 ```tsx
-// Renders as <button>
-<Button>Click me</Button>
+// Renders as <div>
+<Badge>New</Badge>
 
-// Renders as <a> via Radix asChild
-<Button asChild>
-  <a href="/page">Link button</a>
-</Button>
+// Renders as <a> via the render prop
+<Badge render={<a href="/page" />}>Docs</Badge>
 ```
 
 ---

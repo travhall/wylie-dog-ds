@@ -1,27 +1,45 @@
 #!/usr/bin/env node
-// Primitive-library ratchet (plan 226, ADR 0002).
+// Primitive-library guard (plan 226, ADR 0002).
 //
-// The UI package is moving from Radix UI to Base UI one component family at a time, and both
-// libraries live in it until the last phase. This check counts the files in packages/ui/src
-// (tests included) that import a @radix-ui package and fails when the count goes UP, so no
-// component can move back to Radix and no new file can start on it. The count only goes down:
-// it starts at the baseline in scripts/check-primitives.baseline.json and ends at 0.
+// Base UI (@base-ui/react) is the primitive layer. The migration from Radix UI is finished, so this
+// check fails on any trace of @radix-ui: an import in a source file (tests and stories included),
+// or a @radix-ui entry in any package.json dependency field. There is no baseline and no allowance.
 //
-// When the count is below the baseline the check passes and says so; run it with --update to
-// lower the baseline and commit the new number with the change that earned it. It never raises
-// the baseline.
-//
-//   node scripts/check-primitives.mjs            check against the baseline
-//   node scripts/check-primitives.mjs --list     also print every file and what it imports
-//   node scripts/check-primitives.mjs --update   lower the baseline to the current count
+//   node scripts/check-primitives.mjs            check the repository
+//   node scripts/check-primitives.mjs --list     also print what it scanned
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const baselineFile = "scripts/check-primitives.baseline.json";
-export const SCAN_DIRS = ["packages/ui/src"];
-const SKIP_DIRS = new Set(["node_modules", "dist", "coverage", ".vitest"]);
+export const SCAN_DIRS = [
+  "packages/ui/src",
+  "apps/storybook/stories",
+  "apps/storybook/.storybook",
+  "apps/showcase/src",
+];
+export const MANIFESTS = [
+  "package.json",
+  "packages/ui/package.json",
+  "packages/tokens/package.json",
+  "apps/storybook/package.json",
+  "apps/showcase/package.json",
+  "apps/figma-plugin/package.json",
+];
+const DEPENDENCY_FIELDS = [
+  "dependencies",
+  "devDependencies",
+  "peerDependencies",
+  "optionalDependencies",
+];
+const SKIP_DIRS = new Set([
+  "node_modules",
+  "dist",
+  "coverage",
+  ".vitest",
+  ".next",
+  "storybook-static",
+]);
 
 const stripComments = (src) =>
   src
@@ -43,17 +61,26 @@ export function radixImports(src) {
   return [...found].sort();
 }
 
+// The @radix-ui packages a package.json lists in any dependency field.
+export function radixDependencies(manifest) {
+  const found = new Set();
+  for (const field of DEPENDENCY_FIELDS)
+    for (const name of Object.keys(manifest[field] ?? {}))
+      if (name.startsWith("@radix-ui/") || name === "radix-ui") found.add(name);
+  return [...found].sort();
+}
+
 // Every source file under `dirs` that imports a @radix-ui package, with what it imports.
 export function scan(rootDir = root, dirs = SCAN_DIRS) {
   const files = new Map();
   const walk = (dir) => {
-    for (const entry of fs.readdirSync(path.join(rootDir, dir), {
-      withFileTypes: true,
-    })) {
+    const abs = path.join(rootDir, dir);
+    if (!fs.existsSync(abs)) return;
+    for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
       const rel = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         if (!SKIP_DIRS.has(entry.name)) walk(rel);
-      } else if (/\.(tsx?|jsx?|mjs|cjs)$/.test(entry.name)) {
+      } else if (/\.(tsx?|jsx?|mjs|cjs|mdx)$/.test(entry.name)) {
         const imports = radixImports(
           fs.readFileSync(path.join(rootDir, rel), "utf8")
         );
@@ -65,55 +92,44 @@ export function scan(rootDir = root, dirs = SCAN_DIRS) {
   return files;
 }
 
-// What the count means against the baseline.
-export function evaluate(count, baseline) {
-  if (count > baseline)
-    return {
-      ok: false,
-      message: `${count} files import @radix-ui, the baseline is ${baseline}. A component moved back to Radix or a new file started on it. Use Base UI (plan 226).`,
-    };
-  if (count < baseline)
-    return {
-      ok: true,
-      message: `${count} files import @radix-ui, below the baseline of ${baseline}. Run \`node scripts/check-primitives.mjs --update\` and commit the lower baseline.`,
-    };
-  return {
-    ok: true,
-    message: `${count} files import @radix-ui, equal to the baseline.`,
-  };
+// Every manifest that lists a @radix-ui package, with what it lists.
+export function scanManifests(rootDir = root, manifests = MANIFESTS) {
+  const found = new Map();
+  for (const file of manifests) {
+    const abs = path.join(rootDir, file);
+    if (!fs.existsSync(abs)) continue;
+    const deps = radixDependencies(JSON.parse(fs.readFileSync(abs, "utf8")));
+    if (deps.length) found.set(file, deps);
+  }
+  return found;
 }
 
 function run() {
   const args = new Set(process.argv.slice(2));
-  const baselinePath = path.join(root, baselineFile);
-  const baseline = JSON.parse(fs.readFileSync(baselinePath, "utf8")).files;
   const files = scan();
-  const packages = new Set([...files.values()].flat());
-  const result = evaluate(files.size, baseline);
+  const manifests = scanManifests();
+  const problems = [
+    ...[...files].map(
+      ([file, imports]) => `${file} imports ${imports.join(", ")}`
+    ),
+    ...[...manifests].map(
+      ([file, deps]) => `${file} depends on ${deps.join(", ")}`
+    ),
+  ];
 
   if (args.has("--list"))
-    for (const [file, imports] of files)
-      console.log(`  ${file}: ${imports.join(", ")}`);
-
-  if (args.has("--update")) {
-    if (files.size > baseline) {
-      console.error(`Primitives: ${result.message}`);
-      process.exit(1);
-    }
-    fs.writeFileSync(
-      baselinePath,
-      `${JSON.stringify({ files: files.size }, null, 2)}\n`
+    console.log(
+      `Scanned ${SCAN_DIRS.join(", ")} and ${MANIFESTS.length} manifests.`
     );
-    console.log(`Primitives: baseline set to ${files.size}.`);
-    return;
-  }
 
-  const summary = `${result.message} (${packages.size} @radix-ui packages in use)`;
-  if (!result.ok) {
-    console.error(`Primitives: ${summary}`);
+  if (problems.length) {
+    console.error(
+      `Primitives: ${problems.length} use of @radix-ui. Base UI is the primitive layer (plan 226, ADR 0002).`
+    );
+    for (const problem of problems) console.error(`  ${problem}`);
     process.exit(1);
   }
-  console.log(`Primitives OK: ${summary}`);
+  console.log("Primitives OK: no @radix-ui import or dependency.");
 }
 
 if (

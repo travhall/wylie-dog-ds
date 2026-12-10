@@ -268,12 +268,12 @@ className="
 "
 ```
 
-**Data States (Radix UI):**
+**Data States (Base UI):**
 
 ```tsx
 className="
-  data-[state=checked]:bg-(--color-background-primary)
-  data-[state=active]:text-(--color-foreground-default)
+  data-checked:bg-(--color-background-primary)
+  data-active:text-(--color-foreground-default)
 "
 ```
 
@@ -514,16 +514,16 @@ pnpm --filter @wyliedog/tokens build
 
 ## Quick Reference Card
 
-| Use Case               | Pattern                                             | Example                                                |
-| ---------------------- | --------------------------------------------------- | ------------------------------------------------------ |
-| **Background**         | `bg-(--color-background-{level})`                   | `bg-(--color-background-default)`                      |
-| **Text**               | `text-(--color-foreground-{level})`                 | `text-(--color-foreground-muted)`                      |
-| **Border**             | `border-(--color-border-{purpose})`                 | `border-(--color-focus-ring)`                          |
-| **Role fill**          | `bg-(--color-background-{role}[-muted\|-emphasis])` | `bg-(--color-background-primary)`                      |
-| **Component Specific** | `bg-(--color-{component}-{variant}-{property})`     | `bg-(--color-dialog-overlay)`                          |
-| **Hover State**        | `hover:bg-(--color-{token})`                        | `hover:bg-(--color-background-muted)`                  |
-| **Focus State**        | `focus:border-(--color-focus-ring)`                 | `focus:ring-(--color-focus-ring)`                      |
-| **Data State**         | `data-[state={value}]:bg-(--color-{token})`         | `data-[state=checked]:bg-(--color-background-primary)` |
+| Use Case               | Pattern                                             | Example                                        |
+| ---------------------- | --------------------------------------------------- | ---------------------------------------------- |
+| **Background**         | `bg-(--color-background-{level})`                   | `bg-(--color-background-default)`              |
+| **Text**               | `text-(--color-foreground-{level})`                 | `text-(--color-foreground-muted)`              |
+| **Border**             | `border-(--color-border-{purpose})`                 | `border-(--color-focus-ring)`                  |
+| **Role fill**          | `bg-(--color-background-{role}[-muted\|-emphasis])` | `bg-(--color-background-primary)`              |
+| **Component Specific** | `bg-(--color-{component}-{variant}-{property})`     | `bg-(--color-dialog-overlay)`                  |
+| **Hover State**        | `hover:bg-(--color-{token})`                        | `hover:bg-(--color-background-muted)`          |
+| **Focus State**        | `focus:border-(--color-focus-ring)`                 | `focus:ring-(--color-focus-ring)`              |
+| **Data State**         | `data-{state}:bg-(--color-{token})`                 | `data-checked:bg-(--color-background-primary)` |
 
 ## Common Mistakes to Avoid
 

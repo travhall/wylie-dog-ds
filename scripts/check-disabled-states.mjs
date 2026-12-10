@@ -12,7 +12,7 @@
 //   4. No class sets a colour (--color-*) under a disabled variant (disabled:,
 //      data-disabled:, data-[disabled]:, peer-disabled:, group-disabled:, aria-disabled:).
 //   5. A control that can be disabled never switches pointer events off with
-//      `disabled:pointer-events-none`, so its not-allowed cursor can show. Radix item
+//      `disabled:pointer-events-none`, so its not-allowed cursor can show. Menu item
 //      components use data-disabled:pointer-events-none and are not affected.
 //
 //   node scripts/check-disabled-states.mjs

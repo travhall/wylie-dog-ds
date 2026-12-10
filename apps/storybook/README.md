@@ -80,7 +80,7 @@ apps/storybook/
 - **Storybook 10** with React Vite adapter
 - **React 19** with TypeScript
 - **Tailwind CSS 4** for styling
-- **Radix UI** primitives for accessible components
+- **Base UI** primitives for accessible components
 - **Vitest** for interaction testing
 - **Playwright** for browser testing
 - **axe-core** for accessibility testing
@@ -182,10 +182,10 @@ The following addons are configured:
 
 The Storybook build is optimized with:
 
-- **Code splitting** - Vendor chunks for React, Radix UI, Lucide icons
+- **Code splitting** - Vendor chunks for React, Base UI, Lucide icons
 - **CSS code splitting** - Separate CSS bundles
 - **Lazy loading** - axe-core loaded on demand
-- **Pre-bundling** - All Radix UI primitives pre-bundled
+- **Pre-bundling** - All Base UI primitives pre-bundled
 
 Run `pnpm build:analyze` to generate a bundle visualization at `storybook-static/bundle-stats.html`.
 
@@ -231,5 +231,5 @@ This app depends on workspace packages:
 ## Resources
 
 - [Storybook Documentation](https://storybook.js.org/docs)
-- [Radix UI Primitives](https://www.radix-ui.com/primitives)
+- [Base UI](https://base-ui.com/react/overview/quick-start)
 - [Tailwind CSS](https://tailwindcss.com/docs)

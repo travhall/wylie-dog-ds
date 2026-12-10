@@ -101,7 +101,7 @@ export const FocusManagement: Story = {
     docs: {
       description: {
         story:
-          "Demonstrates focus trapping inside a Dialog and focus restoration to the trigger button on close (Escape key or Cancel). Radix UI's Dialog primitive provides this behavior automatically.",
+          "Demonstrates focus trapping inside a Dialog and focus restoration to the trigger button on close (Escape key or Cancel). Base UI's Dialog primitive provides this behavior automatically.",
       },
     },
   },

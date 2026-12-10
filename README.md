@@ -10,7 +10,7 @@ A design-to-code front end workflow you fork and make your own: 67 components, O
 
 ## Overview
 
-Wylie Dog is a **Foundation**: a repository you fork and own, not a package you install. Change the tokens, the components and the structure to your own preference; the guardrails tell you when a change breaks a rule. It is built with React 19, Tailwind CSS 4 and Radix UI primitives. Tokens use the OKLCH color space with P3 wide-gamut support and are stored as W3C DTCG files. The standard here is a three-tier primitive → semantic → component hierarchy, but the token files are yours to structure. Terms are defined in the [glossary](GLOSSARY.md).
+Wylie Dog is a **Foundation**: a repository you fork and own, not a package you install. Change the tokens, the components and the structure to your own preference; the guardrails tell you when a change breaks a rule. It is built with React 19, Tailwind CSS 4 and Base UI primitives. Tokens use the OKLCH color space with P3 wide-gamut support and are stored as W3C DTCG files. The standard here is a three-tier primitive → semantic → component hierarchy, but the token files are yours to structure. Terms are defined in the [glossary](GLOSSARY.md).
 
 It is built for solo designer-developers and very small teams, and it doubles as a portfolio project with one maintainer.
 
@@ -58,7 +58,7 @@ Managed with pnpm workspaces and Turborepo. Package manager: `pnpm@10.28.2`.
 | Vitest             | 5.1     |
 | Turborepo          | 2.11    |
 | Style Dictionary   | 5.6     |
-| Radix UI           | various |
+| Base UI            | 1.9.0   |
 | pnpm               | 10.28.2 |
 
 ## Getting Started

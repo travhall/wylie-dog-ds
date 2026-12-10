@@ -123,7 +123,7 @@ describe("Select", () => {
     it("marks an empty trigger so the placeholder colour reaches it, and not a filled one", () => {
       const { unmount } = render(<TestSelect />);
       const empty = screen.getByRole("combobox");
-      // the ::placeholder variant never matches a button; Radix sets data-placeholder instead
+      // the ::placeholder variant never matches a button; the trigger sets data-placeholder instead
       expect(empty).toHaveAttribute("data-placeholder");
       expect(empty.className).toContain(
         "data-[placeholder]:text-(--color-input-placeholder)"

@@ -59,7 +59,7 @@ beforeAll(() => {
     }),
   });
 
-  // Mock hasPointerCapture (needed for Radix Select in jsdom)
+  // Mock hasPointerCapture (needed for Select in jsdom)
   if (!Element.prototype.hasPointerCapture) {
     Element.prototype.hasPointerCapture = function () {
       return false;
@@ -74,7 +74,7 @@ beforeAll(() => {
     Element.prototype.releasePointerCapture = function () {};
   }
 
-  // Mock scrollIntoView (needed for Radix Select)
+  // Mock scrollIntoView (needed for Select)
   if (!Element.prototype.scrollIntoView) {
     Element.prototype.scrollIntoView = function () {};
   }

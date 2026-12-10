@@ -14,7 +14,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Radio button group for single selection from multiple options. Built on Radix UI primitives with full accessibility support and keyboard navigation.",
+          "Radio button group for single selection from multiple options. Built on Base UI with full accessibility support and keyboard navigation.",
       },
     },
   },
@@ -681,7 +681,7 @@ export const KeyboardNavigation: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // Click-based selection (Radix keyboard nav requires real browser focus events)
+    // Click-based selection (keyboard nav requires real browser focus events)
     const firstRadio = canvas.getByRole("radio", { name: /option one/i });
     const secondRadio = canvas.getByRole("radio", { name: /option two/i });
     const thirdRadio = canvas.getByRole("radio", { name: /option three/i });
@@ -780,7 +780,7 @@ export const WithInteractions: Story = {
     expect(standardRadio).toHaveAttribute("aria-checked", "false");
 
     // Tests 4–12: Click-based multi-option selection
-    // (Radix RadioGroup arrow key navigation requires native browser focus
+    // (RadioGroup arrow key navigation requires native browser focus
     //  events that Playwright's synthetic events don't fully replicate)
     await userEvent.click(overnightRadio);
     await waitFor(() =>

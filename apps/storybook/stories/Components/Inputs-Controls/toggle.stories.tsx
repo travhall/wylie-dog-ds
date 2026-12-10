@@ -26,7 +26,7 @@ const meta: Meta<typeof Toggle> = {
     docs: {
       description: {
         component:
-          "Boolean toggle button for on/off states. Built on Radix UI primitives with support for variants, sizes, and icons.",
+          "Boolean toggle button for on/off states. Built on Base UI with support for variants, sizes, and icons.",
       },
     },
   },

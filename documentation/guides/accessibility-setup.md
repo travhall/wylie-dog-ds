@@ -50,7 +50,7 @@ test: {
   `jest-axe`'s `toHaveNoViolations`
 - Runs `cleanup()` after every test
 - Mocks `ResizeObserver`, `IntersectionObserver`, `matchMedia`, and the
-  pointer-capture / `scrollIntoView` APIs Radix components rely on in jsdom
+  pointer-capture / `scrollIntoView` APIs the popup components rely on in jsdom
 
 ### ESLint
 

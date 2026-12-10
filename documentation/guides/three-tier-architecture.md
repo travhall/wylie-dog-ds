@@ -6,7 +6,7 @@ How components are organized across the repo: primitives, compositions, and impl
 
 ```text
 Tier 1: Primitives       packages/ui/src/*.tsx
-  Atomic components (Button, Card, Input), most built on Radix UI primitives.
+  Atomic components (Button, Card, Input), most built on Base UI primitives.
   Exported one by one: @wyliedog/ui/<name>
         ↓
 Tier 2: Compositions     packages/ui/src/compositions/*.tsx
@@ -47,7 +47,7 @@ The Storybook sidebar order is defined in `apps/storybook/.storybook/preview.tsx
 
 ## Conventions
 
-- **Tier 1 names** are atomic and single-purpose (`button`, `input`, `card`) and follow Radix naming where a Radix primitive is used.
+- **Tier 1 names** are atomic and single-purpose (`button`, `input`, `card`) and follow Base UI part names where a Base UI primitive is used.
 - **Tier 2 names** describe the pattern, with a scope prefix: `site-*`, `page-*`, `section-*`.
 - **Imports inside `packages/ui`** are relative (a composition imports `../button`); apps import `@wyliedog/ui/<name>` or `@wyliedog/ui/compositions/<name>`.
 - **Styling** uses `cva` variants and token-backed classes in `-(--token-name)` syntax in both tiers (see `packages/ui/src/compositions/site-header.tsx`).

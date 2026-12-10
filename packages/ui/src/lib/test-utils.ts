@@ -98,10 +98,9 @@ export const commonA11yTests = {
 };
 
 /**
- * The states a headless primitive reports on its element. Radix writes `data-state="open"`;
- * Base UI writes `data-open` (plan 226). During the migration both libraries are in the package,
- * so a test asserts the state through these helpers and passes before and after its component
- * moves. After phase 6 only the Base UI attributes are left to read.
+ * The states a headless primitive reports on its element. Base UI writes them as `data-open`,
+ * `data-closed`, `data-checked`, `data-unchecked` and `data-pressed` (plan 226). It has no
+ * attribute for "not pressed": the absence of `data-pressed` is the state.
  */
 export type PrimitiveState =
   "open" | "closed" | "checked" | "unchecked" | "pressed" | "unpressed";
@@ -110,29 +109,19 @@ const primitiveStateMatchers: Record<
   PrimitiveState,
   (element: Element) => boolean
 > = {
-  open: (el) =>
-    el.hasAttribute("data-open") || el.getAttribute("data-state") === "open",
-  closed: (el) =>
-    el.hasAttribute("data-closed") ||
-    el.getAttribute("data-state") === "closed",
-  checked: (el) =>
-    el.hasAttribute("data-checked") ||
-    el.getAttribute("data-state") === "checked",
-  unchecked: (el) =>
-    el.hasAttribute("data-unchecked") ||
-    el.getAttribute("data-state") === "unchecked",
-  pressed: (el) =>
-    el.hasAttribute("data-pressed") || el.getAttribute("data-state") === "on",
-  // Base UI has no attribute for "not pressed": the absence of `data-pressed` is the state.
-  unpressed: (el) =>
-    !el.hasAttribute("data-pressed") && el.getAttribute("data-state") !== "on",
+  open: (el) => el.hasAttribute("data-open"),
+  closed: (el) => el.hasAttribute("data-closed"),
+  checked: (el) => el.hasAttribute("data-checked"),
+  unchecked: (el) => el.hasAttribute("data-unchecked"),
+  pressed: (el) => el.hasAttribute("data-pressed"),
+  unpressed: (el) => !el.hasAttribute("data-pressed"),
 };
 
-/** Whether the element reports `state`, in either library's attributes. */
+/** Whether the element reports `state` in Base UI's attributes. */
 export const hasPrimitiveState = (element: Element, state: PrimitiveState) =>
   primitiveStateMatchers[state](element);
 
-/** Assert the element reports `state`, in either library's attributes. */
+/** Assert the element reports `state` in Base UI's attributes. */
 export const expectPrimitiveState = (
   element: Element,
   state: PrimitiveState
@@ -140,7 +129,7 @@ export const expectPrimitiveState = (
   const attributes =
     [...element.attributes]
       .filter((a) =>
-        /^data-(state|open|closed|checked|unchecked|pressed)$/.test(a.name)
+        /^data-(open|closed|checked|unchecked|pressed)$/.test(a.name)
       )
       .map((a) => `${a.name}="${a.value}"`)
       .join(" ") || "(none)";

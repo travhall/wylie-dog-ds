@@ -437,7 +437,7 @@ describe("NavigationMenu", () => {
       });
     });
 
-    // TODO: Radix NavigationMenu portal content swapping between triggers needs special handling
+    // TODO: NavigationMenu portal content swapping between triggers needs special handling
     // The issue is that clicking the second trigger closes the first content but doesn't reliably
     // show the second content in test environment due to timing/animation of portal repositioning
     it("should work with multiple menu items", async () => {

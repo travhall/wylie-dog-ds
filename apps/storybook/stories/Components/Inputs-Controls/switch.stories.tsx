@@ -11,7 +11,7 @@ const meta: Meta<typeof Switch> = {
     docs: {
       description: {
         component:
-          "Switch component for binary choices, built on Radix UI with smooth animations and full accessibility support. Perfect for settings and feature toggles.",
+          "Switch component for binary choices, built on Base UI with smooth animations and full accessibility support. Perfect for settings and feature toggles.",
       },
     },
   },

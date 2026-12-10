@@ -74,7 +74,7 @@ export default defineConfig({
     coverage: {
       // Use istanbul instead of v8. v8 collects coverage by dumping raw CDP
       // data from the browser for every JS file Chromium executed (Storybook
-      // internals, axe-core, Radix, Lucide, etc.) and piping it back over the
+      // internals, axe-core, Base UI, Lucide, etc.) and piping it back over the
       // addon WebSocket — tens of MB that reliably times out the dev server.
       // Istanbul instruments source files at build time; coverage is just
       // in-memory counters that flush instantly with no large browser→Node
@@ -126,7 +126,7 @@ export default defineConfig({
               // Both run with reduced motion on, so every animation in the UI
               // package finishes in a frame and the suite exercises the
               // reduced-motion path. An overlay still unmounts a frame after it
-              // closes (Radix waits for animationend), so a story that closes
+              // closes, so a story that closes
               // one waits for it to leave before it asserts focus or runs axe.
               {
                 browser: "chromium",

@@ -10,7 +10,7 @@ const meta: Meta<typeof Separator> = {
     docs: {
       description: {
         component:
-          "Visual divider for separating content sections. Built on Radix UI with proper ARIA role handling for decorative and semantic separators.",
+          "Visual divider for separating content sections. Built on Base UI with proper ARIA role handling for decorative and semantic separators.",
       },
     },
   },
@@ -57,7 +57,7 @@ export const Horizontal: Story = {
   render: (args) => (
     <div className="w-full max-w-xs">
       <div className="space-y-1">
-        <h4 className="text-sm font-medium leading-none">Radix Primitives</h4>
+        <h4 className="text-sm font-medium leading-none">Wylie Dog UI</h4>
         <p className="text-sm text-current/70">
           An open-source UI component library.
         </p>

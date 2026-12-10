@@ -59,14 +59,15 @@ export const RULES = {
     ],
   },
   "props-unreadable": {
-    title: "Code manifest lists no props (compound or Radix root)",
+    title: "Code manifest lists no props (compound or primitive root)",
     ways: [
       "Compare by hand, or extend the check to read the cva `variants` from the component's source file (a candidate follow-up).",
       "Allow-list it with a reason.",
     ],
   },
   "inherited-property": {
-    title: "Figma property that code takes from the platform or Radix",
+    title:
+      "Figma property that code takes from the platform or the primitive library",
     ways: [
       "Expected for props such as `disabled`, `checked`, `pressed`, `required` and `orientation`, which the manifest does not list. Confirm the prop in code, then allow-list it and name the prop in the reason.",
       "Rename the Figma property if code uses another name.",
@@ -136,7 +137,7 @@ export const RULES = {
   },
 };
 
-// Props the manifest does not list because components inherit them (HTML attributes, Radix).
+// Props the manifest does not list because components inherit them (HTML attributes, Base UI).
 const INHERITED_HINT = new Set([
   "disabled",
   "checked",

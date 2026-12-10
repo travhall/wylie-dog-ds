@@ -1,7 +1,7 @@
 // lib/positioner.ts
 //
 // Where a popup sits against its anchor (plan 226). Base UI puts these on the Positioner; our
-// content components keep taking them as their own props, as Radix's Content did.
+// content components keep taking them as their own props, as they always have.
 
 import type { Popover } from "@base-ui/react/popover";
 

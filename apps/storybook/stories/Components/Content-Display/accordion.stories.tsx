@@ -19,7 +19,7 @@ const meta: Meta<typeof Accordion> = {
     docs: {
       description: {
         component:
-          "Collapsible content sections built on Radix UI primitives with full accessibility support, and keyboard navigation. The chevron turns as a panel opens; the panel itself opens without animation.",
+          "Collapsible content sections built on Base UI with full accessibility support, and keyboard navigation. The chevron turns as a panel opens; the panel itself opens without animation.",
       },
     },
   },
@@ -68,7 +68,7 @@ export const Default: Story = {
         <AccordionItem value="item-1">
           <AccordionTrigger>Is it accessible?</AccordionTrigger>
           <AccordionContent>
-            Yes. It adheres to the WAI-ARIA design pattern and uses Radix UI
+            Yes. It adheres to the WAI-ARIA design pattern and uses Base UI
             primitives for full accessibility support including proper focus
             management and keyboard navigation.
           </AccordionContent>
@@ -163,7 +163,7 @@ export const Multiple: Story = {
         <AccordionItem value="technical">
           <AccordionTrigger>Technical Details</AccordionTrigger>
           <AccordionContent>
-            Built on Radix UI Accordion primitive with TypeScript support and
+            Built on the Base UI Accordion primitive with TypeScript support and
             design token integration for consistent theming.
           </AccordionContent>
         </AccordionItem>
@@ -522,7 +522,7 @@ export const WithInteractions: Story = {
     const canvas = within(canvasElement);
 
     // Test 1: All accordions are initially closed
-    // Radix Accordion unmounts content when collapsed, so queryByText returns null
+    // The accordion unmounts content when collapsed, so queryByText returns null
     const reactContent = canvas.queryByText(/react is a javascript library/i);
     expect(reactContent).not.toBeInTheDocument();
 

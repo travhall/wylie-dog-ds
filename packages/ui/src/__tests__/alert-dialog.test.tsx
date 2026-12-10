@@ -58,7 +58,7 @@ describe("AlertDialog", () => {
 
       await user.click(screen.getByText("Delete Account"));
 
-      // Radix portals the alert dialog to document.body; audit the dialog
+      // The alert dialog is portalled to document.body; audit the dialog
       // node itself so the open-state ARIA is actually exercised.
       const dialog = await screen.findByRole("alertdialog");
       const results = await axe(dialog);

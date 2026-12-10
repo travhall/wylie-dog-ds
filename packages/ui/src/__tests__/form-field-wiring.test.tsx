@@ -115,7 +115,7 @@ describe("controls used on their own", () => {
     expect(input).not.toHaveAttribute("aria-describedby");
   });
 
-  it("keep Radix's own aria-required on a select with a required root", () => {
+  it("keeps the select's own aria-required on a select with a required root", () => {
     render(
       <Select required>
         <SelectTrigger aria-label="Solo">
