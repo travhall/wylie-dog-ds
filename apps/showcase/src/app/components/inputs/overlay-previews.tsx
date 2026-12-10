@@ -132,10 +132,11 @@ function ContextMenuDemo() {
 function DialogDemo() {
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          Edit profile
-        </Button>
+      <DialogTrigger
+        render={<Button variant="outline" size="sm" />}
+        nativeButton
+      >
+        Edit profile
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -239,10 +240,16 @@ function TooltipDemo() {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="More information">
-            <Info className="size-4" aria-hidden />
-          </Button>
+        <TooltipTrigger
+          render={
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="More information"
+            />
+          }
+        >
+          <Info className="size-4" aria-hidden />
         </TooltipTrigger>
         <TooltipContent>Tokens are the contract</TooltipContent>
       </Tooltip>

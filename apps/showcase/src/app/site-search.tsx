@@ -59,23 +59,21 @@ export function SiteSearch({ entries }: SiteSearchProps) {
         if (!next) setQuery("");
       }}
     >
-      <DialogTrigger asChild>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Search"
-          aria-keyshortcuts="Meta+K Control+K"
-          className="h-11 w-11 md:h-8 md:w-8"
-        >
-          <Search className="size-3.5" aria-hidden />
-        </Button>
-      </DialogTrigger>
-      <DialogContent
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          inputRef.current?.focus();
-        }}
+      <DialogTrigger
+        nativeButton
+        render={
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Search"
+            aria-keyshortcuts="Meta+K Control+K"
+            className="h-11 w-11 md:h-8 md:w-8"
+          />
+        }
       >
+        <Search className="size-3.5" aria-hidden />
+      </DialogTrigger>
+      <DialogContent initialFocus={inputRef}>
         <DialogHeader>
           <DialogTitle>Search</DialogTitle>
           <DialogDescription>

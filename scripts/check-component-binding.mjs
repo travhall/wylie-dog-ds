@@ -59,6 +59,11 @@ const ALLOWLIST = [
     reason:
       "Variables Radix sets at runtime (trigger, viewport and content sizes): measurements, not design tokens.",
   },
+  {
+    name: "--transform-origin",
+    reason:
+      "Variable Base UI sets on a popup Positioner (where the popup anchors, for the open and close motion): a measurement, not a design token. Phase 0 spike of plan 226.",
+  },
 ];
 
 // Layout exceptions for compositions (none are needed today): utilities that carry

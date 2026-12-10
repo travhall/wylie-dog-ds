@@ -56,12 +56,12 @@ describe("Switch", () => {
       );
       const switchElement = screen.getByRole("switch");
 
-      expect(switchElement).toHaveAttribute("data-state", "unchecked");
+      expect(switchElement).toHaveAttribute("data-unchecked");
 
       switchElement.focus();
       fireEvent.click(switchElement);
 
-      expect(handleCheckedChange).toHaveBeenCalledWith(true);
+      expect(handleCheckedChange).toHaveBeenCalledWith(true, expect.anything());
     });
 
     it("should not be focusable when disabled", () => {
@@ -123,7 +123,7 @@ describe("Switch", () => {
     it("should render unchecked by default", () => {
       render(<Switch aria-label="Test" />);
       const switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "unchecked");
+      expect(switchElement).toHaveAttribute("data-unchecked");
     });
 
     it("should toggle checked state on click", () => {
@@ -165,7 +165,7 @@ describe("Switch", () => {
         />
       );
       let switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "unchecked");
+      expect(switchElement).toHaveAttribute("data-unchecked");
 
       rerender(
         <Switch
@@ -175,13 +175,13 @@ describe("Switch", () => {
         />
       );
       switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "checked");
+      expect(switchElement).toHaveAttribute("data-checked");
     });
 
     it("should work as uncontrolled component with defaultChecked", () => {
       render(<Switch aria-label="Test" defaultChecked />);
       const switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "checked");
+      expect(switchElement).toHaveAttribute("data-checked");
     });
 
     it("should not toggle when disabled", () => {
@@ -234,11 +234,11 @@ describe("Switch", () => {
       );
 
       let switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "checked");
+      expect(switchElement).toHaveAttribute("data-checked");
 
       rerender(<Switch aria-label="Test" defaultChecked={true} />);
       switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "checked");
+      expect(switchElement).toHaveAttribute("data-checked");
     });
   });
 
@@ -296,7 +296,7 @@ describe("Switch", () => {
       render(<Switch aria-label="Test" checked />);
       const switchElement = screen.getByRole("switch");
       expect(switchElement).toHaveClass(
-        "data-[state=checked]:bg-(--color-switch-track-background-checked)"
+        "data-checked:bg-(--color-switch-track-background-checked)"
       );
     });
 
@@ -304,7 +304,7 @@ describe("Switch", () => {
       render(<Switch aria-label="Test" checked={false} />);
       const switchElement = screen.getByRole("switch");
       expect(switchElement).toHaveClass(
-        "data-[state=unchecked]:bg-(--color-switch-track-background-unchecked)"
+        "data-unchecked:bg-(--color-switch-track-background-unchecked)"
       );
     });
 
@@ -461,12 +461,12 @@ describe("Switch", () => {
       render(<TestComponent />);
       const switches = screen.getAllByRole("switch");
 
-      expect(switches[0]).toHaveAttribute("data-state", "unchecked");
-      expect(switches[1]).toHaveAttribute("data-state", "unchecked");
+      expect(switches[0]).toHaveAttribute("data-unchecked");
+      expect(switches[1]).toHaveAttribute("data-unchecked");
 
       fireEvent.click(switches[0]);
-      expect(switches[0]).toHaveAttribute("data-state", "checked");
-      expect(switches[1]).toHaveAttribute("data-state", "unchecked");
+      expect(switches[0]).toHaveAttribute("data-checked");
+      expect(switches[1]).toHaveAttribute("data-unchecked");
     });
 
     it("should integrate with form state management", () => {
@@ -521,12 +521,12 @@ describe("Switch", () => {
 
       const { unmount } = render(<ControlledSwitch />);
       const controlledSwitch = screen.getByRole("switch");
-      expect(controlledSwitch).toHaveAttribute("data-state", "checked");
+      expect(controlledSwitch).toHaveAttribute("data-checked");
 
       unmount();
       render(<Switch aria-label="Test" defaultChecked={false} />);
       const uncontrolledSwitch = screen.getByRole("switch");
-      expect(uncontrolledSwitch).toHaveAttribute("data-state", "unchecked");
+      expect(uncontrolledSwitch).toHaveAttribute("data-unchecked");
     });
 
     it("should accept name attribute for form integration", () => {
@@ -538,9 +538,12 @@ describe("Switch", () => {
     });
 
     it("should handle value attribute", () => {
-      render(<Switch aria-label="Test" value="yes" />);
-      const switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("value", "yes");
+      // Base UI submits the value from its hidden input, not the button
+      const { container } = render(<Switch aria-label="Test" value="yes" />);
+      expect(container.querySelector('input[type="checkbox"]')).toHaveAttribute(
+        "value",
+        "yes"
+      );
     });
 
     it("should handle disabled then enabled transition", () => {
@@ -604,7 +607,7 @@ describe("Switch", () => {
       );
 
       const switchElement = screen.getByRole("switch");
-      expect(switchElement).toHaveAttribute("data-state", "checked");
+      expect(switchElement).toHaveAttribute("data-checked");
       expect(switchElement).toHaveClass(
         "h-(--space-switch-track-height-lg)",
         "w-(--space-switch-track-width-lg)"

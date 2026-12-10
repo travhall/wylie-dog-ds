@@ -55,10 +55,10 @@ function FocusManagementComponent() {
       </p>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button ref={triggerRef} data-testid="open-dialog-btn">
-            Open dialog
-          </Button>
+        <DialogTrigger
+          render={<Button ref={triggerRef} data-testid="open-dialog-btn" />}
+        >
+          Open dialog
         </DialogTrigger>
 
         <DialogContent>
@@ -82,10 +82,10 @@ function FocusManagementComponent() {
           </div>
 
           <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="outline" data-testid="dialog-cancel">
-                Cancel
-              </Button>
+            <DialogClose
+              render={<Button variant="outline" data-testid="dialog-cancel" />}
+            >
+              Cancel
             </DialogClose>
             <Button data-testid="dialog-confirm">Confirm</Button>
           </DialogFooter>

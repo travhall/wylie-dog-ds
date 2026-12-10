@@ -1,5 +1,11 @@
 {
-  "allow": ["^--radix-", "^--font-(sans|serif|mono)$", "^--chart-"],
+  "allow": [
+    "^--radix-",
+    "^--(anchor|available|positioner)-(width|height)$",
+    "^--transform-origin$",
+    "^--font-(sans|serif|mono)$",
+    "^--chart-"
+  ],
   "allowByFile": {
     "apps/storybook/stories/Foundations/Design Tokens/color-contrast.stories.tsx": [
       "^--token$"

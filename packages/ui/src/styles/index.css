@@ -180,19 +180,23 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
 }
 
 @layer components {
-  .wd-motion-fade[data-state="open"] {
+  .wd-motion-fade[data-state="open"],
+  .wd-motion-fade[data-open] {
     animation: wd-fade-in var(--wd-motion-duration) var(--wd-motion-easing) both;
   }
-  .wd-motion-fade[data-state="closed"] {
+  .wd-motion-fade[data-state="closed"],
+  .wd-motion-fade[data-closed] {
     animation: wd-fade-out
       var(--wd-motion-duration-closed, var(--wd-motion-duration))
       var(--wd-motion-easing) both;
   }
 
-  .wd-motion-pop[data-state="open"] {
+  .wd-motion-pop[data-state="open"],
+  .wd-motion-pop[data-open] {
     animation: wd-pop-in var(--wd-motion-duration) var(--wd-motion-easing) both;
   }
-  .wd-motion-pop[data-state="closed"] {
+  .wd-motion-pop[data-state="closed"],
+  .wd-motion-pop[data-closed] {
     animation: wd-pop-out
       var(--wd-motion-duration-closed, var(--wd-motion-duration))
       var(--wd-motion-easing) both;
@@ -211,30 +215,36 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
   .wd-motion-float[data-side="right"] {
     --wd-motion-x: calc(var(--wd-motion-distance) * -1);
   }
-  .wd-motion-float[data-state="open"] {
+  .wd-motion-float[data-state="open"],
+  .wd-motion-float[data-open] {
     animation: wd-float-in var(--wd-motion-duration) var(--wd-motion-easing)
       both;
   }
-  .wd-motion-float[data-state="closed"] {
+  .wd-motion-float[data-state="closed"],
+  .wd-motion-float[data-closed] {
     animation: wd-float-out
       var(--wd-motion-duration-closed, var(--wd-motion-duration))
       var(--wd-motion-easing) both;
   }
 
-  .wd-motion-slide[data-state="open"] {
+  .wd-motion-slide[data-state="open"],
+  .wd-motion-slide[data-open] {
     animation: wd-slide-in var(--wd-motion-duration) var(--wd-motion-easing)
       both;
   }
-  .wd-motion-slide[data-state="closed"] {
+  .wd-motion-slide[data-state="closed"],
+  .wd-motion-slide[data-closed] {
     animation: wd-slide-out
       var(--wd-motion-duration-closed, var(--wd-motion-duration))
       var(--wd-motion-easing) both;
   }
 
-  .wd-motion-expand[data-state="open"] {
+  .wd-motion-expand[data-state="open"],
+  .wd-motion-expand[data-open] {
     animation: wd-expand var(--wd-motion-duration) var(--wd-motion-easing) both;
   }
-  .wd-motion-expand[data-state="closed"] {
+  .wd-motion-expand[data-state="closed"],
+  .wd-motion-expand[data-closed] {
     animation: wd-collapse var(--wd-motion-duration) var(--wd-motion-easing)
       both;
   }
@@ -289,13 +299,15 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
     background-color: Canvas;
     outline: 1px solid ButtonText;
   }
-  .forced-switch-track[data-state="checked"] {
+  .forced-switch-track[data-state="checked"],
+  .forced-switch-track[data-checked] {
     background-color: Highlight;
   }
   .forced-switch-thumb {
     background-color: ButtonText;
   }
-  .forced-switch-track[data-state="checked"] .forced-switch-thumb {
+  .forced-switch-track[data-state="checked"] .forced-switch-thumb,
+  .forced-switch-track[data-checked] .forced-switch-thumb {
     background-color: HighlightText;
   }
 }
