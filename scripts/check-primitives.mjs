@@ -3,7 +3,9 @@
 //
 // Base UI (@base-ui/react) is the primitive layer. The migration from Radix UI is finished, so this
 // check fails on any trace of @radix-ui: an import in a source file (tests and stories included),
-// or a @radix-ui entry in any package.json dependency field. There is no baseline and no allowance.
+// a @radix-ui entry in any package.json dependency field, or a @radix-ui package anywhere in
+// pnpm-lock.yaml (so a library that pulls one in underneath fails too). There is no baseline and
+// no allowance.
 //
 //   node scripts/check-primitives.mjs            check the repository
 //   node scripts/check-primitives.mjs --list     also print what it scanned
@@ -26,6 +28,7 @@ export const MANIFESTS = [
   "apps/showcase/package.json",
   "apps/figma-plugin/package.json",
 ];
+export const LOCKFILE = "pnpm-lock.yaml";
 const DEPENDENCY_FIELDS = [
   "dependencies",
   "devDependencies",
@@ -104,10 +107,27 @@ export function scanManifests(rootDir = root, manifests = MANIFESTS) {
   return found;
 }
 
+// The Radix packages a lockfile resolves, direct or underneath another library.
+export function radixInLockfile(text) {
+  const found = new Set();
+  for (const match of text.matchAll(
+    /(@radix-ui\/[\w.-]+|\bradix-ui)@[\w.^~-]+/g
+  ))
+    found.add(match[1]);
+  return [...found].sort();
+}
+
+export function scanLockfile(rootDir = root, lockfile = LOCKFILE) {
+  const abs = path.join(rootDir, lockfile);
+  if (!fs.existsSync(abs)) return [];
+  return radixInLockfile(fs.readFileSync(abs, "utf8"));
+}
+
 function run() {
   const args = new Set(process.argv.slice(2));
   const files = scan();
   const manifests = scanManifests();
+  const locked = scanLockfile();
   const problems = [
     ...[...files].map(
       ([file, imports]) => `${file} imports ${imports.join(", ")}`
@@ -115,6 +135,9 @@ function run() {
     ...[...manifests].map(
       ([file, deps]) => `${file} depends on ${deps.join(", ")}`
     ),
+    ...(locked.length
+      ? [`${LOCKFILE} resolves ${locked.join(", ")} (a dependency pulls it in)`]
+      : []),
   ];
 
   if (args.has("--list"))
@@ -129,7 +152,9 @@ function run() {
     for (const problem of problems) console.error(`  ${problem}`);
     process.exit(1);
   }
-  console.log("Primitives OK: no @radix-ui import or dependency.");
+  console.log(
+    "Primitives OK: no @radix-ui import, dependency or locked package."
+  );
 }
 
 if (

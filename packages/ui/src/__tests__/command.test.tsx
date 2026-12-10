@@ -16,7 +16,7 @@ import {
 
 expect.extend(toHaveNoViolations);
 
-// cmdk scrolls the selected item into view; jsdom has no layout, so it has no scrollIntoView.
+// Base UI scrolls the highlighted item into view; jsdom has no layout, so it has no scrollIntoView.
 beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn();
 });
@@ -103,8 +103,7 @@ describe("Command", () => {
       const active = input.getAttribute("aria-activedescendant");
       expect(active).toBeTruthy();
       expect(document.getElementById(active as string)).toHaveAttribute(
-        "aria-selected",
-        "true"
+        "data-highlighted"
       );
     });
   });
@@ -115,7 +114,9 @@ describe("Command", () => {
       expect(optionNames()).toHaveLength(5);
       expect(screen.getByText("Suggestions")).toBeInTheDocument();
       expect(screen.getByText("Settings")).toBeInTheDocument();
-      const separator = container.querySelector("[cmdk-separator]");
+      const separator = container.querySelector(
+        '[data-slot="command-separator"]'
+      );
       expect(separator).toBeInTheDocument();
       expect(separator).toHaveAttribute("aria-hidden", "true");
     });
@@ -175,10 +176,13 @@ describe("Command", () => {
 
     it("hides a group when none of its items match", async () => {
       const user = userEvent.setup();
-      render(<Palette />);
+      const { container } = render(<Palette />);
       await user.type(screen.getByRole("combobox"), "profile");
       expect(optionNames()).toEqual(["Profile"]);
-      expect(screen.queryByText("Suggestions")).not.toBeVisible();
+      expect(screen.queryByText("Suggestions")).not.toBeInTheDocument();
+      const groups = container.querySelectorAll('[data-slot="command-group"]');
+      expect(groups[0]).not.toBeVisible();
+      expect(groups[1]).toBeVisible();
     });
 
     it("matches an item's keywords", async () => {
@@ -265,16 +269,20 @@ describe("Command", () => {
   });
 
   describe("Keyboard", () => {
-    it("selects the first item and moves down and up with the arrow keys", async () => {
+    const highlighted = () =>
+      screen
+        .getAllByRole("option")
+        .findIndex((option) => option.hasAttribute("data-highlighted"));
+
+    it("highlights the first item and moves down and up with the arrow keys", async () => {
       const user = userEvent.setup();
       render(<Palette />);
-      const options = () => screen.getAllByRole("option");
-      expect(options()[0]).toHaveAttribute("aria-selected", "true");
+      expect(highlighted()).toBe(0);
       await user.click(screen.getByRole("combobox"));
       await user.keyboard("{ArrowDown}");
-      expect(options()[1]).toHaveAttribute("aria-selected", "true");
+      expect(highlighted()).toBe(1);
       await user.keyboard("{ArrowUp}");
-      expect(options()[0]).toHaveAttribute("aria-selected", "true");
+      expect(highlighted()).toBe(0);
     });
 
     it("jumps to the last and first item with End and Home", async () => {
@@ -282,11 +290,18 @@ describe("Command", () => {
       render(<Palette />);
       await user.click(screen.getByRole("combobox"));
       await user.keyboard("{End}");
-      const options = screen.getAllByRole("option");
-      // The last item, Billing, is disabled, so End stops on the last one that can be chosen.
-      expect(options[3]).toHaveAttribute("aria-selected", "true");
+      // Base UI lets the highlight rest on a disabled item; choosing it does nothing.
+      expect(highlighted()).toBe(4);
       await user.keyboard("{Home}");
-      expect(options[0]).toHaveAttribute("aria-selected", "true");
+      expect(highlighted()).toBe(0);
+    });
+
+    it("does not wrap past the ends unless loop is set", async () => {
+      const user = userEvent.setup();
+      render(<Palette />);
+      await user.click(screen.getByRole("combobox"));
+      await user.keyboard("{ArrowUp}");
+      expect(highlighted()).toBe(0);
     });
 
     it("wraps around at the ends when loop is set", async () => {
@@ -294,9 +309,7 @@ describe("Command", () => {
       render(<Palette loop />);
       await user.click(screen.getByRole("combobox"));
       await user.keyboard("{ArrowUp}");
-      const options = screen.getAllByRole("option");
-      // Billing, the last item, is disabled and skipped.
-      expect(options[3]).toHaveAttribute("aria-selected", "true");
+      expect(highlighted()).toBe(4);
     });
 
     it("chooses the selected item with Enter", async () => {
@@ -333,32 +346,62 @@ describe("Command", () => {
       render(<Palette onSelect={onSelect} />);
       const billing = screen.getByRole("option", { name: /billing/i });
       expect(billing).toHaveAttribute("aria-disabled", "true");
-      expect(billing).toHaveAttribute("data-disabled", "true");
+      expect(billing).toHaveAttribute("data-disabled");
       await user.click(billing);
       expect(onSelect).not.toHaveBeenCalled();
     });
   });
 
-  describe("Controlled selection", () => {
+  describe("Highlight and search state", () => {
     it("reports the highlighted value through onValueChange", async () => {
       const user = userEvent.setup();
       const onValueChange = vi.fn();
-      const Controlled = () => {
-        const [value, setValue] = React.useState("Calendar ⌘C");
-        return (
-          <Palette
-            value={value}
-            onValueChange={(next) => {
-              onValueChange(next);
-              setValue(next);
-            }}
-          />
-        );
-      };
-      render(<Controlled />);
+      render(<Palette onValueChange={onValueChange} />);
       await user.click(screen.getByRole("combobox"));
       await user.keyboard("{ArrowDown}");
       expect(onValueChange).toHaveBeenLastCalledWith("Search");
+    });
+
+    it("uses a custom filter and passes it the keywords", async () => {
+      const user = userEvent.setup();
+      const filter = vi.fn(
+        (value: string, search: string, keywords: string[] = []) =>
+          [value, ...keywords].some((word) => word.startsWith(search)) ? 1 : 0
+      );
+      render(<Palette filter={filter} />);
+      await user.type(screen.getByRole("combobox"), "Pro");
+      expect(optionNames()).toEqual(["Profile"]);
+      expect(filter).toHaveBeenCalledWith("Reactions", "P", ["emoji", "smile"]);
+    });
+
+    it("follows a controlled search value", async () => {
+      const user = userEvent.setup();
+      const Controlled = () => {
+        const [search, setSearch] = React.useState("bill");
+        return (
+          <Command label="Commands">
+            <CommandInput value={search} onValueChange={setSearch} />
+            <CommandList>
+              <CommandItem>Billing</CommandItem>
+              <CommandItem>Profile</CommandItem>
+            </CommandList>
+          </Command>
+        );
+      };
+      render(<Controlled />);
+      expect(optionNames()).toEqual(["Billing"]);
+      const input = screen.getByRole("combobox");
+      await user.clear(input);
+      await user.type(input, "prof");
+      expect(optionNames()).toEqual(["Profile"]);
+    });
+
+    it("throws a clear error when a part is used outside Command", () => {
+      const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+      expect(() => render(<CommandItem>Orphan</CommandItem>)).toThrow(
+        "Command parts must be used inside <Command>."
+      );
+      spy.mockRestore();
     });
   });
 });

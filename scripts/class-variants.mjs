@@ -2,7 +2,7 @@
 // class names (audit-raw-values, check-component-binding, check-design-utilities).
 //
 // A variant may hold brackets, nested ones too (`[&[data-state=open]>svg]:rotate-180`,
-// `**:[[cmdk-group-heading]]:px-2`), so a regex that stops at the first `]` leaves the
+// `**:[[data-slot=group-label]]:px-2`), so a regex that stops at the first `]` leaves the
 // variant behind and the utility unread. The last colon outside any bracket or
 // parenthesis splits the class instead.
 export function stripVariants(cls) {
