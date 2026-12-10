@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "@wyliedog/ui/button";
 import {
   Drawer,
@@ -18,7 +18,6 @@ import { Label } from "@wyliedog/ui/label";
 interface Args {
   direction?: "top" | "right" | "bottom" | "left";
   dismissible?: boolean;
-  shouldScaleBackground?: boolean;
 }
 
 /**
@@ -34,13 +33,13 @@ interface Args {
  * } from "@wyliedog/ui/drawer";
  *
  * <Drawer>
- *   <DrawerTrigger asChild><Button>Open</Button></DrawerTrigger>
+ *   <DrawerTrigger render={<Button />}>Open</DrawerTrigger>
  *   <DrawerContent>
  *     <DrawerHeader>
  *       <DrawerTitle>Edit profile</DrawerTitle>
  *       <DrawerDescription>Change how you appear to others.</DrawerDescription>
  *     </DrawerHeader>
- *     <DrawerFooter><DrawerClose asChild><Button>Done</Button></DrawerClose></DrawerFooter>
+ *     <DrawerFooter><DrawerClose render={<Button />}>Done</DrawerClose></DrawerFooter>
  *   </DrawerContent>
  * </Drawer>
  * ```
@@ -59,7 +58,7 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component:
-          "A draggable panel from any edge, built on `vaul`. `direction` picks the edge; `snapPoints` lets a bottom drawer rest at partial heights.",
+          "A draggable panel from any edge, built on Base UI's Drawer. `direction` picks the edge; `snapPoints` lets a bottom drawer rest at partial heights.",
       },
     },
   },
@@ -84,15 +83,6 @@ const meta: Meta<Args> = {
         category: "Behavior",
       },
     },
-    shouldScaleBackground: {
-      control: "boolean",
-      description: "Scales the page behind while the drawer is open",
-      table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
-        category: "Behavior",
-      },
-    },
   },
 };
 
@@ -111,9 +101,7 @@ const body = (
     </div>
     <DrawerFooter>
       <Button>Save changes</Button>
-      <DrawerClose asChild>
-        <Button variant="outline">Cancel</Button>
-      </DrawerClose>
+      <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
     </DrawerFooter>
   </>
 );
@@ -121,8 +109,8 @@ const body = (
 export const Default: Story = {
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open drawer</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open drawer
       </DrawerTrigger>
       <DrawerContent>{body}</DrawerContent>
     </Drawer>
@@ -137,6 +125,8 @@ export const Default: Story = {
     await userEvent.click(
       within(dialog).getByRole("button", { name: "Cancel" })
     );
+    // Let it finish leaving, so the accessibility check does not run on a half-closed popup.
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },
 };
 
@@ -144,8 +134,8 @@ export const FromTheRight: Story = {
   args: { direction: "right" },
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open from the right</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open from the right
       </DrawerTrigger>
       <DrawerContent>{body}</DrawerContent>
     </Drawer>
@@ -164,8 +154,8 @@ export const FromTheTop: Story = {
   args: { direction: "top" },
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open from the top</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open from the top
       </DrawerTrigger>
       <DrawerContent>{body}</DrawerContent>
     </Drawer>
@@ -176,8 +166,8 @@ export const Modal: Story = {
   args: { dismissible: false },
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open required drawer</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open required drawer
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -187,9 +177,7 @@ export const Modal: Story = {
           </DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose asChild>
-            <Button>I agree</Button>
-          </DrawerClose>
+          <DrawerClose render={<Button />}>I agree</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -207,8 +195,8 @@ export const Modal: Story = {
 export const SnapPoints: Story = {
   render: (args) => (
     <Drawer {...args} snapPoints={[0.4, 1]}>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open with snap points</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open with snap points
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>

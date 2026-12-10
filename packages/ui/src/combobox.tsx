@@ -14,6 +14,7 @@ import {
 import { selectTriggerVariants } from "./lib/select-trigger";
 import { useOptionalFormField } from "./form-field-context";
 import { cn } from "./lib/utils";
+import { popupAnchorWidth } from "./lib/popup";
 
 // A select you can search: a trigger that opens a popover holding a Command, so typing filters the
 // options and the arrow keys, Home, End and Enter move through and choose one. It is built from the
@@ -92,6 +93,13 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
     const field = useOptionalFormField();
     const listId = React.useId();
     const [open, setOpen] = React.useState(false);
+    // The popup can be reopened while it is still leaving, and Base UI then keeps its content.
+    // A new key per opening gives cmdk a fresh search box and highlight each time.
+    const [session, setSession] = React.useState(0);
+    const handleOpenChange = (next: boolean) => {
+      if (next) setSession((n) => n + 1);
+      setOpen(next);
+    };
     const [internalValue, setInternalValue] = React.useState(defaultValue);
     const isControlled = valueProp !== undefined;
     const value = isControlled ? valueProp : internalValue;
@@ -118,39 +126,48 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
     const triggerIcon = triggerIcons[size];
 
     return (
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <button
-            ref={ref}
-            type="button"
-            role="combobox"
-            aria-expanded={open}
-            aria-haspopup="listbox"
-            aria-controls={open ? listId : undefined}
-            aria-invalid={isError || undefined}
-            data-placeholder={selected ? undefined : ""}
-            disabled={disabled}
-            className={cn(
-              selectTriggerVariants({ size, error: isError }),
-              className
-            )}
-            {...fieldProps}
-            {...props}
-          >
-            <span>{selected ? selected.label : placeholder}</span>
-            <Icon
-              icon={ChevronDownIcon}
-              size={triggerIcon.size}
-              className={triggerIcon.className}
+      <Popover open={open} onOpenChange={handleOpenChange}>
+        <PopoverTrigger
+          render={
+            <button
+              ref={ref}
+              type="button"
+              role="combobox"
+              aria-expanded={open}
+              aria-haspopup="listbox"
+              aria-controls={open ? listId : undefined}
+              aria-invalid={isError || undefined}
+              data-placeholder={selected ? undefined : ""}
+              disabled={disabled}
+              className={cn(
+                selectTriggerVariants({ size, error: isError }),
+                className
+              )}
+              {...fieldProps}
+              {...props}
             />
-          </button>
+          }
+        >
+          <span>{selected ? selected.label : placeholder}</span>
+          <Icon
+            icon={ChevronDownIcon}
+            size={triggerIcon.size}
+            className={triggerIcon.className}
+          />
         </PopoverTrigger>
         <PopoverContent
           align="start"
           aria-label={searchPlaceholder}
-          className="w-(--radix-popover-trigger-width) p-(--space-combobox-content-padding)"
+          className={cn(
+            popupAnchorWidth,
+            "p-(--space-combobox-content-padding)"
+          )}
         >
-          <Command label={searchPlaceholder} defaultValue={selected?.value}>
+          <Command
+            key={session}
+            label={searchPlaceholder}
+            defaultValue={selected?.value}
+          >
             <CommandInput placeholder={searchPlaceholder} />
             <CommandList id={listId}>
               <CommandEmpty>{emptyText}</CommandEmpty>

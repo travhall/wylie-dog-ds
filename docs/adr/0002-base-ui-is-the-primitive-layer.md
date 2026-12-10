@@ -47,3 +47,13 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
 - ScrollArea drops `type` and `scrollHideDelay`; the scrollbar shows whenever content overflows.
 - `asChild` is `render` on Badge, Card and SidebarMenuButton. Server-renderable components use the hook-free `renderElement`; client components use `useRenderElement`.
 - Combined floor for every migrated component so far: 79.4 kB brotli, limit 82 kB.
+
+### Phase 3 additions (overlays)
+
+- Drawer moves from `vaul` to Base UI's Drawer, so no Radix remains behind it. Swipe responds to touch only.
+- `dismissible={false}` is kept by cancelling the change event for outside press, Escape and swipe.
+- AlertDialog Cancel still takes the opening focus.
+- HoverCard keeps `openDelay` and `closeDelay` on the root and hands them to its triggers.
+- Popover and HoverCard content take the Positioner's props; `PopoverAnchor` is replaced by the `anchor` prop.
+- Tooltip's Provider is optional.
+- Combined floor for every migrated component so far: 98.6 kB brotli, limit 100 kB.

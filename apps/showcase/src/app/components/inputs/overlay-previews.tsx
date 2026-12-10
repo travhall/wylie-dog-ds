@@ -80,10 +80,8 @@ function Hint({ text, children }: { text: string; children: ReactNode }) {
 function AlertDialogDemo() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive" size="sm">
-          Delete project
-        </Button>
+      <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+        Delete project
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -93,11 +91,11 @@ function AlertDialogDemo() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Cancel</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Cancel
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button variant="destructive">Delete</Button>
+          <AlertDialogAction render={<Button variant="destructive" />}>
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -183,10 +181,8 @@ function DropdownMenuDemo() {
 function HoverCardDemo() {
   return (
     <HoverCard>
-      <HoverCardTrigger asChild>
-        <Button variant="link" size="sm">
-          @wyliedog
-        </Button>
+      <HoverCardTrigger render={<Button variant="link" size="sm" />}>
+        @wyliedog
       </HoverCardTrigger>
       <HoverCardContent>
         <p className="text-sm font-semibold">Wylie Dog</p>
@@ -201,10 +197,8 @@ function HoverCardDemo() {
 function PopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline" size="sm">
-          Open popover
-        </Button>
+      <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+        Open popover
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
@@ -219,10 +213,8 @@ function PopoverDemo() {
 function SheetDemo() {
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline" size="sm">
-          Open sheet
-        </Button>
+      <SheetTrigger render={<Button variant="outline" size="sm" />}>
+        Open sheet
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>

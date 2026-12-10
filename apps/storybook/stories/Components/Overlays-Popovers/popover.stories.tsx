@@ -31,7 +31,7 @@ const meta: Meta<typeof Popover> = {
     docs: {
       description: {
         component:
-          "Click-triggered content overlays for displaying additional information, forms, or controls. Built on Radix UI primitives with flexible positioning.",
+          "Click-triggered content overlays for displaying additional information, forms, or controls. Built on Base UI with flexible positioning.",
       },
     },
   },
@@ -57,8 +57,8 @@ export const Default: Story = {
   },
   render: () => (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline">Open popover</Button>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        Open popover
       </PopoverTrigger>
       <PopoverContent className="w-80" side="bottom" align="center">
         <div className="grid gap-4">
@@ -103,9 +103,7 @@ export const Default: Story = {
 export const WithForm: Story = {
   render: () => (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button>Add User</Button>
-      </PopoverTrigger>
+      <PopoverTrigger render={<Button />}>Add User</PopoverTrigger>
       <PopoverContent className="w-80">
         <div className="grid gap-4">
           <div className="space-y-2">
@@ -165,11 +163,9 @@ export const WithForm: Story = {
 export const Settings: Story = {
   render: () => (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline" size="sm">
-          <SettingsIcon className="h-4 w-4 mr-2" />
-          Settings
-        </Button>
+      <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+        <SettingsIcon className="h-4 w-4 mr-2" />
+        Settings
       </PopoverTrigger>
       <PopoverContent className="w-56">
         <div className="grid gap-3">
@@ -231,11 +227,9 @@ export const FilterMenu: Story = {
     <div className="space-y-4">
       <p className="text-sm text-current/70">Filter your search results:</p>
       <Popover>
-        <PopoverTrigger asChild>
-          <Button variant="outline">
-            <FilterIcon className="h-4 w-4 mr-2" />
-            Filters
-          </Button>
+        <PopoverTrigger render={<Button variant="outline" />}>
+          <FilterIcon className="h-4 w-4 mr-2" />
+          Filters
         </PopoverTrigger>
         <PopoverContent className="w-80">
           <div className="grid gap-4">
@@ -343,8 +337,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Top positioning:</p>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="outline">Open (top)</Button>
+          <PopoverTrigger render={<Button variant="outline" />}>
+            Open (top)
           </PopoverTrigger>
           <PopoverContent side="top" className="w-64">
             <p className="text-sm">
@@ -357,8 +351,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Bottom positioning:</p>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="outline">Open (bottom)</Button>
+          <PopoverTrigger render={<Button variant="outline" />}>
+            Open (bottom)
           </PopoverTrigger>
           <PopoverContent side="bottom" className="w-64">
             <p className="text-sm">
@@ -371,8 +365,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Left positioning:</p>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="outline">Open (left)</Button>
+          <PopoverTrigger render={<Button variant="outline" />}>
+            Open (left)
           </PopoverTrigger>
           <PopoverContent side="left" className="w-64">
             <p className="text-sm">
@@ -385,8 +379,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Right positioning:</p>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="outline">Open (right)</Button>
+          <PopoverTrigger render={<Button variant="outline" />}>
+            Open (right)
           </PopoverTrigger>
           <PopoverContent side="right" className="w-64">
             <p className="text-sm">
@@ -409,11 +403,9 @@ export const Positioning: Story = {
 export const DatePicker: Story = {
   render: () => (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline">
-          <CalendarIcon className="h-4 w-4 mr-2" />
-          Select Date
-        </Button>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        <CalendarIcon className="h-4 w-4 mr-2" />
+        Select Date
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <div className="p-4">
@@ -485,10 +477,12 @@ export const ActionMenu: Story = {
           <p className="text-sm text-current/70">Last updated 2 hours ago</p>
         </div>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="ghost" size="sm" aria-label="More actions">
-              <MoreHorizontalIcon className="h-4 w-4" />
-            </Button>
+          <PopoverTrigger
+            render={
+              <Button variant="ghost" size="sm" aria-label="More actions" />
+            }
+          >
+            <MoreHorizontalIcon className="h-4 w-4" />
           </PopoverTrigger>
           <PopoverContent className="w-48 p-1">
             <div className="space-y-1">
@@ -544,15 +538,17 @@ export const Help: Story = {
       <div className="flex items-center space-x-2">
         <Label htmlFor="password">Password</Label>
         <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="p-1"
-              aria-label="Password requirements"
-            >
-              <HelpCircleIcon className="h-4 w-4" />
-            </Button>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                className="p-1"
+                aria-label="Password requirements"
+              />
+            }
+          >
+            <HelpCircleIcon className="h-4 w-4" />
           </PopoverTrigger>
           <PopoverContent className="w-80">
             <div className="space-y-2">
@@ -601,10 +597,10 @@ export const Accessibility: Story = {
       </div>
 
       <Popover>
-        <PopoverTrigger asChild>
-          <Button aria-describedby="accessible-description">
-            Account Settings
-          </Button>
+        <PopoverTrigger
+          render={<Button aria-describedby="accessible-description" />}
+        >
+          Account Settings
         </PopoverTrigger>
         <PopoverContent
           className="w-80"
@@ -685,8 +681,8 @@ export const WithInteractions: Story = {
   render: () => (
     <div className="p-8">
       <Popover>
-        <PopoverTrigger asChild>
-          <Button variant="outline">Open Popover</Button>
+        <PopoverTrigger render={<Button variant="outline" />}>
+          Open Popover
         </PopoverTrigger>
         <PopoverContent className="w-80">
           <div className="grid gap-4">

@@ -4,7 +4,7 @@
 
 Compares the Storybook components manifest with the Figma snapshot `figma/manifest.json` (file `tnVqOsygeKwyDH3BzWB1Yg`, snapshot 2026-12-09T20:01:05.920Z). Code wins: every finding is against Figma unless it is allow-listed in `scripts/figma-parity.config.json`. The check looks at structure only: names, properties, options, defaults and variant counts. Plan 216 describes the workflow.
 
-**0 open** and 166 allow-listed findings. The snapshot is older than the last change to `packages/ui/src`: export it again before trusting this report.
+**6 open** and 166 allow-listed findings. The snapshot is older than the last change to `packages/ui/src`: export it again before trusting this report.
 
 | Rule                                                      | Open | Allowed |
 | --------------------------------------------------------- | ---: | ------: |
@@ -18,6 +18,7 @@ Compares the Storybook components manifest with the Figma snapshot `figma/manife
 | Options differ                                            |    0 |       5 |
 | Variant set is incomplete                                 |    0 |      11 |
 | Text, boolean or swap property with no code twin          |    0 |      68 |
+| Description differs from the story                        |    6 |       0 |
 
 ## In code, not in Figma
 
@@ -112,7 +113,7 @@ Ways to address it:
 | Checkbox        | disabled    |      | false / true                         | allowed: Radix and HTML prop `disabled`.                                                                                                                             |
 | Collapsible     | open        |      | false / true                         | allowed: Radix Collapsible prop `open`.                                                                                                                              |
 | Color Picker    | disabled    |      | false / true                         | allowed: The native `disabled` attribute, passed through to the input (or, on File Upload, to the file input); Figma draws it as a variant so the look can be shown. |
-| Combobox        | disabled    |      | false / true                         | allowed: The HTML `disabled` attribute on Radix Popover trigger button.                                                                                              |
+| Combobox        | disabled    |      | false / true                         | allowed: The HTML `disabled` attribute on the Popover trigger button.                                                                                                |
 | Date Picker     | disabled    |      | false / true                         | allowed: The HTML `disabled` attribute on the trigger button.                                                                                                        |
 | File Upload     | disabled    |      | false / true                         | allowed: The native `disabled` attribute, passed through to the input (or, on File Upload, to the file input); Figma draws it as a variant so the look can be shown. |
 | Input           | disabled    |      | false / true                         | allowed: The HTML `disabled` attribute.                                                                                                                              |
@@ -284,6 +285,21 @@ Ways to address it:
 | Toast         | title            |      | title (TEXT)               | allowed: ToastTitle is a sub-component in code, not a prop of Toast; the Figma TEXT property edits its text.                                                                                                                          |
 | Toggle        | showIcon         |      | showIcon (BOOLEAN)         | allowed: Icons are children of Toggle in code, not a prop; the Figma boolean shows or hides the optional icon slot.                                                                                                                   |
 | Tooltip       | message          |      | message (TEXT)             | allowed: The tooltip text is the children of TooltipContent in code, not a prop of Tooltip; the Figma TEXT property edits it.                                                                                                         |
+
+## Description differs from the story
+
+Ways to address it:
+
+- Update the Figma description to the first paragraph of the story description (`node scripts/figma/component-docs.mjs --json`), or change the story text.
+
+| Component    | Property | Code                                                                                                                                                                                                               | Figma                                                                                                                                                              | Note                                           |
+| ------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Alert Dialog |          | Modal confirmation dialogs for destructive or important actions. Built on Base UI with proper focus management and accessibility support.                                                                          | Modal confirmation dialogs for destructive or important actions. Built on Radix UI primitives with proper focus management and accessibility support.              | description is not the story's first paragraph |
+| Dialog       |          | Modal dialog component with focus trapping and backdrop. Built on Base UI with full keyboard and screen reader support.                                                                                            | Modal dialog component with focus trapping and backdrop. Built on Radix UI primitives with full keyboard and screen reader support.                                | description is not the story's first paragraph |
+| Drawer       |          | A draggable panel from any edge, built on Base UI's Drawer. direction picks the edge; snapPoints lets a bottom drawer rest at partial heights.                                                                     | A draggable panel from any edge, built on vaul. direction picks the edge; snapPoints lets a bottom drawer rest at partial heights.                                 | description is not the story's first paragraph |
+| Hover Card   |          | Hover-triggered content cards for displaying additional information. Built on Base UI with flexible positioning.                                                                                                   | Hover-triggered content cards for displaying additional information. Built on Radix UI primitives with flexible positioning.                                       | description is not the story's first paragraph |
+| Popover      |          | Click-triggered content overlays for displaying additional information, forms, or controls. Built on Base UI with flexible positioning.                                                                            | Click-triggered content overlays for displaying additional information, forms, or controls. Built on Radix UI primitives with flexible positioning.                | description is not the story's first paragraph |
+| Tooltip      |          | Tooltip component built on Base UI for displaying contextual information. TooltipProvider is optional: it lets tooltips on one page share their open delay, so moving between neighbouring triggers feels instant. | Tooltip component built on Radix UI primitives for displaying contextual information. Supports different positioning and provides excellent accessibility support. | description is not the story's first paragraph |
 
 ## Allow-list entries that match nothing
 

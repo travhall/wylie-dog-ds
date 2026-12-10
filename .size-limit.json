@@ -74,7 +74,7 @@
     "name": "UI - Sheet",
     "path": "packages/ui/dist/sheet.js",
     "limit": "15 KB",
-    "ignore": ["react", "@radix-ui/react-dialog"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Toast",
@@ -92,7 +92,7 @@
     "name": "UI - AlertDialog",
     "path": "packages/ui/dist/alert-dialog.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-alert-dialog"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Avatar",
@@ -110,13 +110,13 @@
     "name": "UI - HoverCard",
     "path": "packages/ui/dist/hover-card.js",
     "limit": "10 KB",
-    "ignore": ["react", "@radix-ui/react-hover-card"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Popover",
     "path": "packages/ui/dist/popover.js",
     "limit": "10 KB",
-    "ignore": ["react", "@radix-ui/react-popover"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Progress",
@@ -283,14 +283,14 @@
   {
     "name": "UI - Combobox",
     "path": "packages/ui/dist/combobox.js",
-    "limit": "41 KB",
-    "ignore": ["react"]
+    "limit": "34 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - DatePicker",
     "path": "packages/ui/dist/date-picker.js",
-    "limit": "55 KB",
-    "ignore": ["react"]
+    "limit": "35 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Spinner",
@@ -343,14 +343,14 @@
   {
     "name": "UI - Drawer",
     "path": "packages/ui/dist/drawer.js",
-    "limit": "33 KB",
-    "ignore": ["react"]
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Sidebar",
     "path": "packages/ui/dist/sidebar.js",
-    "limit": "30 KB",
-    "ignore": ["react"]
+    "limit": "16 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Chart",
@@ -391,8 +391,8 @@
   {
     "name": "Base UI floor (every migrated component together)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator }",
-    "limit": "82 KB",
+    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, AlertDialog, AlertDialogContent, Sheet, SheetContent, Popover, PopoverContent, HoverCard, HoverCardContent, Drawer, DrawerContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator }",
+    "limit": "100 KB",
     "ignore": ["react"]
   }
 ]

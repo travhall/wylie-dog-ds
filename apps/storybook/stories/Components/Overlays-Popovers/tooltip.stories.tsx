@@ -27,7 +27,7 @@ const meta: Meta<any> = {
     docs: {
       description: {
         component:
-          "Tooltip component built on Radix UI primitives for displaying contextual information. Supports different positioning and provides excellent accessibility support.",
+          "Tooltip component built on Base UI for displaying contextual information. TooltipProvider is optional: it lets tooltips on one page share their open delay, so moving between neighbouring triggers feels instant.",
       },
     },
   },

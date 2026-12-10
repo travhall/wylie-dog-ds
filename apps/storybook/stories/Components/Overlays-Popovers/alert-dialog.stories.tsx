@@ -28,7 +28,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Modal confirmation dialogs for destructive or important actions. Built on Radix UI primitives with proper focus management and accessibility support.",
+          "Modal confirmation dialogs for destructive or important actions. Built on Base UI with proper focus management and accessibility support.",
       },
     },
   },
@@ -83,8 +83,8 @@ export const Default: Story = {
   },
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline">Delete Account</Button>
+      <AlertDialogTrigger render={<Button variant="outline" />}>
+        Delete Account
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -95,11 +95,11 @@ export const Default: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Cancel</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Cancel
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button variant="destructive">Delete Account</Button>
+          <AlertDialogAction render={<Button variant="destructive" />}>
+            Delete Account
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -110,8 +110,8 @@ export const Default: Story = {
 export const DestructiveAction: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete Project</Button>
+      <AlertDialogTrigger render={<Button variant="destructive" />}>
+        Delete Project
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -123,11 +123,11 @@ export const DestructiveAction: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Keep Project</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Keep Project
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button variant="destructive">Delete Forever</Button>
+          <AlertDialogAction render={<Button variant="destructive" />}>
+            Delete Forever
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -146,9 +146,7 @@ export const DestructiveAction: Story = {
 export const SaveChanges: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button>Save Document</Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button />}>Save Document</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Save Changes?</AlertDialogTitle>
@@ -158,11 +156,11 @@ export const SaveChanges: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Don&apos;t Save</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Don&apos;t Save
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button>Save Changes</Button>
+          <AlertDialogAction render={<Button />}>
+            Save Changes
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -180,8 +178,8 @@ export const SaveChanges: Story = {
 export const LogoutConfirmation: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="ghost">Sign Out</Button>
+      <AlertDialogTrigger render={<Button variant="ghost" />}>
+        Sign Out
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -191,12 +189,10 @@ export const LogoutConfirmation: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Stay Signed In</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Stay Signed In
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button>Sign Out</Button>
-          </AlertDialogAction>
+          <AlertDialogAction render={<Button />}>Sign Out</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -213,8 +209,8 @@ export const LogoutConfirmation: Story = {
 export const SubscriptionCancel: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline">Cancel Subscription</Button>
+      <AlertDialogTrigger render={<Button variant="outline" />}>
+        Cancel Subscription
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -226,11 +222,11 @@ export const SubscriptionCancel: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Keep Subscription</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Keep Subscription
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button variant="destructive">Cancel Now</Button>
+          <AlertDialogAction render={<Button variant="destructive" />}>
+            Cancel Now
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -248,8 +244,8 @@ export const SubscriptionCancel: Story = {
 export const DataExport: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button>Export All Data</Button>
+      <AlertDialogTrigger render={<Button />}>
+        Export All Data
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -262,11 +258,11 @@ export const DataExport: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Cancel</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Cancel
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button>Start Export</Button>
+          <AlertDialogAction render={<Button />}>
+            Start Export
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -286,8 +282,8 @@ export const MultipleActions: Story = {
   render: () => (
     <div className="flex gap-4">
       <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button variant="destructive">Delete All</Button>
+        <AlertDialogTrigger render={<Button variant="destructive" />}>
+          Delete All
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -298,20 +294,18 @@ export const MultipleActions: Story = {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel asChild>
-              <Button variant="outline">Cancel</Button>
+            <AlertDialogCancel render={<Button variant="outline" />}>
+              Cancel
             </AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Button variant="destructive">Delete All</Button>
+            <AlertDialogAction render={<Button variant="destructive" />}>
+              Delete All
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button>Restore All</Button>
-        </AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>Restore All</AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Restore All Items</AlertDialogTitle>
@@ -321,11 +315,11 @@ export const MultipleActions: Story = {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel asChild>
-              <Button variant="outline">Cancel</Button>
+            <AlertDialogCancel render={<Button variant="outline" />}>
+              Cancel
             </AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Button>Restore All</Button>
+            <AlertDialogAction render={<Button />}>
+              Restore All
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -366,8 +360,8 @@ export const UnsavedChanges: Story = {
         <Button variant="outline">Save Draft</Button>
 
         <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="ghost">Close</Button>
+          <AlertDialogTrigger render={<Button variant="ghost" />}>
+            Close
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -378,15 +372,15 @@ export const UnsavedChanges: Story = {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel asChild>
-                <Button variant="outline">Keep Editing</Button>
+              <AlertDialogCancel render={<Button variant="outline" />}>
+                Keep Editing
               </AlertDialogCancel>
               <div className="flex gap-2">
-                <AlertDialogAction asChild>
-                  <Button variant="ghost">Close Without Saving</Button>
+                <AlertDialogAction render={<Button variant="ghost" />}>
+                  Close Without Saving
                 </AlertDialogAction>
-                <AlertDialogAction asChild>
-                  <Button>Save & Close</Button>
+                <AlertDialogAction render={<Button />}>
+                  Save & Close
                 </AlertDialogAction>
               </div>
             </AlertDialogFooter>
@@ -433,8 +427,8 @@ export const BulkOperations: Story = {
 
       <div className="flex gap-2">
         <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive">Delete Selected</Button>
+          <AlertDialogTrigger render={<Button variant="destructive" />}>
+            Delete Selected
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -445,19 +439,19 @@ export const BulkOperations: Story = {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel asChild>
-                <Button variant="outline">Cancel</Button>
+              <AlertDialogCancel render={<Button variant="outline" />}>
+                Cancel
               </AlertDialogCancel>
-              <AlertDialogAction asChild>
-                <Button variant="destructive">Move to Trash</Button>
+              <AlertDialogAction render={<Button variant="destructive" />}>
+                Move to Trash
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
 
         <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button>Share Selected</Button>
+          <AlertDialogTrigger render={<Button />}>
+            Share Selected
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -468,11 +462,11 @@ export const BulkOperations: Story = {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel asChild>
-                <Button variant="outline">Cancel</Button>
+              <AlertDialogCancel render={<Button variant="outline" />}>
+                Cancel
               </AlertDialogCancel>
-              <AlertDialogAction asChild>
-                <Button>Create Share Link</Button>
+              <AlertDialogAction render={<Button />}>
+                Create Share Link
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -501,8 +495,8 @@ export const Accessibility: Story = {
       </div>
 
       <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button aria-describedby="delete-help">Delete Account</Button>
+        <AlertDialogTrigger render={<Button aria-describedby="delete-help" />}>
+          Delete Account
         </AlertDialogTrigger>
         <AlertDialogContent
           role="alertdialog"
@@ -520,18 +514,25 @@ export const Accessibility: Story = {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel asChild>
-              <Button variant="outline" aria-label="Cancel account deletion">
-                Cancel
-              </Button>
+            <AlertDialogCancel
+              render={
+                <Button
+                  variant="outline"
+                  aria-label="Cancel account deletion"
+                />
+              }
+            >
+              Cancel
             </AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Button
-                variant="destructive"
-                aria-label="Confirm permanent account deletion"
-              >
-                Delete Forever
-              </Button>
+            <AlertDialogAction
+              render={
+                <Button
+                  variant="destructive"
+                  aria-label="Confirm permanent account deletion"
+                />
+              }
+            >
+              Delete Forever
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -555,8 +556,8 @@ export const Accessibility: Story = {
 export const WithInteractions: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete Project</Button>
+      <AlertDialogTrigger render={<Button variant="destructive" />}>
+        Delete Project
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -567,11 +568,11 @@ export const WithInteractions: Story = {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Cancel</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Cancel
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button variant="destructive">Delete</Button>
+          <AlertDialogAction render={<Button variant="destructive" />}>
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -609,20 +610,20 @@ export const WithInteractions: Story = {
     const cancelButton = screen.getByRole("button", { name: /^cancel$/i });
     const deleteButton = screen.getByRole("button", { name: /^delete$/i });
 
-    // Cancel button should be auto-focused
-    expect(cancelButton).toHaveFocus();
+    // Cancel button should be auto-focused (Base UI moves focus a frame after it opens)
+    await waitFor(() => expect(cancelButton).toHaveFocus());
 
     // Tab to delete button
     await userEvent.tab();
-    expect(deleteButton).toHaveFocus();
+    await waitFor(() => expect(deleteButton).toHaveFocus());
 
     // Tab should wrap back to cancel (focus trap)
     await userEvent.tab();
-    expect(cancelButton).toHaveFocus();
+    await waitFor(() => expect(cancelButton).toHaveFocus());
 
     // Shift+Tab back to delete button
     await userEvent.tab({ shift: true });
-    expect(deleteButton).toHaveFocus();
+    await waitFor(() => expect(deleteButton).toHaveFocus());
 
     // Test 5: Escape key closes the dialog
     await userEvent.keyboard("{Escape}");

@@ -751,7 +751,7 @@
       "component": "Combobox",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "The HTML `disabled` attribute on Radix Popover trigger button."
+      "reason": "The HTML `disabled` attribute on the Popover trigger button."
     },
     {
       "component": "Date Picker",

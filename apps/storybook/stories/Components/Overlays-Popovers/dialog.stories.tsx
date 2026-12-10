@@ -44,7 +44,7 @@ const meta: Meta<typeof Dialog> = {
     layout: "centered",
     docs: {
       description: {
-        component: `Modal dialog component with focus trapping and backdrop. Built on Radix UI primitives with full keyboard and screen reader support.
+        component: `Modal dialog component with focus trapping and backdrop. Built on Base UI with full keyboard and screen reader support.
 
 Each example below shows only its open button; activate it to see the dialog over the page, press Escape to close it.
 

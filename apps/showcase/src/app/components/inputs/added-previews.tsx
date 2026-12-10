@@ -375,8 +375,8 @@ export function SidebarPreview() {
 export function DrawerPreview() {
   return (
     <Drawer>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open drawer</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open drawer
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -387,8 +387,8 @@ export function DrawerPreview() {
         </DrawerHeader>
         <DrawerFooter>
           <Button>Save changes</Button>
-          <DrawerClose asChild>
-            <Button variant="outline">Cancel</Button>
+          <DrawerClose render={<Button variant="outline" />}>
+            Cancel
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

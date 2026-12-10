@@ -246,8 +246,8 @@ Wrap related elements in container components for consistent spacing and layout:
 
 ```tsx
 <AlertDialog>
-  <AlertDialogTrigger asChild>
-    <Button variant="destructive">Delete Account</Button>
+  <AlertDialogTrigger render={<Button variant="destructive" />}>
+    Delete Account
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -259,8 +259,8 @@ Wrap related elements in container components for consistent spacing and layout:
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction asChild>
-        <Button variant="destructive">Continue</Button>
+      <AlertDialogAction render={<Button variant="destructive" />}>
+        Continue
       </AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
@@ -279,9 +279,7 @@ Wrap related elements in container components for consistent spacing and layout:
 
 ```tsx
 <Dialog>
-  <DialogTrigger asChild>
-    <Button>Create Project</Button>
-  </DialogTrigger>
+  <DialogTrigger render={<Button />}>Create Project</DialogTrigger>
   <DialogContent className="sm:max-w-[425px]">
     <DialogHeader>
       <DialogTitle>Create New Project</DialogTitle>

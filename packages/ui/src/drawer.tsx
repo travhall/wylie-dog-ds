@@ -1,28 +1,69 @@
 "use client";
 
 import React from "react";
-import { Drawer as DrawerPrimitive } from "vaul";
+import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { cn } from "./lib/utils";
 
 // A panel that slides in from an edge and can be dragged away: the touch-first sibling of Sheet.
-// Built on `vaul` (itself on Radix Dialog), so it traps focus, locks the page, names itself from
-// DrawerTitle and closes on Escape, an outside press or a swipe.
+// Built on Base UI's Drawer (a Dialog with swipe and snap points), so it traps focus, locks the
+// page, names itself from DrawerTitle and closes on Escape, an outside press or a swipe.
+
+// Base UI lets className be a function of state; our wrappers take a string so cn() can merge it.
+type WithStringClass<P> = Omit<P, "className"> & { className?: string };
 
 type Direction = "top" | "bottom" | "left" | "right";
 
-const DrawerDirectionContext = React.createContext<Direction>("bottom");
+// The edge a drawer sits on is the opposite of the way it is swiped to close.
+const swipeByDirection = {
+  bottom: "down",
+  top: "up",
+  left: "left",
+  right: "right",
+} as const;
 
-export type DrawerProps = React.ComponentProps<typeof DrawerPrimitive.Root>;
+// Reasons a user gesture closes the drawer. `dismissible={false}` refuses these and leaves
+// DrawerClose and the controlled `open` prop as the only ways out.
+const gestureReasons = new Set<string>([
+  "outside-press",
+  "escape-key",
+  "close-watcher",
+  "swipe",
+]);
+
+const DrawerDirectionContext = React.createContext<{
+  direction: Direction;
+  snapped: boolean;
+}>({ direction: "bottom", snapped: false });
+
+export interface DrawerProps extends Omit<
+  DrawerPrimitive.Root.Props,
+  "swipeDirection"
+> {
+  /** The edge the drawer slides from. */
+  direction?: Direction;
+  /** Whether a swipe, an outside press or Escape closes it. */
+  dismissible?: boolean;
+}
 
 export const Drawer = ({
-  shouldScaleBackground = false,
   direction = "bottom",
+  dismissible = true,
+  onOpenChange,
   ...props
 }: DrawerProps) => (
-  <DrawerDirectionContext.Provider value={direction}>
+  <DrawerDirectionContext.Provider
+    value={{ direction, snapped: props.snapPoints !== undefined }}
+  >
     <DrawerPrimitive.Root
-      shouldScaleBackground={shouldScaleBackground}
-      direction={direction}
+      swipeDirection={swipeByDirection[direction]}
+      disablePointerDismissal={!dismissible}
+      onOpenChange={(open, details) => {
+        if (!dismissible && !open && gestureReasons.has(details.reason)) {
+          details.cancel();
+          return;
+        }
+        onOpenChange?.(open, details);
+      }}
       {...props}
     />
   </DrawerDirectionContext.Provider>
@@ -34,13 +75,16 @@ export const DrawerPortal = DrawerPrimitive.Portal;
 export const DrawerClose = DrawerPrimitive.Close;
 
 export const DrawerOverlay = React.forwardRef<
-  React.ComponentRef<typeof DrawerPrimitive.Overlay>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay>
+  HTMLDivElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Backdrop>
+  >
 >(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Overlay
+  <DrawerPrimitive.Backdrop
     ref={ref}
     className={cn(
       "fixed inset-0 z-(--drawer-overlay-z-index) bg-(--color-drawer-overlay-background) opacity-(--drawer-overlay-opacity)",
+      "transition-opacity motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0",
       className
     )}
     {...props}
@@ -65,43 +109,65 @@ export const DrawerHandle = React.forwardRef<
 ));
 DrawerHandle.displayName = "DrawerHandle";
 
+// Where the popup sits, and the translation that both drives the drag (Base UI writes the swipe
+// and snap-point variables) and carries the enter and exit slide.
 const contentByDirection: Record<Direction, string> = {
-  bottom:
+  bottom: cn(
     "inset-x-0 bottom-0 max-h-dvh rounded-t-(--space-drawer-content-radius) border-t-(length:--space-drawer-content-border-width)",
-  top: "inset-x-0 top-0 max-h-dvh rounded-b-(--space-drawer-content-radius) border-b-(length:--space-drawer-content-border-width)",
-  left: "inset-y-0 start-0 h-full w-(--space-drawer-content-width) max-w-full rounded-e-(--space-drawer-content-radius) border-e-(length:--space-drawer-content-border-width)",
-  right:
+    "translate-y-[calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px))] data-starting-style:translate-y-full data-ending-style:translate-y-full"
+  ),
+  top: cn(
+    "inset-x-0 top-0 max-h-dvh rounded-b-(--space-drawer-content-radius) border-b-(length:--space-drawer-content-border-width)",
+    "translate-y-[var(--drawer-swipe-movement-y,0px)] data-starting-style:-translate-y-full data-ending-style:-translate-y-full"
+  ),
+  left: cn(
+    "inset-y-0 start-0 h-full w-(--space-drawer-content-width) max-w-full rounded-e-(--space-drawer-content-radius) border-e-(length:--space-drawer-content-border-width)",
+    "translate-x-[var(--drawer-swipe-movement-x,0px)] data-starting-style:-translate-x-full data-ending-style:-translate-x-full"
+  ),
+  right: cn(
     "inset-y-0 end-0 h-full w-(--space-drawer-content-width) max-w-full rounded-s-(--space-drawer-content-radius) border-s-(length:--space-drawer-content-border-width)",
+    "translate-x-[var(--drawer-swipe-movement-x,0px)] data-starting-style:translate-x-full data-ending-style:translate-x-full"
+  ),
 };
 
 export const DrawerContent = React.forwardRef<
-  React.ComponentRef<typeof DrawerPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>
+  HTMLDivElement,
+  WithStringClass<React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Popup>>
 >(({ className, children, ...props }, ref) => {
-  const direction = React.useContext(DrawerDirectionContext);
+  const { direction, snapped } = React.useContext(DrawerDirectionContext);
   const showHandle = direction === "bottom" || direction === "top";
   return (
     <DrawerPortal>
       <DrawerOverlay />
-      <DrawerPrimitive.Content
-        ref={ref}
-        className={cn(
-          "fixed z-(--drawer-content-z-index) flex flex-col",
-          "border-(--color-drawer-content-border) bg-(--color-drawer-content-background) shadow-(--shadow-drawer-content-shadow)",
-          "p-(--space-drawer-content-padding)",
-          contentByDirection[direction],
-          className
-        )}
-        {...props}
-      >
-        {showHandle && direction === "bottom" ? (
-          <DrawerHandle className="mb-(--space-drawer-handle-margin-bottom)" />
-        ) : null}
-        {children}
-        {showHandle && direction === "top" ? (
-          <DrawerHandle className="mt-(--space-drawer-handle-margin-bottom)" />
-        ) : null}
-      </DrawerPrimitive.Content>
+      <DrawerPrimitive.Viewport className="fixed inset-0 z-(--drawer-content-z-index)">
+        <DrawerPrimitive.Popup
+          ref={ref}
+          className={cn(
+            "absolute flex flex-col",
+            "border-(--color-drawer-content-border) bg-(--color-drawer-content-background) shadow-(--shadow-drawer-content-shadow)",
+            "p-(--space-drawer-content-padding)",
+            "transition-transform motion-reduce:transition-none data-swiping:transition-none",
+            contentByDirection[direction],
+            // Base UI offsets the popup from its own height to reach a snap point, so with snap
+            // points the popup is as tall as the screen and the offset leaves the right part showing.
+            snapped &&
+              (direction === "bottom" || direction === "top") &&
+              "h-dvh",
+            className
+          )}
+          {...props}
+        >
+          <DrawerPrimitive.Content className="flex min-h-0 flex-1 flex-col">
+            {showHandle && direction === "bottom" ? (
+              <DrawerHandle className="mb-(--space-drawer-handle-margin-bottom)" />
+            ) : null}
+            {children}
+            {showHandle && direction === "top" ? (
+              <DrawerHandle className="mt-(--space-drawer-handle-margin-bottom)" />
+            ) : null}
+          </DrawerPrimitive.Content>
+        </DrawerPrimitive.Popup>
+      </DrawerPrimitive.Viewport>
     </DrawerPortal>
   );
 });
@@ -136,8 +202,8 @@ export const DrawerFooter = ({
 DrawerFooter.displayName = "DrawerFooter";
 
 export const DrawerTitle = React.forwardRef<
-  React.ComponentRef<typeof DrawerPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>
+  HTMLHeadingElement,
+  WithStringClass<React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>>
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Title
     ref={ref}
@@ -151,8 +217,10 @@ export const DrawerTitle = React.forwardRef<
 DrawerTitle.displayName = "DrawerTitle";
 
 export const DrawerDescription = React.forwardRef<
-  React.ComponentRef<typeof DrawerPrimitive.Description>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
+  HTMLParagraphElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
+  >
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Description
     ref={ref}

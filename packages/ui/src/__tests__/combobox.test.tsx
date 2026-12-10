@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { vi } from "vitest";
@@ -147,7 +147,9 @@ describe("Combobox", () => {
       await user.click(trigger());
       await user.click(screen.getByRole("option", { name: "Remix" }));
       expect(onValueChange).toHaveBeenCalledWith("remix");
-      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+      );
       expect(trigger()).toHaveTextContent("Remix");
     });
 
@@ -236,6 +238,9 @@ describe("Combobox", () => {
       await user.click(trigger());
       await user.click(screen.getByRole("option", { name: "Astro" }));
       expect(trigger()).toHaveTextContent("Astro");
+      await waitFor(() =>
+        expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+      );
       expect(screen.getByRole("status")).toHaveTextContent("astro");
     });
 
@@ -315,7 +320,9 @@ describe("Combobox", () => {
       render(<Combobox aria-label="Framework" options={frameworks} />);
       await user.click(trigger());
       await user.keyboard("{Escape}");
-      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
+      );
       expect(trigger()).toHaveFocus();
     });
   });

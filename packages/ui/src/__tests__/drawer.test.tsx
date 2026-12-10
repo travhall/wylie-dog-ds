@@ -17,12 +17,18 @@ expect.extend(toHaveNoViolations);
 
 const TestDrawer = ({
   direction,
+  dismissible,
   onOpenChange,
 }: {
   direction?: "top" | "bottom" | "left" | "right";
+  dismissible?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => (
-  <Drawer direction={direction} onOpenChange={onOpenChange}>
+  <Drawer
+    direction={direction}
+    dismissible={dismissible}
+    onOpenChange={onOpenChange}
+  >
     <DrawerTrigger>Open drawer</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
@@ -80,7 +86,24 @@ describe("Drawer", () => {
       await userEvent.click(screen.getByText("Open drawer"));
       await screen.findByRole("dialog");
       await userEvent.click(screen.getByText("Done"));
-      await waitFor(() => expect(onOpenChange).toHaveBeenLastCalledWith(false));
+      await waitFor(() =>
+        expect(onOpenChange).toHaveBeenLastCalledWith(false, expect.anything())
+      );
+    });
+
+    it("ignores Escape when it is not dismissible, and still closes from DrawerClose", async () => {
+      const onOpenChange = vi.fn();
+      render(<TestDrawer dismissible={false} onOpenChange={onOpenChange} />);
+      await userEvent.click(screen.getByText("Open drawer"));
+      await screen.findByRole("dialog");
+      onOpenChange.mockClear();
+      await userEvent.keyboard("{Escape}");
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+      expect(onOpenChange).not.toHaveBeenCalled();
+      await userEvent.click(screen.getByText("Done"));
+      await waitFor(() =>
+        expect(onOpenChange).toHaveBeenLastCalledWith(false, expect.anything())
+      );
     });
 
     it("closes on Escape", async () => {
@@ -89,7 +112,9 @@ describe("Drawer", () => {
       await userEvent.click(screen.getByText("Open drawer"));
       await screen.findByRole("dialog");
       await userEvent.keyboard("{Escape}");
-      await waitFor(() => expect(onOpenChange).toHaveBeenLastCalledWith(false));
+      await waitFor(() =>
+        expect(onOpenChange).toHaveBeenLastCalledWith(false, expect.anything())
+      );
     });
   });
 

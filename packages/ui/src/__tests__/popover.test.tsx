@@ -141,7 +141,7 @@ describe("Popover", () => {
 
       await user.click(screen.getByText("Open Popover"));
 
-      expect(handleOpenChange).toHaveBeenCalledWith(true);
+      expect(handleOpenChange).toHaveBeenCalledWith(true, expect.anything());
     });
 
     it("should call onOpenChange when closing", async () => {
@@ -160,7 +160,7 @@ describe("Popover", () => {
 
       await user.click(trigger);
 
-      expect(handleOpenChange).toHaveBeenCalledWith(false);
+      expect(handleOpenChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it("should work as controlled component", async () => {
@@ -349,9 +349,11 @@ describe("Popover", () => {
       await user.click(screen.getByText("Open Popover"));
 
       await waitFor(() => {
-        const content =
-          screen.getByText("Popover Heading").parentElement?.parentElement;
-        expect(content).toHaveClass("z-(--popover-z-index)");
+        // The z-layer sits on the Positioner, the element that is placed over the page.
+        const positioner = screen
+          .getByText("Popover Heading")
+          .closest("[data-side]")?.parentElement;
+        expect(positioner).toHaveClass("z-(--popover-z-index)");
       });
     });
 
@@ -472,7 +474,7 @@ describe("Popover", () => {
       await user.click(screen.getByText("Open"));
 
       await waitFor(() => {
-        const content = document.querySelector('[data-state="open"]');
+        const content = document.querySelector("[data-open]");
         expect(content).toBeInTheDocument();
       });
     });
@@ -537,8 +539,8 @@ describe("Popover", () => {
 
       render(
         <Popover>
-          <PopoverTrigger asChild>
-            <button className="custom-button">Custom Trigger</button>
+          <PopoverTrigger render={<button className="custom-button" />}>
+            Custom Trigger
           </PopoverTrigger>
           <PopoverContent>Content</PopoverContent>
         </Popover>

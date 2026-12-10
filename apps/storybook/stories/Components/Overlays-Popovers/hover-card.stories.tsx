@@ -18,7 +18,7 @@ const meta: Meta<typeof HoverCard> = {
     docs: {
       description: {
         component:
-          "Hover-triggered content cards for displaying additional information. Built on Radix UI primitives with flexible positioning.",
+          "Hover-triggered content cards for displaying additional information. Built on Base UI with flexible positioning.",
       },
     },
   },
@@ -65,8 +65,8 @@ export const Default: Story = {
     <div className="flex items-center space-x-4">
       <span className="text-sm">Hover over the link:</span>
       <HoverCard openDelay={args.openDelay} closeDelay={args.closeDelay}>
-        <HoverCardTrigger asChild>
-          <Button variant="link">@nextjs</Button>
+        <HoverCardTrigger render={<Button variant="link" />}>
+          @nextjs
         </HoverCardTrigger>
         <HoverCardContent className="w-80">
           <div className="flex justify-between space-x-4">
@@ -105,10 +105,10 @@ export const UserProfile: Story = {
         <div className="flex items-center space-x-2">
           <span className="text-sm">Designed by:</span>
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <Button variant="link" className="p-0 h-auto">
-                Sarah Chen
-              </Button>
+            <HoverCardTrigger
+              render={<Button variant="link" className="p-0 h-auto" />}
+            >
+              Sarah Chen
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="flex space-x-4">
@@ -149,10 +149,10 @@ export const UserProfile: Story = {
         <div className="flex items-center space-x-2">
           <span className="text-sm">Developed by:</span>
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <Button variant="link" className="p-0 h-auto">
-                Alex Rivera
-              </Button>
+            <HoverCardTrigger
+              render={<Button variant="link" className="p-0 h-auto" />}
+            >
+              Alex Rivera
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="flex space-x-4">
@@ -201,8 +201,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Top positioning:</p>
         <HoverCard>
-          <HoverCardTrigger asChild>
-            <Button>Hover me (top)</Button>
+          <HoverCardTrigger render={<Button />}>
+            Hover me (top)
           </HoverCardTrigger>
           <HoverCardContent side="top" className="w-64">
             <p className="text-sm">
@@ -215,8 +215,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Bottom positioning:</p>
         <HoverCard>
-          <HoverCardTrigger asChild>
-            <Button>Hover me (bottom)</Button>
+          <HoverCardTrigger render={<Button />}>
+            Hover me (bottom)
           </HoverCardTrigger>
           <HoverCardContent side="bottom" className="w-64">
             <p className="text-sm">
@@ -229,8 +229,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Left positioning:</p>
         <HoverCard>
-          <HoverCardTrigger asChild>
-            <Button>Hover me (left)</Button>
+          <HoverCardTrigger render={<Button />}>
+            Hover me (left)
           </HoverCardTrigger>
           <HoverCardContent side="left" className="w-64">
             <p className="text-sm">
@@ -243,8 +243,8 @@ export const Positioning: Story = {
       <div className="space-y-4">
         <p className="text-sm font-medium">Right positioning:</p>
         <HoverCard>
-          <HoverCardTrigger asChild>
-            <Button>Hover me (right)</Button>
+          <HoverCardTrigger render={<Button />}>
+            Hover me (right)
           </HoverCardTrigger>
           <HoverCardContent side="right" className="w-64">
             <p className="text-sm">
@@ -274,10 +274,10 @@ export const ProductInfo: Story = {
           <h4 className="font-medium">MacBook Pro</h4>
           <p className="text-sm text-current/70">Starting at $1,999</p>
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <Button variant="link" className="p-0 mt-2 h-auto">
-                View specs
-              </Button>
+            <HoverCardTrigger
+              render={<Button variant="link" className="p-0 mt-2 h-auto" />}
+            >
+              View specs
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="space-y-2">
@@ -311,10 +311,10 @@ export const ProductInfo: Story = {
           <h4 className="font-medium">iPad Pro</h4>
           <p className="text-sm text-current/70">Starting at $1,099</p>
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <Button variant="link" className="p-0 mt-2 h-auto">
-                View specs
-              </Button>
+            <HoverCardTrigger
+              render={<Button variant="link" className="p-0 mt-2 h-auto" />}
+            >
+              View specs
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="space-y-2">
@@ -365,10 +365,12 @@ export const Documentation: Story = {
         <p className="text-sm">
           The{" "}
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <code className="px-1 py-0.5 bg-current/5 rounded text-sm cursor-help">
-                useState
-              </code>
+            <HoverCardTrigger
+              render={
+                <code className="px-1 py-0.5 bg-current/5 rounded text-sm cursor-help" />
+              }
+            >
+              useState
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="space-y-2">
@@ -391,10 +393,12 @@ export const Documentation: Story = {
         <p className="text-sm">
           You can also use{" "}
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <code className="px-1 py-0.5 bg-current/5 rounded text-sm cursor-help">
-                useEffect
-              </code>
+            <HoverCardTrigger
+              render={
+                <code className="px-1 py-0.5 bg-current/5 rounded text-sm cursor-help" />
+              }
+            >
+              useEffect
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="space-y-2">
@@ -419,10 +423,12 @@ export const Documentation: Story = {
         <p className="text-sm">
           For complex state logic, consider{" "}
           <HoverCard>
-            <HoverCardTrigger asChild>
-              <code className="px-1 py-0.5 bg-current/5 rounded text-sm cursor-help">
-                useReducer
-              </code>
+            <HoverCardTrigger
+              render={
+                <code className="px-1 py-0.5 bg-current/5 rounded text-sm cursor-help" />
+              }
+            >
+              useReducer
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="space-y-2">
@@ -470,10 +476,15 @@ export const Accessibility: Story = {
 
       <div className="space-y-4">
         <HoverCard openDelay={100} closeDelay={100}>
-          <HoverCardTrigger asChild>
-            <Button variant="outline" aria-describedby="accessible-description">
-              Profile Information
-            </Button>
+          <HoverCardTrigger
+            render={
+              <Button
+                variant="outline"
+                aria-describedby="accessible-description"
+              />
+            }
+          >
+            Profile Information
           </HoverCardTrigger>
           <HoverCardContent
             className="w-80"
@@ -517,8 +528,8 @@ export const Accessibility: Story = {
 export const HoverInteraction: Story = {
   render: () => (
     <HoverCard>
-      <HoverCardTrigger asChild>
-        <Button variant="link">@wyliedog</Button>
+      <HoverCardTrigger render={<Button variant="link" />}>
+        @wyliedog
       </HoverCardTrigger>
       <HoverCardContent>
         <p className="text-sm">Design system by Wylie Dog.</p>
@@ -558,8 +569,8 @@ export const WithInteractions: Story = {
     <div className="flex items-center space-x-4">
       <span className="text-sm">Hover over the link:</span>
       <HoverCard openDelay={200} closeDelay={100}>
-        <HoverCardTrigger asChild>
-          <Button variant="link">Hover me</Button>
+        <HoverCardTrigger render={<Button variant="link" />}>
+          Hover me
         </HoverCardTrigger>
         <HoverCardContent className="w-80">
           <div className="flex justify-between space-x-4">

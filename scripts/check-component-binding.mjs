@@ -85,6 +85,16 @@ const ALLOWLIST = [
       "Panel height and width Base UI measures and sets on a collapsible panel, for the expand and collapse motion: measurements, not design tokens (plan 226).",
   },
   {
+    name: "--drawer-swipe-movement-",
+    reason:
+      "How far the user has dragged a drawer, written by Base UI while it is swiped: a measurement, not a design token (plan 226).",
+  },
+  {
+    name: "--drawer-snap-point-offset",
+    reason:
+      "Where a drawer rests between its snap points, written by Base UI: a measurement, not a design token (plan 226).",
+  },
+  {
     name: "--positioner-",
     reason:
       "Size of a popup's Positioner, set by Base UI: measurements, not design tokens (plan 226).",
