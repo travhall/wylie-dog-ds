@@ -67,7 +67,7 @@ describe("Checkbox", () => {
       expectPrimitiveState(checkbox, "unchecked");
 
       // Click is the standard way to activate a checkbox
-      // Space key activation is handled internally by Radix UI
+      // Space key activation is handled internally by the primitive
       checkbox.focus();
       fireEvent.click(checkbox);
 
@@ -310,7 +310,7 @@ describe("Checkbox", () => {
     });
 
     it("should handle name attribute for form submission", () => {
-      // Note: Radix UI Checkbox may handle the name attribute differently
+      // Note: the checkbox may handle the name attribute differently
       // This test verifies the prop is accepted without errors
       render(<Checkbox aria-label="Test" name="terms" />);
       const checkbox = screen.getByRole("checkbox");
@@ -318,7 +318,7 @@ describe("Checkbox", () => {
     });
 
     it("should handle value attribute", () => {
-      // Note: Radix UI Checkbox uses value="on" by default
+      // Note: a checkbox uses value="on" by default
       // The value prop may be handled differently
       render(<Checkbox aria-label="Test" value="accepted" />);
       const checkbox = screen.getByRole("checkbox");

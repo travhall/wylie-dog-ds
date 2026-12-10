@@ -49,7 +49,7 @@
     {
       "file": "packages/ui/src/styles/index.css",
       "match": "animation-duration: 0.01ms",
-      "reason": "prefers-reduced-motion: cuts every animation to an instant so Radix still gets animationend. A system accessibility behaviour, not a designer-owned value."
+      "reason": "prefers-reduced-motion: cuts every animation to an instant so an overlay's exit animation still finishes before it unmounts. A system accessibility behaviour, not a designer-owned value."
     },
     {
       "file": "packages/ui/src/styles/index.css",

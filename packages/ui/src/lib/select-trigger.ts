@@ -2,12 +2,12 @@ import { cva } from "class-variance-authority";
 import { cn, focusRingClasses } from "./utils";
 
 // The look of a Select trigger, kept apart from the Select itself so the Combobox can wear it
-// without bundling Radix Select. `select.tsx` re-exports it.
+// without bundling Select. `select.tsx` re-exports it.
 export const selectTriggerVariants = cva(
   cn(
     "flex w-full items-center justify-between border-(length:--space-select-border-width) border-(--color-input-border) transition-colors",
     "rounded-(--space-select-trigger-radius)",
-    // Radix marks an empty trigger with data-placeholder; the placeholder: variant only
+    // Base UI marks an empty trigger with data-placeholder; the placeholder: variant only
     // matches the ::placeholder pseudo-element of an input, never a button
     "data-[placeholder]:text-(--color-input-placeholder)",
     focusRingClasses,

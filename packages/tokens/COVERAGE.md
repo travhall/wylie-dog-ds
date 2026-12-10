@@ -45,7 +45,7 @@ Scanning every `var(--…)` and `-(--…)` reference in `packages/ui/src` and `a
 
 **All of these are fixed** (site-header in Plan 129, the showcase names in Plan 131), and `pnpm check:tokens` now fails CI on any undefined `var(--x)` or `-(--x)` reference in `packages/ui/src`, `apps/showcase/src` and `apps/storybook`. The names came from the HTML prototypes in `apps/showcase/prototype/`, where they are defined, and were copied into the React pages. Real equivalents: `--color-border-muted`, `--color-foreground-danger-muted` / `--color-background-danger`, `--color-foreground-warning-muted`, `--shadow-sm`. Which replacement is right is a design decision.
 
-Ignored as non-bugs: Radix runtime variables (`--radix-*`) and example names in doc comments in `lib/utils.ts`.
+Ignored as non-bugs: example names in doc comments in `lib/utils.ts`.
 
 ## Not covered by this audit
 

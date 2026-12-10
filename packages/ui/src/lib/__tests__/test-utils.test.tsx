@@ -151,27 +151,6 @@ describe("test-utils", () => {
       return el;
     };
 
-    it("reads Radix data-state values", () => {
-      expect(
-        hasPrimitiveState(withAttrs({ "data-state": "open" }), "open")
-      ).toBe(true);
-      expect(
-        hasPrimitiveState(withAttrs({ "data-state": "closed" }), "closed")
-      ).toBe(true);
-      expect(
-        hasPrimitiveState(withAttrs({ "data-state": "checked" }), "checked")
-      ).toBe(true);
-      expect(
-        hasPrimitiveState(withAttrs({ "data-state": "unchecked" }), "unchecked")
-      ).toBe(true);
-      expect(
-        hasPrimitiveState(withAttrs({ "data-state": "on" }), "pressed")
-      ).toBe(true);
-      expect(
-        hasPrimitiveState(withAttrs({ "data-state": "off" }), "unpressed")
-      ).toBe(true);
-    });
-
     it("reads Base UI state attributes", () => {
       expect(hasPrimitiveState(withAttrs({ "data-open": "" }), "open")).toBe(
         true
@@ -195,7 +174,7 @@ describe("test-utils", () => {
       const open = withAttrs({ "data-open": "" });
       expect(hasPrimitiveState(open, "closed")).toBe(false);
       expect(
-        hasPrimitiveState(withAttrs({ "data-state": "closed" }), "open")
+        hasPrimitiveState(withAttrs({ "data-state": "open" }), "open")
       ).toBe(false);
       expect(
         hasPrimitiveState(withAttrs({ "data-pressed": "" }), "unpressed")

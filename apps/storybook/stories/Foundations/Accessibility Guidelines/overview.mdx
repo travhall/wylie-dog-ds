@@ -11,7 +11,7 @@ Building accessible interfaces is a core principle of the Wylie Dog Design Syste
 All components in this design system are built with accessibility as a priority:
 
 - **WCAG 2.2 AA compliant** color contrasts
-- **Radix UI primitives** with comprehensive ARIA support
+- **Base UI primitives** with comprehensive ARIA support
 - **Full keyboard navigation** for all interactive elements
 - **Screen reader compatible** with semantic HTML
 - **Tested with axe-core** in Storybook's accessibility addon
@@ -188,7 +188,7 @@ All components have built-in focus ring styles using the `--color-focus-ring` an
 
 ### Focus Trapping
 
-Dialogs automatically trap focus using Radix UI primitives:
+Dialogs automatically trap focus using Base UI primitives:
 
 ```tsx
 import { Dialog, DialogContent, DialogTitle } from "@wyliedog/ui/dialog";
@@ -345,7 +345,7 @@ test("button is accessible", async () => {
 ### Modals / Dialogs
 
 ```tsx
-// Radix dialogs handle focus trapping automatically
+// Dialogs handle focus trapping automatically
 <AlertDialog>
   <AlertDialogTrigger>Delete Account</AlertDialogTrigger>
   <AlertDialogContent>
@@ -390,7 +390,7 @@ test("button is accessible", async () => {
 ## External Resources
 
 - [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/WCAG21/quickref/)
-- [Radix UI Accessibility](https://www.radix-ui.com/primitives/docs/overview/accessibility)
+- [Base UI Accessibility](https://base-ui.com/react/overview/accessibility)
 - [The A11Y Project](https://www.a11yproject.com/)
 - [WebAIM](https://webaim.org/)
 - [axe DevTools](https://www.deque.com/axe/devtools/)

@@ -35,16 +35,16 @@ Composition categories are the folders under `apps/storybook/stories/Patterns/` 
 
 For a primitive named `my-component` (compositions use `src/compositions/` and `stories/Patterns/<category>/` instead):
 
-| Path                                                                   | What                                                                                              |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `packages/ui/src/my-component.tsx`                                     | Component: `cva` variants, `cn`, `focusRingClasses`, `asChild` via Radix `Slot`, `forwardRef`     |
-| `packages/ui/src/__tests__/my-component.test.tsx`                      | Vitest + Testing Library + `jest-axe` tests (a11y audit, render, className, ref, default variant) |
-| `apps/storybook/stories/Components/<Folder>/my-component.stories.tsx`  | Story with Default, AllVariants, States, WithInteractions, UsageExample                           |
-| `packages/tokens/io/sync/components.light.json` and `.dark.json`       | The component's tokens, with descriptions (see below)                                             |
-| `packages/ui/tsup.config.ts`                                           | New entry in `entryPoints`                                                                        |
-| `packages/ui/package.json`                                             | New `exports["./my-component"]`                                                                   |
-| `.size-limit.json` (primitives only)                                   | A `UI - My Component` budget entry at a 12 KB starting limit (see "Size budget" below)            |
-| `packages/ui/src/index.ts` (compositions: `src/compositions/index.ts`) | New export line                                                                                   |
+| Path                                                                   | What                                                                                               |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `packages/ui/src/my-component.tsx`                                     | Component: `cva` variants, `cn`, `focusRingClasses`, `render` prop (`lib/render.ts`), `forwardRef` |
+| `packages/ui/src/__tests__/my-component.test.tsx`                      | Vitest + Testing Library + `jest-axe` tests (a11y audit, render, className, ref, default variant)  |
+| `apps/storybook/stories/Components/<Folder>/my-component.stories.tsx`  | Story with Default, AllVariants, States, WithInteractions, UsageExample                            |
+| `packages/tokens/io/sync/components.light.json` and `.dark.json`       | The component's tokens, with descriptions (see below)                                              |
+| `packages/ui/tsup.config.ts`                                           | New entry in `entryPoints`                                                                         |
+| `packages/ui/package.json`                                             | New `exports["./my-component"]`                                                                    |
+| `.size-limit.json` (primitives only)                                   | A `UI - My Component` budget entry at a 12 KB starting limit (see "Size budget" below)             |
+| `packages/ui/src/index.ts` (compositions: `src/compositions/index.ts`) | New export line                                                                                    |
 
 Then it runs Prettier and ESLint on the generated files, rebuilds the tokens (`pnpm --filter @wyliedog/tokens build`), regenerates the code syntax (`pnpm generate:code-syntax`) and runs `pnpm check:tokens`. It stops and prints the output if any of them fails.
 
@@ -103,7 +103,7 @@ pnpm --filter @wyliedog/ui test:a11y       # only the *.a11y.test.tsx files
 pnpm test                                  # every package, via Turborepo
 ```
 
-Radix portal components (menus, popovers, tooltips) are awkward in jsdom; `documentation/reference/testing-coverage.md` explains the skipped tests and how Storybook covers them. Story-level accessibility checks run in Storybook's test setup (Vitest, light and dark).
+Portalled components (menus, popovers, tooltips) are awkward in jsdom; `documentation/reference/testing-coverage.md` explains the skipped tests and how Storybook covers them. Story-level accessibility checks run in Storybook's test setup (Vitest, light and dark).
 
 ## 5. Check before you open the pull request
 

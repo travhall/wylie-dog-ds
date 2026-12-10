@@ -47,7 +47,7 @@ describe("RadioGroup", () => {
       const { container } = render(<TestRadioGroup />);
       // RadioGroupItem renders as a button element with role="radio"
       // The accessible name is provided by the associated <label> via htmlFor
-      // This is the correct Radix UI pattern - disable button-name rule
+      // This is the correct pattern - disable button-name rule
       const results = await axe(container, {
         rules: {
           "button-name": { enabled: false },
@@ -60,7 +60,7 @@ describe("RadioGroup", () => {
       const { container } = render(<TestRadioGroup defaultValue="option2" />);
       // RadioGroupItem renders as a button element with role="radio"
       // The accessible name is provided by the associated <label> via htmlFor
-      // This is the correct Radix UI pattern - disable button-name rule
+      // This is the correct pattern - disable button-name rule
       const results = await axe(container, {
         rules: {
           "button-name": { enabled: false },
@@ -599,7 +599,7 @@ describe("RadioGroup", () => {
       );
 
       const group = screen.getByRole("radiogroup");
-      // Radix UI RadioGroup doesn't directly expose the required attribute
+      // The RadioGroup doesn't directly expose the required attribute
       // Form validation should be handled at the form level
       // Just verify the group renders correctly
       expect(group).toBeInTheDocument();

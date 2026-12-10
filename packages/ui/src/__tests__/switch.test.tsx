@@ -530,8 +530,8 @@ describe("Switch", () => {
     });
 
     it("should accept name attribute for form integration", () => {
-      // Note: Radix UI Switch may not expose the name attribute directly on the element
-      // The name prop is passed to Radix UI but not rendered as an HTML attribute
+      // Note: the switch may not expose the name attribute directly on the element
+      // The name prop is passed to the primitive but not rendered as an HTML attribute
       render(<Switch aria-label="Test" name="agree" />);
       const switchElement = screen.getByRole("switch");
       expect(switchElement).toBeInTheDocument();

@@ -13,7 +13,7 @@ const meta: Meta<typeof Checkbox> = {
     docs: {
       description: {
         component:
-          "Checkbox component built on Radix UI primitives with full accessibility support, keyboard navigation, and customizable styling.",
+          "Checkbox component built on Base UI with full accessibility support, keyboard navigation, and customizable styling.",
       },
     },
   },

@@ -6,8 +6,8 @@ import "@testing-library/jest-dom";
 import { Avatar, AvatarImage, AvatarFallback } from "../avatar";
 
 /**
- * Radix's `Avatar.Image` loads through an off-screen `new window.Image()`
- * (see @radix-ui/react-avatar's `useImageLoadingStatus`), not through the
+ * Base UI's `Avatar.Image` loads through an off-screen `new window.Image()`
+ * (its `useImageLoadingStatus`), not through the
  * rendered `<img>` element itself — the `<img>` only mounts once loading
  * status resolves to "loaded". jsdom never actually fetches image URLs, so
  * without stubbing `window.Image` the loading status would stay stuck at
@@ -442,7 +442,7 @@ describe("Avatar", () => {
     it("should forward ref to avatar element", () => {
       const ref = React.createRef<HTMLDivElement>();
       render(<Avatar ref={ref} />);
-      // Radix's Avatar.Root renders a <span> under the hood; HTMLSpanElement
+      // Base UI's Avatar.Root renders a <span> under the hood; HTMLSpanElement
       // and HTMLDivElement are structurally identical in the DOM typings
       // (both plain HTMLElement subtypes), so the declared ref type is
       // unaffected even though the concrete tag changed from div to span.
@@ -468,7 +468,7 @@ describe("Avatar", () => {
           <AvatarFallback ref={ref} name="John Doe" />
         </Avatar>
       );
-      // Radix's Avatar.Fallback renders a <span> under the hood — see note
+      // Base UI's Avatar.Fallback renders a <span> under the hood — see note
       // on the "should forward ref to avatar element" test above.
       expect(ref.current).toBeInstanceOf(HTMLSpanElement);
     });

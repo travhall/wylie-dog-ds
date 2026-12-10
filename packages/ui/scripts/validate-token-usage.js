@@ -62,13 +62,11 @@ async function* walk(dir) {
 const CSS_VAR_RE = /(?:var\(|\()(--[a-z][a-z0-9-]*)(?=[),\s])/gi;
 
 // Allowlists for names referenced in shipped code that intentionally don't
-// come from @wyliedog/tokens (e.g. Radix-provided vars, browser built-ins).
+// come from @wyliedog/tokens (e.g. browser built-ins).
 const ALLOWLIST = new Set([
   // Add external var names here if/when needed.
 ]);
-const ALLOWLIST_PREFIXES = [
-  "--radix-",       // Radix UI injects positioning/size vars at runtime
-];
+const ALLOWLIST_PREFIXES = [];
 
 const isAllowed = (name) =>
   ALLOWLIST.has(name) || ALLOWLIST_PREFIXES.some((p) => name.startsWith(p));

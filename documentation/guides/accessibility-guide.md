@@ -18,7 +18,7 @@ All components now have proper accessibility foundation.
 
 ### Production-Ready (95% of components)
 
-**Radix UI Components** (world-class accessibility built-in):
+**Base UI Components** (accessibility built-in):
 
 - Dialog, AlertDialog, Sheet, Drawer
 - Select, Checkbox, RadioGroup, Switch
@@ -223,7 +223,7 @@ All PRs must pass:
 
 - [WCAG 2.2 Guidelines](https://www.w3.org/WAI/WCAG22/quickref/)
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
-- [Radix UI Accessibility](https://www.radix-ui.com/primitives/docs/overview/accessibility)
+- [Base UI Accessibility](https://base-ui.com/react/overview/accessibility)
 - [jest-axe Testing](https://github.com/nickcolley/jest-axe)
 
 ## Contact

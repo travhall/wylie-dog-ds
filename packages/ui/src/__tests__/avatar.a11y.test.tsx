@@ -13,7 +13,7 @@ import {
 } from "../lib/test-utils";
 
 /**
- * Radix's `Avatar.Image` loads through an off-screen `new window.Image()`
+ * Base UI's `Avatar.Image` loads through an off-screen `new window.Image()`
  * and only mounts the rendered `<img>` once loading status resolves to
  * "loaded" — jsdom never actually fetches image URLs, so tests must stub
  * `window.Image` to resolve synchronously. See avatar.test.tsx for the

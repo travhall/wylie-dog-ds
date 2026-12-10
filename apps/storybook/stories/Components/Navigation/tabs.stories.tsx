@@ -13,7 +13,7 @@ const meta: Meta<typeof Tabs> = {
     docs: {
       description: {
         component:
-          "Tabbed navigation component for organizing content into switchable panels. Built on Radix UI primitives with full keyboard navigation and ARIA support.",
+          "Tabbed navigation component for organizing content into switchable panels. Built on Base UI with full keyboard navigation and ARIA support.",
       },
     },
   },

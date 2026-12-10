@@ -50,7 +50,7 @@ describe("Separator", () => {
         />
       );
       const separator = screen.getByRole("separator");
-      // Radix UI doesn't add aria-orientation for horizontal (it's the default)
+      // No aria-orientation for horizontal (it's the default)
       expect(separator).toBeInTheDocument();
       expect(separator).toHaveAttribute("data-orientation", "horizontal");
     });

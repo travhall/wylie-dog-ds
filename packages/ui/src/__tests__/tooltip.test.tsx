@@ -34,7 +34,7 @@ const TestTooltip = ({
 );
 
 /**
- * Moves the pointer off the trigger and well away from it. Radix keeps a tooltip
+ * Moves the pointer off the trigger and well away from it. A tooltip can stay
  * open while the pointer is inside the hover "grace area" around the trigger and
  * content, and jsdom has no layout (every rect is 0,0), so `user.unhover` alone
  * leaves the pointer inside it. A pointer move far outside closes the tooltip.
@@ -318,7 +318,7 @@ describe("Tooltip", () => {
       await waitFor(() => {
         const tooltip = screen.getByRole("tooltip");
         expect(tooltip).toBeInTheDocument();
-        // sideOffset is applied via Radix, we just verify it renders
+        // sideOffset is applied by the positioner, we just verify it renders
       });
     });
   });

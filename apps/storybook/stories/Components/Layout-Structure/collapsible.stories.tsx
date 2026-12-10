@@ -27,7 +27,7 @@ const meta: Meta<typeof Collapsible> = {
     docs: {
       description: {
         component:
-          "Collapsible component for showing and hiding content sections. Built on Radix UI primitives with flexible trigger options. It opens and closes without animation.",
+          "Collapsible component for showing and hiding content sections. Built on Base UI with flexible trigger options. It opens and closes without animation.",
       },
     },
   },
@@ -86,14 +86,14 @@ export const Default: Story = {
         </CollapsibleTrigger>
       </div>
       <div className="rounded-md border px-4 py-2 font-mono text-sm shadow-sm">
-        @radix-ui/primitives
+        @wyliedog/ui
       </div>
       <CollapsibleContent className="space-y-2">
         <div className="rounded-md border px-4 py-2 font-mono text-sm shadow-sm">
-          @radix-ui/colors
+          @wyliedog/tokens
         </div>
         <div className="rounded-md border px-4 py-2 font-mono text-sm shadow-sm">
-          @stitches/react
+          @base-ui/react
         </div>
       </CollapsibleContent>
     </Collapsible>

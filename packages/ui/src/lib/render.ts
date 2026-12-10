@@ -1,7 +1,7 @@
 // lib/render.ts
 //
-// The one place a Wylie Dog component gets its `render` prop (plan 226, ADR 0002). It replaces
-// Radix's `Slot` and `asChild`: a component that lets an adopter swap its element accepts
+// The one place a Wylie Dog component gets its `render` prop (plan 226, ADR 0002). A component
+// that lets an adopter swap its element accepts
 // `render?: ReactElement | ((props, state) => ReactElement)` and builds its element with
 // `useRenderElement`. Base UI's own parts take the same prop, so `render` means one thing across
 // the library.

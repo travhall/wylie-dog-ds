@@ -10,7 +10,7 @@ const meta: Meta<typeof ScrollArea> = {
     docs: {
       description: {
         component:
-          "Custom scrollable area with styled scrollbars that works consistently across platforms. Built on Radix UI ScrollArea primitive with full accessibility and native scrolling behavior. Provides beautiful, customizable scrollbars that replace browser defaults while maintaining smooth scrolling performance. Supports both vertical and horizontal scrolling. Perfect for content panels, chat interfaces, file lists, and any area requiring overflow scrolling with enhanced visual design.",
+          "Custom scrollable area with styled scrollbars that works consistently across platforms. Built on the Base UI ScrollArea primitive with full accessibility and native scrolling behavior. Provides beautiful, customizable scrollbars that replace browser defaults while maintaining smooth scrolling performance. Supports both vertical and horizontal scrolling. Perfect for content panels, chat interfaces, file lists, and any area requiring overflow scrolling with enhanced visual design.",
       },
     },
   },

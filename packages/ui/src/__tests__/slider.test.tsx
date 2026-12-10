@@ -18,12 +18,12 @@ describe("Slider", () => {
           aria-label="Volume"
         />
       );
-      // Radix UI Slider has a known pattern where the Root receives aria-label
+      // The Slider has a known pattern where the Root receives aria-label
       // and individual thumbs inherit accessibility context from their parent
       // This is compliant with ARIA, but axe-core flags individual thumbs
       const results = await axe(container, {
         rules: {
-          // Disable this rule as Radix UI handles slider accessibility correctly
+          // Disable this rule as the primitive handles slider accessibility correctly
           // The Root component receives aria-label and provides context to thumbs
           "aria-input-field-name": { enabled: false },
         },
@@ -249,7 +249,7 @@ describe("Slider", () => {
       );
 
       const sliders = screen.getAllByRole("slider");
-      // Radix UI Slider renders one thumb per value
+      // The Slider renders one thumb per value
       expect(sliders).toHaveLength(2);
       expect(sliders[0]).toHaveAttribute("aria-valuenow", "25");
       expect(sliders[1]).toHaveAttribute("aria-valuenow", "75");
@@ -653,7 +653,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      // Radix UI doesn't clamp defaultValue - it uses it as-is
+      // defaultValue is used as-is, not clamped
       // The component should handle clamping in the implementation if needed
       expect(slider).toHaveAttribute("aria-valuenow");
       expect(slider).toHaveAttribute("min", "20");
@@ -671,7 +671,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      // Radix UI doesn't clamp defaultValue - it uses it as-is
+      // defaultValue is used as-is, not clamped
       // The component should handle clamping in the implementation if needed
       expect(slider).toHaveAttribute("aria-valuenow");
       expect(slider).toHaveAttribute("max", "100");

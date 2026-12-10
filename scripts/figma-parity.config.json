@@ -107,7 +107,7 @@
     {
       "component": "Select",
       "rule": "state-axis",
-      "reason": "Mixes Radix open state with the error look; drawn as one axis."
+      "reason": "Mixes open state with the error look; drawn as one axis."
     },
     {
       "component": "Accordion",
@@ -117,12 +117,12 @@
     {
       "component": "Menubar",
       "rule": "state-axis",
-      "reason": "Radix open state, drawn as a variant."
+      "reason": "Open state, drawn as a variant."
     },
     {
       "component": "Navigation Menu",
       "rule": "state-axis",
-      "reason": "Radix open state and a data-active attribute, drawn as variants."
+      "reason": "Open state and a data-active attribute, drawn as variants."
     },
     {
       "component": "Avatar",
@@ -179,13 +179,13 @@
       "component": "Checkbox",
       "rule": "inherited-property",
       "property": "checked",
-      "reason": "Radix Checkbox prop `checked` (true, false or \"indeterminate\"); Figma also folds the separate code prop `error` into this axis."
+      "reason": "Checkbox prop `checked` (true, false or \"indeterminate\"); Figma also folds the separate code prop `error` into this axis."
     },
     {
       "component": "Checkbox",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "Radix and HTML prop `disabled`."
+      "reason": "Base UI and HTML prop `disabled`."
     },
     {
       "component": "Radio",
@@ -197,49 +197,49 @@
       "component": "Radio",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "Radix prop `disabled` on RadioGroupItem."
+      "reason": "Prop `disabled` on RadioGroupItem."
     },
     {
       "component": "Slider",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "Radix Slider prop `disabled`."
+      "reason": "Slider prop `disabled`."
     },
     {
       "component": "Switch",
       "rule": "inherited-property",
       "property": "checked",
-      "reason": "Radix Switch prop `checked`."
+      "reason": "Switch prop `checked`."
     },
     {
       "component": "Switch",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "Radix Switch prop `disabled`."
+      "reason": "Switch prop `disabled`."
     },
     {
       "component": "Toggle",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "Radix Toggle prop `disabled`."
+      "reason": "Toggle prop `disabled`."
     },
     {
       "component": "Toggle",
       "rule": "inherited-property",
       "property": "pressed",
-      "reason": "Radix Toggle prop `pressed`."
+      "reason": "Toggle prop `pressed`."
     },
     {
       "component": "Toggle Group",
       "rule": "inherited-property",
       "property": "orientation",
-      "reason": "Radix ToggleGroup prop `orientation`."
+      "reason": "ToggleGroup prop `orientation`."
     },
     {
       "component": "Navigation Menu",
       "rule": "inherited-property",
       "property": "orientation",
-      "reason": "Radix NavigationMenu prop `orientation` (packages/ui/src/navigation-menu.tsx forwards it; vertical stacks the list and opens the panel to the right)."
+      "reason": "NavigationMenu prop `orientation` (packages/ui/src/navigation-menu.tsx forwards it; vertical stacks the list and opens the panel to the right)."
     },
     {
       "component": "Scrollbar",
@@ -268,7 +268,7 @@
     {
       "component": "Alert Dialog",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Calendar",
@@ -278,32 +278,32 @@
     {
       "component": "Carousel",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Context Menu",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Dropdown Menu",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Pagination",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Table",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Tooltip",
       "rule": "props-unreadable",
-      "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
+      "reason": "No props or cva variants in the component's source file (compound or primitive root); compared by name and variant structure only."
     },
     {
       "component": "Button",
@@ -315,7 +315,7 @@
       "component": "Collapsible",
       "rule": "inherited-property",
       "property": "open",
-      "reason": "Radix Collapsible prop `open`."
+      "reason": "Collapsible prop `open`."
     },
     {
       "component": "Select",
@@ -646,7 +646,7 @@
       "component": "Select",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "Radix Select prop `disabled` on the root (and the trigger)."
+      "reason": "Select prop `disabled` on the root (and the trigger)."
     },
     {
       "component": "Select",

@@ -47,7 +47,7 @@ describe("DropdownMenu", () => {
 
       await user.click(screen.getByText("Open Menu"));
 
-      // Radix portals the menu to document.body, so audit the menu node
+      // The menu is portalled to document.body, so audit the menu node
       // itself — auditing the render container would vacuously pass.
       const menu = await screen.findByRole("menu");
       const results = await axe(menu);

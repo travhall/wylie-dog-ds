@@ -90,22 +90,6 @@ export function ComponentLayerSection() {
                     import
                   </span>{" "}
                   <span style={{ color: "var(--color-foreground-default)" }}>
-                    {"{ Slot }"}
-                  </span>{" "}
-                  <span style={{ color: "var(--color-foreground-link)" }}>
-                    from
-                  </span>{" "}
-                  <span
-                    style={{ color: "var(--color-foreground-success-muted)" }}
-                  >
-                    &quot;@radix-ui/react-slot&quot;
-                  </span>
-                </div>
-                <div>
-                  <span style={{ color: "var(--color-foreground-link)" }}>
-                    import
-                  </span>{" "}
-                  <span style={{ color: "var(--color-foreground-default)" }}>
                     {"{ cva, type VariantProps }"}
                   </span>{" "}
                   <span style={{ color: "var(--color-foreground-link)" }}>
@@ -282,44 +266,10 @@ export function ComponentLayerSection() {
                   <span
                     style={{ color: "var(--color-foreground-warning-muted)" }}
                   >
-                    className, variant, size, asChild, ...props
+                    className, variant, size, ...props
                   </span>{" "}
                   <span style={{ color: "var(--color-foreground-default)" }}>
                     {"}"}, ref) =&gt; {"{"}
-                  </span>
-                </div>
-                <div className="pl-8">
-                  <span style={{ color: "var(--color-foreground-link)" }}>
-                    const
-                  </span>{" "}
-                  <span
-                    style={{ color: "var(--color-foreground-warning-muted)" }}
-                  >
-                    Comp
-                  </span>{" "}
-                  <span style={{ color: "var(--color-foreground-default)" }}>
-                    =
-                  </span>{" "}
-                  <span
-                    style={{ color: "var(--color-foreground-warning-muted)" }}
-                  >
-                    asChild
-                  </span>{" "}
-                  <span style={{ color: "var(--color-foreground-default)" }}>
-                    ?
-                  </span>{" "}
-                  <span
-                    style={{ color: "var(--color-foreground-primary-muted)" }}
-                  >
-                    Slot
-                  </span>{" "}
-                  <span style={{ color: "var(--color-foreground-default)" }}>
-                    :
-                  </span>{" "}
-                  <span
-                    style={{ color: "var(--color-foreground-success-muted)" }}
-                  >
-                    &quot;button&quot;
                   </span>
                 </div>
                 <div className="pl-8">
@@ -332,7 +282,7 @@ export function ComponentLayerSection() {
                   <span
                     style={{ color: "var(--color-foreground-primary-muted)" }}
                   >
-                    Comp
+                    button
                   </span>{" "}
                   <span
                     style={{ color: "var(--color-foreground-warning-muted)" }}
@@ -395,7 +345,7 @@ export function ComponentLayerSection() {
               {
                 n: "⑤",
                 title: "render prop from Base UI",
-                desc: "Pass render to draw any element or component as the root, keeping Base UI's accessibility behavior without an extra DOM node.",
+                desc: "Pass render to a component such as Badge or Card to draw another element or component as the root, keeping Base UI's accessibility behavior without an extra DOM node.",
               },
             ].map((layer) => (
               <Card key={layer.n} className="gap-3 p-4 flex-row shadow-none">

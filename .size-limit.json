@@ -122,7 +122,7 @@
     "name": "UI - Progress",
     "path": "packages/ui/dist/progress.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-progress"]
+    "ignore": ["react"]
   },
   {
     "name": "UI - Skeleton",

@@ -41,7 +41,7 @@ _Avoid_: Status colour, intent
 ### Components
 
 **Component**:
-A top-level exported file in `packages/ui/src`, built on a Radix primitive where one exists. The headline count (45) counts these, including the two Patterns.
+A top-level exported file in `packages/ui/src`, built on a Base UI primitive where one exists. The headline count (45) counts these, including the two Patterns.
 _Avoid_: Primitive (UI), atom, element
 
 **Pattern**:

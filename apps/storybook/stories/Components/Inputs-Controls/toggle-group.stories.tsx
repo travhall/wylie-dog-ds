@@ -27,7 +27,7 @@ const meta: Meta<typeof ToggleGroup> = {
     docs: {
       description: {
         component:
-          "Toggle button groups for selecting one or multiple options. Built on Radix UI primitives with full accessibility support and keyboard navigation.",
+          "Toggle button groups for selecting one or multiple options. Built on Base UI with full accessibility support and keyboard navigation.",
       },
     },
   },

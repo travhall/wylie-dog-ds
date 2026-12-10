@@ -31,6 +31,9 @@
       "documentation/tokens/semantic-token-mapping.md",
       "documentation/archive/",
       "documentation/case-studies/",
+      "docs/adr/",
+      "documentation/reference/testing-coverage.md",
+      "apps/storybook/stories/Contributing/Workflows/component-development.mdx",
       "apps/figma-plugin/docs/ACCESSIBILITY_AUDIT.md",
       "apps/figma-plugin/docs/ACCESSIBILITY.md"
     ],
@@ -58,6 +61,10 @@
       {
         "pattern": "WCAG 2\\.1\\b",
         "reason": "the project target is WCAG 2.2"
+      },
+      {
+        "pattern": "\\bRadix\\b",
+        "reason": "Base UI is the primitive layer (ADR 0002); Radix stays in decision records, dated history and competitor lists, which the allow list names"
       }
     ]
   },
