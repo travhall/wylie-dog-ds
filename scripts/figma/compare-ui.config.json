@@ -1315,24 +1315,10 @@
     },
     {
       "set": "Command",
-      "property": "size",
-      "scope": "text",
-      "variant": "state=empty$",
-      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is Command's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
-    },
-    {
-      "set": "Command",
-      "property": "lineHeight",
-      "scope": "text",
-      "variant": "state=empty$",
-      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is Command's visually hidden label (`Search commands`, 16px, foreground); Figma's first text is the `Search...` placeholder. The input, the group items and the empty message draw 14px with a 21px line height, as Figma does (checked in Storybook with a search that matches nothing)."
-    },
-    {
-      "set": "Command",
       "property": "color",
       "scope": "text",
       "variant": "state=empty$",
-      "reason": "The default story shows results, so the Empty variant is compared with it, and the first text in the UI is Command's visually hidden label (`Search commands`, foreground); Figma's first text is the `Search...` placeholder."
+      "reason": "The Empty variant is compared with the NoResults story, where the first text in the UI is the empty message (foreground); Figma's first text is the `Search...` placeholder, which the UI draws as an input placeholder attribute, not as text, so it has no measurement of its own."
     },
     {
       "set": "Navigation Menu",
