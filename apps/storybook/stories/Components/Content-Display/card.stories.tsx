@@ -27,20 +27,19 @@ const meta: Meta<typeof Card> = {
     interactive: {
       control: "boolean",
       description:
-        'Enables hover, focus, active, and disabled state styling. When `true` and `asChild` is `false`, also adds `role="button"` and `tabIndex={0}` for keyboard accessibility. Use `asChild` when you need a real `<button>` or `<a>` element.',
+        'Enables hover, focus, active, and disabled state styling. When `true` and `render` is not set, also adds `role="button"` and `tabIndex={0}` for keyboard accessibility. Use `render` when you need a real `<button>` or `<a>` element.',
       table: {
         type: { summary: "boolean" },
         defaultValue: { summary: "false" },
         category: "Behavior",
       },
     },
-    asChild: {
-      control: "boolean",
+    render: {
+      control: false,
       description:
-        'Merges card styles onto the immediate child element instead of rendering a `<div>`. Use with a `<button>` or `<a>` for proper interactive semantics — e.g. `<Card asChild><a href="/">…</a></Card>`.',
+        'Renders the card on another element instead of a `<div>`. Pass an element, such as a `<button>` or `<a>`, for proper interactive semantics: `<Card render={<a href="/" />}>…</Card>`.',
       table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
+        type: { summary: "ReactElement | function" },
         category: "Behavior",
       },
     },
@@ -255,45 +254,44 @@ export const InteractiveAsLink: Story = {
     docs: {
       description: {
         story:
-          "Use `asChild` to merge card styles onto a real `<a>` element. This gives you proper link semantics (right-click → open in new tab, visited state, screen reader announcement) without wrapping a button inside a div.",
+          "Use `render` to put the card styles on a real `<a>` element. This gives you proper link semantics (right-click → open in new tab, visited state, screen reader announcement) without wrapping a button inside a div.",
       },
     },
   },
   render: () => (
     <div className="flex flex-col gap-4 w-80">
-      <Card interactive asChild>
-        <a href="#" onClick={(e) => e.preventDefault()}>
-          <CardHeader>
-            <CardTitle>Linked Card (anchor)</CardTitle>
-            <CardDescription>Renders as an &lt;a&gt; element.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-current/70 text-sm">
-              Right-click to confirm this is a real anchor. All card tokens
-              apply; hover, focus and active states use the card state tokens.
-            </p>
-          </CardContent>
-          <CardFooter>
-            <Badge variant="secondary">→ View details</Badge>
-          </CardFooter>
-        </a>
+      <Card
+        interactive
+        render={<a href="#" onClick={(e) => e.preventDefault()} />}
+      >
+        <CardHeader>
+          <CardTitle>Linked Card (anchor)</CardTitle>
+          <CardDescription>Renders as an &lt;a&gt; element.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-current/70 text-sm">
+            Right-click to confirm this is a real anchor. All card tokens apply;
+            hover, focus and active states use the card state tokens.
+          </p>
+        </CardContent>
+        <CardFooter>
+          <Badge variant="secondary">→ View details</Badge>
+        </CardFooter>
       </Card>
 
-      <Card interactive asChild>
-        <button type="button">
-          <CardHeader>
-            <CardTitle>Button Card</CardTitle>
-            <CardDescription>
-              Renders as a &lt;button&gt; element.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <p className="text-current/70 text-sm">
-              Ideal for selection UIs (plan picker, option grid) where a click
-              triggers an action rather than navigation.
-            </p>
-          </CardContent>
-        </button>
+      <Card interactive render={<button type="button" />}>
+        <CardHeader>
+          <CardTitle>Button Card</CardTitle>
+          <CardDescription>
+            Renders as a &lt;button&gt; element.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="text-current/70 text-sm">
+            Ideal for selection UIs (plan picker, option grid) where a click
+            triggers an action rather than navigation.
+          </p>
+        </CardContent>
       </Card>
     </div>
   ),

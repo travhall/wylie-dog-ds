@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useContext, useId } from "react";
+import { Field } from "@base-ui/react/field";
+import { Form as FormPrimitive } from "@base-ui/react/form";
 import { cn } from "./lib/utils";
 import { FormFieldContext } from "./form-field-context";
 import { Label, labelVariants, type LabelProps } from "./label";
@@ -21,12 +23,17 @@ export const useFormField = () => {
   return context;
 };
 
-// Form Root
-export type FormProps = React.FormHTMLAttributes<HTMLFormElement>;
+// Form Root: Base UI's Form, so a field's `validate` and server `errors` reach the right FormField.
+// It switches the browser's own validation bubbles off (`noValidate`); pass `noValidate={false}`
+// to get them back.
+export type FormProps = Omit<
+  React.ComponentPropsWithoutRef<typeof FormPrimitive>,
+  "className"
+> & { className?: string };
 
 const Form = React.forwardRef<HTMLFormElement, FormProps>(
   ({ className, ...props }, ref) => (
-    <form
+    <FormPrimitive
       ref={ref}
       className={cn("space-y-(--space-form-item-gap)", className)}
       {...props}
@@ -36,7 +43,19 @@ const Form = React.forwardRef<HTMLFormElement, FormProps>(
 Form.displayName = "Form";
 
 // Enhanced FormField with accessibility context
-export interface FormFieldProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface FormFieldProps
+  extends
+    Omit<React.HTMLAttributes<HTMLDivElement>, "className">,
+    Pick<
+      React.ComponentPropsWithoutRef<typeof Field.Root>,
+      | "name"
+      | "disabled"
+      | "validate"
+      | "validationMode"
+      | "validationDebounceTime"
+    > {
+  className?: string;
+  /** Marks the field, its label and its controls invalid, and shows `FormMessage`. */
   error?: boolean;
   required?: boolean;
 }
@@ -57,7 +76,7 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
           isRequired: required,
         }}
       >
-        <div
+        <Field.Root
           ref={ref}
           className={cn("space-y-(--space-form-label-gap)", className)}
           {...props}
@@ -91,15 +110,22 @@ const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
     const { id, isRequired, isInvalid } = useFormField();
 
     return (
-      <Label
+      <Field.Label
         ref={ref}
         htmlFor={id}
-        error={isInvalid}
-        required={isRequired}
+        nativeLabel
+        render={(labelProps) => (
+          <Label
+            {...(labelProps as LabelProps)}
+            htmlFor={id}
+            error={isInvalid}
+            required={isRequired}
+          />
+        )}
         {...props}
       >
         {children}
-      </Label>
+      </Field.Label>
     );
   }
 );
@@ -116,7 +142,10 @@ const FormControl = React.forwardRef<HTMLDivElement, FormControlProps>(
 FormControl.displayName = "FormControl";
 
 // Enhanced FormDescription with automatic ID assignment
-export type FormDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>;
+export type FormDescriptionProps = Omit<
+  React.HTMLAttributes<HTMLParagraphElement>,
+  "className"
+> & { className?: string };
 
 const FormDescription = React.forwardRef<
   HTMLParagraphElement,
@@ -125,7 +154,7 @@ const FormDescription = React.forwardRef<
   const { descriptionId } = useFormField();
 
   return (
-    <p
+    <Field.Description
       ref={ref}
       id={descriptionId}
       className={cn(
@@ -139,20 +168,25 @@ const FormDescription = React.forwardRef<
 FormDescription.displayName = "FormDescription";
 
 // Enhanced FormMessage with accessibility attributes
-export type FormMessageProps = React.HTMLAttributes<HTMLParagraphElement>;
+export type FormMessageProps = Omit<
+  React.HTMLAttributes<HTMLParagraphElement>,
+  "className"
+> & { className?: string };
 
 const FormMessage = React.forwardRef<HTMLParagraphElement, FormMessageProps>(
   ({ className, ...props }, ref) => {
     const { errorId, isInvalid } = useFormField();
 
-    if (!isInvalid) return null;
-
+    // `error` shows the message. With no `error`, Base UI's own validation (a `validate` on the
+    // FormField, or the browser's constraints) still shows its message when a control fails.
     return (
-      <p
+      <Field.Error
         ref={ref}
+        match={isInvalid || undefined}
         id={errorId}
         role="alert"
         aria-live="polite"
+        render={<p />}
         className={cn(
           "text-(length:--font-size-form-error-font-size) leading-(--line-height-form-error-line-height) font-(--font-weight-form-error-font-weight) text-(--color-form-error)",
           className

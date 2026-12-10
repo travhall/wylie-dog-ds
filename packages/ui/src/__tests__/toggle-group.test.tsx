@@ -56,11 +56,11 @@ describe("ToggleGroup", () => {
       );
 
       await user.tab();
-      const firstItem = screen.getByRole("radio", { name: "Option 1" });
+      const firstItem = screen.getByRole("button", { name: "Option 1" });
       expect(firstItem).toHaveFocus();
 
       await user.keyboard("{ArrowRight}");
-      const secondItem = screen.getByRole("radio", { name: "Option 2" });
+      const secondItem = screen.getByRole("button", { name: "Option 2" });
       expect(secondItem).toHaveFocus();
     });
   });
@@ -237,7 +237,7 @@ describe("ToggleGroup", () => {
           </ToggleGroupItem>
         </ToggleGroup>
       );
-      const item = screen.getByRole("radio", { name: "Test" });
+      const item = screen.getByRole("button", { name: "Test" });
       expect(item).toBeDisabled();
     });
 
@@ -393,7 +393,7 @@ describe("ToggleGroup", () => {
         </ToggleGroup>
       );
 
-      const bold = screen.getByRole("radio", { name: "Bold" });
+      const bold = screen.getByRole("button", { name: "Bold" });
       expect(bold.querySelector("strong")).toBeInTheDocument();
     });
   });

@@ -174,29 +174,31 @@ const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
 
     return (
       <Popover open={open} onOpenChange={handleOpenChange}>
-        <PopoverTrigger asChild>
-          <button
-            ref={ref}
-            type="button"
-            aria-label={ariaLabel ? `${ariaLabel}, ${text}` : undefined}
-            aria-describedby={describedBy || undefined}
-            data-placeholder={label ? undefined : ""}
-            disabled={disabled}
-            className={cn(
-              selectTriggerVariants({ size, error: isError }),
-              "gap-(--space-date-picker-trigger-gap)",
-              className
-            )}
-            {...fieldProps}
-            {...props}
-          >
-            <span id={textId}>{text}</span>
-            <Icon
-              icon={CalendarIcon}
-              size={triggerIcon.size}
-              className={triggerIcon.className}
+        <PopoverTrigger
+          render={
+            <button
+              ref={ref}
+              type="button"
+              aria-label={ariaLabel ? `${ariaLabel}, ${text}` : undefined}
+              aria-describedby={describedBy || undefined}
+              data-placeholder={label ? undefined : ""}
+              disabled={disabled}
+              className={cn(
+                selectTriggerVariants({ size, error: isError }),
+                "gap-(--space-date-picker-trigger-gap)",
+                className
+              )}
+              {...fieldProps}
+              {...props}
             />
-          </button>
+          }
+        >
+          <span id={textId}>{text}</span>
+          <Icon
+            icon={CalendarIcon}
+            size={triggerIcon.size}
+            className={triggerIcon.className}
+          />
         </PopoverTrigger>
         <PopoverContent
           align="start"

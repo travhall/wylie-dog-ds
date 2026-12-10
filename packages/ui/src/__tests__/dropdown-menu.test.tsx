@@ -124,9 +124,7 @@ describe("DropdownMenu", () => {
         <DropdownMenu>
           <DropdownMenuTrigger>Open</DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem onSelect={handleSelect}>
-              Click me
-            </DropdownMenuItem>
+            <DropdownMenuItem onClick={handleSelect}>Click me</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
@@ -150,7 +148,7 @@ describe("DropdownMenu", () => {
         <DropdownMenu>
           <DropdownMenuTrigger>Open</DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem disabled onSelect={handleSelect}>
+            <DropdownMenuItem disabled onClick={handleSelect}>
               Disabled
             </DropdownMenuItem>
           </DropdownMenuContent>

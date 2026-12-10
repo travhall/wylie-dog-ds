@@ -44,7 +44,7 @@ const meta: Meta<typeof Dialog> = {
     layout: "centered",
     docs: {
       description: {
-        component: `Modal dialog component with focus trapping and backdrop. Built on Radix UI primitives with full keyboard and screen reader support.
+        component: `Modal dialog component with focus trapping and backdrop. Built on Base UI with full keyboard and screen reader support.
 
 Each example below shows only its open button; activate it to see the dialog over the page, press Escape to close it.
 
@@ -94,8 +94,8 @@ export const Default: Story = {
   },
   render: () => (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Edit Profile</Button>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Edit Profile
       </DialogTrigger>
       <DialogContent size="md">
         <DialogHeader>
@@ -147,8 +147,8 @@ export const Confirmation: Story = {
   },
   render: () => (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="destructive">Delete Account</Button>
+      <DialogTrigger render={<Button variant="destructive" />}>
+        Delete Account
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -178,9 +178,7 @@ export const SimpleAlert: Story = {
   },
   render: () => (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button>Show Alert</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button />}>Show Alert</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Success!</DialogTitle>
@@ -199,8 +197,8 @@ export const SimpleAlert: Story = {
 export const WithInteractions: Story = {
   render: () => (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="default">Open Dialog</Button>
+      <DialogTrigger render={<Button variant="default" />}>
+        Open Dialog
       </DialogTrigger>
       <DialogContent size="md">
         <DialogHeader>
@@ -260,26 +258,26 @@ export const WithInteractions: Story = {
     // Test 5: Tab key navigation works (focus trap)
     // Initially, close button should have focus (set by onOpenAutoFocus)
     const closeButton = screen.getByRole("button", { name: /close/i });
-    expect(closeButton).toHaveFocus();
+    await waitFor(() => expect(closeButton).toHaveFocus());
 
     // Tab to trigger button (should not leave dialog due to focus trap)
     await userEvent.tab();
     // After first tab, focus should move to the next focusable element (Input field)
-    expect(inputField).toHaveFocus();
+    await waitFor(() => expect(inputField).toHaveFocus());
 
     // Tab to next focusable element (Cancel button)
     await userEvent.tab();
     const cancelButton = screen.getByRole("button", { name: /cancel/i });
-    expect(cancelButton).toHaveFocus();
+    await waitFor(() => expect(cancelButton).toHaveFocus());
 
     // Tab to next element (Confirm button)
     await userEvent.tab();
     const confirmButton = screen.getByRole("button", { name: /confirm/i });
-    expect(confirmButton).toHaveFocus();
+    await waitFor(() => expect(confirmButton).toHaveFocus());
 
     // Shift+Tab back to Cancel button (reverse focus trap)
     await userEvent.tab({ shift: true });
-    expect(cancelButton).toHaveFocus();
+    await waitFor(() => expect(cancelButton).toHaveFocus());
 
     // Test 6: Escape key closes the dialog
     await userEvent.keyboard("{Escape}");
@@ -339,9 +337,7 @@ export const WithForm: Story = {
 
     return (
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button>Create Issue</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button />}>Create Issue</DialogTrigger>
         <DialogContent>
           <Form onSubmit={handleSubmit}>
             <DialogHeader>
@@ -376,10 +372,8 @@ export const WithForm: Story = {
               </div>
             </div>
             <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="outline">
-                  Cancel
-                </Button>
+              <DialogClose render={<Button type="button" variant="outline" />}>
+                Cancel
               </DialogClose>
               <Button type="submit">Create issue</Button>
             </DialogFooter>
@@ -401,8 +395,8 @@ export const WithScrollableContent: Story = {
   },
   render: () => (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">View Terms</Button>
+      <DialogTrigger render={<Button variant="outline" />}>
+        View Terms
       </DialogTrigger>
       <DialogContent className="flex flex-col max-h-[80vh]">
         <DialogHeader>
@@ -442,12 +436,10 @@ export const WithScrollableContent: Story = {
         </div>
         <Separator />
         <DialogFooter className="pt-4">
-          <DialogClose asChild>
-            <Button variant="outline">Decline</Button>
+          <DialogClose render={<Button variant="outline" />}>
+            Decline
           </DialogClose>
-          <DialogClose asChild>
-            <Button>Accept Terms</Button>
-          </DialogClose>
+          <DialogClose render={<Button />}>Accept Terms</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -496,10 +488,8 @@ export const SizeVariants: Story = {
       <div className="flex flex-wrap gap-3">
         {sizes.map(({ size, label, description }) => (
           <Dialog key={size}>
-            <DialogTrigger asChild>
-              <Button variant="outline" size="sm">
-                {label}
-              </Button>
+            <DialogTrigger render={<Button variant="outline" size="sm" />}>
+              {label}
             </DialogTrigger>
             <DialogContent size={size}>
               <DialogHeader>
@@ -519,8 +509,8 @@ export const SizeVariants: Story = {
                 </p>
               </div>
               <DialogFooter>
-                <DialogClose asChild>
-                  <Button variant="outline">Close</Button>
+                <DialogClose render={<Button variant="outline" />}>
+                  Close
                 </DialogClose>
               </DialogFooter>
             </DialogContent>
@@ -544,13 +534,18 @@ export const NonClosable: Story = {
     const [open, setOpen] = useState(false);
 
     return (
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button variant="outline">Start Onboarding</Button>
+      <Dialog
+        open={open}
+        disablePointerDismissal
+        onOpenChange={(next, details) => {
+          if (details.reason === "escape-key") return;
+          setOpen(next);
+        }}
+      >
+        <DialogTrigger render={<Button variant="outline" />}>
+          Start Onboarding
         </DialogTrigger>
         <DialogContent
-          onEscapeKeyDown={(e) => e.preventDefault()}
-          onInteractOutside={(e) => e.preventDefault()}
           // Hide the default close button for truly non-dismissable dialogs
           className="[&>button:last-of-type]:hidden"
         >
@@ -578,5 +573,46 @@ export const NonClosable: Story = {
         </DialogContent>
       </Dialog>
     );
+  },
+};
+
+/**
+ * Motion contract: the shared `wd-motion-pop` kind plays on open, the close
+ * animation runs, and the popup is only unmounted once it has finished.
+ */
+export const ExitMotion: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline" />}>
+        Open dialog
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Exit motion</DialogTitle>
+          <DialogDescription>
+            Closing plays the pop-out animation before the dialog unmounts.
+          </DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /open dialog/i }));
+
+    const popup = await screen.findByRole("dialog");
+    expect(getComputedStyle(popup).animationName).toBe("wd-pop-in");
+
+    await userEvent.keyboard("{Escape}");
+
+    // Still mounted and running the pop-out animation, not yet removed
+    expect(popup).toBeInTheDocument();
+    expect(popup).toHaveAttribute("data-closed");
+    expect(getComputedStyle(popup).animationName).toBe("wd-pop-out");
+
+    // Unmounts once the animation has finished
+    await waitFor(() => expect(popup).not.toBeInTheDocument(), {
+      timeout: 2000,
+    });
   },
 };

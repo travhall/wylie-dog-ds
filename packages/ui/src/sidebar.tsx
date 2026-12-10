@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { PanelLeftIcon } from "lucide-react";
 import { Button } from "./button";
 import { Icon } from "./icon";
@@ -13,6 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "./sheet";
+import { useRenderElement, type RenderProp } from "./lib/render";
 import { cn, focusRingInsetClasses } from "./lib/utils";
 
 // An app sidebar: a column of navigation beside the page. On a wide screen it sits in the layout and
@@ -325,8 +325,8 @@ SidebarMenuItem.displayName = "SidebarMenuItem";
 export interface SidebarMenuButtonProps extends React.ComponentPropsWithoutRef<"button"> {
   /** Marks the item for the current page: it is filled and announced with `aria-current`. */
   isActive?: boolean;
-  /** Render the styles on the child instead, such as a router link. */
-  asChild?: boolean;
+  /** Render the styles on another element, such as a router link: `render={<Link href="/" />}`. */
+  render?: RenderProp<Record<string, unknown>>;
 }
 
 /**
@@ -336,15 +336,15 @@ export interface SidebarMenuButtonProps extends React.ComponentPropsWithoutRef<"
 export const SidebarMenuButton = React.forwardRef<
   HTMLButtonElement,
   SidebarMenuButtonProps
->(({ asChild = false, isActive = false, className, ...props }, ref) => {
-  const Comp = asChild ? Slot : "button";
-  return (
-    <Comp
-      ref={ref}
-      type={asChild ? undefined : "button"}
-      data-active={isActive || undefined}
-      aria-current={isActive ? "page" : undefined}
-      className={cn(
+>(({ render, isActive = false, className, ...props }, ref) =>
+  useRenderElement<Record<string, unknown>, HTMLButtonElement>("button", {
+    render,
+    ref,
+    props: {
+      type: render ? undefined : "button",
+      "data-active": isActive || undefined,
+      "aria-current": isActive ? "page" : undefined,
+      className: cn(
         "flex w-full items-center text-start",
         "h-(--space-sidebar-item-height) gap-(--space-sidebar-item-gap) px-(--space-sidebar-item-padding-x) rounded-(--space-sidebar-item-radius)",
         "text-(length:--font-size-sidebar-item-font-size) font-(--font-weight-sidebar-item-font-weight) leading-(--line-height-sidebar-item-line-height) text-(--color-sidebar-item-text)",
@@ -355,11 +355,11 @@ export const SidebarMenuButton = React.forwardRef<
         "group-data-[view=icon]/sidebar:[&>span]:sr-only",
         focusRingInsetClasses,
         className
-      )}
-      {...props}
-    />
-  );
-});
+      ),
+      ...props,
+    },
+  })
+);
 SidebarMenuButton.displayName = "SidebarMenuButton";
 
 export const SidebarSeparator = React.forwardRef<

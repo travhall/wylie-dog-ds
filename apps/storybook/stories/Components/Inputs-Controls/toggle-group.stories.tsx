@@ -577,45 +577,45 @@ export const WithInteractions: Story = {
     const canvas = within(canvasElement);
 
     // --- Single-select group ---
-    const leftBtn = canvas.getByRole("radio", { name: /align left/i });
-    const centerBtn = canvas.getByRole("radio", { name: /align center/i });
-    const rightBtn = canvas.getByRole("radio", { name: /align right/i });
+    const leftBtn = canvas.getByRole("button", { name: /align left/i });
+    const centerBtn = canvas.getByRole("button", { name: /align center/i });
+    const rightBtn = canvas.getByRole("button", { name: /align right/i });
 
     // Test 1: Initial state — "left" is selected
-    expect(leftBtn).toHaveAttribute("data-state", "on");
-    expect(centerBtn).toHaveAttribute("data-state", "off");
+    expect(leftBtn).toHaveAttribute("aria-pressed", "true");
+    expect(centerBtn).toHaveAttribute("aria-pressed", "false");
 
     // Test 2: Clicking "center" selects it and deselects "left"
     await userEvent.click(centerBtn);
-    expect(centerBtn).toHaveAttribute("data-state", "on");
-    expect(leftBtn).toHaveAttribute("data-state", "off");
+    expect(centerBtn).toHaveAttribute("aria-pressed", "true");
+    expect(leftBtn).toHaveAttribute("aria-pressed", "false");
 
     // Test 3: Clicking "right" selects it and deselects "center"
     await userEvent.click(rightBtn);
-    expect(rightBtn).toHaveAttribute("data-state", "on");
-    expect(centerBtn).toHaveAttribute("data-state", "off");
+    expect(rightBtn).toHaveAttribute("aria-pressed", "true");
+    expect(centerBtn).toHaveAttribute("aria-pressed", "false");
 
     // --- Multiple-select group ---
     const boldBtn = canvas.getByRole("button", { name: /^bold$/i });
     const italicBtn = canvas.getByRole("button", { name: /^italic$/i });
 
     // Test 4: Both start off
-    expect(boldBtn).toHaveAttribute("data-state", "off");
-    expect(italicBtn).toHaveAttribute("data-state", "off");
+    expect(boldBtn).toHaveAttribute("aria-pressed", "false");
+    expect(italicBtn).toHaveAttribute("aria-pressed", "false");
 
     // Test 5: Toggle bold on
     await userEvent.click(boldBtn);
-    expect(boldBtn).toHaveAttribute("data-state", "on");
-    expect(italicBtn).toHaveAttribute("data-state", "off");
+    expect(boldBtn).toHaveAttribute("aria-pressed", "true");
+    expect(italicBtn).toHaveAttribute("aria-pressed", "false");
 
     // Test 6: Toggle italic on independently
     await userEvent.click(italicBtn);
-    expect(boldBtn).toHaveAttribute("data-state", "on");
-    expect(italicBtn).toHaveAttribute("data-state", "on");
+    expect(boldBtn).toHaveAttribute("aria-pressed", "true");
+    expect(italicBtn).toHaveAttribute("aria-pressed", "true");
 
     // Test 7: Toggle bold off while italic stays on
     await userEvent.click(boldBtn);
-    expect(boldBtn).toHaveAttribute("data-state", "off");
-    expect(italicBtn).toHaveAttribute("data-state", "on");
+    expect(boldBtn).toHaveAttribute("aria-pressed", "false");
+    expect(italicBtn).toHaveAttribute("aria-pressed", "true");
   },
 };

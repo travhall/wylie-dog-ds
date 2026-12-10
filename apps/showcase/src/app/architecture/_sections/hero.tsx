@@ -254,7 +254,7 @@ export function HeroSection() {
                           packages/ui
                         </p>
                         <p className="font-mono text-xs text-(--color-foreground-muted) mt-0.5">
-                          {meta.components.count} React components on Radix
+                          {meta.components.count} React components on Base UI
                         </p>
                       </div>
                     </div>

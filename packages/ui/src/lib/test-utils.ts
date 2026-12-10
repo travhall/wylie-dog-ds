@@ -96,3 +96,56 @@ export const commonA11yTests = {
     });
   },
 };
+
+/**
+ * The states a headless primitive reports on its element. Radix writes `data-state="open"`;
+ * Base UI writes `data-open` (plan 226). During the migration both libraries are in the package,
+ * so a test asserts the state through these helpers and passes before and after its component
+ * moves. After phase 6 only the Base UI attributes are left to read.
+ */
+export type PrimitiveState =
+  "open" | "closed" | "checked" | "unchecked" | "pressed" | "unpressed";
+
+const primitiveStateMatchers: Record<
+  PrimitiveState,
+  (element: Element) => boolean
+> = {
+  open: (el) =>
+    el.hasAttribute("data-open") || el.getAttribute("data-state") === "open",
+  closed: (el) =>
+    el.hasAttribute("data-closed") ||
+    el.getAttribute("data-state") === "closed",
+  checked: (el) =>
+    el.hasAttribute("data-checked") ||
+    el.getAttribute("data-state") === "checked",
+  unchecked: (el) =>
+    el.hasAttribute("data-unchecked") ||
+    el.getAttribute("data-state") === "unchecked",
+  pressed: (el) =>
+    el.hasAttribute("data-pressed") || el.getAttribute("data-state") === "on",
+  // Base UI has no attribute for "not pressed": the absence of `data-pressed` is the state.
+  unpressed: (el) =>
+    !el.hasAttribute("data-pressed") && el.getAttribute("data-state") !== "on",
+};
+
+/** Whether the element reports `state`, in either library's attributes. */
+export const hasPrimitiveState = (element: Element, state: PrimitiveState) =>
+  primitiveStateMatchers[state](element);
+
+/** Assert the element reports `state`, in either library's attributes. */
+export const expectPrimitiveState = (
+  element: Element,
+  state: PrimitiveState
+) => {
+  const attributes =
+    [...element.attributes]
+      .filter((a) =>
+        /^data-(state|open|closed|checked|unchecked|pressed)$/.test(a.name)
+      )
+      .map((a) => `${a.name}="${a.value}"`)
+      .join(" ") || "(none)";
+  expect(
+    hasPrimitiveState(element, state),
+    `expected <${element.tagName.toLowerCase()}> to be ${state}, its state attributes are ${attributes}`
+  ).toBe(true);
+};

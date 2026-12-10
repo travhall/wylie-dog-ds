@@ -72,54 +72,71 @@ describe("NavigationMenu", () => {
   });
 
   describe("NavigationMenu Component", () => {
-    it("stacks its items when vertical, and opens panels beside the list", () => {
+    it("stacks its items when vertical, and opens panels beside the list", async () => {
+      const user = userEvent.setup();
       render(
         <NavigationMenu orientation="vertical">
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuLink href="/a">A</NavigationMenuLink>
+              <NavigationMenuTrigger>More</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="/a">A</NavigationMenuLink>
+              </NavigationMenuContent>
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
       );
 
+      // The root carries the orientation and is the group the list's vertical classes key off.
       const list = screen.getByRole("list");
-      expect(list).toHaveAttribute("data-orientation", "vertical");
-      expect(list).toHaveClass(
-        "data-[orientation=vertical]:flex-col",
-        "data-[orientation=vertical]:space-y-(--space-navigation-menu-list-gap)"
+      expect(list.closest("[data-orientation]")).toHaveAttribute(
+        "data-orientation",
+        "vertical"
       );
-      expect(
-        document.body.querySelector(
-          "[data-radix-popper-content-wrapper] [data-side]"
-        )
-      ).toHaveAttribute("data-side", "right");
+      expect(list).toHaveClass(
+        "group-data-[orientation=vertical]/nav:flex-col",
+        "group-data-[orientation=vertical]/nav:space-y-(--space-navigation-menu-list-gap)"
+      );
+
+      await user.click(screen.getByText("More"));
+      await waitFor(() => {
+        expect(document.body.querySelector("[data-side]")).toHaveAttribute(
+          "data-side",
+          "right"
+        );
+      });
     });
 
-    it("opens panels below a horizontal menu", () => {
+    it("opens panels below a horizontal menu", async () => {
+      const user = userEvent.setup();
       render(<TestNavigationMenu />);
 
-      expect(
-        document.body.querySelector(
-          "[data-radix-popper-content-wrapper] [data-side]"
-        )
-      ).toHaveAttribute("data-side", "bottom");
+      await user.click(screen.getByText("Products"));
+      await waitFor(() => {
+        expect(document.body.querySelector("[data-side]")).toHaveAttribute(
+          "data-side",
+          "bottom"
+        );
+      });
     });
 
-    it("portals the panel to the body so no ancestor can clip it", () => {
+    it("portals the panel to the body so no ancestor can clip it", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <div style={{ overflow: "hidden" }}>
           <TestNavigationMenu />
         </div>
       );
 
+      await user.click(screen.getByText("Products"));
+      await waitFor(() => {
+        expect(screen.getByText("Product 1")).toBeInTheDocument();
+      });
+
       // not inside the menu's own tree, where an overflow or stacking context would clip it
-      expect(
-        container.querySelector("[data-radix-popper-content-wrapper]")
-      ).toBeNull();
-      expect(
-        document.body.querySelector("[data-radix-popper-content-wrapper]")
-      ).toBeInTheDocument();
+      expect(container.querySelector("[data-side]")).toBeNull();
+      expect(document.body.querySelector("[data-side]")).toBeInTheDocument();
+      expect(container).not.toContainElement(screen.getByText("Product 1"));
     });
 
     it("should render with children", () => {

@@ -55,10 +55,10 @@ function FocusManagementComponent() {
       </p>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button ref={triggerRef} data-testid="open-dialog-btn">
-            Open dialog
-          </Button>
+        <DialogTrigger
+          render={<Button ref={triggerRef} data-testid="open-dialog-btn" />}
+        >
+          Open dialog
         </DialogTrigger>
 
         <DialogContent>
@@ -82,10 +82,10 @@ function FocusManagementComponent() {
           </div>
 
           <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="outline" data-testid="dialog-cancel">
-                Cancel
-              </Button>
+            <DialogClose
+              render={<Button variant="outline" data-testid="dialog-cancel" />}
+            >
+              Cancel
             </DialogClose>
             <Button data-testid="dialog-confirm">Confirm</Button>
           </DialogFooter>
@@ -391,13 +391,15 @@ export const KeyboardOnlyForm: Story = {
     expect(selectTrigger).toHaveFocus();
     await userEvent.keyboard(" "); // Space opens the Select
 
-    // Arrow down to second option and select it
+    // Focus moves into the list once it has opened; then arrow down to the second option
+    await waitFor(() =>
+      expect(document.activeElement).toHaveAttribute("role", "option")
+    );
     await userEvent.keyboard("{ArrowDown}");
     await userEvent.keyboard("{Enter}");
-    // The list animates out; wait for it to leave before moving on
-    await waitFor(() =>
-      expect(document.querySelector('[role="listbox"]')).toBeNull()
-    );
+    // The list animates out; wait for it to close before moving on. Base UI keeps a hidden copy
+    // of the list in the page once the trigger has had focus, so ask for the one a user can reach.
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
 
     // Tab to Submit and press Enter
     await userEvent.tab();

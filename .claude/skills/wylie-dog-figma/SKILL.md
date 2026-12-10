@@ -56,6 +56,7 @@ CI runs the check after the build as advisory (`continue-on-error`), so a mismat
   the set size is unchanged and nothing overlaps.
 - Descriptions and the Storybook link: `set.description` and `set.documentationLinks = [{ uri }]`, values from
   `node scripts/figma/component-docs.mjs --json`.
+  Figma stores and returns a description HTML-escaped (`'` as `&#39;`); `export-manifest.js` undoes that, so the manifest holds plain text like the stories.
 - **Icon glyphs are one vector each.** A nested Icon instance takes its colour from an override on its child node
   (Button, Toggle, Badge, Alert, Dialog, Toast and others bind the glyph stroke to their text colour). An override
   belongs to one child, so an icon built from several `icon-glyph` vectors only recolours one of them (2026-11-11:

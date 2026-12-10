@@ -80,10 +80,8 @@ function Hint({ text, children }: { text: string; children: ReactNode }) {
 function AlertDialogDemo() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive" size="sm">
-          Delete project
-        </Button>
+      <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+        Delete project
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -93,11 +91,11 @@ function AlertDialogDemo() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel asChild>
-            <Button variant="outline">Cancel</Button>
+          <AlertDialogCancel render={<Button variant="outline" />}>
+            Cancel
           </AlertDialogCancel>
-          <AlertDialogAction asChild>
-            <Button variant="destructive">Delete</Button>
+          <AlertDialogAction render={<Button variant="destructive" />}>
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -132,10 +130,11 @@ function ContextMenuDemo() {
 function DialogDemo() {
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline" size="sm">
-          Edit profile
-        </Button>
+      <DialogTrigger
+        render={<Button variant="outline" size="sm" />}
+        nativeButton
+      >
+        Edit profile
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -159,10 +158,8 @@ function DialogDemo() {
 function DropdownMenuDemo() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
-          Open menu
-        </Button>
+      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+        Open menu
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>My account</DropdownMenuLabel>
@@ -182,10 +179,8 @@ function DropdownMenuDemo() {
 function HoverCardDemo() {
   return (
     <HoverCard>
-      <HoverCardTrigger asChild>
-        <Button variant="link" size="sm">
-          @wyliedog
-        </Button>
+      <HoverCardTrigger render={<Button variant="link" size="sm" />}>
+        @wyliedog
       </HoverCardTrigger>
       <HoverCardContent>
         <p className="text-sm font-semibold">Wylie Dog</p>
@@ -200,10 +195,8 @@ function HoverCardDemo() {
 function PopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline" size="sm">
-          Open popover
-        </Button>
+      <PopoverTrigger render={<Button variant="outline" size="sm" />}>
+        Open popover
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
@@ -218,10 +211,8 @@ function PopoverDemo() {
 function SheetDemo() {
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline" size="sm">
-          Open sheet
-        </Button>
+      <SheetTrigger render={<Button variant="outline" size="sm" />}>
+        Open sheet
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
@@ -239,10 +230,16 @@ function TooltipDemo() {
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="More information">
-            <Info className="size-4" aria-hidden />
-          </Button>
+        <TooltipTrigger
+          render={
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="More information"
+            />
+          }
+        >
+          <Info className="size-4" aria-hidden />
         </TooltipTrigger>
         <TooltipContent>Tokens are the contract</TooltipContent>
       </Tooltip>

@@ -59,6 +59,51 @@ const ALLOWLIST = [
     reason:
       "Variables Radix sets at runtime (trigger, viewport and content sizes): measurements, not design tokens.",
   },
+  {
+    name: "--transform-origin",
+    reason:
+      "Variable Base UI sets on a popup Positioner (where the popup anchors, for the open and close motion): a measurement, not a design token. Phase 0 spike of plan 226.",
+  },
+  {
+    name: "--anchor-",
+    reason:
+      "Anchor width and height Base UI sets on a popup Positioner (a select or combobox list is as wide as its trigger): measurements, not design tokens (plan 226, lib/popup.ts).",
+  },
+  {
+    name: "--available-",
+    reason:
+      "Room left on screen around a popup, set by Base UI on the Positioner: measurements, not design tokens (plan 226, lib/popup.ts).",
+  },
+  {
+    name: "--accordion-panel-",
+    reason:
+      "Panel height and width Base UI measures and sets on an accordion panel, for the expand and collapse motion: measurements, not design tokens (plan 226).",
+  },
+  {
+    name: "--collapsible-panel-",
+    reason:
+      "Panel height and width Base UI measures and sets on a collapsible panel, for the expand and collapse motion: measurements, not design tokens (plan 226).",
+  },
+  {
+    name: "--drawer-swipe-movement-",
+    reason:
+      "How far the user has dragged a drawer, written by Base UI while it is swiped: a measurement, not a design token (plan 226).",
+  },
+  {
+    name: "--drawer-snap-point-offset",
+    reason:
+      "Where a drawer rests between its snap points, written by Base UI: a measurement, not a design token (plan 226).",
+  },
+  {
+    name: "--popup-",
+    reason:
+      "Size of a navigation menu's popup for the content showing, set by Base UI so the panel can animate between items: a measurement, not a design token (plan 226).",
+  },
+  {
+    name: "--positioner-",
+    reason:
+      "Size of a popup's Positioner, set by Base UI: measurements, not design tokens (plan 226).",
+  },
 ];
 
 // Layout exceptions for compositions (none are needed today): utilities that carry

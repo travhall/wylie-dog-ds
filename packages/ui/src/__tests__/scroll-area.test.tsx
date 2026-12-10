@@ -121,9 +121,7 @@ describe("ScrollArea", () => {
         </ScrollArea>
       );
       // ScrollBar is included by default in ScrollArea component
-      expect(
-        container.querySelector("[data-radix-scroll-area-viewport]")
-      ).toBeInTheDocument();
+      expect(container.querySelector("[tabindex='0']")).toBeInTheDocument();
     });
 
     it("should render horizontal scrollbar", () => {

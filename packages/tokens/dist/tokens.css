@@ -1629,6 +1629,9 @@
   --drawer-content-z-index: 50;
   --space-drawer-content-padding: 1.5rem;
   --space-drawer-content-width: 20rem;
+  --duration-drawer-content-duration-open: 400ms;
+  --duration-drawer-content-duration-closed: 250ms;
+  --drawer-content-easing: cubic-bezier(0, 0, 0.2, 1);
   --color-drawer-overlay-background: oklch(0.138 0.008 60.23);
   --drawer-overlay-opacity: 0.9;
   --drawer-overlay-z-index: 40;
@@ -1791,6 +1794,23 @@
   --space-color-picker-preset-gap: 0.5rem;
   --space-color-picker-gap: 0.75rem;
   --color-picker-opacity-disabled: 0.6;
+  --color-meter-background: oklch(0.927 0.012 75.07);
+  --color-meter-default-fill: oklch(0.496 0.049 219.11);
+  --color-meter-success-fill: oklch(0.543 0.152 149.35);
+  --color-meter-warning-fill: oklch(0.809 0.152 86);
+  --color-meter-destructive-fill: oklch(0.546 0.215 27.28);
+  --color-meter-value-text: oklch(0.33 0.024 47.79);
+  --space-meter-height: 0.5rem;
+  --space-meter-gap: 0.5rem;
+  --space-meter-radius: 9999px;
+  --color-toolbar-background: oklch(0.991 0.003 264.36);
+  --color-toolbar-border: oklch(0.74 0.019 69.96);
+  --space-toolbar-border-width: 1px;
+  --space-toolbar-radius: 0.25rem;
+  --space-toolbar-padding: 0.5rem;
+  --space-toolbar-gap: 0.5rem;
+  --space-fieldset-gap: 1.5rem;
+  --space-fieldset-legend-gap: 0.5rem;
 }
 
 /**
@@ -3129,6 +3149,9 @@
   --drawer-content-z-index: 50;
   --space-drawer-content-padding: 1.5rem;
   --space-drawer-content-width: 20rem;
+  --duration-drawer-content-duration-open: 400ms;
+  --duration-drawer-content-duration-closed: 250ms;
+  --drawer-content-easing: cubic-bezier(0, 0, 0.2, 1);
   --color-drawer-overlay-background: oklch(0.138 0.008 60.23);
   --drawer-overlay-opacity: 0.9;
   --drawer-overlay-z-index: 40;
@@ -3291,4 +3314,21 @@
   --space-color-picker-preset-gap: 0.5rem;
   --space-color-picker-gap: 0.75rem;
   --color-picker-opacity-disabled: 0.6;
+  --color-meter-background: oklch(0.202 0.011 47.84);
+  --color-meter-default-fill: oklch(0.496 0.049 219.11);
+  --color-meter-success-fill: oklch(0.543 0.152 149.35);
+  --color-meter-warning-fill: oklch(0.809 0.152 86);
+  --color-meter-destructive-fill: oklch(0.546 0.215 27.28);
+  --color-meter-value-text: oklch(0.843 0.027 71);
+  --space-meter-height: 0.5rem;
+  --space-meter-gap: 0.5rem;
+  --space-meter-radius: 9999px;
+  --color-toolbar-background: oklch(0.138 0.008 60.23);
+  --color-toolbar-border: oklch(0.397 0.018 63.78);
+  --space-toolbar-border-width: 1px;
+  --space-toolbar-radius: 0.25rem;
+  --space-toolbar-padding: 0.5rem;
+  --space-toolbar-gap: 0.5rem;
+  --space-fieldset-gap: 1.5rem;
+  --space-fieldset-legend-gap: 0.5rem;
 }

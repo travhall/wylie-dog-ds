@@ -1,6 +1,6 @@
 # Wylie Dog Design System
 
-A design-to-code front end workflow you fork and make your own: 63 components, OKLCH-based design tokens, Storybook documentation, and the automated guardrails that keep code and tokens honest.
+A design-to-code front end workflow you fork and make your own: 67 components, OKLCH-based design tokens, Storybook documentation, and the automated guardrails that keep code and tokens honest.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?style=flat-square)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3-blue?style=flat-square)](https://tailwindcss.com/)
@@ -16,7 +16,7 @@ It is built for solo designer-developers and very small teams, and it doubles as
 
 The repo includes:
 
-- **`@wyliedog/ui`** — 63 React components with TypeScript, tree-shakeable individual exports
+- **`@wyliedog/ui`** — 67 React components with TypeScript, tree-shakeable individual exports
 - **`@wyliedog/tokens`** — OKLCH design tokens built with Style Dictionary, output as CSS variables and TypeScript
 - **Storybook** — interactive documentation for all components and foundations, deployed to Netlify
 - **Showcase** — a reference Next.js site showing what you can build with the components; safe to delete
@@ -107,11 +107,11 @@ import { Button, Card, Badge } from "@wyliedog/ui";
 
 ## Components
 
-63 components across six categories. Each has a named export, TypeScript types, and a Storybook story.
+67 components across six categories. Each has a named export, TypeScript types, and a Storybook story.
 
 ### Inputs & Controls
 
-`Button` `ButtonGroup` `Checkbox` `ColorPicker` `Combobox` `DatePicker` `FileUpload` `Form` `Input` `InputGroup` `InputOTP` `Label` `NativeSelect` `NumberField` `RadioGroup` `Select` `Slider` `Switch` `TagInput` `Textarea` `Toggle` `ToggleGroup`
+`Autocomplete` `Button` `ButtonGroup` `Checkbox` `ColorPicker` `Combobox` `DatePicker` `Fieldset` `FileUpload` `Form` `Input` `InputGroup` `InputOTP` `Label` `NativeSelect` `NumberField` `RadioGroup` `Select` `Slider` `Switch` `TagInput` `Textarea` `Toggle` `ToggleGroup` `Toolbar`
 
 ### Layout & Structure
 
@@ -131,7 +131,7 @@ import { Button, Card, Badge } from "@wyliedog/ui";
 
 ### Feedback & Status
 
-`Alert` `Empty` `Progress` `Skeleton` `Spinner` `Toast`
+`Alert` `Empty` `Meter` `Progress` `Skeleton` `Spinner` `Toast`
 
 ### Compositions
 
@@ -210,7 +210,7 @@ Storybook is deployed to Netlify from `apps/storybook/storybook-static`.
 Stories are organized into:
 
 - **Foundations** — Design Tokens, Design Principles, Accessibility Guidelines
-- **Components** — all 63 components, grouped by category
+- **Components** — all 67 components, grouped by category
 - **Patterns** — Form Patterns, Navigation Patterns, Layout Patterns, Data Patterns, Feedback Patterns, Authentication Patterns, Page Compositions, Responsive, Overview
 - **Showcase** — real-world usage examples
 

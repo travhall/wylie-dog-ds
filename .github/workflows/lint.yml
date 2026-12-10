@@ -70,6 +70,9 @@ jobs:
       - name: Check docs drift
         run: pnpm check:docs
 
+      - name: Check the Radix to Base UI ratchet
+        run: pnpm check:primitives
+
       - name: Check token references
         run: pnpm check:tokens
 

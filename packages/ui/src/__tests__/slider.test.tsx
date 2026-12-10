@@ -61,7 +61,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("aria-valuemin", "0");
+      expect(slider).toHaveAttribute("min", "0");
     });
 
     it("should have aria-valuemax attribute", () => {
@@ -76,7 +76,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("aria-valuemax", "100");
+      expect(slider).toHaveAttribute("max", "100");
     });
 
     it("should have aria-valuenow attribute", () => {
@@ -106,7 +106,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("data-disabled", "");
+      expect(slider).toBeDisabled();
     });
   });
 
@@ -180,7 +180,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("aria-valuemin", "20");
+      expect(slider).toHaveAttribute("min", "20");
     });
 
     it("should respect max value", () => {
@@ -195,7 +195,7 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("aria-valuemax", "80");
+      expect(slider).toHaveAttribute("max", "80");
     });
 
     it("should respect step value", () => {
@@ -474,13 +474,13 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("data-disabled", "");
+      expect(slider).toBeDisabled();
     });
   });
 
   describe("Integration", () => {
     it("should forward ref to slider root", () => {
-      const ref = React.createRef<HTMLSpanElement>();
+      const ref = React.createRef<HTMLDivElement>();
 
       render(
         <Slider
@@ -492,7 +492,7 @@ describe("Slider", () => {
         />
       );
 
-      expect(ref.current).toBeInstanceOf(HTMLSpanElement);
+      expect(ref.current).toBeInstanceOf(HTMLDivElement);
     });
 
     it("should work with form integration", () => {
@@ -591,7 +591,7 @@ describe("Slider", () => {
 
       const slider = screen.getByRole("slider");
       expect(slider).toHaveAttribute("aria-valuenow", "-50");
-      expect(slider).toHaveAttribute("aria-valuemin", "-100");
+      expect(slider).toHaveAttribute("min", "-100");
     });
 
     it("should handle decimal steps", () => {
@@ -621,8 +621,8 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("aria-valuemin", "0");
-      expect(slider).toHaveAttribute("aria-valuemax", "10");
+      expect(slider).toHaveAttribute("min", "0");
+      expect(slider).toHaveAttribute("max", "10");
     });
 
     it("should handle very large range", () => {
@@ -637,8 +637,8 @@ describe("Slider", () => {
       );
 
       const slider = screen.getByRole("slider");
-      expect(slider).toHaveAttribute("aria-valuemin", "0");
-      expect(slider).toHaveAttribute("aria-valuemax", "10000");
+      expect(slider).toHaveAttribute("min", "0");
+      expect(slider).toHaveAttribute("max", "10000");
     });
 
     it("should clamp value to min", () => {
@@ -656,7 +656,7 @@ describe("Slider", () => {
       // Radix UI doesn't clamp defaultValue - it uses it as-is
       // The component should handle clamping in the implementation if needed
       expect(slider).toHaveAttribute("aria-valuenow");
-      expect(slider).toHaveAttribute("aria-valuemin", "20");
+      expect(slider).toHaveAttribute("min", "20");
     });
 
     it("should clamp value to max", () => {
@@ -674,7 +674,7 @@ describe("Slider", () => {
       // Radix UI doesn't clamp defaultValue - it uses it as-is
       // The component should handle clamping in the implementation if needed
       expect(slider).toHaveAttribute("aria-valuenow");
-      expect(slider).toHaveAttribute("aria-valuemax", "100");
+      expect(slider).toHaveAttribute("max", "100");
     });
 
     it("should handle inverted direction", () => {

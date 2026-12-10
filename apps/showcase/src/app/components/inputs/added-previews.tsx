@@ -54,6 +54,16 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@wyliedog/ui/input-otp";
 import { Kbd, KbdGroup } from "@wyliedog/ui/kbd";
 import { NativeSelect } from "@wyliedog/ui/native-select";
 import { NumberField } from "@wyliedog/ui/number-field";
+import { Autocomplete } from "@wyliedog/ui/autocomplete";
+import { Fieldset, FieldsetLegend } from "@wyliedog/ui/fieldset";
+import { Input } from "@wyliedog/ui/input";
+import { Meter } from "@wyliedog/ui/meter";
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarSeparator,
+} from "@wyliedog/ui/toolbar";
 import { TagInput } from "@wyliedog/ui/tag-input";
 import {
   Sidebar,
@@ -292,6 +302,49 @@ export function NumberFieldPreview() {
   );
 }
 
+export function MeterPreview() {
+  return (
+    <div className="w-full max-w-56">
+      <Meter value={64} label="Storage" showValue />
+    </div>
+  );
+}
+
+export function ToolbarPreview() {
+  return (
+    <Toolbar aria-label="Text formatting">
+      <ToolbarGroup aria-label="Style">
+        <ToolbarButton>Bold</ToolbarButton>
+        <ToolbarButton>Italic</ToolbarButton>
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <ToolbarButton>Link</ToolbarButton>
+    </Toolbar>
+  );
+}
+
+export function FieldsetPreview() {
+  return (
+    <Fieldset className="w-full max-w-48">
+      <FieldsetLegend>Shipping address</FieldsetLegend>
+      <Input aria-label="Street" placeholder="Street" />
+      <Input aria-label="City" placeholder="City" />
+    </Fieldset>
+  );
+}
+
+export function AutocompletePreview() {
+  return (
+    <div className="w-full max-w-56">
+      <Autocomplete
+        aria-label="Fruit"
+        placeholder="Type a fruit"
+        options={["Apple", "Apricot", "Banana", "Blueberry", "Cherry"]}
+      />
+    </div>
+  );
+}
+
 export function TagInputPreview() {
   return (
     <div className="w-full max-w-64">
@@ -375,8 +428,8 @@ export function SidebarPreview() {
 export function DrawerPreview() {
   return (
     <Drawer>
-      <DrawerTrigger asChild>
-        <Button variant="outline">Open drawer</Button>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        Open drawer
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
@@ -387,8 +440,8 @@ export function DrawerPreview() {
         </DrawerHeader>
         <DrawerFooter>
           <Button>Save changes</Button>
-          <DrawerClose asChild>
-            <Button variant="outline">Cancel</Button>
+          <DrawerClose render={<Button variant="outline" />}>
+            Cancel
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>

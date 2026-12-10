@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { Icon } from "./icon";
+import { useOptionalFormField } from "./form-field-context";
 import {
   InputGroup,
   InputGroupAddon,
@@ -10,53 +12,43 @@ import {
   InputGroupInput,
 } from "./input-group";
 
-// A number field is a real `<input type="number">` inside an InputGroup, with a minus button before
-// it and a plus button after it. The browser keeps the number parsing, the arrow keys (up and down
-// step by `step`, clamped by `min` and `max`), the mobile number keypad and form submission. The
-// buttons step the value the same way and stop at the limits. It adds no tokens of its own: the
-// group draws the border, background and focus ring, and the buttons are the Button's.
+// A number field is Base UI's Number Field drawn as an InputGroup: a minus button, the number input
+// and a plus button. Base UI keeps the number parsing and formatting (locale aware), the arrow keys
+// (Shift steps by `largeStep`, Alt by `smallStep`), the wheel and the buttons that stop at the
+// limits, and a hidden input carries the value into a form. It adds no tokens of its own: the group
+// draws the border, background and focus ring, and the buttons are the Button's.
 
-function parse(text: string): number | null {
-  if (text.trim() === "") return null;
-  const number = Number(text);
-  return Number.isNaN(number) ? null : number;
-}
-
-function format(value: number | null | undefined): string {
-  return value === null || value === undefined ? "" : String(value);
-}
-
-// The number of digits after the point, so 0.1 + 0.2 steps to 0.3 and not 0.30000000000000004.
-function decimals(value: number): number {
-  const text = String(value);
-  if (text.includes("e-")) return Number(text.split("e-")[1]);
-  const point = text.indexOf(".");
-  return point === -1 ? 0 : text.length - point - 1;
-}
-
-export interface NumberFieldProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  | "size"
-  | "type"
-  | "value"
-  | "defaultValue"
-  | "onChange"
+type RootProps = Pick<
+  NumberFieldPrimitive.Root.Props,
+  | "id"
+  | "name"
+  | "form"
+  | "required"
+  | "disabled"
+  | "readOnly"
   | "min"
   | "max"
   | "step"
-> {
-  /** The number, for a controlled field. `null` is an empty field. */
-  value?: number | null;
-  /** The starting number of an uncontrolled field. */
-  defaultValue?: number;
-  /** Called with the new number as the user types or steps, and `null` when the field is emptied. */
-  onValueChange?: (value: number | null) => void;
-  /** The lowest number. The field clamps to it when it loses focus and the minus button stops at it. */
-  min?: number;
-  /** The highest number. The field clamps to it when it loses focus and the plus button stops at it. */
-  max?: number;
-  /** How much the arrow keys and the buttons change the number by. Defaults to 1. */
-  step?: number;
+  | "smallStep"
+  | "largeStep"
+  | "value"
+  | "defaultValue"
+  | "format"
+  | "locale"
+  | "allowWheelScrub"
+  | "snapOnStep"
+  | "allowOutOfRange"
+  | "onValueChange"
+  | "onValueCommitted"
+>;
+
+export interface NumberFieldProps
+  extends
+    RootProps,
+    Omit<
+      React.InputHTMLAttributes<HTMLInputElement>,
+      keyof RootProps | "size" | "type" | "onChange" | "className" | "children"
+    > {
   /** The size of the field, the same three as the Input. */
   size?: "sm" | "md" | "lg";
   /** Whether the field has an error. Inside a `FormField` it follows the field's `error`. */
@@ -75,123 +67,124 @@ export interface NumberFieldProps extends Omit<
  * A number input with minus and plus buttons. The ref points at the input. Name it with
  * `aria-label` or a `FormLabel` in a `FormField`. The buttons stay out of the tab order because the
  * arrow keys do the same job; they are named for people who use a pointer or a screen reader.
+ * `onValueChange` gets `(value, eventDetails)`; `value` is `null` when the field is empty.
  */
 export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
   (
     {
-      value,
-      defaultValue,
-      onValueChange,
+      id,
+      name,
+      form,
+      required,
+      disabled,
+      readOnly,
       min,
       max,
-      step = 1,
+      step,
+      smallStep,
+      largeStep,
+      value,
+      defaultValue,
+      format,
+      locale,
+      allowWheelScrub,
+      snapOnStep,
+      allowOutOfRange,
+      onValueChange,
+      onValueCommitted,
       size,
       error,
       showSteppers = true,
       incrementLabel = "Increase",
       decrementLabel = "Decrease",
       className,
-      disabled,
-      readOnly,
-      onBlur,
-      ...props
+      ...inputProps
     },
     ref
   ) => {
-    const isControlled = value !== undefined;
-    const [text, setText] = React.useState(() =>
-      format(isControlled ? value : defaultValue)
-    );
-
-    // A controlled field shows the value it is given. `text` only keeps what the user has typed
-    // that the value does not say, such as the "-" typed on the way to "-5".
-    const display =
-      isControlled && parse(text) !== value ? format(value) : text;
-    const current = parse(display);
-
-    const clamp = (number: number) => {
-      let next = number;
-      if (max !== undefined) next = Math.min(next, max);
-      if (min !== undefined) next = Math.max(next, min);
-      return next;
-    };
-
-    const commit = (next: number | null) => {
-      setText(format(next));
-      if (next !== current) onValueChange?.(next);
-    };
-
-    const stepBy = (direction: 1 | -1) => {
-      const base = current ?? 0;
-      const digits = Math.max(decimals(base), decimals(step));
-      commit(clamp(Number((base + direction * step).toFixed(digits))));
-    };
-
-    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      setText(event.target.value);
-      const next = parse(event.target.value);
-      if (next !== current) onValueChange?.(next);
-    };
-
-    const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
-      if (current !== null && clamp(current) !== current)
-        commit(clamp(current));
-      onBlur?.(event);
-    };
-
     // A read-only field shows the number and nothing to press, so it does not read as disabled.
     const steppers = showSteppers && !readOnly;
-    const atMin = current !== null && min !== undefined && current <= min;
-    const atMax = current !== null && max !== undefined && current >= max;
+    // Inside a FormField the invalid state comes from the field; an `error` prop set here wins.
+    const field = useOptionalFormField();
+    const isError = error ?? field?.isInvalid ?? false;
+    const inputClass =
+      "tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none";
 
     return (
-      <InputGroup size={size} error={error} className={className}>
-        {steppers ? (
-          <InputGroupAddon>
-            <InputGroupButton
-              size="icon"
-              tabIndex={-1}
-              aria-label={decrementLabel}
-              disabled={disabled || atMin}
-              onClick={() => stepBy(-1)}
-            >
-              <Icon icon={MinusIcon} size="md" aria-hidden="true" />
-            </InputGroupButton>
-          </InputGroupAddon>
-        ) : null}
-        <InputGroupInput
-          ref={ref}
-          type="number"
-          inputMode="decimal"
-          value={display}
-          min={min}
-          max={max}
-          step={step}
-          disabled={disabled}
-          readOnly={readOnly}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          className={
-            steppers
-              ? "text-center tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-              : "tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-          }
-          {...props}
-        />
-        {steppers ? (
-          <InputGroupAddon align="end">
-            <InputGroupButton
-              size="icon"
-              tabIndex={-1}
-              aria-label={incrementLabel}
-              disabled={disabled || atMax}
-              onClick={() => stepBy(1)}
-            >
-              <Icon icon={PlusIcon} size="md" aria-hidden="true" />
-            </InputGroupButton>
-          </InputGroupAddon>
-        ) : null}
-      </InputGroup>
+      <NumberFieldPrimitive.Root
+        id={id}
+        name={name}
+        form={form}
+        required={required}
+        disabled={disabled}
+        readOnly={readOnly}
+        min={min}
+        max={max}
+        step={step}
+        smallStep={smallStep}
+        largeStep={largeStep}
+        value={value}
+        defaultValue={defaultValue}
+        format={format}
+        locale={locale}
+        allowWheelScrub={allowWheelScrub}
+        snapOnStep={snapOnStep}
+        allowOutOfRange={allowOutOfRange}
+        onValueChange={onValueChange}
+        onValueCommitted={onValueCommitted}
+      >
+        <InputGroup size={size} error={isError} className={className}>
+          {steppers ? (
+            <InputGroupAddon>
+              <NumberFieldPrimitive.Decrement
+                aria-label={decrementLabel}
+                tabIndex={-1}
+                render={(props) => (
+                  <InputGroupButton
+                    {...(props as React.ComponentProps<
+                      typeof InputGroupButton
+                    >)}
+                    size="icon"
+                    className="aria-disabled:cursor-not-allowed aria-disabled:opacity-(--button-opacity-disabled)"
+                  >
+                    <Icon icon={MinusIcon} size="md" aria-hidden="true" />
+                  </InputGroupButton>
+                )}
+              />
+            </InputGroupAddon>
+          ) : null}
+          <NumberFieldPrimitive.Input
+            ref={ref}
+            aria-invalid={isError || undefined}
+            render={(props) => (
+              <InputGroupInput
+                {...(props as React.ComponentProps<typeof InputGroupInput>)}
+                className={steppers ? `text-center ${inputClass}` : inputClass}
+              />
+            )}
+            {...inputProps}
+          />
+          {steppers ? (
+            <InputGroupAddon align="end">
+              <NumberFieldPrimitive.Increment
+                aria-label={incrementLabel}
+                tabIndex={-1}
+                render={(props) => (
+                  <InputGroupButton
+                    {...(props as React.ComponentProps<
+                      typeof InputGroupButton
+                    >)}
+                    size="icon"
+                    className="aria-disabled:cursor-not-allowed aria-disabled:opacity-(--button-opacity-disabled)"
+                  >
+                    <Icon icon={PlusIcon} size="md" aria-hidden="true" />
+                  </InputGroupButton>
+                )}
+              />
+            </InputGroupAddon>
+          ) : null}
+        </InputGroup>
+      </NumberFieldPrimitive.Root>
     );
   }
 );

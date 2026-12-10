@@ -27,7 +27,7 @@ const meta: Meta<any> = {
     docs: {
       description: {
         component:
-          "Tooltip component built on Radix UI primitives for displaying contextual information. Supports different positioning and provides excellent accessibility support.",
+          "Tooltip component built on Base UI for displaying contextual information. TooltipProvider is optional: it lets tooltips on one page share their open delay, so moving between neighbouring triggers feels instant.",
       },
     },
   },
@@ -79,9 +79,12 @@ export const Default: Story = {
     },
   },
   render: (args) => (
-    <Tooltip delayDuration={args.delayDuration}>
-      <TooltipTrigger asChild>
-        <Button variant="secondary">Hover me</Button>
+    <Tooltip>
+      <TooltipTrigger
+        delay={args.delayDuration}
+        render={<Button variant="secondary" />}
+      >
+        Hover me
       </TooltipTrigger>
       <TooltipContent side={args.side}>
         <p>This is a helpful tooltip</p>
@@ -102,17 +105,15 @@ export const Positioning: Story = {
   render: () => (
     <div className="grid grid-cols-2 gap-8 place-items-center">
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost">Top</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button variant="ghost" />}>Top</TooltipTrigger>
         <TooltipContent side="top">
           <p>Tooltip on top</p>
         </TooltipContent>
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost">Right</Button>
+        <TooltipTrigger render={<Button variant="ghost" />}>
+          Right
         </TooltipTrigger>
         <TooltipContent side="right">
           <p>Tooltip on right</p>
@@ -120,8 +121,8 @@ export const Positioning: Story = {
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost">Bottom</Button>
+        <TooltipTrigger render={<Button variant="ghost" />}>
+          Bottom
         </TooltipTrigger>
         <TooltipContent side="bottom">
           <p>Tooltip on bottom</p>
@@ -129,8 +130,8 @@ export const Positioning: Story = {
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost">Left</Button>
+        <TooltipTrigger render={<Button variant="ghost" />}>
+          Left
         </TooltipTrigger>
         <TooltipContent side="left">
           <p>Tooltip on left</p>
@@ -150,27 +151,27 @@ export const WithDelay: Story = {
   },
   render: () => (
     <div className="flex gap-4">
-      <Tooltip delayDuration={0}>
-        <TooltipTrigger asChild>
-          <Button variant="secondary">No delay</Button>
+      <Tooltip>
+        <TooltipTrigger delay={0} render={<Button variant="secondary" />}>
+          No delay
         </TooltipTrigger>
         <TooltipContent>
           <p>Appears immediately</p>
         </TooltipContent>
       </Tooltip>
 
-      <Tooltip delayDuration={700}>
-        <TooltipTrigger asChild>
-          <Button variant="secondary">Default delay</Button>
+      <Tooltip>
+        <TooltipTrigger delay={700} render={<Button variant="secondary" />}>
+          Default delay
         </TooltipTrigger>
         <TooltipContent>
           <p>Default delay (700ms)</p>
         </TooltipContent>
       </Tooltip>
 
-      <Tooltip delayDuration={1500}>
-        <TooltipTrigger asChild>
-          <Button variant="secondary">Long delay</Button>
+      <Tooltip>
+        <TooltipTrigger delay={1500} render={<Button variant="secondary" />}>
+          Long delay
         </TooltipTrigger>
         <TooltipContent>
           <p>Long delay (1500ms)</p>
@@ -192,8 +193,8 @@ export const RichContent: Story = {
   render: () => (
     <div className="flex gap-4">
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost">Rich tooltip</Button>
+        <TooltipTrigger render={<Button variant="ghost" />}>
+          Rich tooltip
         </TooltipTrigger>
         <TooltipContent className="max-w-xs">
           <div className="space-y-2">
@@ -211,8 +212,8 @@ export const RichContent: Story = {
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost">List tooltip</Button>
+        <TooltipTrigger render={<Button variant="ghost" />}>
+          List tooltip
         </TooltipTrigger>
         <TooltipContent>
           <div>
@@ -247,25 +248,27 @@ export const InFormContext: Story = {
           <div className="flex items-center gap-2">
             <Label htmlFor="username-input">Username</Label>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-5 w-5 text-current/70 hover:text-current"
-                  aria-label="Username requirements"
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-5 w-5 text-current/70 hover:text-current"
+                    aria-label="Username requirements"
+                  />
+                }
+              >
+                <svg
+                  className="w-4 h-4"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
                 >
-                  <svg
-                    className="w-4 h-4"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </Button>
+                  <path
+                    fillRule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+                    clipRule="evenodd"
+                  />
+                </svg>
               </TooltipTrigger>
               <TooltipContent>
                 <p>Username must be 3-20 characters and unique</p>
@@ -279,25 +282,27 @@ export const InFormContext: Story = {
           <div className="flex items-center gap-2">
             <Label>Email notifications</Label>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-5 w-5 text-current/70 hover:text-current"
-                  aria-label="Email notifications info"
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-5 w-5 text-current/70 hover:text-current"
+                    aria-label="Email notifications info"
+                  />
+                }
+              >
+                <svg
+                  className="w-4 h-4"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
                 >
-                  <svg
-                    className="w-4 h-4"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </Button>
+                  <path
+                    fillRule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+                    clipRule="evenodd"
+                  />
+                </svg>
               </TooltipTrigger>
               <TooltipContent>
                 <p>Receive email notifications for important updates</p>
@@ -330,10 +335,8 @@ export const ButtonTooltips: Story = {
   render: () => (
     <div className="flex gap-2">
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button size="sm" variant="ghost">
-            ↗️
-          </Button>
+        <TooltipTrigger render={<Button size="sm" variant="ghost" />}>
+          ↗️
         </TooltipTrigger>
         <TooltipContent>
           <p>Open in new tab</p>
@@ -341,10 +344,8 @@ export const ButtonTooltips: Story = {
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button size="sm" variant="ghost">
-            💾
-          </Button>
+        <TooltipTrigger render={<Button size="sm" variant="ghost" />}>
+          💾
         </TooltipTrigger>
         <TooltipContent>
           <p>Save changes (Ctrl+S)</p>
@@ -352,10 +353,8 @@ export const ButtonTooltips: Story = {
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button size="sm" variant="ghost">
-            🗑️
-          </Button>
+        <TooltipTrigger render={<Button size="sm" variant="ghost" />}>
+          🗑️
         </TooltipTrigger>
         <TooltipContent>
           <p>Delete item</p>
@@ -363,10 +362,8 @@ export const ButtonTooltips: Story = {
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button size="sm" variant="ghost">
-            ⚙️
-          </Button>
+        <TooltipTrigger render={<Button size="sm" variant="ghost" />}>
+          ⚙️
         </TooltipTrigger>
         <TooltipContent>
           <p>Open settings</p>
@@ -379,27 +376,27 @@ export const ButtonTooltips: Story = {
 export const WithInteractions: Story = {
   render: () => (
     <div className="flex gap-4">
-      <Tooltip delayDuration={100}>
-        <TooltipTrigger asChild>
-          <Button id="no-delay">No delay</Button>
+      <Tooltip>
+        <TooltipTrigger delay={100} render={<Button id="no-delay" />}>
+          No delay
         </TooltipTrigger>
         <TooltipContent>
           <p>Interactive tooltips appear immediately</p>
         </TooltipContent>
       </Tooltip>
 
-      <Tooltip delayDuration={500}>
-        <TooltipTrigger asChild>
-          <Button id="medium-delay">Medium delay</Button>
+      <Tooltip>
+        <TooltipTrigger delay={500} render={<Button id="medium-delay" />}>
+          Medium delay
         </TooltipTrigger>
         <TooltipContent>
           <p>Interactive tooltips appear after 500ms</p>
         </TooltipContent>
       </Tooltip>
 
-      <Tooltip delayDuration={1000}>
-        <TooltipTrigger asChild>
-          <Button id="long-delay">Long delay</Button>
+      <Tooltip>
+        <TooltipTrigger delay={1000} render={<Button id="long-delay" />}>
+          Long delay
         </TooltipTrigger>
         <TooltipContent>
           <p>Interactive tooltips appear after 1000ms</p>

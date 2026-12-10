@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Resources/Getting Started/Quickstart Tutorial" />
 
@@ -9,6 +9,7 @@ Build your first interface with the Wylie Dog Design System in under 10 minutes.
 ## What We'll Build
 
 A user profile card featuring:
+
 - Avatar with fallback
 - Editable form inputs
 - Action buttons
@@ -21,11 +22,17 @@ Create a new file for your profile card:
 
 ```tsx
 // components/ProfileCard.tsx
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@wyliedog/ui/card';
-import { Avatar, AvatarImage, AvatarFallback } from '@wyliedog/ui/avatar';
-import { Input } from '@wyliedog/ui/input';
-import { Label } from '@wyliedog/ui/label';
-import { Button } from '@wyliedog/ui/button';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  CardFooter,
+} from "@wyliedog/ui/card";
+import { Avatar, AvatarImage, AvatarFallback } from "@wyliedog/ui/avatar";
+import { Input } from "@wyliedog/ui/input";
+import { Label } from "@wyliedog/ui/label";
+import { Button } from "@wyliedog/ui/button";
 
 export function ProfileCard() {
   return (
@@ -66,6 +73,7 @@ Add a centered avatar at the top of the card:
 ```
 
 **What's Happening:**
+
 - `Avatar` component handles the image with automatic fallback
 - `AvatarFallback` shows initials if the image fails to load
 - Button uses `variant="ghost"` for a subtle appearance
@@ -75,15 +83,13 @@ Add a centered avatar at the top of the card:
 Add input fields for name and email:
 
 ```tsx
-{/* After the Avatar Section */}
+{
+  /* After the Avatar Section */
+}
 <div className="space-y-4">
   <div className="space-y-2">
     <Label htmlFor="name">Full Name</Label>
-    <Input
-      id="name"
-      placeholder="Enter your name"
-      defaultValue="John Doe"
-    />
+    <Input id="name" placeholder="Enter your name" defaultValue="John Doe" />
   </div>
 
   <div className="space-y-2">
@@ -95,10 +101,11 @@ Add input fields for name and email:
       defaultValue="john@example.com"
     />
   </div>
-</div>
+</div>;
 ```
 
 **What's Happening:**
+
 - `Label` is associated with `Input` via `htmlFor` and `id` for accessibility
 - `space-y-*` utilities create consistent vertical spacing
 - Input types are properly set for mobile keyboard optimization
@@ -109,16 +116,13 @@ Complete the card with save and cancel buttons:
 
 ```tsx
 <CardFooter className="flex justify-between">
-  <Button variant="outline">
-    Cancel
-  </Button>
-  <Button>
-    Save Changes
-  </Button>
+  <Button variant="outline">Cancel</Button>
+  <Button>Save Changes</Button>
 </CardFooter>
 ```
 
 **What's Happening:**
+
 - `justify-between` spreads buttons to card edges
 - Different button variants create visual hierarchy
 - Primary button draws attention to the main action
@@ -128,33 +132,29 @@ Complete the card with save and cancel buttons:
 Make the component interactive with state:
 
 ```tsx
-'use client'; // Add this if using Next.js App Router
+"use client"; // Add this if using Next.js App Router
 
-import { useState } from 'react';
+import { useState } from "react";
 // ... other imports
 
 export function ProfileCard() {
-  const [name, setName] = useState('John Doe');
-  const [email, setEmail] = useState('john@example.com');
+  const [name, setName] = useState("John Doe");
+  const [email, setEmail] = useState("john@example.com");
 
   const handleSave = () => {
-    console.log('Saving:', { name, email });
+    console.log("Saving:", { name, email });
     // Add your save logic here
   };
 
   const handleCancel = () => {
-    setName('John Doe');
-    setEmail('john@example.com');
+    setName("John Doe");
+    setEmail("john@example.com");
   };
 
   return (
     <Card className="w-full max-w-md">
       {/* ... */}
-      <Input
-        id="name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
+      <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
       {/* ... */}
       <Input
         id="email"
@@ -166,9 +166,7 @@ export function ProfileCard() {
       <Button variant="outline" onClick={handleCancel}>
         Cancel
       </Button>
-      <Button onClick={handleSave}>
-        Save Changes
-      </Button>
+      <Button onClick={handleSave}>Save Changes</Button>
     </Card>
   );
 }
@@ -179,26 +177,32 @@ export function ProfileCard() {
 Here's the full component:
 
 ```tsx
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@wyliedog/ui/card';
-import { Avatar, AvatarImage, AvatarFallback } from '@wyliedog/ui/avatar';
-import { Input } from '@wyliedog/ui/input';
-import { Label } from '@wyliedog/ui/label';
-import { Button } from '@wyliedog/ui/button';
+import { useState } from "react";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  CardFooter,
+} from "@wyliedog/ui/card";
+import { Avatar, AvatarImage, AvatarFallback } from "@wyliedog/ui/avatar";
+import { Input } from "@wyliedog/ui/input";
+import { Label } from "@wyliedog/ui/label";
+import { Button } from "@wyliedog/ui/button";
 
 export function ProfileCard() {
-  const [name, setName] = useState('John Doe');
-  const [email, setEmail] = useState('john@example.com');
+  const [name, setName] = useState("John Doe");
+  const [email, setEmail] = useState("john@example.com");
 
   const handleSave = () => {
-    console.log('Saving:', { name, email });
+    console.log("Saving:", { name, email });
   };
 
   const handleCancel = () => {
-    setName('John Doe');
-    setEmail('john@example.com');
+    setName("John Doe");
+    setEmail("john@example.com");
   };
 
   return (
@@ -246,9 +250,7 @@ export function ProfileCard() {
         <Button variant="outline" onClick={handleCancel}>
           Cancel
         </Button>
-        <Button onClick={handleSave}>
-          Save Changes
-        </Button>
+        <Button onClick={handleSave}>Save Changes</Button>
       </CardFooter>
     </Card>
   );
@@ -261,7 +263,7 @@ Import and use your new component:
 
 ```tsx
 // app/page.tsx or src/App.tsx
-import { ProfileCard } from '@/components/ProfileCard';
+import { ProfileCard } from "@/components/ProfileCard";
 
 export default function HomePage() {
   return (
@@ -275,17 +277,21 @@ export default function HomePage() {
 ## Key Concepts Learned
 
 ### 1. **Component Composition**
+
 Components like `Card` are split into semantic parts (`CardHeader`, `CardContent`, `CardFooter`) for flexible composition.
 
 ### 2. **Accessibility by Default**
+
 - Labels are properly associated with inputs
 - Semantic HTML is used throughout
 - ARIA attributes are built-in where needed
 
 ### 3. **Utility-First Styling**
+
 Tailwind utilities (`space-y-*`, `flex`, `justify-between`) provide precise control while maintaining consistency.
 
 ### 4. **Variant System**
+
 Components use variants (`default`, `secondary`, `outline`, `ghost`, `link`, `destructive`) for semantic styling without custom CSS.
 
 ## Next Steps
@@ -293,14 +299,15 @@ Components use variants (`default`, `secondary`, `outline`, `ghost`, `link`, `de
 ### Enhance Your Component
 
 **Add Validation:**
-```tsx
-import { Alert, AlertDescription } from '@wyliedog/ui/alert';
 
-const [error, setError] = useState('');
+```tsx
+import { Alert, AlertDescription } from "@wyliedog/ui/alert";
+
+const [error, setError] = useState("");
 
 const handleSave = () => {
   if (!name.trim()) {
-    setError('Name is required');
+    setError("Name is required");
     return;
   }
   // Save logic...
@@ -308,25 +315,27 @@ const handleSave = () => {
 ```
 
 **Add Loading State:**
+
 ```tsx
 const [isLoading, setIsLoading] = useState(false);
 
 <Button onClick={handleSave} loading={isLoading}>
-  {isLoading ? 'Saving...' : 'Save Changes'}
-</Button>
+  {isLoading ? "Saving..." : "Save Changes"}
+</Button>;
 ```
 
 **Add Toast Notifications:**
+
 ```tsx
-import { useToast } from '@wyliedog/ui/toast';
+import { useToast } from "@wyliedog/ui/toast";
 
 const { toast } = useToast();
 
 const handleSave = () => {
   // Save logic...
   toast({
-    title: 'Profile updated',
-    description: 'Your changes have been saved.',
+    title: "Profile updated",
+    description: "Your changes have been saved.",
   });
 };
 ```

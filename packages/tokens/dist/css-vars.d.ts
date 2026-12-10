@@ -386,6 +386,12 @@ export type CssVarName =
   | "--color-menubar-trigger-open"
   | "--color-menubar-trigger-text-highlighted"
   | "--color-menubar-trigger-text-open"
+  | "--color-meter-background"
+  | "--color-meter-default-fill"
+  | "--color-meter-destructive-fill"
+  | "--color-meter-success-fill"
+  | "--color-meter-value-text"
+  | "--color-meter-warning-fill"
   | "--color-navigation-active"
   | "--color-navigation-background"
   | "--color-navigation-background-hover"
@@ -609,6 +615,8 @@ export type CssVarName =
   | "--color-toggle-text"
   | "--color-toggle-text-hover"
   | "--color-toggle-text-pressed"
+  | "--color-toolbar-background"
+  | "--color-toolbar-border"
   | "--color-tooltip-background"
   | "--color-tooltip-border"
   | "--color-tooltip-text"
@@ -642,6 +650,7 @@ export type CssVarName =
   | "--dialog-content-z-index"
   | "--dialog-overlay-opacity"
   | "--dialog-overlay-z-index"
+  | "--drawer-content-easing"
   | "--drawer-content-z-index"
   | "--drawer-overlay-opacity"
   | "--drawer-overlay-z-index"
@@ -670,6 +679,8 @@ export type CssVarName =
   | "--duration-collapsible-content-duration"
   | "--duration-context-menu-content-duration"
   | "--duration-dialog-content-duration"
+  | "--duration-drawer-content-duration-closed"
+  | "--duration-drawer-content-duration-open"
   | "--duration-dropdown-menu-content-duration"
   | "--duration-fast"
   | "--duration-feature-grid-icon-duration"
@@ -1333,6 +1344,8 @@ export type CssVarName =
   | "--space-feature-grid-item-gap"
   | "--space-feature-grid-item-padding"
   | "--space-feature-grid-item-radius"
+  | "--space-fieldset-gap"
+  | "--space-fieldset-legend-gap"
   | "--space-file-upload-default-border-width"
   | "--space-file-upload-gap"
   | "--space-file-upload-icon-size"
@@ -1414,6 +1427,9 @@ export type CssVarName =
   | "--space-menubar-trigger-padding-x"
   | "--space-menubar-trigger-padding-y"
   | "--space-menubar-trigger-radius"
+  | "--space-meter-gap"
+  | "--space-meter-height"
+  | "--space-meter-radius"
   | "--space-native-select-icon-inset"
   | "--space-native-select-padding-end-lg"
   | "--space-native-select-padding-end-md"
@@ -1722,6 +1738,10 @@ export type CssVarName =
   | "--space-toggle-size-lg-padding-y"
   | "--space-toggle-size-sm-padding-x"
   | "--space-toggle-size-sm-padding-y"
+  | "--space-toolbar-border-width"
+  | "--space-toolbar-gap"
+  | "--space-toolbar-padding"
+  | "--space-toolbar-radius"
   | "--space-tooltip-border-width"
   | "--space-tooltip-content-distance"
   | "--space-tooltip-max-width"
@@ -2168,6 +2188,12 @@ export declare const cssVars: Readonly<{
   "colorMenubarTriggerOpen": "--color-menubar-trigger-open";
   "colorMenubarTriggerTextHighlighted": "--color-menubar-trigger-text-highlighted";
   "colorMenubarTriggerTextOpen": "--color-menubar-trigger-text-open";
+  "colorMeterBackground": "--color-meter-background";
+  "colorMeterDefaultFill": "--color-meter-default-fill";
+  "colorMeterDestructiveFill": "--color-meter-destructive-fill";
+  "colorMeterSuccessFill": "--color-meter-success-fill";
+  "colorMeterValueText": "--color-meter-value-text";
+  "colorMeterWarningFill": "--color-meter-warning-fill";
   "colorNavigationActive": "--color-navigation-active";
   "colorNavigationBackground": "--color-navigation-background";
   "colorNavigationBackgroundHover": "--color-navigation-background-hover";
@@ -2391,6 +2417,8 @@ export declare const cssVars: Readonly<{
   "colorToggleText": "--color-toggle-text";
   "colorToggleTextHover": "--color-toggle-text-hover";
   "colorToggleTextPressed": "--color-toggle-text-pressed";
+  "colorToolbarBackground": "--color-toolbar-background";
+  "colorToolbarBorder": "--color-toolbar-border";
   "colorTooltipBackground": "--color-tooltip-background";
   "colorTooltipBorder": "--color-tooltip-border";
   "colorTooltipText": "--color-tooltip-text";
@@ -2424,6 +2452,7 @@ export declare const cssVars: Readonly<{
   "dialogContentZIndex": "--dialog-content-z-index";
   "dialogOverlayOpacity": "--dialog-overlay-opacity";
   "dialogOverlayZIndex": "--dialog-overlay-z-index";
+  "drawerContentEasing": "--drawer-content-easing";
   "drawerContentZIndex": "--drawer-content-z-index";
   "drawerOverlayOpacity": "--drawer-overlay-opacity";
   "drawerOverlayZIndex": "--drawer-overlay-z-index";
@@ -2452,6 +2481,8 @@ export declare const cssVars: Readonly<{
   "durationCollapsibleContentDuration": "--duration-collapsible-content-duration";
   "durationContextMenuContentDuration": "--duration-context-menu-content-duration";
   "durationDialogContentDuration": "--duration-dialog-content-duration";
+  "durationDrawerContentDurationClosed": "--duration-drawer-content-duration-closed";
+  "durationDrawerContentDurationOpen": "--duration-drawer-content-duration-open";
   "durationDropdownMenuContentDuration": "--duration-dropdown-menu-content-duration";
   "durationFast": "--duration-fast";
   "durationFeatureGridIconDuration": "--duration-feature-grid-icon-duration";
@@ -3115,6 +3146,8 @@ export declare const cssVars: Readonly<{
   "spaceFeatureGridItemGap": "--space-feature-grid-item-gap";
   "spaceFeatureGridItemPadding": "--space-feature-grid-item-padding";
   "spaceFeatureGridItemRadius": "--space-feature-grid-item-radius";
+  "spaceFieldsetGap": "--space-fieldset-gap";
+  "spaceFieldsetLegendGap": "--space-fieldset-legend-gap";
   "spaceFileUploadDefaultBorderWidth": "--space-file-upload-default-border-width";
   "spaceFileUploadGap": "--space-file-upload-gap";
   "spaceFileUploadIconSize": "--space-file-upload-icon-size";
@@ -3196,6 +3229,9 @@ export declare const cssVars: Readonly<{
   "spaceMenubarTriggerPaddingX": "--space-menubar-trigger-padding-x";
   "spaceMenubarTriggerPaddingY": "--space-menubar-trigger-padding-y";
   "spaceMenubarTriggerRadius": "--space-menubar-trigger-radius";
+  "spaceMeterGap": "--space-meter-gap";
+  "spaceMeterHeight": "--space-meter-height";
+  "spaceMeterRadius": "--space-meter-radius";
   "spaceNativeSelectIconInset": "--space-native-select-icon-inset";
   "spaceNativeSelectPaddingEndLg": "--space-native-select-padding-end-lg";
   "spaceNativeSelectPaddingEndMd": "--space-native-select-padding-end-md";
@@ -3504,6 +3540,10 @@ export declare const cssVars: Readonly<{
   "spaceToggleSizeLgPaddingY": "--space-toggle-size-lg-padding-y";
   "spaceToggleSizeSmPaddingX": "--space-toggle-size-sm-padding-x";
   "spaceToggleSizeSmPaddingY": "--space-toggle-size-sm-padding-y";
+  "spaceToolbarBorderWidth": "--space-toolbar-border-width";
+  "spaceToolbarGap": "--space-toolbar-gap";
+  "spaceToolbarPadding": "--space-toolbar-padding";
+  "spaceToolbarRadius": "--space-toolbar-radius";
   "spaceTooltipBorderWidth": "--space-tooltip-border-width";
   "spaceTooltipContentDistance": "--space-tooltip-content-distance";
   "spaceTooltipMaxWidth": "--space-tooltip-max-width";

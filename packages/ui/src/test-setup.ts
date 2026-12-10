@@ -24,12 +24,17 @@ beforeAll(() => {
   // interactions don't warn about missing act wrappers.
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-  // Mock ResizeObserver (used by some Radix components)
+  // Mock ResizeObserver (used by some primitive components)
   globalThis.ResizeObserver = class ResizeObserver {
     observe() {}
     unobserve() {}
     disconnect() {}
   };
+
+  // jsdom has no Web Animations API; Base UI's scroll area and panels ask for running animations.
+  if (!Element.prototype.getAnimations) {
+    Element.prototype.getAnimations = () => [];
+  }
 
   // Mock IntersectionObserver
   globalThis.IntersectionObserver = class IntersectionObserver {

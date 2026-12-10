@@ -507,8 +507,8 @@ export function getSearchIndex(
 // ---------------------------------------------------------------------------
 
 export interface StackMeta {
-  /** UI components that import a Radix primitive (react-slot alone does not count) */
-  radixBackedComponents: number;
+  /** UI components that import a Base UI primitive (`@base-ui/react/<part>`) */
+  baseUiBackedComponents: number;
   /** Major.minor of the installed toolchain, e.g. "6.0" */
   react: string;
   typescript: string;
@@ -536,19 +536,18 @@ function installedMajorMinor(relativePaths: string[]): string {
 }
 
 export function getStackMeta(): StackMeta {
-  let radixBacked = 0;
+  let baseUiBacked = 0;
   try {
     for (const f of fs.readdirSync(UI_SRC_DIR)) {
       if (!f.endsWith(".tsx") || PATTERN_LEVEL_COMPONENTS.has(f)) continue;
       const src = fs.readFileSync(path.join(UI_SRC_DIR, f), "utf-8");
-      const radix = [...src.matchAll(/from "@radix-ui\/react-([a-z-]+)"/g)];
-      if (radix.some((m) => m[1] !== "slot")) radixBacked += 1;
+      if (/from "@base-ui\/react\/[a-z-]+"/.test(src)) baseUiBacked += 1;
     }
   } catch {
-    radixBacked = 0;
+    baseUiBacked = 0;
   }
   return {
-    radixBackedComponents: radixBacked,
+    baseUiBackedComponents: baseUiBacked,
     react: installedMajorMinor(["packages/ui/node_modules/react/package.json"]),
     typescript: installedMajorMinor(["node_modules/typescript/package.json"]),
     vite: installedMajorMinor([

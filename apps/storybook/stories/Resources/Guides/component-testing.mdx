@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Resources/Guides/Component Testing" />
 
@@ -32,22 +32,22 @@ Our testing strategy focuses on:
 // vitest.config.ts
 export default defineConfig({
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/test-setup.ts'],
+    environment: "jsdom",
+    setupFiles: ["./src/test-setup.ts"],
     globals: true,
     css: true,
     coverage: {
       // This repo uses istanbul rather than v8 — v8 was found to cause
       // dev-server timeouts (see apps/storybook/vite.config.ts).
-      provider: 'istanbul',
+      provider: "istanbul",
       thresholds: {
         statements: 80,
         branches: 70,
         functions: 80,
-        lines: 80
-      }
-    }
-  }
+        lines: 80,
+      },
+    },
+  },
 });
 ```
 
@@ -82,6 +82,7 @@ describe('Button', () => {
 ```
 
 **Key Points:**
+
 - Use `getByRole` for semantic queries
 - Test user interactions, not implementation
 - Use descriptive test names
@@ -136,6 +137,7 @@ describe('Button Accessibility', () => {
 ```
 
 **Key Points:**
+
 - Run axe on all component states
 - Test keyboard navigation
 - Verify ARIA attributes
@@ -189,6 +191,7 @@ describe('Input', () => {
 ```
 
 **Key Points:**
+
 - Test form validation states
 - Verify label associations
 - Check error message connections
@@ -257,6 +260,7 @@ describe('Dialog', () => {
 ```
 
 **Key Points:**
+
 - Test open/close behavior
 - Verify focus trap
 - Check Escape key handling
@@ -320,6 +324,7 @@ describe('Select', () => {
 ```
 
 **Key Points:**
+
 - Test both mouse and keyboard interactions
 - Verify ARIA roles (combobox, option)
 - Check that selected value updates
@@ -447,13 +452,13 @@ Storybook 10 supports **play functions** - automated interaction tests that run 
 #### Basic Play Function
 
 ```typescript
-import type { Meta, StoryObj } from '@storybook/react';
-import { within, userEvent, expect } from 'storybook/test';
-import { Button } from './button';
+import type { Meta, StoryObj } from "@storybook/react";
+import { within, userEvent, expect } from "storybook/test";
+import { Button } from "./button";
 
 const meta: Meta<typeof Button> = {
   component: Button,
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -461,13 +466,13 @@ type Story = StoryObj<typeof Button>;
 
 export const Default: Story = {
   args: {
-    children: 'Click Me',
+    children: "Click Me",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
     // Find button using Testing Library queries
-    const button = canvas.getByRole('button', { name: /click me/i });
+    const button = canvas.getByRole("button", { name: /click me/i });
 
     // Simulate user interaction
     await userEvent.click(button);
@@ -479,6 +484,7 @@ export const Default: Story = {
 ```
 
 **Key Features:**
+
 - Runs automatically when you view the story
 - Uses `@storybook/test` (built on Testing Library)
 - Displays results in Storybook's Interactions panel
@@ -524,9 +530,7 @@ export const LoginForm: Story = {
 export const DeleteConfirmation: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete Account</Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button variant="destructive" />}>Delete Account</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
         <AlertDialogDescription>
@@ -577,9 +581,7 @@ export const DeleteConfirmation: Story = {
 export const AccountMenu: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">My Account</Button>
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>My Account</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem>Profile</DropdownMenuItem>
         <DropdownMenuItem>Settings</DropdownMenuItem>
@@ -659,6 +661,7 @@ export const SettingsTabs: Story = {
 ### Running Play Functions
 
 Play functions execute automatically when:
+
 1. You navigate to a story in Storybook
 2. You run Storybook's test runner (`test-storybook`)
 3. Visual regression tests are performed
@@ -674,6 +677,7 @@ Storybook 10 introduces **portable stories** - the ability to reuse your stories
 ### Why Portable Stories?
 
 **Benefits:**
+
 - ✅ **Single source of truth** - Write once, test everywhere
 - ✅ **Reduce duplication** - No need to recreate component setups in tests
 - ✅ **Better coverage** - Automatically test all story variants
@@ -685,8 +689,8 @@ Configure Storybook for portable stories in your test setup:
 
 ```typescript
 // vitest.setup.ts
-import { setProjectAnnotations } from '@storybook/react';
-import * as projectAnnotations from './.storybook/preview';
+import { setProjectAnnotations } from "@storybook/react";
+import * as projectAnnotations from "./.storybook/preview";
 
 // Apply Storybook's global config (decorators, parameters) to tests
 setProjectAnnotations(projectAnnotations);
@@ -694,12 +698,12 @@ setProjectAnnotations(projectAnnotations);
 
 ```typescript
 // vitest.config.ts
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./vitest.setup.ts'], // Load Storybook config
+    environment: "jsdom",
+    setupFiles: ["./vitest.setup.ts"], // Load Storybook config
     globals: true,
   },
 });
@@ -747,6 +751,7 @@ describe('Button Component', () => {
 ```
 
 **Key Benefits:**
+
 - Stories include all args, decorators, and parameters
 - Automatic application of global Storybook configuration
 - Test multiple variants without duplicating setup code
@@ -863,12 +868,14 @@ describe('Contact Form Submission', () => {
 ### Best Practices
 
 **DO:**
+
 - ✅ Use `composeStories` to leverage all Storybook configuration
 - ✅ Test all story variants for comprehensive coverage
 - ✅ Run accessibility tests on composed stories
 - ✅ Use stories as the base for complex integration tests
 
 **DON'T:**
+
 - ❌ Duplicate story args in test files - use composed stories
 - ❌ Skip testing story variants - loop through all of them
 - ❌ Forget to call `setProjectAnnotations` in test setup
@@ -1033,24 +1040,27 @@ jobs:
 ### DO:
 
 ✅ **Test user behavior, not implementation**
+
 ```typescript
 // Good: Test what user sees
-expect(screen.getByText('Hello')).toBeInTheDocument();
+expect(screen.getByText("Hello")).toBeInTheDocument();
 
 // Bad: Test implementation details
-expect(component.state.text).toBe('Hello');
+expect(component.state.text).toBe("Hello");
 ```
 
 ✅ **Use semantic queries**
+
 ```typescript
 // Good: Query by role
-screen.getByRole('button', { name: /submit/i });
+screen.getByRole("button", { name: /submit/i });
 
 // Avoid: Query by class or test ID
-screen.getByTestId('submit-button');
+screen.getByTestId("submit-button");
 ```
 
 ✅ **Test accessibility for all states**
+
 ```typescript
 const { container } = render(<Button disabled>Disabled</Button>);
 const results = await axe(container);
@@ -1058,10 +1068,11 @@ expect(results).toHaveNoViolations();
 ```
 
 ✅ **Use userEvent over fireEvent**
+
 ```typescript
 // Good: Simulates real user interactions
 await userEvent.click(button);
-await userEvent.type(input, 'Hello');
+await userEvent.type(input, "Hello");
 
 // Avoid: Lower-level events
 fireEvent.click(button);
@@ -1070,10 +1081,11 @@ fireEvent.click(button);
 ### DON'T:
 
 ❌ **Don't test styling details**
+
 ```typescript
 // Bad: Brittle, tied to implementation
-expect(button).toHaveStyle({ backgroundColor: '#0000ff' });
-expect(button).toHaveClass('btn-primary');
+expect(button).toHaveStyle({ backgroundColor: "#0000ff" });
+expect(button).toHaveClass("btn-primary");
 
 // Good: Test functional behavior and accessibility
 expect(button).toBeInTheDocument();
@@ -1081,15 +1093,17 @@ expect(button).not.toBeDisabled();
 ```
 
 ❌ **Don't test third-party libraries**
+
 ```typescript
 // Bad: Testing Radix UI internals
 expect(dialog.portal).toRender();
 
 // Good: Test your component's behavior
-expect(screen.getByRole('dialog')).toBeInTheDocument();
+expect(screen.getByRole("dialog")).toBeInTheDocument();
 ```
 
 ❌ **Don't forget to clean up**
+
 ```typescript
 // Bad: Can cause memory leaks
 afterEach(() => {
@@ -1171,11 +1185,11 @@ screen.logRoles(); // Shows all roles in output
 
 ```typescript
 // Good: Wait for element
-const button = await screen.findByRole('button');
+const button = await screen.findByRole("button");
 
 // Also good: Wait for assertion
 await waitFor(() => {
-  expect(screen.getByText('Success')).toBeInTheDocument();
+  expect(screen.getByText("Success")).toBeInTheDocument();
 });
 ```
 
@@ -1188,7 +1202,7 @@ await waitFor(() => {
 // vitest.config.ts
 export default defineConfig({
   test: {
-    environment: 'jsdom', // Required for focus
+    environment: "jsdom", // Required for focus
   },
 });
 ```

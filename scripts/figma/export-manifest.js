@@ -16,6 +16,15 @@
 //
 // Rule 18 of the figma-use skill: componentPropertyDefinitions is read only from a
 // COMPONENT_SET (or a COMPONENT outside a set), never from a variant.
+// Figma returns a description HTML-escaped (`'` as &#39;, `"` as &quot;, < and > as &lt; and &gt;),
+// while the stories and the parity check use plain text: undo it here (the ampersand last).
+const unescapeHtml = (t) =>
+  t
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
 const PAGE_ID = "1863:2";
 const page = await figma.getNodeByIdAsync(PAGE_ID);
 await figma.setCurrentPageAsync(page);
@@ -66,7 +75,7 @@ for (const n of nodes) {
   const out = {
     name: n.name,
     type: n.type,
-    description: n.description || "",
+    description: unescapeHtml(n.description || ""),
     documentationLinks: n.documentationLinks.map((l) => l.uri),
     properties,
   };

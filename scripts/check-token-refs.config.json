@@ -1,5 +1,14 @@
 {
-  "allow": ["^--radix-", "^--font-(sans|serif|mono)$", "^--chart-"],
+  "allow": [
+    "^--radix-",
+    "^--(anchor|available|positioner)-(width|height)$",
+    "^--transform-origin$",
+    "^--(accordion|collapsible)-panel-(width|height)$",
+    "^--drawer-(swipe-movement-[xy]|snap-point-offset)$",
+    "^--popup-(width|height)$",
+    "^--font-(sans|serif|mono)$",
+    "^--chart-"
+  ],
   "allowByFile": {
     "apps/storybook/stories/Foundations/Design Tokens/color-contrast.stories.tsx": [
       "^--token$"

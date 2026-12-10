@@ -32,15 +32,17 @@ export function MobileNav({ links }: MobileNavProps) {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="Open menu"
-          className="h-11 w-11 md:hidden"
-        >
-          <Menu className="size-4" aria-hidden />
-        </Button>
+      <SheetTrigger
+        render={
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Open menu"
+            className="h-11 w-11 md:hidden"
+          />
+        }
+      >
+        <Menu className="size-4" aria-hidden />
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>

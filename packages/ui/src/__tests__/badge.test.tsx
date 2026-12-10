@@ -134,10 +134,10 @@ describe("Badge", () => {
       expect(screen.getAllByRole("button")).toHaveLength(1);
     });
 
-    it("leaves the icon and dismiss button to the child when asChild is used", () => {
+    it("leaves the icon and dismiss button to the child when render is used", () => {
       render(
-        <Badge asChild icon={Glyph} onDismiss={() => {}}>
-          <a href="/x">Link</a>
+        <Badge render={<a href="/x" />} icon={Glyph} onDismiss={() => {}}>
+          Link
         </Badge>
       );
       expect(screen.queryByTestId("glyph")).toBeNull();
@@ -446,7 +446,7 @@ describe("Badge", () => {
       expect(badge).toHaveClass("disabled:cursor-not-allowed");
     });
 
-    it("should auto-inject role=button and tabIndex=0 when interactive without asChild", () => {
+    it("should auto-inject role=button and tabIndex=0 when interactive without render", () => {
       render(<Badge interactive>Badge</Badge>);
       const badge = screen.getByRole("button");
       expect(badge).toHaveAttribute("tabindex", "0");
@@ -558,29 +558,25 @@ describe("Badge", () => {
     });
   });
 
-  describe("asChild Prop", () => {
-    it("should render as anchor when asChild with <a>", () => {
+  describe("render prop", () => {
+    it("should render as anchor when render with <a>", () => {
       const { container } = render(
-        <Badge asChild>
-          <a href="#docs">Documentation</a>
-        </Badge>
+        <Badge render={<a href="#docs" />}>Documentation</Badge>
       );
       expect((container.firstChild as HTMLElement).tagName).toBe("A");
     });
 
-    it("should render as button when asChild with <button>", () => {
+    it("should render as button when render with <button>", () => {
       const { container } = render(
-        <Badge asChild>
-          <button type="button">Action</button>
-        </Badge>
+        <Badge render={<button type="button" />}>Action</Badge>
       );
       expect((container.firstChild as HTMLElement).tagName).toBe("BUTTON");
     });
 
     it("should apply badge styles to child element", () => {
       const { container } = render(
-        <Badge asChild variant="success">
-          <a href="#docs">Success link</a>
+        <Badge render={<a href="#docs" />} variant="success">
+          Success link
         </Badge>
       );
       const el = container.firstChild as HTMLElement;
@@ -589,10 +585,10 @@ describe("Badge", () => {
       expect(el).toHaveClass("border-(length:--space-badge-border-width)");
     });
 
-    it("should apply interactive compound classes when both interactive and asChild", () => {
+    it("should apply interactive compound classes when both interactive and render", () => {
       const { container } = render(
-        <Badge interactive asChild variant="destructive">
-          <a href="#action">Danger</a>
+        <Badge interactive render={<a href="#action" />} variant="destructive">
+          Danger
         </Badge>
       );
       const el = container.firstChild as HTMLElement;
@@ -603,10 +599,10 @@ describe("Badge", () => {
       );
     });
 
-    it("should not inject role or tabIndex when asChild is true", () => {
+    it("should not inject role or tabIndex when render is set", () => {
       const { container } = render(
-        <Badge interactive asChild>
-          <a href="#link">Link Badge</a>
+        <Badge interactive render={<a href="#link" />}>
+          Link Badge
         </Badge>
       );
       const el = container.firstChild as HTMLElement;
@@ -615,20 +611,20 @@ describe("Badge", () => {
       expect(el).not.toHaveAttribute("tabindex");
     });
 
-    it("should pass accessibility audit with asChild anchor", async () => {
+    it("should pass accessibility audit with render anchor", async () => {
       const { container } = render(
-        <Badge interactive asChild variant="default">
-          <a href="#docs">Documentation</a>
+        <Badge interactive render={<a href="#docs" />} variant="default">
+          Documentation
         </Badge>
       );
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });
 
-    it("should pass accessibility audit with asChild button", async () => {
+    it("should pass accessibility audit with render button", async () => {
       const { container } = render(
-        <Badge interactive asChild variant="success">
-          <button type="button">Approve</button>
+        <Badge interactive render={<button type="button" />} variant="success">
+          Approve
         </Badge>
       );
       const results = await axe(container);

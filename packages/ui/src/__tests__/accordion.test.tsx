@@ -216,14 +216,17 @@ describe("Accordion", () => {
   });
 
   describe("Keyboard Navigation", () => {
-    it("should navigate with arrow keys", async () => {
+    // Base UI follows the WAI-ARIA authoring practices update that dropped roving focus from
+    // accordions: the triggers are ordinary tab stops and the arrow keys do not move between
+    // them (Radix's did). Plan 226 records this as an intended behaviour change.
+    it("should move between triggers with Tab", async () => {
       const user = userEvent.setup();
       render(<TestAccordion type="single" collapsible />);
 
       const trigger1 = screen.getByText("Section 1");
       trigger1.focus();
 
-      await user.keyboard("{ArrowDown}");
+      await user.tab();
 
       const trigger2 = screen.getByText("Section 2");
       expect(trigger2).toHaveFocus();
@@ -276,7 +279,7 @@ describe("Accordion", () => {
       await user.click(trigger);
 
       await waitFor(() => {
-        expect(trigger).toHaveAttribute("data-state", "open");
+        expect(trigger).toHaveAttribute("data-panel-open");
       });
     });
 

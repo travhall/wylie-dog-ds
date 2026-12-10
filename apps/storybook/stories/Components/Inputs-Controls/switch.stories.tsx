@@ -530,11 +530,11 @@ export const WithInteractions: Story = {
 
     // Try to toggle disabled switch with Space (should not work)
     await userEvent.keyboard(" ");
-    expect(disabledSwitch).toHaveAttribute("data-state", "unchecked");
+    expect(disabledSwitch).toHaveAttribute("data-unchecked");
 
     // Try to click disabled switch (should not work)
     await userEvent.click(disabledSwitch);
-    expect(disabledSwitch).toHaveAttribute("data-state", "unchecked");
+    expect(disabledSwitch).toHaveAttribute("data-unchecked");
 
     // Test 10: Try disabled checked switch
     await userEvent.click(disabledOnSwitch);

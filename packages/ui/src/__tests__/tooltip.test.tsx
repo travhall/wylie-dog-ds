@@ -23,7 +23,7 @@ const TestTooltip = ({
   sideOffset?: number;
   delayDuration?: number;
 }) => (
-  <TooltipProvider delayDuration={delayDuration}>
+  <TooltipProvider delay={delayDuration}>
     <Tooltip>
       <TooltipTrigger>Hover me</TooltipTrigger>
       <TooltipContent side={side} sideOffset={sideOffset}>
@@ -83,7 +83,7 @@ describe("Tooltip", () => {
       });
     });
 
-    it("should associate tooltip with trigger via aria-describedby", async () => {
+    it("exposes role=tooltip (Base UI does not set aria-describedby, so triggers need an aria-label)", async () => {
       const user = userEvent.setup();
       render(<TestTooltip />);
 
@@ -92,14 +92,14 @@ describe("Tooltip", () => {
 
       await waitFor(() => {
         const tooltip = screen.getByRole("tooltip");
-        const tooltipId = tooltip.getAttribute("id");
-        expect(trigger).toHaveAttribute("aria-describedby", tooltipId);
+        expect(tooltip).toBeInTheDocument();
+        expect(trigger).not.toHaveAttribute("aria-describedby");
       });
     });
 
     it("should support custom aria-label", async () => {
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger aria-label="Custom label">Trigger</TooltipTrigger>
             <TooltipContent>Content</TooltipContent>
@@ -350,7 +350,7 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Trigger</TooltipTrigger>
             <TooltipContent className="custom-tooltip-class">
@@ -378,7 +378,8 @@ describe("Tooltip", () => {
 
       await waitFor(() => {
         const tooltip = screen.getByRole("tooltip");
-        expect(tooltip).toHaveClass("z-(--tooltip-z-index)");
+        // the z-layer sits on the Positioner in Base UI
+        expect(tooltip.parentElement).toHaveClass("z-(--tooltip-z-index)");
       });
     });
 
@@ -406,7 +407,7 @@ describe("Tooltip", () => {
       const ref = React.createRef<HTMLDivElement>();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Trigger</TooltipTrigger>
             <TooltipContent ref={ref}>Content</TooltipContent>
@@ -427,10 +428,10 @@ describe("Tooltip", () => {
       const handleClick = vi.fn();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <button onClick={handleClick}>Click me</button>
+            <TooltipTrigger render={<button onClick={handleClick} />}>
+              Click me
             </TooltipTrigger>
             <TooltipContent>Button tooltip</TooltipContent>
           </Tooltip>
@@ -455,10 +456,10 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <button aria-label="Settings">⚙️</button>
+            <TooltipTrigger render={<button aria-label="Settings" />}>
+              ⚙️
             </TooltipTrigger>
             <TooltipContent>Open settings</TooltipContent>
           </Tooltip>
@@ -477,12 +478,10 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <span>
-                <button disabled>Disabled button</button>
-              </span>
+            <TooltipTrigger render={<span />}>
+              <button disabled>Disabled button</button>
             </TooltipTrigger>
             <TooltipContent>This action is disabled</TooltipContent>
           </Tooltip>
@@ -505,7 +504,7 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <div>
             <Tooltip>
               <TooltipTrigger>First</TooltipTrigger>
@@ -542,7 +541,7 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Info</TooltipTrigger>
             <TooltipContent>
@@ -573,7 +572,7 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Trigger</TooltipTrigger>
             <TooltipContent />
@@ -629,7 +628,7 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Info</TooltipTrigger>
             <TooltipContent>
@@ -686,13 +685,13 @@ describe("Tooltip", () => {
       await user.hover(trigger);
 
       await waitFor(() => {
-        expect(handleOpenChange).toHaveBeenCalledWith(true);
+        expect(handleOpenChange).toHaveBeenCalledWith(true, expect.anything());
       });
 
       await leave(user, trigger);
 
       await waitFor(() => {
-        expect(handleOpenChange).toHaveBeenCalledWith(false);
+        expect(handleOpenChange).toHaveBeenCalledWith(false, expect.anything());
       });
     });
 
@@ -715,7 +714,7 @@ describe("Tooltip", () => {
       render(
         <div style={{ height: "200px", overflow: "auto" }}>
           <div style={{ height: "400px" }}>
-            <TooltipProvider delayDuration={0}>
+            <TooltipProvider delay={0}>
               <Tooltip>
                 <TooltipTrigger>Scrollable trigger</TooltipTrigger>
                 <TooltipContent>Scrollable content</TooltipContent>
@@ -737,7 +736,7 @@ describe("Tooltip", () => {
       const user = userEvent.setup();
 
       render(
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider delay={0}>
           <Tooltip>
             <TooltipTrigger>Trigger</TooltipTrigger>
             <TooltipContent data-testid="custom-tooltip" id="tooltip-custom">

@@ -165,7 +165,7 @@ describe("Select", () => {
 
       await user.click(screen.getByText("Apple"));
 
-      expect(handleChange).toHaveBeenCalledWith("apple");
+      expect(handleChange).toHaveBeenCalledWith("apple", expect.anything());
     });
 
     it("should work as uncontrolled component", async () => {
@@ -182,8 +182,9 @@ describe("Select", () => {
 
       await user.click(screen.getByText("Orange"));
 
+      // The popup closes asynchronously, so read the answer off the trigger.
       await waitFor(() => {
-        expect(screen.getByText("Orange")).toBeInTheDocument();
+        expect(screen.getByRole("combobox")).toHaveTextContent("Orange");
       });
     });
 
@@ -267,12 +268,15 @@ describe("Select", () => {
         expect(screen.getByRole("listbox")).toBeInTheDocument();
       });
 
+      await waitFor(() =>
+        expect(screen.getAllByRole("option")[0]).toHaveFocus()
+      );
       await user.keyboard("{ArrowDown}");
       await user.keyboard("{ArrowDown}");
 
       // Should focus third item
       const options = screen.getAllByRole("option");
-      expect(options[2]).toHaveFocus();
+      await waitFor(() => expect(options[2]).toHaveFocus());
     });
 
     it("should select focused item with Enter", async () => {
@@ -288,11 +292,16 @@ describe("Select", () => {
         expect(screen.getByRole("listbox")).toBeInTheDocument();
       });
 
-      // Opening focuses the first item (Apple), so one ArrowDown lands on Banana
+      // Opening focuses the first item (Apple), once the popup has settled; one ArrowDown lands on Banana
+      await waitFor(() =>
+        expect(screen.getAllByRole("option")[0]).toHaveFocus()
+      );
       await user.keyboard("{ArrowDown}");
       await user.keyboard("{Enter}");
 
-      expect(handleChange).toHaveBeenCalledWith("banana");
+      await waitFor(() =>
+        expect(handleChange).toHaveBeenCalledWith("banana", expect.anything())
+      );
     });
 
     it("should close on Escape key", async () => {
@@ -421,7 +430,7 @@ describe("Select", () => {
 
       await waitFor(() => {
         const apple = screen.getByText("Apple");
-        expect(apple.closest("div")).toHaveClass(
+        expect(apple.closest("[role=option]")).toHaveClass(
           "text-(length:--font-size-select-trigger-font-size-sm)"
         );
       });
@@ -435,7 +444,7 @@ describe("Select", () => {
 
       await waitFor(() => {
         const apple = screen.getByText("Apple");
-        expect(apple.closest("div")).toHaveClass(
+        expect(apple.closest("[role=option]")).toHaveClass(
           "text-(length:--font-size-select-trigger-font-size-md)"
         );
       });
@@ -449,7 +458,7 @@ describe("Select", () => {
 
       await waitFor(() => {
         const apple = screen.getByText("Apple");
-        expect(apple.closest("div")).toHaveClass(
+        expect(apple.closest("[role=option]")).toHaveClass(
           "text-(length:--font-size-select-trigger-font-size-lg)"
         );
       });
@@ -639,9 +648,21 @@ describe("Select", () => {
       await user.click(screen.getByText("Orange"));
 
       expect(handleChange).toHaveBeenCalledTimes(3);
-      expect(handleChange).toHaveBeenNthCalledWith(1, "apple");
-      expect(handleChange).toHaveBeenNthCalledWith(2, "banana");
-      expect(handleChange).toHaveBeenNthCalledWith(3, "orange");
+      expect(handleChange).toHaveBeenNthCalledWith(
+        1,
+        "apple",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        2,
+        "banana",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        3,
+        "orange",
+        expect.anything()
+      );
     });
   });
 
@@ -727,7 +748,10 @@ describe("Select", () => {
       );
       await user.click(screen.getByText("Dashes"));
 
-      expect(handleChange).toHaveBeenCalledWith("value-with-dashes");
+      expect(handleChange).toHaveBeenCalledWith(
+        "value-with-dashes",
+        expect.anything()
+      );
     });
 
     it("should handle custom trigger content", async () => {

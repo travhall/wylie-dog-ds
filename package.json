@@ -13,6 +13,7 @@
     "check:focus": "node scripts/check-focus-classes.mjs",
     "check:focus-visible": "node scripts/check-focus-visible.mjs apps/storybook/storybook-static",
     "check:motion": "node scripts/check-motion.mjs",
+    "check:primitives": "node scripts/check-primitives.mjs",
     "check:raw-values": "node scripts/check-raw-values.mjs",
     "check:showcase-theme": "node scripts/check-showcase-theme.mjs",
     "check:tailwind-hints": "node scripts/check-tailwind-hints.mjs",

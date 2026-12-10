@@ -39,6 +39,12 @@
       "reason": "Behavioural (resize handle); no look at rest."
     },
     {
+      "component": "Radio",
+      "rule": "property-not-in-figma",
+      "property": "onValueChange",
+      "reason": "An event handler with no look; the manifest reads the word `none` from its change-reason type as an option list."
+    },
+    {
       "component": "Progress",
       "rule": "property-not-in-figma",
       "property": "size",
@@ -298,11 +304,6 @@
       "component": "Tooltip",
       "rule": "props-unreadable",
       "reason": "No props or cva variants in the component's source file (compound or Radix root); compared by name and variant structure only."
-    },
-    {
-      "component": "Form",
-      "rule": "props-unreadable",
-      "reason": "The Form root is a compound field (FormField, FormLabel, FormDescription, FormMessage in packages/ui/src/form.tsx) and the manifest lists no props for it; its Figma properties (error, required, label, message, showDescription) are compared by name and variant structure only."
     },
     {
       "component": "Button",
@@ -745,7 +746,7 @@
       "component": "Combobox",
       "rule": "inherited-property",
       "property": "disabled",
-      "reason": "The HTML `disabled` attribute on Radix Popover trigger button."
+      "reason": "The HTML `disabled` attribute on the Popover trigger button."
     },
     {
       "component": "Date Picker",
@@ -962,6 +963,44 @@
       "rule": "content-property-not-in-code",
       "property": "placeholder",
       "reason": "`placeholder` is the native attribute on the inner input, passed through; the Figma property edits its text."
+    },
+    {
+      "component": "Meter",
+      "rule": "missing-in-figma",
+      "reason": "New in plan 226 phase 5. Its meter.* component tokens reach Figma only with the owner's Token Bridge Pull; draw it in place after that."
+    },
+    {
+      "component": "Toolbar",
+      "rule": "missing-in-figma",
+      "reason": "New in plan 226 phase 5. Its toolbar.* component tokens reach Figma only with the owner's Token Bridge Pull; draw it in place after that."
+    },
+    {
+      "component": "Fieldset",
+      "rule": "missing-in-figma",
+      "reason": "New in plan 226 phase 5. Its fieldset.* component tokens reach Figma only with the owner's Token Bridge Pull; draw it in place after that."
+    },
+    {
+      "component": "Autocomplete",
+      "rule": "missing-in-figma",
+      "reason": "New in plan 226 phase 5. It is drawn as the Input with the Combobox list, so it waits for the same Figma pass as the other new components; draw it in place after the owner's Token Bridge Pull."
+    },
+    {
+      "component": "Form",
+      "rule": "inherited-property",
+      "property": "required",
+      "reason": "FormField `required` (packages/ui/src/form.tsx); the Form manifest entry lists the Base UI form root props, so the field-level prop is compared by name only."
+    },
+    {
+      "component": "Form",
+      "rule": "property-not-in-code",
+      "property": "error",
+      "reason": "FormField `error` (packages/ui/src/form.tsx), the field's invalid state; the Form manifest entry lists the form root props, so the field-level prop is compared by name only."
+    },
+    {
+      "component": "Number Field",
+      "rule": "content-property-not-in-code",
+      "property": "value",
+      "reason": "NumberField `value` is a number on the Base UI root (packages/ui/src/number-field.tsx); the Figma TEXT property edits the displayed number."
     }
   ]
 }

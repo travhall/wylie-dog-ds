@@ -61,8 +61,8 @@ export const Default: Story = {
   },
   render: (args) => (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open Sheet</Button>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open Sheet
       </SheetTrigger>
       <SheetContent side={args.side}>
         <SheetHeader>
@@ -83,8 +83,8 @@ export const Default: Story = {
           </FormField>
         </Form>
         <SheetFooter>
-          <SheetClose asChild>
-            <Button type="submit">Save changes</Button>
+          <SheetClose render={<Button type="submit" />}>
+            Save changes
           </SheetClose>
         </SheetFooter>
       </SheetContent>
@@ -102,8 +102,8 @@ export const FromLeft: Story = {
   },
   render: () => (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open from Left</Button>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open from Left
       </SheetTrigger>
       <SheetContent side="left">
         <SheetHeader>
@@ -142,8 +142,8 @@ export const FromTop: Story = {
   },
   render: () => (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open from Top</Button>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open from Top
       </SheetTrigger>
       <SheetContent side="top">
         <SheetHeader>
@@ -168,8 +168,8 @@ export const FromBottom: Story = {
   },
   render: () => (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open from Bottom</Button>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open from Bottom
       </SheetTrigger>
       <SheetContent side="bottom">
         <SheetHeader>
@@ -193,10 +193,8 @@ export const FromBottom: Story = {
           </Button>
         </div>
         <SheetFooter>
-          <SheetClose asChild>
-            <Button variant="outline" className="w-full">
-              Cancel
-            </Button>
+          <SheetClose render={<Button variant="outline" className="w-full" />}>
+            Cancel
           </SheetClose>
         </SheetFooter>
       </SheetContent>
@@ -215,8 +213,8 @@ export const WithInteractions: Story = {
   },
   render: () => (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open Sheet</Button>
+      <SheetTrigger render={<Button variant="outline" />}>
+        Open Sheet
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
@@ -232,8 +230,8 @@ export const WithInteractions: Story = {
           </FormField>
         </Form>
         <SheetFooter>
-          <SheetClose asChild>
-            <Button type="submit">Save changes</Button>
+          <SheetClose render={<Button type="submit" />}>
+            Save changes
           </SheetClose>
         </SheetFooter>
       </SheetContent>

@@ -23,7 +23,7 @@ const meta: Meta<typeof NavigationMenu> = {
     docs: {
       description: {
         component:
-          "A navigation menu component with dropdown submenus, hover interactions, and keyboard navigation support. Built on Radix UI primitives with full accessibility including ARIA attributes and focus management. Includes NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, and navigationMenuTriggerStyle utility for building complex navigation structures with nested dropdowns and rich content.",
+          "A navigation menu component with dropdown submenus, hover interactions, and keyboard navigation support. Built on Base UI primitives with full accessibility including ARIA attributes and focus management. Includes NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, and navigationMenuTriggerStyle utility for building complex navigation structures with nested dropdowns and rich content.",
       },
     },
   },
@@ -48,22 +48,22 @@ const meta: Meta<typeof NavigationMenu> = {
         category: "Appearance",
       },
     },
-    delayDuration: {
+    delay: {
       control: "number",
-      description: "The delay in milliseconds before a submenu opens on hover",
+      description: "The delay in milliseconds before a panel opens on hover",
       table: {
         type: { summary: "number" },
-        defaultValue: { summary: "200" },
+        defaultValue: { summary: "50" },
         category: "Behavior",
       },
     },
-    skipDelayDuration: {
+    closeDelay: {
       control: "number",
       description:
-        "The delay in milliseconds after a submenu closes before the hover delay is re-enabled",
+        "The delay in milliseconds before a panel closes on hover out",
       table: {
         type: { summary: "number" },
-        defaultValue: { summary: "300" },
+        defaultValue: { summary: "50" },
         category: "Behavior",
       },
     },
@@ -87,8 +87,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     orientation: "horizontal",
-    delayDuration: 200,
-    skipDelayDuration: 300,
+    delay: 200,
+    closeDelay: 300,
   },
   parameters: {
     docs: {
@@ -101,8 +101,8 @@ export const Default: Story = {
   render: (args) => (
     <NavigationMenu
       orientation={args.orientation}
-      delayDuration={args.delayDuration}
-      skipDelayDuration={args.skipDelayDuration}
+      delay={args.delay}
+      closeDelay={args.closeDelay}
     >
       <NavigationMenuList>
         <NavigationMenuItem>
@@ -115,19 +115,17 @@ export const Default: Story = {
           <NavigationMenuContent>
             <ul className="grid gap-3 p-6 md:w-100 lg:w-125 lg:grid-cols-[.75fr_1fr]">
               <li className="row-span-3">
-                <NavigationMenuLink asChild>
-                  <a
-                    className="flex h-full w-full select-none flex-col justify-end rounded-md bg-linear-to-b from-gray-100 dark:from-gray-900 to-gray-200 dark:to-gray-800 p-6 no-underline outline-none focus:shadow-md"
-                    href="#"
-                  >
-                    <div className="mb-2 mt-4 text-lg font-medium">
-                      Featured Product
-                    </div>
-                    <p className="text-sm leading-tight text-current/70">
-                      Discover our most popular item with advanced features and
-                      modern design.
-                    </p>
-                  </a>
+                <NavigationMenuLink
+                  className="flex h-full w-full select-none flex-col justify-end rounded-md bg-linear-to-b from-gray-100 dark:from-gray-900 to-gray-200 dark:to-gray-800 p-6 no-underline outline-none focus:shadow-md"
+                  href="#"
+                >
+                  <div className="mb-2 mt-4 text-lg font-medium">
+                    Featured Product
+                  </div>
+                  <p className="text-sm leading-tight text-current/70">
+                    Discover our most popular item with advanced features and
+                    modern design.
+                  </p>
                 </NavigationMenuLink>
               </li>
               <ListItem href="#" title="Web Apps">
@@ -183,17 +181,15 @@ const ListItem = React.forwardRef<
 >(({ className, title, children, ...props }, ref) => {
   return (
     <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn("space-y-1", navigationMenuLinkStyle, className)}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-current/70">
-            {children}
-          </p>
-        </a>
+      <NavigationMenuLink
+        ref={ref}
+        className={cn("space-y-1", navigationMenuLinkStyle, className)}
+        {...props}
+      >
+        <div className="text-sm font-medium leading-none">{title}</div>
+        <p className="line-clamp-2 text-sm leading-snug text-current/70">
+          {children}
+        </p>
       </NavigationMenuLink>
     </li>
   );
@@ -239,8 +235,8 @@ export const Simple: Story = {
 export const Vertical: Story = {
   args: {
     orientation: "vertical",
-    delayDuration: 200,
-    skipDelayDuration: 300,
+    delay: 200,
+    closeDelay: 300,
   },
   parameters: {
     docs: {
@@ -253,8 +249,8 @@ export const Vertical: Story = {
   render: (args) => (
     <NavigationMenu
       orientation={args.orientation}
-      delayDuration={args.delayDuration}
-      skipDelayDuration={args.skipDelayDuration}
+      delay={args.delay}
+      closeDelay={args.closeDelay}
     >
       <NavigationMenuList>
         <NavigationMenuItem>
@@ -487,6 +483,12 @@ export const WithInteractions: Story = {
 
     await waitFor(() =>
       expect(productsTrigger).toHaveAttribute("aria-expanded", "false")
+    );
+
+    // The panel animates out; leave the story only once it has gone, or its focus guards are
+    // still in the page when the accessibility check runs
+    await waitFor(() =>
+      expect(screen.queryByText("Analytics")).not.toBeInTheDocument()
     );
   },
 };

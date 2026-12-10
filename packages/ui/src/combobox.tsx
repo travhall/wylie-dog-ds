@@ -1,24 +1,20 @@
 "use client";
 
 import React from "react";
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
+import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 import { Icon } from "./icon";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
-import {
-  Command,
-  CommandEmpty,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "./command";
+import { popoverContentVariants } from "./popover";
 import { selectTriggerVariants } from "./lib/select-trigger";
+import { popupOrigin, popupAnchorWidth } from "./lib/popup";
+import { focusRingInsetClasses } from "./lib/utils";
 import { useOptionalFormField } from "./form-field-context";
 import { cn } from "./lib/utils";
 
-// A select you can search: a trigger that opens a popover holding a Command, so typing filters the
-// options and the arrow keys, Home, End and Enter move through and choose one. It is built from the
-// system's own Select trigger, Popover and Command, so it looks like a Select and filters like a
-// Command. One value at a time; `options` is a plain list, not compound parts.
+// A select you can search: a trigger that opens a popup holding a search box and the list, so
+// typing filters the options and the arrow keys, Home, End and Enter move through and choose one.
+// Built on Base UI's Combobox with the input inside the popup, and dressed as the system's Select
+// trigger, Popover and Command. One value at a time; `options` is a plain list, not compound parts.
 
 export interface ComboboxOption {
   /** What `value` and `onValueChange` carry. Must be unique in the list. */
@@ -70,6 +66,14 @@ const triggerIcons = {
   },
 } as const;
 
+const matches = (option: ComboboxOption, query: string) => {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return true;
+  return [option.label, option.value, ...(option.keywords ?? [])].some((text) =>
+    text.toLowerCase().includes(needle)
+  );
+};
+
 const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
   (
     {
@@ -90,12 +94,10 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
     ref
   ) => {
     const field = useOptionalFormField();
-    const listId = React.useId();
-    const [open, setOpen] = React.useState(false);
-    const [internalValue, setInternalValue] = React.useState(defaultValue);
-    const isControlled = valueProp !== undefined;
-    const value = isControlled ? valueProp : internalValue;
-    const selected = options.find((option) => option.value === value);
+    const toOption = (value: string | undefined) =>
+      value === undefined
+        ? undefined
+        : (options.find((option) => option.value === value) ?? null);
 
     const isError = error ?? field?.isInvalid ?? false;
     const describedBy = field
@@ -109,87 +111,101 @@ const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
         }
       : {};
 
-    const choose = (next: string) => {
-      if (!isControlled) setInternalValue(next);
-      onValueChange?.(next);
-      setOpen(false);
-    };
-
     const triggerIcon = triggerIcons[size];
 
     return (
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <button
-            ref={ref}
-            type="button"
-            role="combobox"
-            aria-expanded={open}
-            aria-haspopup="listbox"
-            aria-controls={open ? listId : undefined}
-            aria-invalid={isError || undefined}
-            data-placeholder={selected ? undefined : ""}
-            disabled={disabled}
-            className={cn(
-              selectTriggerVariants({ size, error: isError }),
-              className
-            )}
-            {...fieldProps}
-            {...props}
-          >
-            <span>{selected ? selected.label : placeholder}</span>
-            <Icon
-              icon={ChevronDownIcon}
-              size={triggerIcon.size}
-              className={triggerIcon.className}
-            />
-          </button>
-        </PopoverTrigger>
-        <PopoverContent
-          align="start"
-          aria-label={searchPlaceholder}
-          className="w-(--radix-popover-trigger-width) p-(--space-combobox-content-padding)"
+      <ComboboxPrimitive.Root<ComboboxOption>
+        items={options}
+        value={toOption(valueProp)}
+        defaultValue={toOption(defaultValue)}
+        onValueChange={(option) => onValueChange?.(option?.value ?? "")}
+        itemToStringLabel={(option) => option.label}
+        itemToStringValue={(option) => option.value}
+        isItemEqualToValue={(a, b) => a.value === b.value}
+        filter={(option, query) => matches(option, query)}
+        name={name}
+        disabled={disabled}
+      >
+        <ComboboxPrimitive.Trigger
+          ref={ref}
+          aria-invalid={isError || undefined}
+          className={cn(
+            selectTriggerVariants({ size, error: isError }),
+            className
+          )}
+          {...fieldProps}
+          {...props}
         >
-          <Command label={searchPlaceholder} defaultValue={selected?.value}>
-            <CommandInput placeholder={searchPlaceholder} />
-            <CommandList id={listId}>
-              <CommandEmpty>{emptyText}</CommandEmpty>
-              {options.map((option) => {
-                const isSelected = option.value === value;
-                return (
-                  <CommandItem
+          <span>
+            <ComboboxPrimitive.Value placeholder={placeholder} />
+          </span>
+          <Icon
+            icon={ChevronDownIcon}
+            size={triggerIcon.size}
+            className={triggerIcon.className}
+          />
+        </ComboboxPrimitive.Trigger>
+        <ComboboxPrimitive.Portal>
+          <ComboboxPrimitive.Positioner
+            align="start"
+            className="z-(--popover-z-index)"
+          >
+            <ComboboxPrimitive.Popup
+              aria-label={searchPlaceholder}
+              className={cn(
+                popoverContentVariants(),
+                popupOrigin,
+                popupAnchorWidth,
+                "p-(--space-combobox-content-padding) data-[side=bottom]:mt-(--space-popover-side-offset) data-[side=top]:mb-(--space-popover-side-offset)"
+              )}
+            >
+              <div className="flex items-center border-b-(length:--space-command-border-width) border-(--color-command-border) px-(--space-command-item-padding-x) focus-within:shadow-[inset_0_calc(-1*var(--space-focus-width))_0_0_var(--color-command-input-focus-border)]">
+                <Icon
+                  icon={SearchIcon}
+                  size="sm"
+                  className="me-(--space-command-item-indicator-margin-right) h-(--space-command-input-icon-size) w-(--space-command-input-icon-size) shrink-0 opacity-(--command-input-icon-opacity)"
+                  aria-hidden="true"
+                />
+                <ComboboxPrimitive.Input
+                  placeholder={searchPlaceholder}
+                  aria-label={searchPlaceholder}
+                  className="flex h-(--space-command-input-height) w-full rounded-(--space-command-content-radius) bg-transparent py-(--space-command-input-padding-y) text-(length:--font-size-command-item-font-size) leading-(--line-height-command-item-line-height) outline-hidden placeholder:text-(--color-command-placeholder) disabled:cursor-not-allowed disabled:opacity-(--command-opacity-disabled)"
+                />
+              </div>
+              <ComboboxPrimitive.Empty className="py-(--space-command-empty-padding-y) text-center text-(length:--font-size-command-item-font-size) leading-(--line-height-command-item-line-height) text-(--color-command-empty) empty:hidden">
+                {emptyText}
+              </ComboboxPrimitive.Empty>
+              <ComboboxPrimitive.List className="max-h-(--space-command-list-max-height) overflow-y-auto overflow-x-hidden">
+                {(option: ComboboxOption) => (
+                  <ComboboxPrimitive.Item
                     key={option.value}
-                    // cmdk matches on `value` and `keywords`; the label is a keyword so two
-                    // options may share a label and the search still finds both.
-                    value={option.value}
-                    keywords={[option.label, ...(option.keywords ?? [])]}
+                    value={option}
                     disabled={option.disabled}
-                    onSelect={() => choose(option.value)}
+                    className={cn(
+                      "relative flex cursor-default select-none items-center rounded-(--space-command-item-radius) px-(--space-command-item-padding-x) py-(--space-command-item-padding-y) text-(length:--font-size-command-item-font-size) leading-(--line-height-command-item-line-height) outline-hidden data-highlighted:bg-(--color-command-item-selected) data-highlighted:text-(--color-command-item-text-selected) data-disabled:pointer-events-none data-disabled:opacity-(--command-opacity-disabled)",
+                      focusRingInsetClasses
+                    )}
                   >
                     <span
                       className="me-(--space-command-item-indicator-margin-right) flex h-(--space-combobox-item-indicator-size) w-(--space-combobox-item-indicator-size) shrink-0 items-center justify-center"
                       aria-hidden="true"
                     >
-                      {isSelected ? (
+                      <ComboboxPrimitive.ItemIndicator>
                         <Icon
                           icon={CheckIcon}
                           size="sm"
                           className="h-(--space-combobox-item-indicator-size) w-(--space-combobox-item-indicator-size)"
                         />
-                      ) : null}
+                      </ComboboxPrimitive.ItemIndicator>
                     </span>
                     {option.label}
-                    {isSelected ? (
-                      <span className="sr-only">, selected</span>
-                    ) : null}
-                  </CommandItem>
-                );
-              })}
-            </CommandList>
-          </Command>
-        </PopoverContent>
-        {name ? <input type="hidden" name={name} value={value ?? ""} /> : null}
-      </Popover>
+                  </ComboboxPrimitive.Item>
+                )}
+              </ComboboxPrimitive.List>
+            </ComboboxPrimitive.Popup>
+          </ComboboxPrimitive.Positioner>
+        </ComboboxPrimitive.Portal>
+      </ComboboxPrimitive.Root>
     );
   }
 );

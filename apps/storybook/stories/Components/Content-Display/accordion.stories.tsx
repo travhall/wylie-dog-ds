@@ -529,13 +529,13 @@ export const WithInteractions: Story = {
     // Test 2: Click first accordion trigger to open
     const reactTrigger = canvas.getByRole("button", { name: /what is react/i });
     expect(reactTrigger).toBeInTheDocument();
-    expect(reactTrigger).toHaveAttribute("data-state", "closed");
+    expect(reactTrigger).toHaveAttribute("aria-expanded", "false");
 
     await userEvent.click(reactTrigger);
 
     // First accordion should be open
     await waitFor(() =>
-      expect(reactTrigger).toHaveAttribute("data-state", "open")
+      expect(reactTrigger).toHaveAttribute("aria-expanded", "true")
     );
     const reactContentOpen = canvas.getByText(/react is a javascript library/i);
     expect(reactContentOpen).toBeVisible();
@@ -547,7 +547,7 @@ export const WithInteractions: Story = {
     await userEvent.click(typescriptTrigger);
 
     await waitFor(() =>
-      expect(typescriptTrigger).toHaveAttribute("data-state", "open")
+      expect(typescriptTrigger).toHaveAttribute("aria-expanded", "true")
     );
     const typescriptContent = canvas.getByText(
       /typescript is a superset of javascript/i
@@ -555,7 +555,7 @@ export const WithInteractions: Story = {
     expect(typescriptContent).toBeVisible();
 
     // First accordion should be closed
-    expect(reactTrigger).toHaveAttribute("data-state", "closed");
+    expect(reactTrigger).toHaveAttribute("aria-expanded", "false");
 
     // Test 4: Test Enter key to toggle
     const tailwindTrigger = canvas.getByRole("button", {
@@ -567,7 +567,7 @@ export const WithInteractions: Story = {
     await userEvent.keyboard("{Enter}");
 
     await waitFor(() =>
-      expect(tailwindTrigger).toHaveAttribute("data-state", "open")
+      expect(tailwindTrigger).toHaveAttribute("aria-expanded", "true")
     );
     const tailwindContent = canvas.getByText(
       /tailwind css is a utility-first css framework/i
@@ -578,14 +578,14 @@ export const WithInteractions: Story = {
     await userEvent.keyboard(" ");
 
     await waitFor(() =>
-      expect(tailwindTrigger).toHaveAttribute("data-state", "closed")
+      expect(tailwindTrigger).toHaveAttribute("aria-expanded", "false")
     );
 
     // Test 6: Open an accordion and close it with click
     await userEvent.click(reactTrigger);
 
     await waitFor(() =>
-      expect(reactTrigger).toHaveAttribute("data-state", "open")
+      expect(reactTrigger).toHaveAttribute("aria-expanded", "true")
     );
     const reactContentReopened = canvas.getByText(
       /react is a javascript library/i
@@ -596,7 +596,7 @@ export const WithInteractions: Story = {
     await userEvent.click(reactTrigger);
 
     await waitFor(() =>
-      expect(reactTrigger).toHaveAttribute("data-state", "closed")
+      expect(reactTrigger).toHaveAttribute("aria-expanded", "false")
     );
   },
   parameters: {

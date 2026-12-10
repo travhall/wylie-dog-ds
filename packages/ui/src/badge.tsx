@@ -1,8 +1,8 @@
 // badge.tsx
 import React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { XIcon } from "lucide-react";
+import { renderElement, type RenderProp } from "./lib/render";
 import { cn, focusRingClasses } from "./lib/utils";
 import { Icon } from "./icon";
 
@@ -142,18 +142,18 @@ export interface BadgeProps
   extends
     React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {
-  /** Render the badge's styles on a child element (e.g. `<a>` or `<button>`). */
-  asChild?: boolean;
+  /** Render the badge's styles on another element, e.g. `render={<a href="/docs" />}`. */
+  render?: RenderProp<Record<string, unknown>>;
   /**
    * An icon before the label: a lucide-react icon or any component that renders an SVG. The badge
    * sizes it, draws its stroke and hides it from assistive technology, so the label has to carry
-   * the meaning. Not used with `asChild`: put the icon inside the child.
+   * the meaning. Not used with `render`: put the icon inside the element you render.
    */
   icon?: React.ElementType;
   /**
    * Shows a dismiss button after the label and calls this when it is pressed. The badge itself
    * stays non-interactive (a button inside a button is invalid), so it ignores `interactive` and
-   * `asChild`.
+   * `render`.
    */
   onDismiss?: React.MouseEventHandler<HTMLButtonElement>;
   /** The dismiss button's accessible name. Name what goes away: "Remove React". */
@@ -167,7 +167,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
       variant,
       size,
       interactive,
-      asChild = false,
+      render,
       icon,
       onDismiss,
       dismissLabel = "Dismiss",
@@ -177,8 +177,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
     },
     ref
   ) => {
-    const Comp = asChild ? Slot : "div";
-    const dismissible = !asChild && onDismiss !== undefined;
+    const dismissible = !render && onDismiss !== undefined;
     const isInteractive = Boolean(interactive) && !dismissible;
     const ariaDisabled = props["aria-disabled"];
     const disabled = ariaDisabled === true || ariaDisabled === "true";
@@ -191,7 +190,7 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
       }
     };
     // An aria-disabled badge is not a form control, so the browser will not stop its clicks:
-    // its own handler is skipped here (a child of `asChild` guards its own).
+    // its own handler is skipped here (an element passed to `render` guards its own).
     const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
       if (disabled) {
         event.preventDefault();
@@ -203,19 +202,20 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
     // div would stop a plain badge (no onClick, not aria-disabled) from rendering in a React Server
     // Component, and a static label is by far the most common use.
     const clickHandler = onClick || disabled ? handleClick : undefined;
-    return (
-      <Comp
-        ref={ref}
-        className={cn(
+    const asButton = isInteractive && !render;
+    return renderElement<Record<string, unknown>>("div", {
+      render,
+      ref,
+      props: {
+        className: cn(
           badgeVariants({ variant, size, interactive: isInteractive }),
           className
-        )}
-        {...(isInteractive && !asChild ? { role: "button", tabIndex: 0 } : {})}
-        {...props}
-        onClick={clickHandler}
-        {...(isInteractive && !asChild ? { onKeyDown: handleKeyDown } : {})}
-      >
-        {asChild ? (
+        ),
+        ...(asButton ? { role: "button", tabIndex: 0 } : {}),
+        ...props,
+        onClick: clickHandler,
+        ...(asButton ? { onKeyDown: handleKeyDown } : {}),
+        children: render ? (
           children
         ) : (
           <>
@@ -232,9 +232,9 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
               </button>
             )}
           </>
-        )}
-      </Comp>
-    );
+        ),
+      },
+    });
   }
 );
 

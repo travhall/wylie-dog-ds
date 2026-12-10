@@ -112,9 +112,12 @@ describe("Dialog", () => {
         expect(screen.getByRole("dialog")).toBeInTheDocument();
       });
 
-      // Close button should be focused first (as it's the close control)
+      // Close button should be focused first (as it's the close control). Base UI moves focus
+      // after the popup mounts, so under load it can land a tick later than the dialog appears.
       const closeButton = screen.getByRole("button", { name: "Close" });
-      expect(closeButton).toHaveFocus();
+      await waitFor(() => {
+        expect(closeButton).toHaveFocus();
+      });
     });
 
     it("should have accessible close button with sr-only text", async () => {
@@ -216,7 +219,7 @@ describe("Dialog", () => {
 
       await user.click(screen.getByText("Open Dialog"));
 
-      expect(handleOpenChange).toHaveBeenCalledWith(true);
+      expect(handleOpenChange).toHaveBeenCalledWith(true, expect.anything());
     });
 
     it("should call onOpenChange when closing", async () => {
@@ -234,7 +237,7 @@ describe("Dialog", () => {
       const closeButton = screen.getByRole("button", { name: "Close" });
       await user.click(closeButton);
 
-      expect(handleOpenChange).toHaveBeenCalledWith(false);
+      expect(handleOpenChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it("should work as controlled component", async () => {
@@ -334,19 +337,19 @@ describe("Dialog", () => {
 
       // Focus should start at close button
       const closeButton = screen.getByRole("button", { name: "Close" });
-      expect(closeButton).toHaveFocus();
+      await waitFor(() => expect(closeButton).toHaveFocus());
 
       // Tab to Cancel button
       await user.tab();
-      expect(screen.getByText("Cancel")).toHaveFocus();
+      await waitFor(() => expect(screen.getByText("Cancel")).toHaveFocus());
 
       // Tab to Save button
       await user.tab();
-      expect(screen.getByText("Save")).toHaveFocus();
+      await waitFor(() => expect(screen.getByText("Save")).toHaveFocus());
 
       // Tab should cycle back to close button
       await user.tab();
-      expect(closeButton).toHaveFocus();
+      await waitFor(() => expect(closeButton).toHaveFocus());
     });
 
     it("should restore focus to trigger when closed", async () => {

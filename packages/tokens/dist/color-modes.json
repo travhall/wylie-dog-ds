@@ -1395,6 +1395,30 @@
     "light": "oklch(0.202 0.011 47.84)",
     "dark": "oklch(0.977 0.003 65.02)"
   },
+  "color-meter-background": {
+    "light": "oklch(0.927 0.012 75.07)",
+    "dark": "oklch(0.202 0.011 47.84)"
+  },
+  "color-meter-default-fill": {
+    "light": "oklch(0.496 0.049 219.11)",
+    "dark": "oklch(0.496 0.049 219.11)"
+  },
+  "color-meter-destructive-fill": {
+    "light": "oklch(0.546 0.215 27.28)",
+    "dark": "oklch(0.546 0.215 27.28)"
+  },
+  "color-meter-success-fill": {
+    "light": "oklch(0.543 0.152 149.35)",
+    "dark": "oklch(0.543 0.152 149.35)"
+  },
+  "color-meter-value-text": {
+    "light": "oklch(0.33 0.024 47.79)",
+    "dark": "oklch(0.843 0.027 71)"
+  },
+  "color-meter-warning-fill": {
+    "light": "oklch(0.809 0.152 86)",
+    "dark": "oklch(0.809 0.152 86)"
+  },
   "color-navigation-active": {
     "light": "oklch(0.927 0.012 75.07)",
     "dark": "oklch(0.202 0.011 47.84)"
@@ -2286,6 +2310,14 @@
   "color-toggle-text-pressed": {
     "light": "oklch(0.991 0.003 264.36)",
     "dark": "oklch(0.991 0.003 264.36)"
+  },
+  "color-toolbar-background": {
+    "light": "oklch(0.991 0.003 264.36)",
+    "dark": "oklch(0.138 0.008 60.23)"
+  },
+  "color-toolbar-border": {
+    "light": "oklch(0.74 0.019 69.96)",
+    "dark": "oklch(0.397 0.018 63.78)"
   },
   "color-tooltip-background": {
     "light": "oklch(0.17 0.022 212.13)",

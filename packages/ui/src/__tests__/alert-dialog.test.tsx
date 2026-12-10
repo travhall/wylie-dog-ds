@@ -190,7 +190,7 @@ describe("AlertDialog", () => {
 
       await user.click(screen.getByText("Delete Account"));
 
-      expect(handleOpenChange).toHaveBeenCalledWith(true);
+      expect(handleOpenChange).toHaveBeenCalledWith(true, expect.anything());
     });
 
     it("should call onOpenChange when closing via cancel", async () => {
@@ -207,7 +207,7 @@ describe("AlertDialog", () => {
 
       await user.click(screen.getByText("Cancel"));
 
-      expect(handleOpenChange).toHaveBeenCalledWith(false);
+      expect(handleOpenChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it("should work as controlled component", async () => {
@@ -240,7 +240,7 @@ describe("AlertDialog", () => {
       await user.click(screen.getByText("Delete Account"));
 
       await waitFor(() => {
-        const overlay = document.querySelector('[data-state="open"]');
+        const overlay = document.querySelector("[data-open]");
         expect(overlay).toBeInTheDocument();
       });
     });
@@ -294,6 +294,17 @@ describe("AlertDialog", () => {
 
       await waitFor(() => {
         expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+      });
+    });
+
+    it("should move focus to Cancel when it opens", async () => {
+      const user = userEvent.setup();
+      render(<TestAlertDialog />);
+
+      await user.click(screen.getByText("Delete Account"));
+
+      await waitFor(() => {
+        expect(screen.getByText("Cancel")).toHaveFocus();
       });
     });
 

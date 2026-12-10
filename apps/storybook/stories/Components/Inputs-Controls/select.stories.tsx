@@ -22,7 +22,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          "Select component built on Radix UI primitives with keyboard navigation, search, and full accessibility support. Includes trigger, content, items, and separator sub-components.",
+          "Select component built on Base UI primitives with keyboard navigation, search, and full accessibility support. Includes trigger, content, items, and separator sub-components.",
       },
     },
   },
@@ -504,7 +504,7 @@ export const WithInteractions: Story = {
     expect(mangoOption).toBeInTheDocument();
 
     // Test 4: Click to select an option directly
-    // (Radix Select virtual-cursor keyboard nav doesn't replicate cleanly
+    // (Base UI Select keyboard nav is not reliable
     //  through Playwright synthetic events — test click selection instead)
     await userEvent.click(bananaOption);
 

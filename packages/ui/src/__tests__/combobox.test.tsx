@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { vi } from "vitest";
@@ -8,7 +8,7 @@ import { FormField, FormLabel } from "../form";
 
 expect.extend(toHaveNoViolations);
 
-// cmdk scrolls the highlighted item into view and Popper watches sizes; jsdom has neither.
+// Base UI scrolls the highlighted item into view and positions with a ResizeObserver; jsdom has neither.
 beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn();
   globalThis.ResizeObserver ??= class {
@@ -27,6 +27,18 @@ const frameworks: ComboboxOption[] = [
 
 const trigger = () => screen.getByRole("combobox", { name: /framework/i });
 
+// Base UI opens and closes asynchronously: wait for the list to appear, and for it to go.
+const open = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(trigger());
+  await screen.findByRole("listbox");
+  // Focus moves into the search box a moment after the popup opens
+  await waitFor(() =>
+    expect(document.querySelector("input[aria-autocomplete]")).toHaveFocus()
+  );
+};
+const closed = () =>
+  waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
+
 describe("Combobox", () => {
   describe("Accessibility", () => {
     it("passes an accessibility audit while closed", async () => {
@@ -39,7 +51,7 @@ describe("Combobox", () => {
     it("passes an accessibility audit while open", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       // The popover is portalled outside the render container; `region` only applies to whole pages.
       expect(
         await axe(document.body, { rules: { region: { enabled: false } } })
@@ -49,9 +61,10 @@ describe("Combobox", () => {
     it("exposes the combobox pattern on the trigger", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      expect(trigger()).toHaveAttribute("aria-haspopup", "listbox");
+      // The popup is a dialog holding the search box and the listbox
+      expect(trigger()).toHaveAttribute("aria-haspopup", "dialog");
       expect(trigger()).toHaveAttribute("aria-expanded", "false");
-      await user.click(trigger());
+      await open(user);
       expect(trigger()).toHaveAttribute("aria-expanded", "true");
       expect(screen.getByRole("listbox")).toBeInTheDocument();
     });
@@ -130,7 +143,7 @@ describe("Combobox", () => {
     it("lists every option when opened", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       expect(screen.getAllByRole("option")).toHaveLength(4);
     });
 
@@ -144,10 +157,10 @@ describe("Combobox", () => {
           onValueChange={onValueChange}
         />
       );
-      await user.click(trigger());
+      await open(user);
       await user.click(screen.getByRole("option", { name: "Remix" }));
       expect(onValueChange).toHaveBeenCalledWith("remix");
-      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+      await closed();
       expect(trigger()).toHaveTextContent("Remix");
     });
 
@@ -161,8 +174,9 @@ describe("Combobox", () => {
           onValueChange={onValueChange}
         />
       );
-      await user.click(trigger());
-      await user.keyboard("{ArrowDown}{Enter}");
+      await open(user);
+      // Nothing is highlighted on open, so the first arrow press lands on the first option
+      await user.keyboard("{ArrowDown}{ArrowDown}{Enter}");
       expect(onValueChange).toHaveBeenCalledWith("remix");
     });
 
@@ -176,7 +190,7 @@ describe("Combobox", () => {
           onValueChange={onValueChange}
         />
       );
-      await user.click(trigger());
+      await open(user);
       await user.click(screen.getByRole("option", { name: "SvelteKit" }));
       expect(onValueChange).not.toHaveBeenCalled();
     });
@@ -190,13 +204,15 @@ describe("Combobox", () => {
           defaultValue="astro"
         />
       );
-      await user.click(trigger());
-      expect(screen.getByRole("option", { name: /astro/i })).toHaveTextContent(
-        "Astro, selected"
+      await open(user);
+      expect(screen.getByRole("option", { name: /astro/i })).toHaveAttribute(
+        "aria-selected",
+        "true"
       );
-      expect(
-        screen.getByRole("option", { name: "Remix" })
-      ).not.toHaveTextContent("selected");
+      expect(screen.getByRole("option", { name: "Remix" })).toHaveAttribute(
+        "aria-selected",
+        "false"
+      );
     });
 
     it("starts on the chosen option", async () => {
@@ -208,7 +224,7 @@ describe("Combobox", () => {
           defaultValue="astro"
         />
       );
-      await user.click(trigger());
+      await open(user);
       expect(screen.getByRole("option", { name: /astro/i })).toHaveAttribute(
         "aria-selected",
         "true"
@@ -227,16 +243,17 @@ describe("Combobox", () => {
               value={value}
               onValueChange={setValue}
             />
-            <output>{value}</output>
+            <output data-testid="value">{value}</output>
           </>
         );
       };
       render(<Controlled />);
       expect(trigger()).toHaveTextContent("Next.js");
-      await user.click(trigger());
+      await open(user);
       await user.click(screen.getByRole("option", { name: "Astro" }));
       expect(trigger()).toHaveTextContent("Astro");
-      expect(screen.getByRole("status")).toHaveTextContent("astro");
+      await closed();
+      expect(screen.getByTestId("value")).toHaveTextContent("astro");
     });
 
     it("stays on the controlled value when the parent ignores the change", async () => {
@@ -244,7 +261,7 @@ describe("Combobox", () => {
       render(
         <Combobox aria-label="Framework" options={frameworks} value="next" />
       );
-      await user.click(trigger());
+      await open(user);
       await user.click(screen.getByRole("option", { name: "Astro" }));
       expect(trigger()).toHaveTextContent("Next.js");
     });
@@ -254,7 +271,7 @@ describe("Combobox", () => {
     it("filters the options as you type", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       await user.keyboard("astr");
       const options = screen.getAllByRole("option");
       expect(options).toHaveLength(1);
@@ -264,7 +281,7 @@ describe("Combobox", () => {
     it("matches keywords", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       await user.keyboard("react router");
       expect(screen.getByRole("option", { name: "Remix" })).toBeInTheDocument();
     });
@@ -278,7 +295,7 @@ describe("Combobox", () => {
           emptyText="Nothing here"
         />
       );
-      await user.click(trigger());
+      await open(user);
       await user.keyboard("zzzz");
       expect(screen.queryByRole("option")).not.toBeInTheDocument();
       expect(screen.getByRole("status")).toHaveTextContent("Nothing here");
@@ -293,7 +310,7 @@ describe("Combobox", () => {
           searchPlaceholder="Find a framework"
         />
       );
-      await user.click(trigger());
+      await open(user);
       expect(
         screen.getByPlaceholderText("Find a framework")
       ).toBeInTheDocument();
@@ -302,9 +319,10 @@ describe("Combobox", () => {
     it("clears the search when it is reopened", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       await user.keyboard("astr{Escape}");
-      await user.click(trigger());
+      await closed();
+      await open(user);
       expect(screen.getAllByRole("option")).toHaveLength(4);
     });
   });
@@ -313,9 +331,9 @@ describe("Combobox", () => {
     it("closes on Escape and returns focus to the trigger", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       await user.keyboard("{Escape}");
-      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+      await closed();
       expect(trigger()).toHaveFocus();
     });
   });
@@ -334,7 +352,7 @@ describe("Combobox", () => {
       );
       const form = container.querySelector("form") as HTMLFormElement;
       expect(new FormData(form).get("framework")).toBe("");
-      await user.click(trigger());
+      await open(user);
       await user.click(screen.getByRole("option", { name: "Astro" }));
       expect(new FormData(form).get("framework")).toBe("astro");
     });
@@ -342,7 +360,7 @@ describe("Combobox", () => {
     it("keeps options inside the listbox", async () => {
       const user = userEvent.setup();
       render(<Combobox aria-label="Framework" options={frameworks} />);
-      await user.click(trigger());
+      await open(user);
       expect(
         within(screen.getByRole("listbox")).getAllByRole("option")
       ).toHaveLength(4);

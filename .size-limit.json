@@ -50,31 +50,31 @@
     "name": "UI - Checkbox",
     "path": "packages/ui/dist/checkbox.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-checkbox"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Switch",
     "path": "packages/ui/dist/switch.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-switch"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Select",
     "path": "packages/ui/dist/select.js",
     "limit": "15 KB",
-    "ignore": ["react", "@radix-ui/react-select"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Dialog",
     "path": "packages/ui/dist/dialog.js",
     "limit": "15 KB",
-    "ignore": ["react", "@radix-ui/react-dialog"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Sheet",
     "path": "packages/ui/dist/sheet.js",
     "limit": "15 KB",
-    "ignore": ["react", "@radix-ui/react-dialog"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Toast",
@@ -92,31 +92,31 @@
     "name": "UI - AlertDialog",
     "path": "packages/ui/dist/alert-dialog.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-alert-dialog"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Avatar",
     "path": "packages/ui/dist/avatar.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-avatar"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Tooltip",
     "path": "packages/ui/dist/tooltip.js",
     "limit": "10 KB",
-    "ignore": ["react", "@radix-ui/react-tooltip"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - HoverCard",
     "path": "packages/ui/dist/hover-card.js",
     "limit": "10 KB",
-    "ignore": ["react", "@radix-ui/react-hover-card"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Popover",
     "path": "packages/ui/dist/popover.js",
     "limit": "10 KB",
-    "ignore": ["react", "@radix-ui/react-popover"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Progress",
@@ -133,62 +133,62 @@
   {
     "name": "UI - Accordion",
     "path": "packages/ui/dist/accordion.js",
-    "limit": "11.5 KB",
-    "ignore": ["react", "@radix-ui/react-accordion"]
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Tabs",
     "path": "packages/ui/dist/tabs.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-tabs"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - RadioGroup",
     "path": "packages/ui/dist/radio-group.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-radio-group"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Slider",
     "path": "packages/ui/dist/slider.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-slider"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Toggle",
     "path": "packages/ui/dist/toggle.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-toggle"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - ToggleGroup",
     "path": "packages/ui/dist/toggle-group.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-toggle-group"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - DropdownMenu",
     "path": "packages/ui/dist/dropdown-menu.js",
     "limit": "18 KB",
-    "ignore": ["react", "@radix-ui/react-dropdown-menu"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - ContextMenu",
     "path": "packages/ui/dist/context-menu.js",
     "limit": "18 KB",
-    "ignore": ["react", "@radix-ui/react-context-menu"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Menubar",
     "path": "packages/ui/dist/menubar.js",
     "limit": "20 KB",
-    "ignore": ["react", "@radix-ui/react-menubar"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - NavigationMenu",
     "path": "packages/ui/dist/navigation-menu.js",
     "limit": "24.5 KB",
-    "ignore": ["react", "@radix-ui/react-navigation-menu"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Command",
@@ -199,8 +199,8 @@
   {
     "name": "UI - Form",
     "path": "packages/ui/dist/form.js",
-    "limit": "10 KB",
-    "ignore": ["react"]
+    "limit": "10.5 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Table",
@@ -224,25 +224,25 @@
     "name": "UI - Separator",
     "path": "packages/ui/dist/separator.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-separator"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - AspectRatio",
     "path": "packages/ui/dist/aspect-ratio.js",
     "limit": "2 KB",
-    "ignore": ["react", "@radix-ui/react-aspect-ratio"]
+    "ignore": ["react"]
   },
   {
     "name": "UI - ScrollArea",
     "path": "packages/ui/dist/scroll-area.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-scroll-area"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Collapsible",
     "path": "packages/ui/dist/collapsible.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-collapsible"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Resizable",
@@ -277,20 +277,20 @@
   {
     "name": "UI - Compositions",
     "path": "packages/ui/dist/compositions/index.js",
-    "limit": "40 KB",
-    "ignore": ["react"]
+    "limit": "42 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Combobox",
     "path": "packages/ui/dist/combobox.js",
-    "limit": "41 KB",
-    "ignore": ["react"]
+    "limit": "34 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - DatePicker",
     "path": "packages/ui/dist/date-picker.js",
-    "limit": "55 KB",
-    "ignore": ["react"]
+    "limit": "35 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Spinner",
@@ -325,7 +325,7 @@
   {
     "name": "UI - DataTable",
     "path": "packages/ui/dist/data-table.js",
-    "limit": "36 KB",
+    "limit": "38.5 KB",
     "ignore": ["react"]
   },
   {
@@ -338,19 +338,19 @@
     "name": "UI - InputOtp",
     "path": "packages/ui/dist/input-otp.js",
     "limit": "15 KB",
-    "ignore": ["react"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Drawer",
     "path": "packages/ui/dist/drawer.js",
-    "limit": "33 KB",
-    "ignore": ["react"]
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Sidebar",
     "path": "packages/ui/dist/sidebar.js",
-    "limit": "30 KB",
-    "ignore": ["react"]
+    "limit": "16 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Chart",
@@ -368,7 +368,7 @@
     "name": "UI - NumberField",
     "path": "packages/ui/dist/number-field.js",
     "limit": "13.8 KB",
-    "ignore": ["react"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - TagInput",
@@ -387,5 +387,36 @@
     "path": "packages/ui/dist/color-picker.js",
     "limit": "12.5 KB",
     "ignore": ["react"]
+  },
+  {
+    "name": "Base UI floor (every migrated component together)",
+    "path": "packages/ui/dist/index.js",
+    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, AlertDialog, AlertDialogContent, Sheet, SheetContent, Popover, PopoverContent, HoverCard, HoverCardContent, Drawer, DrawerContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator, Select, SelectTrigger, SelectContent, SelectItem, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, ContextMenu, ContextMenuTrigger, ContextMenuContent, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, Form, FormField, FormLabel, InputOTP, InputOTPSlot, NumberField, Combobox, Autocomplete, Meter, Toolbar, ToolbarButton, ToolbarSeparator, Fieldset, FieldsetLegend }",
+    "limit": "165 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI - Meter",
+    "path": "packages/ui/dist/meter.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
+  },
+  {
+    "name": "UI - Toolbar",
+    "path": "packages/ui/dist/toolbar.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
+  },
+  {
+    "name": "UI - Fieldset",
+    "path": "packages/ui/dist/fieldset.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
+  },
+  {
+    "name": "UI - Autocomplete",
+    "path": "packages/ui/dist/autocomplete.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
   }
 ]

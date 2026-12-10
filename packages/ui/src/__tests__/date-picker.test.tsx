@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { vi } from "vitest";
@@ -168,7 +168,9 @@ describe("DatePicker", () => {
         chosen.getMonth(),
         chosen.getDate(),
       ]).toEqual([2024, 0, 20]);
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+      );
       expect(trigger()).toHaveTextContent("Jan 20, 2024");
     });
 
@@ -220,7 +222,9 @@ describe("DatePicker", () => {
       render(<DatePicker aria-label="Date" />);
       await user.click(trigger());
       await user.keyboard("{Escape}");
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+      );
       expect(trigger()).toHaveFocus();
     });
 
@@ -271,7 +275,9 @@ describe("DatePicker", () => {
       await user.click(day(10));
       expect(screen.getByRole("grid")).toBeInTheDocument();
       await user.click(day(14));
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+      );
       expect(onValueChange).toHaveBeenCalledTimes(2);
       const last = onValueChange.mock.calls[1][0] as DateRange;
       expect(last.from).toBeInstanceOf(Date);
@@ -291,7 +297,9 @@ describe("DatePicker", () => {
       await user.click(open());
       await user.click(day(2));
       await user.click(day(4));
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+      );
       await user.click(open());
       await user.click(day(8));
       expect(screen.getByRole("grid")).toBeInTheDocument();

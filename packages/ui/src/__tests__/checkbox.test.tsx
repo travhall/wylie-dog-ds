@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { vi } from "vitest";
 import { Checkbox } from "../checkbox";
+import { expectPrimitiveState } from "../lib/test-utils";
 
 expect.extend(toHaveNoViolations);
 
@@ -63,14 +64,14 @@ describe("Checkbox", () => {
       );
       const checkbox = screen.getByRole("checkbox");
 
-      expect(checkbox).toHaveAttribute("data-state", "unchecked");
+      expectPrimitiveState(checkbox, "unchecked");
 
       // Click is the standard way to activate a checkbox
       // Space key activation is handled internally by Radix UI
       checkbox.focus();
       fireEvent.click(checkbox);
 
-      expect(handleCheckedChange).toHaveBeenCalledWith(true);
+      expect(handleCheckedChange).toHaveBeenCalledWith(true, expect.anything());
     });
 
     it("should not be focusable when disabled", () => {
@@ -96,7 +97,7 @@ describe("Checkbox", () => {
       render(<Checkbox aria-label="Select all" checked="indeterminate" />);
       const checkbox = screen.getByRole("checkbox");
       expect(checkbox).toHaveAttribute("aria-checked", "mixed");
-      expect(checkbox).toHaveAttribute("data-state", "indeterminate");
+      expect(checkbox).toHaveAttribute("data-indeterminate");
     });
   });
 
@@ -104,7 +105,7 @@ describe("Checkbox", () => {
     it("should render unchecked by default", () => {
       render(<Checkbox aria-label="Accept terms" />);
       const checkbox = screen.getByRole("checkbox");
-      expect(checkbox).toHaveAttribute("data-state", "unchecked");
+      expectPrimitiveState(checkbox, "unchecked");
     });
 
     it("should toggle checked state on click", () => {
@@ -146,7 +147,7 @@ describe("Checkbox", () => {
         />
       );
       let checkbox = screen.getByRole("checkbox");
-      expect(checkbox).toHaveAttribute("data-state", "unchecked");
+      expectPrimitiveState(checkbox, "unchecked");
 
       rerender(
         <Checkbox
@@ -156,13 +157,13 @@ describe("Checkbox", () => {
         />
       );
       checkbox = screen.getByRole("checkbox");
-      expect(checkbox).toHaveAttribute("data-state", "checked");
+      expectPrimitiveState(checkbox, "checked");
     });
 
     it("should work as uncontrolled component with defaultChecked", () => {
       render(<Checkbox aria-label="Accept terms" defaultChecked />);
       const checkbox = screen.getByRole("checkbox");
-      expect(checkbox).toHaveAttribute("data-state", "checked");
+      expectPrimitiveState(checkbox, "checked");
     });
 
     it("should not toggle when disabled", () => {
@@ -280,7 +281,7 @@ describe("Checkbox", () => {
       const checkbox = screen.getByRole("checkbox");
 
       // Indicator should not be visible when unchecked
-      expect(checkbox).toHaveAttribute("data-state", "unchecked");
+      expectPrimitiveState(checkbox, "unchecked");
     });
   });
 
@@ -295,7 +296,7 @@ describe("Checkbox", () => {
     it("should handle controlled to uncontrolled switch", () => {
       const { unmount } = render(<Checkbox aria-label="Test" checked={true} />);
       const checkbox = screen.getByRole("checkbox");
-      expect(checkbox).toHaveAttribute("data-state", "checked");
+      expectPrimitiveState(checkbox, "checked");
 
       unmount();
       render(<Checkbox aria-label="Test" defaultChecked={false} />);
@@ -357,7 +358,7 @@ describe("Checkbox", () => {
       const label = screen.getByText("Accept Terms and Conditions");
       fireEvent.click(label);
       // After click, checkbox should be checked (label activates it)
-      expect(checkbox).toHaveAttribute("data-state", "checked");
+      expectPrimitiveState(checkbox, "checked");
     });
 
     it("should work in a form", () => {
@@ -443,7 +444,7 @@ describe("Checkbox", () => {
 
       // Should be indeterminate (1 of 3 selected)
       expect(checkbox).toHaveAttribute("aria-checked", "mixed");
-      expect(checkbox).toHaveAttribute("data-state", "indeterminate");
+      expect(checkbox).toHaveAttribute("data-indeterminate");
 
       // Indeterminate state should render a dash, not the checked checkmark
       expect(checkbox.querySelector("line")).toBeInTheDocument();
@@ -460,13 +461,13 @@ describe("Checkbox", () => {
       );
       const checkbox = screen.getByRole("checkbox");
 
-      expect(checkbox).toHaveAttribute("data-state", "indeterminate");
+      expect(checkbox).toHaveAttribute("data-indeterminate");
       expect(checkbox.querySelector("line")).toBeInTheDocument();
       expect(checkbox.querySelector("polyline")).not.toBeInTheDocument();
 
       rerender(<Checkbox aria-label="Test" checked />);
 
-      expect(checkbox).toHaveAttribute("data-state", "checked");
+      expectPrimitiveState(checkbox, "checked");
       expect(checkbox.querySelector("polyline")).toBeInTheDocument();
       expect(checkbox.querySelector("line")).not.toBeInTheDocument();
     });

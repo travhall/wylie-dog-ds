@@ -5,6 +5,8 @@ import {
   testScreenReaderAnnouncements,
   a11yTestPatterns,
   commonA11yTests,
+  expectPrimitiveState,
+  hasPrimitiveState,
 } from "../test-utils";
 
 describe("test-utils", () => {
@@ -138,6 +140,73 @@ describe("test-utils", () => {
         </div>
       );
       commonA11yTests.hasCorrectRole(getCustomComponent, "tabpanel");
+    });
+  });
+
+  describe("primitive state helpers", () => {
+    const withAttrs = (attrs: Record<string, string>) => {
+      const el = document.createElement("div");
+      for (const [name, value] of Object.entries(attrs))
+        el.setAttribute(name, value);
+      return el;
+    };
+
+    it("reads Radix data-state values", () => {
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "open" }), "open")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "closed" }), "closed")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "checked" }), "checked")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "unchecked" }), "unchecked")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "on" }), "pressed")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "off" }), "unpressed")
+      ).toBe(true);
+    });
+
+    it("reads Base UI state attributes", () => {
+      expect(hasPrimitiveState(withAttrs({ "data-open": "" }), "open")).toBe(
+        true
+      );
+      expect(
+        hasPrimitiveState(withAttrs({ "data-closed": "" }), "closed")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-checked": "" }), "checked")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-unchecked": "" }), "unchecked")
+      ).toBe(true);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-pressed": "" }), "pressed")
+      ).toBe(true);
+      expect(hasPrimitiveState(withAttrs({}), "unpressed")).toBe(true);
+    });
+
+    it("does not confuse one state with another", () => {
+      const open = withAttrs({ "data-open": "" });
+      expect(hasPrimitiveState(open, "closed")).toBe(false);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-state": "closed" }), "open")
+      ).toBe(false);
+      expect(
+        hasPrimitiveState(withAttrs({ "data-pressed": "" }), "unpressed")
+      ).toBe(false);
+    });
+
+    it("expectPrimitiveState passes on a match and names the attributes on a miss", () => {
+      expectPrimitiveState(withAttrs({ "data-open": "" }), "open");
+      expect(() =>
+        expectPrimitiveState(withAttrs({ "data-closed": "" }), "open")
+      ).toThrow(/data-closed/);
     });
   });
 });

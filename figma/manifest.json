@@ -3,7 +3,7 @@
   "fileKey": "tnVqOsygeKwyDH3BzWB1Yg",
   "file": "Wylie Dog Design System",
   "page": "Components",
-  "generatedAt": "2026-12-09T20:01:05.920Z",
+  "generatedAt": "2026-12-10T16:19:09.285Z",
   "count": 68,
   "components": [
     {
@@ -63,7 +63,7 @@
     {
       "name": "Alert Dialog",
       "type": "COMPONENT_SET",
-      "description": "Modal confirmation dialogs for destructive or important actions. Built on Radix UI primitives with proper focus management and accessibility support.",
+      "description": "Modal confirmation dialogs for destructive or important actions. Built on Base UI with proper focus management and accessibility support.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-alertdialog--docs"
       ],
@@ -513,7 +513,7 @@
     {
       "name": "Context Menu",
       "type": "COMPONENT_SET",
-      "description": "Right-click context menus with support for submenus, checkboxes, radio groups, and keyboard shortcuts. Built on Radix UI primitives with full accessibility support including ARIA attributes, focus management, and keyboard navigation (Arrow keys, Enter, Escape).",
+      "description": "Right-click context menus with support for submenus, checkboxes, radio groups, and keyboard shortcuts. Built on Base UI primitives with full accessibility support including ARIA attributes, focus management, and keyboard navigation (Arrow keys, Enter, Escape).",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-contextmenu--docs"
       ],
@@ -594,7 +594,7 @@
     {
       "name": "Dialog",
       "type": "COMPONENT_SET",
-      "description": "Modal dialog component with focus trapping and backdrop. Built on Radix UI primitives with full keyboard and screen reader support.",
+      "description": "Modal dialog component with focus trapping and backdrop. Built on Base UI with full keyboard and screen reader support.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-dialog--docs"
       ],
@@ -654,7 +654,7 @@
     {
       "name": "Drawer",
       "type": "COMPONENT_SET",
-      "description": "A draggable panel from any edge, built on vaul. direction picks the edge; snapPoints lets a bottom drawer rest at partial heights.",
+      "description": "A draggable panel from any edge, built on Base UI's Drawer. direction picks the edge; snapPoints lets a bottom drawer rest at partial heights.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-drawer--docs"
       ],
@@ -848,7 +848,7 @@
     {
       "name": "Hover Card",
       "type": "COMPONENT_SET",
-      "description": "Hover-triggered content cards for displaying additional information. Built on Radix UI primitives with flexible positioning.",
+      "description": "Hover-triggered content cards for displaying additional information. Built on Base UI with flexible positioning.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-hovercard--docs"
       ],
@@ -1105,7 +1105,7 @@
     {
       "name": "Menubar",
       "type": "COMPONENT_SET",
-      "description": "A horizontal menu bar with dropdown menus, commonly used for application navigation and actions. Built on Radix UI primitives with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes.",
+      "description": "A horizontal menu bar with dropdown menus, commonly used for application navigation and actions. Built on Base UI primitives with full accessibility including keyboard navigation (Arrow keys, Enter, Escape) and ARIA attributes.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-navigation-menubar--docs"
       ],
@@ -1153,7 +1153,7 @@
     {
       "name": "Navigation Menu",
       "type": "COMPONENT_SET",
-      "description": "A navigation menu component with dropdown submenus, hover interactions, and keyboard navigation support. Built on Radix UI primitives with full accessibility including ARIA attributes and focus management.",
+      "description": "A navigation menu component with dropdown submenus, hover interactions, and keyboard navigation support. Built on Base UI primitives with full accessibility including ARIA attributes and focus management.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-navigation-navigationmenu--docs"
       ],
@@ -1250,7 +1250,7 @@
     {
       "name": "Popover",
       "type": "COMPONENT_SET",
-      "description": "Click-triggered content overlays for displaying additional information, forms, or controls. Built on Radix UI primitives with flexible positioning.",
+      "description": "Click-triggered content overlays for displaying additional information, forms, or controls. Built on Base UI with flexible positioning.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-popover--docs"
       ],
@@ -1392,7 +1392,7 @@
     {
       "name": "Select",
       "type": "COMPONENT_SET",
-      "description": "Select component built on Radix UI primitives with keyboard navigation, search, and full accessibility support. Includes trigger, content, items, and separator sub-components.",
+      "description": "Select component built on Base UI primitives with keyboard navigation, search, and full accessibility support. Includes trigger, content, items, and separator sub-components.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-inputs-controls-select--docs"
       ],
@@ -1828,7 +1828,7 @@
     {
       "name": "Tooltip",
       "type": "COMPONENT_SET",
-      "description": "Tooltip component built on Radix UI primitives for displaying contextual information. Supports different positioning and provides excellent accessibility support.",
+      "description": "Tooltip component built on Base UI for displaying contextual information. TooltipProvider is optional: it lets tooltips on one page share their open delay, so moving between neighbouring triggers feels instant.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-overlays-popovers-tooltip--docs"
       ],

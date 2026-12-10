@@ -199,14 +199,14 @@ describe("Sidebar", () => {
       expect(dialog).toHaveTextContent("Settings");
     });
 
-    it("renders a link when asChild is set", () => {
+    it("renders a link when render is set", () => {
       render(
         <SidebarProvider>
           <Sidebar aria-label="Main">
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a href="/home">Home</a>
+                <SidebarMenuButton render={<a href="/home" />}>
+                  Home
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

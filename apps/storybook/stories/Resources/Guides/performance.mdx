@@ -1,4 +1,4 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Resources/Guides/Performance" />
 
@@ -14,10 +14,10 @@ Components are published as individual subpath exports. Always import from the s
 
 ```tsx
 // ✅ Correct — only imports Button
-import { Button } from '@wyliedog/ui/button';
+import { Button } from "@wyliedog/ui/button";
 
 // ❌ Incorrect — may pull in the entire library
-import { Button } from '@wyliedog/ui';
+import { Button } from "@wyliedog/ui";
 ```
 
 ### Analyze Your Bundle
@@ -57,7 +57,7 @@ pnpm add -D size-limit @size-limit/preset-react-app
 Memoize expensive renders and stable callback references:
 
 ```tsx
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useMemo } from "react";
 
 const UserCard = memo(({ user, onSelect }) => (
   <Card onClick={() => onSelect(user.id)}>
@@ -70,8 +70,8 @@ const handleSelect = useCallback((id: string) => {
   // handle selection
 }, []);
 
-const sortedUsers = useMemo(() =>
-  [...users].sort((a, b) => a.name.localeCompare(b.name)),
+const sortedUsers = useMemo(
+  () => [...users].sort((a, b) => a.name.localeCompare(b.name)),
   [users]
 );
 ```
@@ -93,7 +93,7 @@ Inline objects and functions create new references on every render, defeating me
 For lists with 50+ items, use a virtualizer to render only what's visible:
 
 ```tsx
-import { useVirtualizer } from '@tanstack/react-virtual';
+import { useVirtualizer } from "@tanstack/react-virtual";
 
 function VirtualList({ items }: { items: string[] }) {
   const parentRef = useRef<HTMLDivElement>(null);
@@ -126,19 +126,23 @@ function VirtualList({ items }: { items: string[] }) {
 Controlled forms with many fields re-render on every keystroke. Use an uncontrolled library for complex forms:
 
 ```tsx
-import { useForm } from 'react-hook-form';
-import { Input } from '@wyliedog/ui/input';
-import { Label } from '@wyliedog/ui/label';
-import { Button } from '@wyliedog/ui/button';
+import { useForm } from "react-hook-form";
+import { Input } from "@wyliedog/ui/input";
+import { Label } from "@wyliedog/ui/label";
+import { Button } from "@wyliedog/ui/button";
 
 function ProfileForm() {
-  const { register, handleSubmit, formState: { errors } } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
 
   return (
     <form onSubmit={handleSubmit(console.log)} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="name">Name</Label>
-        <Input id="name" {...register('name', { required: true })} />
+        <Input id="name" {...register("name", { required: true })} />
       </div>
       <Button type="submit">Save</Button>
     </form>
@@ -151,10 +155,10 @@ function ProfileForm() {
 Lazy-load heavy compositions (page layouts, dashboards) so they don't inflate your initial bundle:
 
 ```tsx
-import { lazy, Suspense } from 'react';
-import { Skeleton } from '@wyliedog/ui/skeleton';
+import { lazy, Suspense } from "react";
+import { Skeleton } from "@wyliedog/ui/skeleton";
 
-const Dashboard = lazy(() => import('./Dashboard'));
+const Dashboard = lazy(() => import("./Dashboard"));
 
 function App() {
   return (
@@ -170,6 +174,7 @@ function App() {
 ### In the Browser
 
 Use React DevTools Profiler to identify slow renders:
+
 1. Open React DevTools → Profiler tab
 2. Click Record, interact with your UI, click Stop
 3. Look for components with high render durations or unnecessary re-renders (grey bars)
@@ -180,11 +185,11 @@ Use Chrome DevTools Performance tab for a full timeline including layout, paint,
 
 Target these thresholds for a good user experience:
 
-| Metric | Good | Needs Work | Poor |
-|---|---|---|---|
-| LCP (Largest Contentful Paint) | < 2.5s | 2.5–4s | > 4s |
-| CLS (Cumulative Layout Shift) | < 0.1 | 0.1–0.25 | > 0.25 |
-| INP (Interaction to Next Paint) | < 200ms | 200–500ms | > 500ms |
+| Metric                          | Good    | Needs Work | Poor    |
+| ------------------------------- | ------- | ---------- | ------- |
+| LCP (Largest Contentful Paint)  | < 2.5s  | 2.5–4s     | > 4s    |
+| CLS (Cumulative Layout Shift)   | < 0.1   | 0.1–0.25   | > 0.25  |
+| INP (Interaction to Next Paint) | < 200ms | 200–500ms  | > 500ms |
 
 ### Performance Checklist
 

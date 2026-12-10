@@ -34,8 +34,8 @@ describe("AspectRatio", () => {
         </AspectRatio>
       );
       const wrapper = container.firstChild as HTMLElement;
-      // Radix UI AspectRatio uses padding-bottom trick
-      expect(wrapper).toHaveStyle({ position: "relative" });
+      // The frame holds the ratio with CSS `aspect-ratio`; the position class comes from Tailwind
+      expect(wrapper).toHaveClass("relative");
     });
 
     it("should apply 4:3 ratio", () => {
@@ -45,7 +45,7 @@ describe("AspectRatio", () => {
         </AspectRatio>
       );
       const wrapper = container.firstChild as HTMLElement;
-      expect(wrapper).toHaveStyle({ position: "relative" });
+      expect(wrapper).toHaveClass("relative");
     });
 
     it("should apply 1:1 (square) ratio", () => {
@@ -55,7 +55,7 @@ describe("AspectRatio", () => {
         </AspectRatio>
       );
       const wrapper = container.firstChild as HTMLElement;
-      expect(wrapper).toHaveStyle({ position: "relative" });
+      expect(wrapper).toHaveClass("relative");
     });
     // cSpell:ignore ultrawide
     it("should apply 21:9 (ultrawide) ratio", () => {
@@ -65,7 +65,7 @@ describe("AspectRatio", () => {
         </AspectRatio>
       );
       const wrapper = container.firstChild as HTMLElement;
-      expect(wrapper).toHaveStyle({ position: "relative" });
+      expect(wrapper).toHaveClass("relative");
     });
 
     it("should apply custom ratio", () => {
@@ -75,7 +75,7 @@ describe("AspectRatio", () => {
         </AspectRatio>
       );
       const wrapper = container.firstChild as HTMLElement;
-      expect(wrapper).toHaveStyle({ position: "relative" });
+      expect(wrapper).toHaveClass("relative");
     });
   });
 
@@ -152,7 +152,7 @@ describe("AspectRatio", () => {
         </AspectRatio>
       );
       const wrapper = container.firstChild as HTMLElement;
-      expect(wrapper).toHaveStyle({ position: "relative" });
+      expect(wrapper).toHaveClass("relative");
     });
   });
 

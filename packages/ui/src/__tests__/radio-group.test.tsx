@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { RadioGroup, RadioGroupItem } from "../radio-group";
+import { expectPrimitiveState } from "../lib/test-utils";
 
 expect.extend(toHaveNoViolations);
 
@@ -151,7 +152,7 @@ describe("RadioGroup", () => {
       const radio2 = screen.getByRole("radio", { name: "Option 2" });
       await user.click(radio2);
 
-      expect(handleChange).toHaveBeenCalledWith("option2");
+      expect(handleChange).toHaveBeenCalledWith("option2", expect.anything());
       expect(radio2).toHaveAttribute("aria-checked", "true");
     });
 
@@ -249,9 +250,9 @@ describe("RadioGroup", () => {
       const radios = screen.getAllByRole("radio");
 
       // Check data-state attribute
-      expect(radios[0]).toHaveAttribute("data-state", "unchecked");
-      expect(radios[1]).toHaveAttribute("data-state", "checked");
-      expect(radios[2]).toHaveAttribute("data-state", "unchecked");
+      expectPrimitiveState(radios[0], "unchecked");
+      expectPrimitiveState(radios[1], "checked");
+      expectPrimitiveState(radios[2], "unchecked");
     });
   });
 
@@ -310,7 +311,7 @@ describe("RadioGroup", () => {
 
       await user.keyboard(" ");
 
-      expect(handleChange).toHaveBeenCalledWith("option2");
+      expect(handleChange).toHaveBeenCalledWith("option2", expect.anything());
       expect(radios[1]).toHaveAttribute("aria-checked", "true");
     });
 
@@ -419,8 +420,8 @@ describe("RadioGroup", () => {
 
       const checkedRadio = screen.getByRole("radio", { name: "Option 1" });
       expect(checkedRadio).toHaveClass(
-        "data-[state=checked]:border-(--color-radio-border-checked)",
-        "data-[state=checked]:bg-(--color-radio-background-checked)"
+        "data-checked:border-(--color-radio-border-checked)",
+        "data-checked:bg-(--color-radio-background-checked)"
       );
     });
 
@@ -493,10 +494,26 @@ describe("RadioGroup", () => {
       await user.click(radio1);
 
       expect(handleChange).toHaveBeenCalledTimes(4);
-      expect(handleChange).toHaveBeenNthCalledWith(1, "option1");
-      expect(handleChange).toHaveBeenNthCalledWith(2, "option2");
-      expect(handleChange).toHaveBeenNthCalledWith(3, "option3");
-      expect(handleChange).toHaveBeenNthCalledWith(4, "option1");
+      expect(handleChange).toHaveBeenNthCalledWith(
+        1,
+        "option1",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        2,
+        "option2",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        3,
+        "option3",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        4,
+        "option1",
+        expect.anything()
+      );
     });
   });
 

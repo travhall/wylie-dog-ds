@@ -8603,6 +8603,21 @@
             "category": "spacing"
           }
         }
+      },
+      "duration-open": {
+        "$type": "duration",
+        "$value": "{transition.duration.slow}",
+        "$description": "Transition duration when the drawer slides in."
+      },
+      "duration-closed": {
+        "$type": "duration",
+        "$value": "{transition.duration.normal}",
+        "$description": "Transition duration when the drawer slides out."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{transition.easing.out}",
+        "$description": "Easing curve of the drawer sliding in and out, and of its scrim."
       }
     },
     "overlay": {
@@ -9676,6 +9691,127 @@
       "$type": "number",
       "$value": "{opacity.60}",
       "$description": "Opacity of the preset color buttons while the picker is disabled."
+    }
+  },
+  "meter": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.background.muted}",
+      "$description": "Fill of the meter track behind the bar."
+    },
+    "default-fill": {
+      "$type": "color",
+      "$value": "{color.background.accent}",
+      "$description": "Fill of the meter bar in its default variant."
+    },
+    "success-fill": {
+      "$type": "color",
+      "$value": "{color.background.success}",
+      "$description": "Fill of the meter bar in its success variant."
+    },
+    "warning-fill": {
+      "$type": "color",
+      "$value": "{color.background.warning}",
+      "$description": "Fill of the meter bar in its warning variant."
+    },
+    "destructive-fill": {
+      "$type": "color",
+      "$value": "{color.background.danger}",
+      "$description": "Fill of the meter bar in its destructive variant."
+    },
+    "value-text": {
+      "$type": "color",
+      "$value": "{color.foreground.muted}",
+      "$description": "Text color of the meter's value, shown beside its label."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Height of the meter track.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Gap between the label row and the track, and between the label and the value.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{border-radius.full}",
+      "$description": "Corner radius of the meter track and bar."
+    }
+  },
+  "toolbar": {
+    "background": {
+      "$type": "color",
+      "$value": "{color.background.default}",
+      "$description": "Fill of the toolbar bar."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Outline of the toolbar bar."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Width of the toolbar outline."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{border-radius.md}",
+      "$description": "Corner radius of the toolbar bar."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Space between the toolbar's edge and its controls.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Space between the controls, and between the controls and a separator.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    }
+  },
+  "fieldset": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.300}",
+      "$description": "Space between a fieldset's legend and its fields, and between the fields.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
+    },
+    "legend-gap": {
+      "$type": "dimension",
+      "$value": "{space.100}",
+      "$description": "Extra space between a fieldset's legend and its first field.",
+      "$extensions": {
+        "com.wyliedog.tokens": {
+          "category": "spacing"
+        }
+      }
     }
   }
 }

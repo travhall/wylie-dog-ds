@@ -80,11 +80,9 @@ export const Default: Story = {
         <h4 className="text-sm font-semibold">
           @peduarte starred 3 repositories
         </h4>
-        <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="sm">
-            <ChevronDownIcon className="h-4 w-4" />
-            <span className="sr-only">Toggle</span>
-          </Button>
+        <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+          <ChevronDownIcon className="h-4 w-4" />
+          <span className="sr-only">Toggle</span>
         </CollapsibleTrigger>
       </div>
       <div className="rounded-md border px-4 py-2 font-mono text-sm shadow-sm">
@@ -116,15 +114,13 @@ export const WithCustomTrigger: Story = {
       >
         <div className="flex items-center justify-between space-x-4 px-4">
           <h4 className="text-sm font-semibold">Advanced Settings</h4>
-          <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm">
-              {isOpen ? (
-                <MinusIcon className="h-4 w-4" />
-              ) : (
-                <PlusIcon className="h-4 w-4" />
-              )}
-              <span className="sr-only">Toggle advanced settings</span>
-            </Button>
+          <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+            {isOpen ? (
+              <MinusIcon className="h-4 w-4" />
+            ) : (
+              <PlusIcon className="h-4 w-4" />
+            )}
+            <span className="sr-only">Toggle advanced settings</span>
           </CollapsibleTrigger>
         </div>
 
@@ -512,11 +508,9 @@ export const WithInteractions: Story = {
     <Collapsible className="mx-auto w-full max-w-md space-y-2">
       <div className="flex items-center justify-between space-x-4 px-4">
         <h4 className="text-sm font-semibold">Project Files</h4>
-        <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="sm">
-            <ChevronDownIcon className="h-4 w-4" />
-            <span className="sr-only">Toggle files</span>
-          </Button>
+        <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+          <ChevronDownIcon className="h-4 w-4" />
+          <span className="sr-only">Toggle files</span>
         </CollapsibleTrigger>
       </div>
       <div className="rounded-md border px-4 py-2 font-mono text-sm shadow-sm">
@@ -551,13 +545,13 @@ export const WithInteractions: Story = {
     // Test 2: Find and click the trigger button to expand
     const triggerButton = canvas.getByRole("button", { name: /toggle files/i });
     expect(triggerButton).toBeInTheDocument();
-    expect(triggerButton).toHaveAttribute("data-state", "closed");
+    expect(triggerButton).toHaveAttribute("aria-expanded", "false");
 
     await userEvent.click(triggerButton);
 
     // Test 3: Collapsible is expanded, content is visible
     await waitFor(() =>
-      expect(triggerButton).toHaveAttribute("data-state", "open")
+      expect(triggerButton).toHaveAttribute("aria-expanded", "true")
     );
 
     const packageFile = canvas.getByText(/package\.json/i);
@@ -572,7 +566,7 @@ export const WithInteractions: Story = {
     await userEvent.click(triggerButton);
 
     await waitFor(() =>
-      expect(triggerButton).toHaveAttribute("data-state", "closed")
+      expect(triggerButton).toHaveAttribute("aria-expanded", "false")
     );
 
     // Hidden files should not be visible
@@ -588,7 +582,7 @@ export const WithInteractions: Story = {
     await userEvent.keyboard("{Enter}");
 
     await waitFor(() =>
-      expect(triggerButton).toHaveAttribute("data-state", "open")
+      expect(triggerButton).toHaveAttribute("aria-expanded", "true")
     );
     const expandedFile = canvas.getByText(/package\.json/i);
     expect(expandedFile).toBeVisible();
@@ -597,7 +591,7 @@ export const WithInteractions: Story = {
     await userEvent.keyboard(" ");
 
     await waitFor(() =>
-      expect(triggerButton).toHaveAttribute("data-state", "closed")
+      expect(triggerButton).toHaveAttribute("aria-expanded", "false")
     );
     await waitFor(() => {
       const file = canvas.queryByText(/package\.json/i);

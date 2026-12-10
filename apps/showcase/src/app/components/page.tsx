@@ -61,6 +61,7 @@ import {
   TooltipPreview,
 } from "./inputs/overlay-previews";
 import {
+  AutocompletePreview,
   ButtonGroupPreview,
   ChartPreview,
   ColorPickerPreview,
@@ -69,16 +70,19 @@ import {
   DatePickerPreview,
   DrawerPreview,
   EmptyPreview,
+  FieldsetPreview,
   FileUploadPreview,
   IconPreview,
   InputGroupPreview,
   InputOTPPreview,
   KbdPreview,
+  MeterPreview,
   NativeSelectPreview,
   NumberFieldPreview,
   SidebarPreview,
   SpinnerPreview,
   TagInputPreview,
+  ToolbarPreview,
   TypographyPreview,
 } from "./inputs/added-previews";
 import { SectionSubnav } from "@/components/section-subnav";
@@ -249,8 +253,8 @@ export default function ComponentsPage() {
 
               <p className="mt-6 max-w-lg text-lg text-(--color-foreground-muted) text-balance">
                 The full Wylie Dog catalog — every component is a typed React
-                export, wired to the OKLCH token system, with Radix UI
-                primitives underneath where they exist, and tested for{" "}
+                export, wired to the OKLCH token system, with Base UI primitives
+                underneath where they exist, and tested for{" "}
                 <span className="font-mono text-sm">WCAG 2.2 AA</span>.
               </p>
 
@@ -262,8 +266,8 @@ export default function ComponentsPage() {
                     value: String(meta.components.categories),
                   },
                   {
-                    label: "On Radix",
-                    value: `${meta.stack.radixBackedComponents}/${meta.components.count}`,
+                    label: "On Base UI",
+                    value: `${meta.stack.baseUiBackedComponents}/${meta.components.count}`,
                   },
                   { label: "Tested for", value: "WCAG 2.2" },
                 ].map(({ label, value }) => (
@@ -682,6 +686,14 @@ export default function ComponentsPage() {
 
             <CompCard
               live
+              name="Meter"
+              desc="A gauge for a value in a known range, such as storage used, with a label and the value beside it."
+              href="meter"
+              preview={<MeterPreview />}
+            />
+
+            <CompCard
+              live
               name="Skeleton"
               desc="Placeholder shapes — default, text, circular, rectangular — with a pulse animation."
               href="skeleton"
@@ -892,6 +904,30 @@ export default function ComponentsPage() {
 
             <CompCard
               live
+              name="Autocomplete"
+              desc="A text field that suggests as you type, and keeps whatever you write."
+              href="autocomplete"
+              preview={<AutocompletePreview />}
+            />
+
+            <CompCard
+              live
+              name="Fieldset"
+              desc="Groups related fields under a legend, so a screen reader names the group."
+              href="fieldset"
+              preview={<FieldsetPreview />}
+            />
+
+            <CompCard
+              live
+              name="Toolbar"
+              desc="A bar of controls that is one stop in the tab order; the arrow keys move between them."
+              href="toolbar"
+              preview={<ToolbarPreview />}
+            />
+
+            <CompCard
+              live
               name="File Upload"
               desc="A labelled drop zone around a real file input, with a list of files, progress and remove buttons."
               href="file-upload"
@@ -950,7 +986,7 @@ export default function ComponentsPage() {
             <CompCard
               live
               name="Scroll Area"
-              desc="Custom-styled scrollbars (Radix Scroll Area)."
+              desc="Custom-styled scrollbars (Base UI Scroll Area)."
               href="scroll-area"
               preview={<ScrollAreaPreview />}
             />
@@ -1023,7 +1059,7 @@ export default function ComponentsPage() {
             <CompCard
               live
               name="Tabs"
-              desc="Tabbed content panels in three sizes (Radix Tabs)."
+              desc="Tabbed content panels in three sizes (Base UI Tabs)."
               href="tabs"
               preview={<TabsPreview />}
             />
@@ -1049,7 +1085,7 @@ export default function ComponentsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <SectionHeader
             title="Overlays & Popovers"
-            desc="Anything that floats above the page — modal, sheet, popover, tooltip. All eight go through Radix's portal and share focus-trap and dismiss behavior."
+            desc="Anything that floats above the page — modal, sheet, popover, tooltip. All eight go through Base UI's portal and share focus-trap and dismiss behavior."
             count={categoryCount("Overlays-Popovers")}
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1135,8 +1171,8 @@ export default function ComponentsPage() {
             {[
               {
                 label: "Primitive layer",
-                value: "Radix UI",
-                desc: `${meta.stack.radixBackedComponents} of the ${meta.components.count} components wrap a Radix primitive (headless and accessible); the rest are plain forwardRef components.`,
+                value: "Base UI",
+                desc: `${meta.stack.baseUiBackedComponents} of the ${meta.components.count} components wrap a Base UI primitive (headless and accessible); the rest are plain forwardRef components.`,
               },
               {
                 label: "Type safety",

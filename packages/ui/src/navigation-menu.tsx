@@ -1,52 +1,70 @@
+"use client";
+
 import React from "react";
-import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
-import * as PopperPrimitive from "@radix-ui/react-popper";
-import { Portal } from "@radix-ui/react-portal";
+import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { ChevronDownIcon } from "lucide-react";
 import { Icon } from "./icon";
 import { cn, focusRingClasses } from "./lib/utils";
+import { popupOrigin } from "./lib/popup";
+
+// Base UI lets className be a function of state; our wrappers take a string so cn() can merge it.
+type WithStringClass<P> = Omit<P, "className"> & { className?: string };
+
+type Orientation = "horizontal" | "vertical";
+
+// Base UI puts no orientation attribute on its parts. The root carries `data-orientation` and is the
+// named group `nav`, so the list and triggers key off `group-data-[orientation=vertical]/nav` and
+// need no context: a hook here would break the site header, a server component that reaches
+// these parts through a shared build chunk (no "use client" there).
 
 const NavigationMenu = React.forwardRef<
-  React.ComponentRef<typeof NavigationMenuPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
->(({ className, children, ...props }, ref) => (
-  // The menu is the anchor the panel is placed from (see NavigationMenuViewport).
-  <PopperPrimitive.Root>
-    <PopperPrimitive.Anchor asChild>
-      <NavigationMenuPrimitive.Root
-        ref={ref}
-        className={cn(
-          "relative z-(--navigation-menu-z-index) flex max-w-max flex-1 items-center justify-center data-[orientation=vertical]:items-start data-[orientation=vertical]:justify-start",
-          className
-        )}
-        {...props}
-      >
-        {children}
-        <NavigationMenuViewport orientation={props.orientation} />
-      </NavigationMenuPrimitive.Root>
-    </PopperPrimitive.Anchor>
-  </PopperPrimitive.Root>
+  HTMLElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>
+  >
+>(({ className, children, orientation = "horizontal", ...props }, ref) => (
+  <NavigationMenuPrimitive.Root
+    ref={ref}
+    orientation={orientation}
+    data-orientation={orientation}
+    className={cn(
+      "group/nav relative z-(--navigation-menu-z-index) flex max-w-max flex-1 items-center justify-center data-[orientation=vertical]:items-start data-[orientation=vertical]:justify-start",
+      className
+    )}
+    {...props}
+  >
+    {children}
+    <NavigationMenuViewport orientation={orientation} />
+  </NavigationMenuPrimitive.Root>
 ));
-NavigationMenu.displayName = NavigationMenuPrimitive.Root.displayName;
+NavigationMenu.displayName = "NavigationMenu";
 
 const NavigationMenuList = React.forwardRef<
-  React.ComponentRef<typeof NavigationMenuPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>
+  HTMLUListElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.List>
+  >
 >(({ className, ...props }, ref) => (
   <NavigationMenuPrimitive.List
     ref={ref}
     className={cn(
       "group flex flex-1 list-none items-center justify-center space-x-(--space-navigation-menu-list-gap)",
       // vertical: the items stack, spaced by the same gap
-      "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:justify-start data-[orientation=vertical]:space-x-0 data-[orientation=vertical]:space-y-(--space-navigation-menu-list-gap)",
+      "group-data-[orientation=vertical]/nav:flex-col group-data-[orientation=vertical]/nav:items-stretch group-data-[orientation=vertical]/nav:justify-start group-data-[orientation=vertical]/nav:space-x-0 group-data-[orientation=vertical]/nav:space-y-(--space-navigation-menu-list-gap)",
       className
     )}
     {...props}
   />
 ));
-NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName;
+NavigationMenuList.displayName = "NavigationMenuList";
 
-const NavigationMenuItem = NavigationMenuPrimitive.Item;
+const NavigationMenuItem = React.forwardRef<
+  HTMLLIElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Item>
+  >
+>((props, ref) => <NavigationMenuPrimitive.Item ref={ref} {...props} />);
+NavigationMenuItem.displayName = "NavigationMenuItem";
 
 const navigationMenuTriggerStyle = cn(
   "group inline-flex h-(--space-navigation-menu-trigger-height) w-max items-center justify-center rounded-(--space-navigation-menu-trigger-radius) bg-(--color-navigation-background) text-(--color-navigation-text) px-(--space-navigation-menu-trigger-padding-x) py-(--space-navigation-menu-trigger-padding-y) text-(length:--font-size-navigation-menu-trigger-font-size) leading-(--line-height-navigation-menu-trigger-line-height) font-(--font-weight-navigation-menu-trigger-font-weight) transition-colors",
@@ -54,9 +72,9 @@ const navigationMenuTriggerStyle = cn(
   "focus:bg-(--color-navigation-highlighted) focus:text-(--color-navigation-text-highlighted)",
   focusRingClasses,
   "disabled:cursor-not-allowed disabled:opacity-(--navigation-opacity-disabled)",
-  "data-[active]:bg-(--color-navigation-active) data-[state=open]:bg-(--color-navigation-open)",
+  "data-[active]:bg-(--color-navigation-active) data-popup-open:bg-(--color-navigation-open)",
   // in a vertical list each item fills the row, its label first and its chevron last
-  "group-data-[orientation=vertical]:w-full group-data-[orientation=vertical]:justify-between"
+  "group-data-[orientation=vertical]/nav:w-full group-data-[orientation=vertical]/nav:justify-between"
 );
 
 // A link inside an open menu: a padded row with the trigger's hover, highlight and
@@ -70,8 +88,10 @@ const navigationMenuLinkStyle = cn(
 );
 
 const NavigationMenuTrigger = React.forwardRef<
-  React.ComponentRef<typeof NavigationMenuPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Trigger>
+  HTMLButtonElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Trigger>
+  >
 >(({ className, children, ...props }, ref) => (
   <NavigationMenuPrimitive.Trigger
     ref={ref}
@@ -82,85 +102,102 @@ const NavigationMenuTrigger = React.forwardRef<
     <Icon
       icon={ChevronDownIcon}
       size="sm"
-      className="relative top-(--space-navigation-menu-trigger-icon-offset-top) ms-(--space-navigation-menu-indicator-margin-left) h-(--space-navigation-menu-trigger-icon-size) w-(--space-navigation-menu-trigger-icon-size) transition duration-(--duration-navigation-menu-indicator-duration) group-data-[state=open]:rotate-180 group-data-[orientation=vertical]:-rotate-90 group-data-[orientation=vertical]:group-data-[state=open]:-rotate-90"
+      className="relative top-(--space-navigation-menu-trigger-icon-offset-top) ms-(--space-navigation-menu-indicator-margin-left) h-(--space-navigation-menu-trigger-icon-size) w-(--space-navigation-menu-trigger-icon-size) transition duration-(--duration-navigation-menu-indicator-duration) group-data-popup-open:rotate-180 group-data-[orientation=vertical]/nav:-rotate-90 group-data-[orientation=vertical]/nav:group-data-popup-open:-rotate-90"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
 ));
-NavigationMenuTrigger.displayName = NavigationMenuPrimitive.Trigger.displayName;
+NavigationMenuTrigger.displayName = "NavigationMenuTrigger";
 
 const NavigationMenuContent = React.forwardRef<
-  React.ComponentRef<typeof NavigationMenuPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Content>
+  HTMLDivElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Content>
+  >
 >(({ className, ...props }, ref) => (
   <NavigationMenuPrimitive.Content
     ref={ref}
     className={cn(
-      "left-0 top-0 w-full data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out md:absolute md:w-auto",
+      "wd-motion-fade [--wd-motion-duration:var(--duration-navigation-menu-viewport-duration)] [--wd-motion-easing:var(--navigation-menu-viewport-easing)] w-full md:w-auto",
       className
     )}
     {...props}
   />
 ));
-NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName;
+NavigationMenuContent.displayName = "NavigationMenuContent";
 
-const NavigationMenuLink = NavigationMenuPrimitive.Link;
+const NavigationMenuLink = React.forwardRef<
+  HTMLAnchorElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Link>
+  >
+>((props, ref) => <NavigationMenuPrimitive.Link ref={ref} {...props} />);
+NavigationMenuLink.displayName = "NavigationMenuLink";
 
-export interface NavigationMenuViewportProps extends React.ComponentPropsWithoutRef<
-  typeof NavigationMenuPrimitive.Viewport
-> {
-  /** Where the panel opens: below the menu, or beside it when the menu is vertical. */
-  orientation?: "horizontal" | "vertical";
-}
+export type NavigationMenuViewportProps = WithStringClass<
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Popup>
+> & {
+  /** Which side the panel opens on: below a horizontal menu, beside a vertical one. NavigationMenu sets it. */
+  orientation?: Orientation;
+};
 
 // Like the popover, dropdown menu and hover card, the panel is portalled to the body, so an
 // ancestor with overflow, a transform or its own stacking context (a docs canvas, a header)
-// cannot clip it or put it under something else. Radix Popper places it from the menu (the
-// anchor above), keeps it on screen, and follows scroll and resize. Both are Radix client
-// components, so this works from a server component (the site header) with no hooks here.
+// cannot clip it or put it under something else. Base UI's Positioner places it against the
+// open trigger, keeps it on screen, and follows scroll and resize; its Popup sizes itself to the
+// content that is showing. NavigationMenu renders this itself, so it works from a server
+// component (the site header) with no hooks here. Children sit in the popup before the content
+// (a NavigationMenuIndicator goes there).
 const NavigationMenuViewport = React.forwardRef<
-  React.ComponentRef<typeof NavigationMenuPrimitive.Viewport>,
+  HTMLDivElement,
   NavigationMenuViewportProps
->(({ className, orientation = "horizontal", ...props }, ref) => (
-  <Portal>
-    <PopperPrimitive.Content
-      side={orientation === "vertical" ? "right" : "bottom"}
-      align="start"
-      className="z-(--navigation-menu-z-index)"
-    >
-      <NavigationMenuPrimitive.Viewport
-        className={cn(
-          "wd-motion-pop [--wd-motion-duration:var(--duration-navigation-menu-viewport-duration)] [--wd-motion-easing:var(--navigation-menu-viewport-easing)] [--wd-motion-scale:var(--navigation-menu-viewport-scale)]",
-          "data-[orientation=vertical]:mt-0 data-[orientation=vertical]:ms-(--space-navigation-menu-indicator-margin-top)",
-          "origin-top-center relative mt-(--space-navigation-menu-indicator-margin-top) h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden rounded-(--space-navigation-menu-trigger-radius) border-(length:--space-navigation-menu-border-width) border-(--color-navigation-content-border) bg-(--color-navigation-content-background) text-(--color-navigation-content-text) shadow-(--shadow-navigation-menu-viewport-shadow) md:w-(--radix-navigation-menu-viewport-width)",
-          className
-        )}
-        ref={ref}
-        {...props}
-      />
-    </PopperPrimitive.Content>
-  </Portal>
-));
-NavigationMenuViewport.displayName =
-  NavigationMenuPrimitive.Viewport.displayName;
+>(({ className, children, orientation = "horizontal", ...props }, ref) => {
+  return (
+    <NavigationMenuPrimitive.Portal>
+      <NavigationMenuPrimitive.Positioner
+        side={orientation === "vertical" ? "right" : "bottom"}
+        align="start"
+        className="z-(--navigation-menu-z-index)"
+      >
+        <NavigationMenuPrimitive.Popup
+          ref={ref}
+          data-orientation={orientation}
+          className={cn(
+            "wd-motion-pop [--wd-motion-duration:var(--duration-navigation-menu-viewport-duration)] [--wd-motion-easing:var(--navigation-menu-viewport-easing)] [--wd-motion-scale:var(--navigation-menu-viewport-scale)]",
+            popupOrigin,
+            "data-[orientation=vertical]:mt-0 data-[orientation=vertical]:ms-(--space-navigation-menu-indicator-margin-top)",
+            "relative mt-(--space-navigation-menu-indicator-margin-top) h-(--popup-height) w-full overflow-hidden rounded-(--space-navigation-menu-trigger-radius) border-(length:--space-navigation-menu-border-width) border-(--color-navigation-content-border) bg-(--color-navigation-content-background) text-(--color-navigation-content-text) shadow-(--shadow-navigation-menu-viewport-shadow) md:w-(--popup-width)",
+            className
+          )}
+          {...props}
+        >
+          {children}
+          <NavigationMenuPrimitive.Viewport />
+        </NavigationMenuPrimitive.Popup>
+      </NavigationMenuPrimitive.Positioner>
+    </NavigationMenuPrimitive.Portal>
+  );
+});
+NavigationMenuViewport.displayName = "NavigationMenuViewport";
 
 const NavigationMenuIndicator = React.forwardRef<
-  React.ComponentRef<typeof NavigationMenuPrimitive.Indicator>,
-  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Indicator>
+  HTMLDivElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Arrow>
+  >
 >(({ className, ...props }, ref) => (
-  <NavigationMenuPrimitive.Indicator
+  <NavigationMenuPrimitive.Arrow
     ref={ref}
     className={cn(
-      "top-full z-(--navigation-menu-indicator-z-index) flex h-(--space-navigation-menu-indicator-height) items-end justify-center overflow-hidden data-[state=hidden]:fade-out data-[state=visible]:fade-in",
+      "z-(--navigation-menu-indicator-z-index) flex h-(--space-navigation-menu-indicator-height) items-end justify-center overflow-hidden",
       className
     )}
     {...props}
   >
     <div className="relative top-[60%] h-(--space-navigation-menu-arrow-size) w-(--space-navigation-menu-arrow-size) rotate-45 rounded-tl-(--space-navigation-menu-arrow-radius) bg-(--color-navigation-indicator) shadow-(--shadow-navigation-menu-arrow-shadow)" />
-  </NavigationMenuPrimitive.Indicator>
+  </NavigationMenuPrimitive.Arrow>
 ));
-NavigationMenuIndicator.displayName =
-  NavigationMenuPrimitive.Indicator.displayName;
+NavigationMenuIndicator.displayName = "NavigationMenuIndicator";
 
 export {
   navigationMenuTriggerStyle,

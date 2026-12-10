@@ -21,10 +21,10 @@ export function ComponentLayerSection() {
               No bespoke component shapes. Components in{" "}
               <span className="font-mono text-sm">@wyliedog/ui</span> are{" "}
               <span className="font-mono text-sm">forwardRef</span> wrappers,
-              {` ${meta.stack.radixBackedComponents} of them around a Radix primitive`}
+              {` ${meta.stack.baseUiBackedComponents} of them around a Base UI primitive`}
               , with CVA driving variants, Tailwind classes backed by tokens,
-              and an <span className="font-mono text-sm">asChild</span> escape
-              hatch through Slot where it applies. The excerpt below is
+              and a <span className="font-mono text-sm">render</span> escape
+              hatch from Base UI where it applies. The excerpt below is
               simplified.
             </p>
           </div>
@@ -394,8 +394,8 @@ export function ComponentLayerSection() {
               },
               {
                 n: "⑤",
-                title: "asChild via @radix-ui/react-slot",
-                desc: "Pass asChild to render any element or component as the root, preserving all Radix accessibility behavior without an extra DOM node.",
+                title: "render prop from Base UI",
+                desc: "Pass render to draw any element or component as the root, keeping Base UI's accessibility behavior without an extra DOM node.",
               },
             ].map((layer) => (
               <Card key={layer.n} className="gap-3 p-4 flex-row shadow-none">

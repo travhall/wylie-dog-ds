@@ -95,7 +95,7 @@ describe("Collapsible", () => {
       const trigger = screen.getByText("Toggle");
       await user.click(trigger);
 
-      expect(handleOpenChange).toHaveBeenCalledWith(true);
+      expect(handleOpenChange).toHaveBeenCalledWith(true, expect.anything());
     });
   });
 

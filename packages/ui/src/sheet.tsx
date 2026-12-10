@@ -1,7 +1,9 @@
+"use client";
+
 import { XIcon } from "lucide-react";
 import { Icon } from "./icon";
 import React from "react";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, focusRingClasses } from "./lib/utils";
 
@@ -67,6 +69,9 @@ export const sheetContentVariants = cva(
   }
 );
 
+// Base UI lets className be a function of state; our wrappers take a string so cn() can merge it.
+type WithStringClass<P> = Omit<P, "className"> & { className?: string };
+
 // Sheet Root and Trigger (using Dialog primitives)
 export const Sheet = DialogPrimitive.Root;
 export const SheetTrigger = DialogPrimitive.Trigger;
@@ -75,10 +80,12 @@ export const SheetPortal = DialogPrimitive.Portal;
 
 // Sheet Overlay
 export const SheetOverlay = React.forwardRef<
-  React.ComponentRef<typeof DialogPrimitive.Overlay>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
+  HTMLDivElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Backdrop>
+  >
 >(({ className, ...props }, ref) => (
-  <DialogPrimitive.Overlay
+  <DialogPrimitive.Backdrop
     className={cn(
       "wd-motion-fade [--wd-motion-duration:var(--duration-sheet-content-duration-open)] [--wd-motion-duration-closed:var(--duration-sheet-content-duration-closed)] [--wd-motion-easing:var(--sheet-content-easing)]",
       "fixed inset-0 z-(--sheet-overlay-z-index) backdrop-blur-sm",
@@ -89,42 +96,43 @@ export const SheetOverlay = React.forwardRef<
     ref={ref}
   />
 ));
-SheetOverlay.displayName = DialogPrimitive.Overlay.displayName;
+SheetOverlay.displayName = "SheetOverlay";
 
 // Sheet Content
 export interface SheetContentProps
   extends
-    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
+    WithStringClass<
+      React.ComponentPropsWithoutRef<typeof DialogPrimitive.Popup>
+    >,
     VariantProps<typeof sheetContentVariants> {}
 
-export const SheetContent = React.forwardRef<
-  React.ComponentRef<typeof DialogPrimitive.Content>,
-  SheetContentProps
->(({ side, size, className, children, ...props }, ref) => {
-  return (
-    <SheetPortal>
-      <SheetOverlay />
-      <DialogPrimitive.Content
-        ref={ref}
-        className={cn(sheetContentVariants({ side, size }), className)}
-        {...props}
-      >
-        {children}
-        <DialogPrimitive.Close
-          className={`absolute end-(--space-sheet-close-button-offset) top-(--space-sheet-close-button-offset) rounded-(--space-sheet-close-button-radius) text-(--color-sheet-close-button-text) opacity-(--sheet-close-button-opacity) transition-opacity hover:opacity-(--sheet-close-button-opacity-hover) ${focusRingClasses}`}
+export const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
+  ({ side, size, className, children, ...props }, ref) => {
+    return (
+      <SheetPortal>
+        <SheetOverlay />
+        <DialogPrimitive.Popup
+          ref={ref}
+          className={cn(sheetContentVariants({ side, size }), className)}
+          {...props}
         >
-          <Icon
-            icon={XIcon}
-            size="md"
-            className="h-(--space-sheet-close-button-icon-size) w-(--space-sheet-close-button-icon-size)"
-          />
-          <span className="sr-only">Close</span>
-        </DialogPrimitive.Close>
-      </DialogPrimitive.Content>
-    </SheetPortal>
-  );
-});
-SheetContent.displayName = DialogPrimitive.Content.displayName;
+          {children}
+          <DialogPrimitive.Close
+            className={`absolute end-(--space-sheet-close-button-offset) top-(--space-sheet-close-button-offset) rounded-(--space-sheet-close-button-radius) text-(--color-sheet-close-button-text) opacity-(--sheet-close-button-opacity) transition-opacity hover:opacity-(--sheet-close-button-opacity-hover) ${focusRingClasses}`}
+          >
+            <Icon
+              icon={XIcon}
+              size="md"
+              className="h-(--space-sheet-close-button-icon-size) w-(--space-sheet-close-button-icon-size)"
+            />
+            <span className="sr-only">Close</span>
+          </DialogPrimitive.Close>
+        </DialogPrimitive.Popup>
+      </SheetPortal>
+    );
+  }
+);
+SheetContent.displayName = "SheetContent";
 
 // Sheet Header
 export const SheetHeader = React.forwardRef<
@@ -164,8 +172,8 @@ SheetFooter.displayName = "SheetFooter";
 
 // Sheet Title
 export const SheetTitle = React.forwardRef<
-  React.ComponentRef<typeof DialogPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+  HTMLHeadingElement,
+  WithStringClass<React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
@@ -177,12 +185,14 @@ export const SheetTitle = React.forwardRef<
     {...props}
   />
 ));
-SheetTitle.displayName = DialogPrimitive.Title.displayName;
+SheetTitle.displayName = "SheetTitle";
 
 // Sheet Description
 export const SheetDescription = React.forwardRef<
-  React.ComponentRef<typeof DialogPrimitive.Description>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+  HTMLParagraphElement,
+  WithStringClass<
+    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+  >
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
@@ -194,4 +204,4 @@ export const SheetDescription = React.forwardRef<
     {...props}
   />
 ));
-SheetDescription.displayName = DialogPrimitive.Description.displayName;
+SheetDescription.displayName = "SheetDescription";
