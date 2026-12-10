@@ -17837,42 +17837,6 @@
         "variable": "var(--input-otp-separator-icon-size)",
         "description": "Size of the dash between groups of slots."
       },
-      "input-otp-caret-fill": {
-        "name": "inputOtpCaretFill",
-        "path": [
-          "input-otp",
-          "caret",
-          "fill"
-        ],
-        "value": "oklch(0.202 0.011 47.84)",
-        "type": "color",
-        "variable": "var(--color-input-otp-caret-fill)",
-        "description": "Color of the caret in the active slot. Pairs with `input.default.background`."
-      },
-      "input-otp-caret-width": {
-        "name": "inputOtpCaretWidth",
-        "path": [
-          "input-otp",
-          "caret",
-          "width"
-        ],
-        "value": "2px",
-        "type": "dimension",
-        "variable": "var(--input-otp-caret-width)",
-        "description": "Width of the caret in the active slot."
-      },
-      "input-otp-caret-height": {
-        "name": "inputOtpCaretHeight",
-        "path": [
-          "input-otp",
-          "caret",
-          "height"
-        ],
-        "value": "1rem",
-        "type": "spacing",
-        "variable": "var(--input-otp-caret-height)",
-        "description": "Height of the caret in the active slot."
-      },
       "input-otp-opacity-disabled": {
         "name": "inputOtpOpacityDisabled",
         "path": [

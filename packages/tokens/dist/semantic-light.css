@@ -1617,9 +1617,6 @@
   --space-input-otp-group-gap: 0.5rem;
   --color-input-otp-separator-text: oklch(0.33 0.024 47.79);
   --space-input-otp-separator-icon-size: 1rem;
-  --color-input-otp-caret-fill: oklch(0.202 0.011 47.84);
-  --space-input-otp-caret-width: 2px;
-  --space-input-otp-caret-height: 1rem;
   --input-otp-opacity-disabled: 0.6;
   --color-drawer-content-background: oklch(0.991 0.003 264.36);
   --color-drawer-content-border: oklch(0.74 0.019 69.96);

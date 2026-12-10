@@ -6079,21 +6079,6 @@
     "$value": "{icon.size.sm}",
     "$description": "Size of the dash between groups of slots."
   },
-  "input-otp.caret.fill": {
-    "$type": "color",
-    "$value": "{color.foreground.default}",
-    "$description": "Color of the caret in the active slot. Pairs with `input.default.background`."
-  },
-  "input-otp.caret.width": {
-    "$type": "dimension",
-    "$value": "{border-width.2}",
-    "$description": "Width of the caret in the active slot."
-  },
-  "input-otp.caret.height": {
-    "$type": "spacing",
-    "$value": "{space.200}",
-    "$description": "Height of the caret in the active slot."
-  },
   "input-otp.opacity-disabled": {
     "$type": "number",
     "$value": "{opacity.60}",

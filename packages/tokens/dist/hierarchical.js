@@ -352,8 +352,6 @@ export const spacing = {
   "stroke-width-md": "2px",
   "stroke-width-sm": "1.5px",
   "addon-icon-size": "1rem",
-  "caret-height": "1rem",
-  "caret-width": "2px",
   "group-gap": "0.5rem",
   "separator-icon-size": "1rem",
   "slot-border-width": "1px",

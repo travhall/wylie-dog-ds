@@ -363,7 +363,6 @@ export type CssVarName =
   | "--color-input-group-addon-text"
   | "--color-input-group-button-background-active"
   | "--color-input-group-button-background-hover"
-  | "--color-input-otp-caret-fill"
   | "--color-input-otp-separator-text"
   | "--color-input-placeholder"
   | "--color-kbd-background"
@@ -1381,8 +1380,6 @@ export type CssVarName =
   | "--space-input-group-addon-icon-size"
   | "--space-input-group-gap"
   | "--space-input-native-icon-size"
-  | "--space-input-otp-caret-height"
-  | "--space-input-otp-caret-width"
   | "--space-input-otp-group-gap"
   | "--space-input-otp-separator-icon-size"
   | "--space-input-otp-slot-border-width"
@@ -2165,7 +2162,6 @@ export declare const cssVars: Readonly<{
   "colorInputGroupAddonText": "--color-input-group-addon-text";
   "colorInputGroupButtonBackgroundActive": "--color-input-group-button-background-active";
   "colorInputGroupButtonBackgroundHover": "--color-input-group-button-background-hover";
-  "colorInputOtpCaretFill": "--color-input-otp-caret-fill";
   "colorInputOtpSeparatorText": "--color-input-otp-separator-text";
   "colorInputPlaceholder": "--color-input-placeholder";
   "colorKbdBackground": "--color-kbd-background";
@@ -3183,8 +3179,6 @@ export declare const cssVars: Readonly<{
   "spaceInputGroupAddonIconSize": "--space-input-group-addon-icon-size";
   "spaceInputGroupGap": "--space-input-group-gap";
   "spaceInputNativeIconSize": "--space-input-native-icon-size";
-  "spaceInputOtpCaretHeight": "--space-input-otp-caret-height";
-  "spaceInputOtpCaretWidth": "--space-input-otp-caret-width";
   "spaceInputOtpGroupGap": "--space-input-otp-group-gap";
   "spaceInputOtpSeparatorIconSize": "--space-input-otp-separator-icon-size";
   "spaceInputOtpSlotBorderWidth": "--space-input-otp-slot-border-width";
