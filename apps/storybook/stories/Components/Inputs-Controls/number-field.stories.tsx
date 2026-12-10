@@ -25,7 +25,7 @@ import { NumberField } from "@wyliedog/ui/number-field";
  * ```
  *
  * ## Accessibility
- * - A native spinbutton: name it with `aria-label` or a `FormLabel` in a `FormField`
+ * - A text field that announces itself as a number field (`aria-roledescription`): name it with `aria-label` or a `FormLabel` in a `FormField`
  * - The arrow keys step the number; the buttons stay out of the tab order and are named for pointer
  *   and screen reader users (`incrementLabel` and `decrementLabel` change the names for other languages)
  * - The buttons disable at `min` and `max` and when the field is disabled; a read-only field shows no buttons
@@ -116,10 +116,10 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Increase" }));
-    await expect(canvas.getByRole("spinbutton")).toHaveValue(3);
+    await expect(canvas.getByRole("textbox")).toHaveValue("3");
     await userEvent.click(canvas.getByRole("button", { name: "Decrease" }));
     await userEvent.click(canvas.getByRole("button", { name: "Decrease" }));
-    await expect(canvas.getByRole("spinbutton")).toHaveValue(1);
+    await expect(canvas.getByRole("textbox")).toHaveValue("1");
   },
 };
 
@@ -151,7 +151,7 @@ export const MinMax: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Increase" }));
-    await expect(canvas.getByRole("spinbutton")).toHaveValue(10);
+    await expect(canvas.getByRole("textbox")).toHaveValue("10");
     await expect(
       canvas.getByRole("button", { name: "Increase" })
     ).toBeDisabled();
@@ -242,8 +242,8 @@ export const InAForm: Story = {
     await expect(
       canvas.queryByText("Pick at least one seat.")
     ).not.toBeInTheDocument();
-    await expect(
-      canvas.getByRole("spinbutton", { name: /seats/i })
-    ).toHaveValue(1);
+    await expect(canvas.getByRole("textbox", { name: /seats/i })).toHaveValue(
+      "1"
+    );
   },
 };

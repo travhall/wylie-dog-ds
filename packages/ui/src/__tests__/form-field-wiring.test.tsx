@@ -99,7 +99,9 @@ describe.each(controls)("%s inside a FormField", (_name, make, role) => {
     const control = screen.getByRole(role);
     expect(control).toHaveAttribute("id", "mine");
     expect(control).not.toHaveAttribute("aria-invalid", "true");
-    expect(control).toHaveAttribute("aria-describedby", "elsewhere");
+    // Base UI's Field adds the field's description and message to what a Base UI control already
+    // points at, so the control's own reference stays and the field's are appended.
+    expect(control.getAttribute("aria-describedby")).toContain("elsewhere");
   });
 });
 

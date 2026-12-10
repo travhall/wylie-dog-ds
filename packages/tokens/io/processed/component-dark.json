@@ -6963,5 +6963,90 @@
     "$type": "number",
     "$value": "{opacity.60}",
     "$description": "Opacity of the preset color buttons while the picker is disabled."
+  },
+  "meter.background": {
+    "$type": "color",
+    "$value": "{color.background.muted}",
+    "$description": "Fill of the meter track behind the bar."
+  },
+  "meter.default-fill": {
+    "$type": "color",
+    "$value": "{color.background.accent}",
+    "$description": "Fill of the meter bar in its default variant."
+  },
+  "meter.success-fill": {
+    "$type": "color",
+    "$value": "{color.background.success}",
+    "$description": "Fill of the meter bar in its success variant."
+  },
+  "meter.warning-fill": {
+    "$type": "color",
+    "$value": "{color.background.warning}",
+    "$description": "Fill of the meter bar in its warning variant."
+  },
+  "meter.destructive-fill": {
+    "$type": "color",
+    "$value": "{color.background.danger}",
+    "$description": "Fill of the meter bar in its destructive variant."
+  },
+  "meter.value-text": {
+    "$type": "color",
+    "$value": "{color.foreground.muted}",
+    "$description": "Text color of the meter's value, shown beside its label."
+  },
+  "meter.height": {
+    "$type": "spacing",
+    "$value": "{space.100}",
+    "$description": "Height of the meter track."
+  },
+  "meter.gap": {
+    "$type": "spacing",
+    "$value": "{space.100}",
+    "$description": "Gap between the label row and the track, and between the label and the value."
+  },
+  "meter.radius": {
+    "$type": "dimension",
+    "$value": "{border-radius.full}",
+    "$description": "Corner radius of the meter track and bar."
+  },
+  "toolbar.background": {
+    "$type": "color",
+    "$value": "{color.background.default}",
+    "$description": "Fill of the toolbar bar."
+  },
+  "toolbar.border": {
+    "$type": "color",
+    "$value": "{color.border.default}",
+    "$description": "Outline of the toolbar bar."
+  },
+  "toolbar.border-width": {
+    "$type": "dimension",
+    "$value": "{border-width.1}",
+    "$description": "Width of the toolbar outline."
+  },
+  "toolbar.radius": {
+    "$type": "dimension",
+    "$value": "{border-radius.md}",
+    "$description": "Corner radius of the toolbar bar."
+  },
+  "toolbar.padding": {
+    "$type": "spacing",
+    "$value": "{space.100}",
+    "$description": "Space between the toolbar's edge and its controls."
+  },
+  "toolbar.gap": {
+    "$type": "spacing",
+    "$value": "{space.100}",
+    "$description": "Space between the controls, and between the controls and a separator."
+  },
+  "fieldset.gap": {
+    "$type": "spacing",
+    "$value": "{space.300}",
+    "$description": "Space between a fieldset's legend and its fields, and between the fields."
+  },
+  "fieldset.legend-gap": {
+    "$type": "spacing",
+    "$value": "{space.100}",
+    "$description": "Extra space between a fieldset's legend and its first field."
   }
 }

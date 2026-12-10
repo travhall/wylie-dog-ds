@@ -1208,6 +1208,11 @@
       "foreground": "color-picker.preset.border",
       "backgrounds": ["color.background.default"],
       "kind": "non-text"
+    },
+    {
+      "foreground": "meter.value-text",
+      "backgrounds": ["color.background.default", "color.background.raised"],
+      "kind": "text"
     }
   ],
   "knownFailures": [],

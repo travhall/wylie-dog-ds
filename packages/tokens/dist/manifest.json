@@ -19943,6 +19943,199 @@
         "variable": "var(--picker-opacity-disabled)",
         "description": "Opacity of the preset color buttons while the picker is disabled."
       }
+    },
+    "meter": {
+      "meter-background": {
+        "name": "meterBackground",
+        "path": [
+          "meter",
+          "background"
+        ],
+        "value": "oklch(0.927 0.012 75.07)",
+        "type": "color",
+        "variable": "var(--color-meter-background)",
+        "description": "Fill of the meter track behind the bar."
+      },
+      "meter-default-fill": {
+        "name": "meterDefaultFill",
+        "path": [
+          "meter",
+          "default-fill"
+        ],
+        "value": "oklch(0.496 0.049 219.11)",
+        "type": "color",
+        "variable": "var(--color-meter-default-fill)",
+        "description": "Fill of the meter bar in its default variant."
+      },
+      "meter-success-fill": {
+        "name": "meterSuccessFill",
+        "path": [
+          "meter",
+          "success-fill"
+        ],
+        "value": "oklch(0.543 0.152 149.35)",
+        "type": "color",
+        "variable": "var(--color-meter-success-fill)",
+        "description": "Fill of the meter bar in its success variant."
+      },
+      "meter-warning-fill": {
+        "name": "meterWarningFill",
+        "path": [
+          "meter",
+          "warning-fill"
+        ],
+        "value": "oklch(0.809 0.152 86)",
+        "type": "color",
+        "variable": "var(--color-meter-warning-fill)",
+        "description": "Fill of the meter bar in its warning variant."
+      },
+      "meter-destructive-fill": {
+        "name": "meterDestructiveFill",
+        "path": [
+          "meter",
+          "destructive-fill"
+        ],
+        "value": "oklch(0.546 0.215 27.28)",
+        "type": "color",
+        "variable": "var(--color-meter-destructive-fill)",
+        "description": "Fill of the meter bar in its destructive variant."
+      },
+      "meter-value-text": {
+        "name": "meterValueText",
+        "path": [
+          "meter",
+          "value-text"
+        ],
+        "value": "oklch(0.33 0.024 47.79)",
+        "type": "color",
+        "variable": "var(--color-meter-value-text)",
+        "description": "Text color of the meter's value, shown beside its label."
+      },
+      "meter-height": {
+        "name": "meterHeight",
+        "path": [
+          "meter",
+          "height"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--meter-height)",
+        "description": "Height of the meter track."
+      },
+      "meter-gap": {
+        "name": "meterGap",
+        "path": [
+          "meter",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--meter-gap)",
+        "description": "Gap between the label row and the track, and between the label and the value."
+      },
+      "meter-radius": {
+        "name": "meterRadius",
+        "path": [
+          "meter",
+          "radius"
+        ],
+        "value": "9999px",
+        "type": "dimension",
+        "variable": "var(--meter-radius)",
+        "description": "Corner radius of the meter track and bar."
+      }
+    },
+    "toolbar": {
+      "toolbar-background": {
+        "name": "toolbarBackground",
+        "path": [
+          "toolbar",
+          "background"
+        ],
+        "value": "oklch(0.991 0.003 264.36)",
+        "type": "color",
+        "variable": "var(--color-toolbar-background)",
+        "description": "Fill of the toolbar bar."
+      },
+      "toolbar-border": {
+        "name": "toolbarBorder",
+        "path": [
+          "toolbar",
+          "border"
+        ],
+        "value": "oklch(0.74 0.019 69.96)",
+        "type": "color",
+        "variable": "var(--color-toolbar-border)",
+        "description": "Outline of the toolbar bar."
+      },
+      "toolbar-border-width": {
+        "name": "toolbarBorderWidth",
+        "path": [
+          "toolbar",
+          "border-width"
+        ],
+        "value": "1px",
+        "type": "dimension",
+        "variable": "var(--toolbar-border-width)",
+        "description": "Width of the toolbar outline."
+      },
+      "toolbar-radius": {
+        "name": "toolbarRadius",
+        "path": [
+          "toolbar",
+          "radius"
+        ],
+        "value": "0.25rem",
+        "type": "dimension",
+        "variable": "var(--toolbar-radius)",
+        "description": "Corner radius of the toolbar bar."
+      },
+      "toolbar-padding": {
+        "name": "toolbarPadding",
+        "path": [
+          "toolbar",
+          "padding"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--toolbar-padding)",
+        "description": "Space between the toolbar's edge and its controls."
+      },
+      "toolbar-gap": {
+        "name": "toolbarGap",
+        "path": [
+          "toolbar",
+          "gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--toolbar-gap)",
+        "description": "Space between the controls, and between the controls and a separator."
+      }
+    },
+    "fieldset": {
+      "fieldset-gap": {
+        "name": "fieldsetGap",
+        "path": [
+          "fieldset",
+          "gap"
+        ],
+        "value": "1.5rem",
+        "type": "spacing",
+        "variable": "var(--fieldset-gap)",
+        "description": "Space between a fieldset's legend and its fields, and between the fields."
+      },
+      "fieldset-legend-gap": {
+        "name": "fieldsetLegendGap",
+        "path": [
+          "fieldset",
+          "legend-gap"
+        ],
+        "value": "0.5rem",
+        "type": "spacing",
+        "variable": "var(--fieldset-legend-gap)",
+        "description": "Extra space between a fieldset's legend and its first field."
+      }
     }
   }
 }

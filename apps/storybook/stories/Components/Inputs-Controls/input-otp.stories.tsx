@@ -37,10 +37,10 @@ type Args = Omit<InputOTPProps, "children" | "render">;
  * ```
  *
  * ## Accessibility
- * - One text field, so a screen reader announces a single control, not six
- * - Name it with `aria-label` or a `FormLabel` in a `FormField`
+ * - Every slot is a real input: typing moves on to the next, backspace steps back, the arrow keys move between slots and a pasted code fills them all
+ * - Name it with `aria-label` or a `FormLabel` in a `FormField`; the first slot takes the name and the others read "Character 2 of 6" and so on
  * - Asks the browser for a one-time code (`autocomplete`) and a numeric keypad (`inputmode`)
- * - The active slot draws the same focus indicator as the other fields; the separator is decorative
+ * - The focused slot draws the same focus indicator as the other fields; the separator is decorative
  */
 const meta: Meta<Args> = {
   title: "Components/Inputs & Controls/Input OTP",
@@ -50,7 +50,7 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component:
-          "A verification-code field built on `input-otp`. `onChange` receives the string; `onComplete` fires once when every slot is filled.",
+          "A verification-code field built on Base UI's OTP Field: a real input for each slot, so typing, paste, backspace and autofill all work. `onChange` receives the whole code as a string; `onComplete` fires once when every slot is filled.",
       },
     },
   },
@@ -61,10 +61,15 @@ const meta: Meta<Args> = {
       description: "How many characters the code has",
       table: { type: { summary: "number" }, category: "Behavior" },
     },
-    pattern: {
-      control: "text",
-      description: "A regular expression each change must match",
-      table: { type: { summary: "string" }, category: "Behavior" },
+    validationType: {
+      control: "radio",
+      options: ["numeric", "alpha", "alphanumeric", "none"],
+      description: "Which characters get in, typed or pasted",
+      table: {
+        type: { summary: '"numeric" | "alpha" | "alphanumeric" | "none"' },
+        defaultValue: { summary: '"numeric"' },
+        category: "Behavior",
+      },
     },
     disabled: {
       control: "boolean",
@@ -103,28 +108,34 @@ export const Default: Story = {
   render: (args) => <InputOTP {...args}>{sixSlots}</InputOTP>,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole("textbox", { name: "Verification code" });
-    await userEvent.type(input, "123456");
-    await expect(input).toHaveValue("123456");
+    const slots = canvas.getAllByRole("textbox");
+    await userEvent.click(slots[0]);
+    await userEvent.keyboard("123456");
+    await expect(slots.map((slot) => (slot as HTMLInputElement).value)).toEqual(
+      ["1", "2", "3", "4", "5", "6"]
+    );
   },
 };
 
-export const Digits: Story = {
-  args: { pattern: "^[0-9]*$" },
+export const Letters: Story = {
+  args: { validationType: "alpha" },
   render: (args) => <InputOTP {...args}>{sixSlots}</InputOTP>,
   parameters: {
     docs: {
       description: {
         story:
-          "`pattern` gates every change, typed or pasted. Here only digits get in.",
+          "`validationType` gates every change, typed or pasted: numeric (the default), alpha, alphanumeric or none. Here only letters get in.",
       },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole("textbox");
-    await userEvent.type(input, "1a2b3");
-    await expect(input).toHaveValue("123");
+    const slots = canvas.getAllByRole("textbox");
+    await userEvent.click(slots[0]);
+    await userEvent.keyboard("1a2b3");
+    await expect(slots.map((slot) => (slot as HTMLInputElement).value)).toEqual(
+      ["a", "b", "", "", "", ""]
+    );
   },
 };
 
@@ -170,7 +181,8 @@ export const Controlled: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByRole("textbox"), "123456");
+    await userEvent.click(canvas.getAllByRole("textbox")[0]);
+    await userEvent.keyboard("123456");
     await expect(canvas.getByText("Code entered.")).toBeInTheDocument();
   },
 };

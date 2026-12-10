@@ -66,3 +66,11 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
 - Base UI Select keeps a hidden list in the page after the trigger has had focus.
 - Menubar `loop` is `loopFocus`; ContextMenu has no `modal` or `dir`.
 - Combined floor for every migrated component so far: 132.5 kB brotli, limit 135 kB.
+
+### Phase 5 additions (what Base UI adds)
+
+- Form and FormField are Base UI's Form and Field; our context stays the source of invalid and required state.
+- InputOTP is a row of real inputs (`validationType` replaces `pattern`); NumberField is a textbox announced as a number
+  field; Combobox puts its search field in the popup.
+- New components: Meter, Toolbar, Fieldset and Autocomplete.
+- Combined floor for every migrated component: 162.3 kB brotli, limit 165 kB.

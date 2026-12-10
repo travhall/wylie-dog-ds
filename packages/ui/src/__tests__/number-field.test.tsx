@@ -8,7 +8,7 @@ import { NumberField } from "../number-field";
 
 expect.extend(toHaveNoViolations);
 
-const field = () => screen.getByRole("spinbutton");
+const field = () => screen.getByRole("textbox");
 const plus = () => screen.getByRole("button", { name: "Increase" });
 const minus = () => screen.getByRole("button", { name: "Decrease" });
 
@@ -20,11 +20,11 @@ describe("NumberField", () => {
       expect(results).toHaveNoViolations();
     });
 
-    it("is a spinbutton named by its label", () => {
+    it("is a text input named by its label and announced as a number field", () => {
       render(<NumberField aria-label="Quantity" />);
-      expect(
-        screen.getByRole("spinbutton", { name: "Quantity" })
-      ).toBeInTheDocument();
+      const input = screen.getByRole("textbox", { name: "Quantity" });
+      expect(input).toHaveAttribute("aria-roledescription", "Number field");
+      expect(input).toHaveAttribute("inputmode", "numeric");
     });
 
     it("names the buttons, and lets the labels change", () => {
@@ -78,24 +78,24 @@ describe("NumberField", () => {
       const user = userEvent.setup();
       render(<NumberField aria-label="Quantity" defaultValue={5} />);
       await user.click(plus());
-      expect(field()).toHaveValue(6);
+      expect(field()).toHaveValue("6");
       await user.click(minus());
       await user.click(minus());
-      expect(field()).toHaveValue(4);
+      expect(field()).toHaveValue("4");
     });
 
     it("steps by `step` and keeps decimals exact", async () => {
       const user = userEvent.setup();
       render(<NumberField aria-label="Price" defaultValue={0.1} step={0.2} />);
       await user.click(plus());
-      expect(field()).toHaveValue(0.3);
+      expect(field()).toHaveValue("0.3");
     });
 
-    it("starts from 0 when the field is empty", async () => {
+    it("seeds an empty field with 0 on the first press", async () => {
       const user = userEvent.setup();
       render(<NumberField aria-label="Quantity" />);
       await user.click(plus());
-      expect(field()).toHaveValue(1);
+      expect(field()).toHaveValue("0");
     });
 
     it("stops at min and max and disables the button there", async () => {
@@ -104,12 +104,12 @@ describe("NumberField", () => {
         <NumberField aria-label="Quantity" defaultValue={2} min={1} max={3} />
       );
       await user.click(minus());
-      expect(field()).toHaveValue(1);
-      expect(minus()).toBeDisabled();
+      expect(field()).toHaveValue("1");
+      expect(minus()).toHaveAttribute("aria-disabled", "true");
       await user.click(plus());
       await user.click(plus());
-      expect(field()).toHaveValue(3);
-      expect(plus()).toBeDisabled();
+      expect(field()).toHaveValue("3");
+      expect(plus()).toHaveAttribute("aria-disabled", "true");
     });
 
     it("clamps a typed number to the range when the field loses focus", async () => {
@@ -117,7 +117,7 @@ describe("NumberField", () => {
       render(<NumberField aria-label="Quantity" min={1} max={10} />);
       await user.type(field(), "42");
       await user.tab();
-      expect(field()).toHaveValue(10);
+      expect(field()).toHaveValue("10");
     });
 
     it("hides the buttons with showSteppers off", () => {
@@ -134,9 +134,9 @@ describe("NumberField", () => {
         <NumberField aria-label="Quantity" onValueChange={onValueChange} />
       );
       await user.type(field(), "12");
-      expect(onValueChange).toHaveBeenLastCalledWith(12);
+      expect(onValueChange).toHaveBeenLastCalledWith(12, expect.anything());
       await user.clear(field());
-      expect(onValueChange).toHaveBeenLastCalledWith(null);
+      expect(onValueChange).toHaveBeenLastCalledWith(null, expect.anything());
     });
 
     it("calls onValueChange when a button steps", async () => {
@@ -150,18 +150,18 @@ describe("NumberField", () => {
         />
       );
       await user.click(plus());
-      expect(onValueChange).toHaveBeenCalledWith(2);
+      expect(onValueChange).toHaveBeenCalledWith(2, expect.anything());
     });
 
     it("shows the value it is given and follows it when it changes", () => {
       const { rerender } = render(
         <NumberField aria-label="Quantity" value={3} onValueChange={vi.fn()} />
       );
-      expect(field()).toHaveValue(3);
+      expect(field()).toHaveValue("3");
       rerender(
         <NumberField aria-label="Quantity" value={8} onValueChange={vi.fn()} />
       );
-      expect(field()).toHaveValue(8);
+      expect(field()).toHaveValue("8");
     });
 
     it("keeps showing the value when a controlled field's parent ignores a change", async () => {
@@ -170,7 +170,7 @@ describe("NumberField", () => {
         <NumberField aria-label="Quantity" value={3} onValueChange={vi.fn()} />
       );
       await user.click(plus());
-      expect(field()).toHaveValue(3);
+      expect(field()).toHaveValue("3");
     });
 
     it("works as a controlled field with state", async () => {
@@ -187,9 +187,9 @@ describe("NumberField", () => {
       };
       render(<Controlled />);
       await user.click(plus());
-      expect(field()).toHaveValue(3);
+      expect(field()).toHaveValue("3");
       await user.clear(field());
-      expect(field()).toHaveValue(null);
+      expect(field()).toHaveValue("");
     });
 
     it("submits the number under its name in a form", () => {
@@ -207,14 +207,14 @@ describe("NumberField", () => {
     it("disables the field and both buttons", () => {
       render(<NumberField aria-label="Quantity" defaultValue={2} disabled />);
       expect(field()).toBeDisabled();
-      expect(plus()).toBeDisabled();
-      expect(minus()).toBeDisabled();
+      expect(plus()).toHaveAttribute("aria-disabled", "true");
+      expect(minus()).toHaveAttribute("aria-disabled", "true");
     });
 
     it("keeps the field readable and drops the buttons when read-only", () => {
       render(<NumberField aria-label="Quantity" defaultValue={2} readOnly />);
       expect(field()).toHaveAttribute("readonly");
-      expect(field()).toHaveValue(2);
+      expect(field()).toHaveValue("2");
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
 
@@ -229,7 +229,7 @@ describe("NumberField", () => {
       const ref = React.createRef<HTMLInputElement>();
       render(<NumberField ref={ref} aria-label="Quantity" />);
       expect(ref.current).toBeInstanceOf(HTMLInputElement);
-      expect(ref.current?.type).toBe("number");
+      expect(ref.current).toBe(field());
     });
 
     it("puts className on the group, not the input", () => {
@@ -238,11 +238,14 @@ describe("NumberField", () => {
       expect(field()).not.toHaveClass("custom-class");
     });
 
-    it("passes min, max and step to the input", () => {
-      render(<NumberField aria-label="Quantity" min={1} max={9} step={2} />);
-      expect(field()).toHaveAttribute("min", "1");
-      expect(field()).toHaveAttribute("max", "9");
-      expect(field()).toHaveAttribute("step", "2");
+    it("passes min, max and step to the hidden input that joins the form", () => {
+      const { container } = render(
+        <NumberField aria-label="Quantity" min={1} max={9} step={2} />
+      );
+      const hidden = container.querySelector('input[type="number"]')!;
+      expect(hidden).toHaveAttribute("min", "1");
+      expect(hidden).toHaveAttribute("max", "9");
+      expect(hidden).toHaveAttribute("step", "2");
     });
   });
 });

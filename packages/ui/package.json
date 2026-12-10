@@ -362,6 +362,26 @@
       "types": "./dist/color-picker.d.ts",
       "import": "./dist/color-picker.js",
       "require": "./dist/color-picker.cjs"
+    },
+    "./meter": {
+      "types": "./dist/meter.d.ts",
+      "import": "./dist/meter.js",
+      "require": "./dist/meter.cjs"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar.d.ts",
+      "import": "./dist/toolbar.js",
+      "require": "./dist/toolbar.cjs"
+    },
+    "./fieldset": {
+      "types": "./dist/fieldset.d.ts",
+      "import": "./dist/fieldset.js",
+      "require": "./dist/fieldset.cjs"
+    },
+    "./autocomplete": {
+      "types": "./dist/autocomplete.d.ts",
+      "import": "./dist/autocomplete.js",
+      "require": "./dist/autocomplete.cjs"
     }
   },
   "files": [
@@ -414,7 +434,6 @@
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
-    "input-otp": "^1.5.0",
     "lucide-react": "^1.88.0",
     "react-day-picker": "^10.0.2",
     "react-is": "^19.3.1",

@@ -61,6 +61,7 @@ import {
   TooltipPreview,
 } from "./inputs/overlay-previews";
 import {
+  AutocompletePreview,
   ButtonGroupPreview,
   ChartPreview,
   ColorPickerPreview,
@@ -69,16 +70,19 @@ import {
   DatePickerPreview,
   DrawerPreview,
   EmptyPreview,
+  FieldsetPreview,
   FileUploadPreview,
   IconPreview,
   InputGroupPreview,
   InputOTPPreview,
   KbdPreview,
+  MeterPreview,
   NativeSelectPreview,
   NumberFieldPreview,
   SidebarPreview,
   SpinnerPreview,
   TagInputPreview,
+  ToolbarPreview,
   TypographyPreview,
 } from "./inputs/added-previews";
 import { SectionSubnav } from "@/components/section-subnav";
@@ -682,6 +686,14 @@ export default function ComponentsPage() {
 
             <CompCard
               live
+              name="Meter"
+              desc="A gauge for a value in a known range, such as storage used, with a label and the value beside it."
+              href="meter"
+              preview={<MeterPreview />}
+            />
+
+            <CompCard
+              live
               name="Skeleton"
               desc="Placeholder shapes — default, text, circular, rectangular — with a pulse animation."
               href="skeleton"
@@ -888,6 +900,30 @@ export default function ComponentsPage() {
               desc="Type and press Enter or a comma to turn text into removable tags; paste a list and it splits."
               href="tag-input"
               preview={<TagInputPreview />}
+            />
+
+            <CompCard
+              live
+              name="Autocomplete"
+              desc="A text field that suggests as you type, and keeps whatever you write."
+              href="autocomplete"
+              preview={<AutocompletePreview />}
+            />
+
+            <CompCard
+              live
+              name="Fieldset"
+              desc="Groups related fields under a legend, so a screen reader names the group."
+              href="fieldset"
+              preview={<FieldsetPreview />}
+            />
+
+            <CompCard
+              live
+              name="Toolbar"
+              desc="A bar of controls that is one stop in the tab order; the arrow keys move between them."
+              href="toolbar"
+              preview={<ToolbarPreview />}
             />
 
             <CompCard

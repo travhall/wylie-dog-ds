@@ -199,8 +199,8 @@
   {
     "name": "UI - Form",
     "path": "packages/ui/dist/form.js",
-    "limit": "10 KB",
-    "ignore": ["react"]
+    "limit": "10.5 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Table",
@@ -338,7 +338,7 @@
     "name": "UI - InputOtp",
     "path": "packages/ui/dist/input-otp.js",
     "limit": "15 KB",
-    "ignore": ["react"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Drawer",
@@ -368,7 +368,7 @@
     "name": "UI - NumberField",
     "path": "packages/ui/dist/number-field.js",
     "limit": "13.8 KB",
-    "ignore": ["react"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - TagInput",
@@ -391,8 +391,32 @@
   {
     "name": "Base UI floor (every migrated component together)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, AlertDialog, AlertDialogContent, Sheet, SheetContent, Popover, PopoverContent, HoverCard, HoverCardContent, Drawer, DrawerContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator, Select, SelectTrigger, SelectContent, SelectItem, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, ContextMenu, ContextMenuTrigger, ContextMenuContent, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent }",
-    "limit": "135 KB",
+    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, AlertDialog, AlertDialogContent, Sheet, SheetContent, Popover, PopoverContent, HoverCard, HoverCardContent, Drawer, DrawerContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator, Select, SelectTrigger, SelectContent, SelectItem, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, ContextMenu, ContextMenuTrigger, ContextMenuContent, Menubar, MenubarMenu, MenubarTrigger, MenubarContent, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, Form, FormField, FormLabel, InputOTP, InputOTPSlot, NumberField, Combobox, Autocomplete, Meter, Toolbar, ToolbarButton, ToolbarSeparator, Fieldset, FieldsetLegend }",
+    "limit": "165 KB",
     "ignore": ["react"]
+  },
+  {
+    "name": "UI - Meter",
+    "path": "packages/ui/dist/meter.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
+  },
+  {
+    "name": "UI - Toolbar",
+    "path": "packages/ui/dist/toolbar.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
+  },
+  {
+    "name": "UI - Fieldset",
+    "path": "packages/ui/dist/fieldset.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
+  },
+  {
+    "name": "UI - Autocomplete",
+    "path": "packages/ui/dist/autocomplete.js",
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
   }
 ]

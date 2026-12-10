@@ -33,7 +33,7 @@ const frameworks: ComboboxOption[] = [
  * ```
  *
  * ## Accessibility
- * - The trigger is a `combobox` with `aria-expanded` and `aria-haspopup`; the options are a `listbox`
+ * - The trigger is a `combobox` with `aria-expanded` and `aria-haspopup`; the options are a `listbox` in a popup (`aria-haspopup="dialog"`) that also holds the search field
  * - Arrow keys, Home, End and Enter move through and choose; Escape closes and returns focus
  * - The chosen option is announced as selected
  */
@@ -229,14 +229,15 @@ export const KeyboardNavigation: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("combobox", { name: "Framework" });
     await userEvent.click(trigger);
-    // Radix moves focus into the search box after the popover mounts; type only once it has.
+    // Focus moves into the search box after the popup mounts; type only once it has.
     const search = await screen.findByPlaceholderText("Search frameworks");
     await waitFor(() => expect(search).toHaveFocus());
     await userEvent.keyboard("sve");
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(1);
     expect(options[0]).toHaveTextContent("SvelteKit");
-    await userEvent.keyboard("{Enter}");
+    // Nothing is highlighted until an arrow key moves onto it.
+    await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() =>
       expect(screen.queryByRole("listbox")).not.toBeInTheDocument()
     );
