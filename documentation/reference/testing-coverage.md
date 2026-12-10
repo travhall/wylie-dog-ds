@@ -10,10 +10,10 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverag
 
 | Metric     | Current | Target | Status            |
 | ---------- | ------- | ------ | ----------------- |
-| Statements | 97.94%  | 80%    | ✅ Pass (+17.94%) |
+| Statements | 97.93%  | 80%    | ✅ Pass (+17.93%) |
 | Lines      | 98.77%  | 80%    | ✅ Pass (+18.77%) |
-| Functions  | 98.62%  | 80%    | ✅ Pass (+18.62%) |
-| Branches   | 90.22%  | 70%    | ✅ Pass (+20.22%) |
+| Functions  | 98.66%  | 80%    | ✅ Pass (+18.66%) |
+| Branches   | 90.05%  | 70%    | ✅ Pass (+20.05%) |
 
 ### Component Coverage
 
