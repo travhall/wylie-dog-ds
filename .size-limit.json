@@ -50,7 +50,7 @@
     "name": "UI - Checkbox",
     "path": "packages/ui/dist/checkbox.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-checkbox"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Switch",
@@ -98,7 +98,7 @@
     "name": "UI - Avatar",
     "path": "packages/ui/dist/avatar.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-avatar"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Tooltip",
@@ -133,38 +133,38 @@
   {
     "name": "UI - Accordion",
     "path": "packages/ui/dist/accordion.js",
-    "limit": "11.5 KB",
-    "ignore": ["react", "@radix-ui/react-accordion"]
+    "limit": "12 KB",
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Tabs",
     "path": "packages/ui/dist/tabs.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-tabs"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - RadioGroup",
     "path": "packages/ui/dist/radio-group.js",
     "limit": "12 KB",
-    "ignore": ["react", "@radix-ui/react-radio-group"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Slider",
     "path": "packages/ui/dist/slider.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-slider"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Toggle",
     "path": "packages/ui/dist/toggle.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-toggle"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - ToggleGroup",
     "path": "packages/ui/dist/toggle-group.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-toggle-group"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - DropdownMenu",
@@ -224,25 +224,25 @@
     "name": "UI - Separator",
     "path": "packages/ui/dist/separator.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-separator"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - AspectRatio",
     "path": "packages/ui/dist/aspect-ratio.js",
     "limit": "2 KB",
-    "ignore": ["react", "@radix-ui/react-aspect-ratio"]
+    "ignore": ["react"]
   },
   {
     "name": "UI - ScrollArea",
     "path": "packages/ui/dist/scroll-area.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-scroll-area"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Collapsible",
     "path": "packages/ui/dist/collapsible.js",
     "limit": "11 KB",
-    "ignore": ["react", "@radix-ui/react-collapsible"]
+    "ignore": ["react", "@base-ui/react"]
   },
   {
     "name": "UI - Resizable",
@@ -277,7 +277,7 @@
   {
     "name": "UI - Compositions",
     "path": "packages/ui/dist/compositions/index.js",
-    "limit": "40 KB",
+    "limit": "42 KB",
     "ignore": ["react"]
   },
   {
@@ -325,7 +325,7 @@
   {
     "name": "UI - DataTable",
     "path": "packages/ui/dist/data-table.js",
-    "limit": "36 KB",
+    "limit": "38.5 KB",
     "ignore": ["react"]
   },
   {
@@ -389,10 +389,10 @@
     "ignore": ["react"]
   },
   {
-    "name": "Base UI floor (Switch, Tooltip, Dialog together)",
+    "name": "Base UI floor (every migrated component together)",
     "path": "packages/ui/dist/index.js",
-    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent }",
-    "limit": "56 KB",
+    "import": "{ Switch, Tooltip, TooltipContent, Dialog, DialogContent, Checkbox, RadioGroup, RadioGroupItem, Toggle, ToggleGroup, ToggleGroupItem, Tabs, TabsList, TabsTrigger, TabsContent, Slider, ScrollArea, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, Avatar, Separator }",
+    "limit": "82 KB",
     "ignore": ["react"]
   }
 ]

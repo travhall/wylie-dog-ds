@@ -4,7 +4,7 @@
 
 Compares the Storybook components manifest with the Figma snapshot `figma/manifest.json` (file `tnVqOsygeKwyDH3BzWB1Yg`, snapshot 2026-12-09T20:01:05.920Z). Code wins: every finding is against Figma unless it is allow-listed in `scripts/figma-parity.config.json`. The check looks at structure only: names, properties, options, defaults and variant counts. Plan 216 describes the workflow.
 
-**0 open** and 165 allow-listed findings.
+**0 open** and 166 allow-listed findings. The snapshot is older than the last change to `packages/ui/src`: export it again before trusting this report.
 
 | Rule                                                      | Open | Allowed |
 | --------------------------------------------------------- | ---: | ------: |
@@ -14,7 +14,7 @@ Compares the Storybook components manifest with the Figma snapshot `figma/manife
 | Code manifest lists no props (compound or Radix root)     |    0 |      12 |
 | Figma property that code takes from the platform or Radix |    0 |      25 |
 | Figma property not in the code manifest                   |    0 |      11 |
-| Code option property not in Figma                         |    0 |       6 |
+| Code option property not in Figma                         |    0 |       7 |
 | Options differ                                            |    0 |       5 |
 | Variant set is incomplete                                 |    0 |      11 |
 | Text, boolean or swap property with no code twin          |    0 |      68 |
@@ -166,6 +166,7 @@ Ways to address it:
 | Date Picker | calendarProps | onSelect / required / mode / selected |       | allowed: calendarProps (mode, selected, onSelect, required) sets the calendar grid inside the popover; the trigger drawn here has no state for it. The open calendar is the Calendar set. |
 | Input       | inputState    | default / error / success             |       | allowed: Internal cva key; the public props are error and success, covered by the state axis.                                                                                             |
 | Progress    | size          | sm / md / lg                          |       | allowed: sm, md and lg all use the same --space-progress-height, so there is nothing to draw.                                                                                             |
+| Radio       | onValueChange | none                                  |       | allowed: An event handler with no look; the manifest reads the word `none` from its change-reason type as an option list.                                                                 |
 | Sheet       | side          | top / bottom / left / right           |       | allowed: side only changes which screen edge the panel docks to; drawn on its own the left and right panels look the same (builder rule).                                                 |
 | Textarea    | resize        | none / both / horizontal / vertical   |       | allowed: Behavioural (resize handle); no look at rest.                                                                                                                                    |
 | Textarea    | textareaState | default / error / success             |       | allowed: Internal cva key; the public props are error and success, covered by the state axis.                                                                                             |

@@ -37,3 +37,13 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
   - Dialog adds focus-guard spans; Tab order in tests needs `waitFor`, and the browser-based Storybook run is the real contract.
 - **Radix claims must be updated** across the README, glossary, Storybook, showcase and guides in the last phase; `check:docs` gains a rule against "Radix" outside ADRs.
 - **Forks** that customised Radix classes or `data-state` selectors need migration notes, shipped with the phase that changes the component.
+
+### Phase 2 additions (simple stateful primitives)
+
+- Accordion triggers no longer rove with the arrow keys; Tab moves between them.
+- Tabs keep activate-on-focus. A disabled tab stays in the arrow-key order and is announced as disabled, but is never selected.
+- ToggleGroup items are buttons with `aria-pressed`, in both single and multiple mode.
+- The Slider thumb is a native range input (`min`, `max`, `aria-valuenow`).
+- ScrollArea drops `type` and `scrollHideDelay`; the scrollbar shows whenever content overflows.
+- `asChild` is `render` on Badge, Card and SidebarMenuButton. Server-renderable components use the hook-free `renderElement`; client components use `useRenderElement`.
+- Combined floor for every migrated component so far: 79.4 kB brotli, limit 82 kB.

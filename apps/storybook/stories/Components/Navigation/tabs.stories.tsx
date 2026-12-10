@@ -191,9 +191,9 @@ export const WithInteractions: Story = {
     const profileTab = canvas.getByRole("tab", { name: /profile/i });
     const settingsTab = canvas.getByRole("tab", { name: /settings/i });
 
-    expect(homeTab).toHaveAttribute("data-state", "active");
-    expect(profileTab).toHaveAttribute("data-state", "inactive");
-    expect(settingsTab).toHaveAttribute("data-state", "inactive");
+    expect(homeTab).toHaveAttribute("aria-selected", "true");
+    expect(profileTab).toHaveAttribute("aria-selected", "false");
+    expect(settingsTab).toHaveAttribute("aria-selected", "false");
 
     // Home content should be visible
     const homeContent = canvas.getByText(/welcome to the home tab/i);
@@ -204,9 +204,9 @@ export const WithInteractions: Story = {
 
     // Profile tab should be active
     await waitFor(() =>
-      expect(profileTab).toHaveAttribute("data-state", "active")
+      expect(profileTab).toHaveAttribute("aria-selected", "true")
     );
-    expect(homeTab).toHaveAttribute("data-state", "inactive");
+    expect(homeTab).toHaveAttribute("aria-selected", "false");
 
     // Profile content should be visible
     const profileContent = canvas.getByText(
@@ -215,16 +215,19 @@ export const WithInteractions: Story = {
     expect(profileContent).toBeInTheDocument();
 
     // Home content should not be visible
-    const hiddenHomeContent = canvas.queryByText(/welcome to the home tab/i);
-    expect(hiddenHomeContent).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        canvas.queryByText(/welcome to the home tab/i)
+      ).not.toBeInTheDocument()
+    );
 
     // Test 3: Click settings tab
     await userEvent.click(settingsTab);
 
     await waitFor(() =>
-      expect(settingsTab).toHaveAttribute("data-state", "active")
+      expect(settingsTab).toHaveAttribute("aria-selected", "true")
     );
-    expect(profileTab).toHaveAttribute("data-state", "inactive");
+    expect(profileTab).toHaveAttribute("aria-selected", "false");
 
     const settingsContent = canvas.getByText(/manage your settings here/i);
     expect(settingsContent).toBeInTheDocument();
@@ -237,7 +240,7 @@ export const WithInteractions: Story = {
     // Arrow Left to profile tab
     await userEvent.keyboard("{ArrowLeft}");
     expect(profileTab).toHaveFocus();
-    expect(profileTab).toHaveAttribute("data-state", "active");
+    expect(profileTab).toHaveAttribute("aria-selected", "true");
 
     const profileContent2 = await canvas.findByText(
       /this is your profile information/i
@@ -247,7 +250,7 @@ export const WithInteractions: Story = {
     // Arrow Left to home tab
     await userEvent.keyboard("{ArrowLeft}");
     expect(homeTab).toHaveFocus();
-    expect(homeTab).toHaveAttribute("data-state", "active");
+    expect(homeTab).toHaveAttribute("aria-selected", "true");
 
     const homeContent2 = await canvas.findByText(/welcome to the home tab/i);
     expect(homeContent2).toBeInTheDocument();
@@ -255,12 +258,12 @@ export const WithInteractions: Story = {
     // Arrow Right to profile tab
     await userEvent.keyboard("{ArrowRight}");
     expect(profileTab).toHaveFocus();
-    expect(profileTab).toHaveAttribute("data-state", "active");
+    expect(profileTab).toHaveAttribute("aria-selected", "true");
 
     // Arrow Right to settings tab
     await userEvent.keyboard("{ArrowRight}");
     expect(settingsTab).toHaveFocus();
-    expect(settingsTab).toHaveAttribute("data-state", "active");
+    expect(settingsTab).toHaveAttribute("aria-selected", "true");
 
     const settingsContent2 = await canvas.findByText(
       /manage your settings here/i

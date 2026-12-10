@@ -80,7 +80,7 @@ const cases: [
         </Tabs>
       ),
     () => screen.getByRole("tab"),
-    "disabled:opacity-(--tabs-trigger-opacity-disabled)",
+    "data-disabled:opacity-(--tabs-trigger-opacity-disabled)",
   ],
 ];
 
@@ -90,7 +90,11 @@ describe("Disabled states", () => {
     (_name, mount, find, cls) => {
       mount();
       const el = find();
-      expect(el).toBeDisabled();
+      // Base UI's tab stays focusable while disabled, so it is marked with data-disabled
+      // (and aria-disabled) rather than the `disabled` attribute.
+      expect(
+        el.hasAttribute("disabled") || el.hasAttribute("data-disabled")
+      ).toBe(true);
       expect(el).toHaveClass(cls);
     }
   );

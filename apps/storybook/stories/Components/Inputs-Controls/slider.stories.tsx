@@ -240,8 +240,8 @@ export const WithInteractions: Story = {
     const thumb = canvas.getByRole("slider");
     expect(thumb).toBeInTheDocument();
     expect(thumb).toHaveAttribute("aria-valuenow", "50");
-    expect(thumb).toHaveAttribute("aria-valuemin", "0");
-    expect(thumb).toHaveAttribute("aria-valuemax", "100");
+    expect(thumb).toHaveAttribute("min", "0");
+    expect(thumb).toHaveAttribute("max", "100");
 
     // Test 2: Focus the slider thumb
     await userEvent.click(thumb);

@@ -1,6 +1,6 @@
 // avatar.tsx
 import React from "react";
-import * as AvatarPrimitive from "@radix-ui/react-avatar";
+import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./lib/utils";
 
@@ -23,7 +23,7 @@ export const avatarVariants = cva(
 
 export interface AvatarProps
   extends
-    React.HTMLAttributes<HTMLDivElement>,
+    React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof avatarVariants> {
   /** Semantic role for the avatar context */
   semanticRole?: "profile" | "user" | "decorative";
@@ -31,7 +31,7 @@ export interface AvatarProps
   name?: string;
 }
 
-export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
+export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
   ({ className, size, semanticRole = "profile", name, ...props }, ref) => {
     const getAriaLabel = () => {
       if (semanticRole === "decorative") return undefined;
@@ -85,7 +85,7 @@ export const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
 );
 AvatarImage.displayName = "AvatarImage";
 
-export interface AvatarFallbackProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface AvatarFallbackProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Name of the person for accessible initials generation */
   name?: string;
   /** Custom initials - if not provided, will be generated from name */
@@ -102,7 +102,7 @@ const fallbackFontSizeMap = {
 };
 
 export const AvatarFallback = React.forwardRef<
-  HTMLDivElement,
+  HTMLSpanElement,
   AvatarFallbackProps
 >(({ className, name, initials, children, size = "md", ...props }, ref) => {
   // Generate initials from name if not provided

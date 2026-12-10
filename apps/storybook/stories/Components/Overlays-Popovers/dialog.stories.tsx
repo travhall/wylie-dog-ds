@@ -258,7 +258,7 @@ export const WithInteractions: Story = {
     // Test 5: Tab key navigation works (focus trap)
     // Initially, close button should have focus (set by onOpenAutoFocus)
     const closeButton = screen.getByRole("button", { name: /close/i });
-    expect(closeButton).toHaveFocus();
+    await waitFor(() => expect(closeButton).toHaveFocus());
 
     // Tab to trigger button (should not leave dialog due to focus trap)
     await userEvent.tab();

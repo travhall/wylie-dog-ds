@@ -3,6 +3,7 @@
     "^--radix-",
     "^--(anchor|available|positioner)-(width|height)$",
     "^--transform-origin$",
+    "^--(accordion|collapsible)-panel-(width|height)$",
     "^--font-(sans|serif|mono)$",
     "^--chart-"
   ],

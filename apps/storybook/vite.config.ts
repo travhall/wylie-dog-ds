@@ -27,7 +27,29 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
   },
   optimizeDeps: {
-    include: ["react", "react-dom"],
+    // Base UI is imported by subpath; list each one so Vite does not discover it mid-run, re-bundle
+    // and reload the browser tests (plan 226). Add a line when a migrated component adds a part.
+    include: [
+      "react",
+      "react-dom",
+      "@base-ui/react/accordion",
+      "@base-ui/react/avatar",
+      "@base-ui/react/checkbox",
+      "@base-ui/react/collapsible",
+      "@base-ui/react/dialog",
+      "@base-ui/react/merge-props",
+      "@base-ui/react/radio",
+      "@base-ui/react/radio-group",
+      "@base-ui/react/scroll-area",
+      "@base-ui/react/separator",
+      "@base-ui/react/slider",
+      "@base-ui/react/switch",
+      "@base-ui/react/tabs",
+      "@base-ui/react/toggle",
+      "@base-ui/react/toggle-group",
+      "@base-ui/react/tooltip",
+      "@base-ui/react/use-render",
+    ],
   },
   test: {
     coverage: {

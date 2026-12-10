@@ -1,10 +1,37 @@
 import React from "react";
-import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, focusRingClasses } from "./lib/utils";
 
 // Tabs Root
-export const Tabs = TabsPrimitive.Root;
+export type TabsProps = Omit<
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>,
+  "className" | "value" | "defaultValue" | "onValueChange"
+> & {
+  className?: string;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (
+    value: string,
+    eventDetails: TabsPrimitive.Root.ChangeEventDetails
+  ) => void;
+};
+
+// Base UI selects the first tab when no value is given; Radix selected none. Keep Radix's
+// behaviour: tabs with neither `value` nor `defaultValue` start with no tab active.
+export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
+  ({ value, defaultValue, ...props }, ref) => (
+    <TabsPrimitive.Root
+      ref={ref}
+      value={value}
+      defaultValue={
+        value === undefined && defaultValue === undefined ? null : defaultValue
+      }
+      {...props}
+    />
+  )
+);
+Tabs.displayName = "Tabs";
 
 export const tabsListVariants = cva(
   cn(
@@ -27,20 +54,27 @@ export const tabsListVariants = cva(
 
 export interface TabsListProps
   extends
-    React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>,
-    VariantProps<typeof tabsListVariants> {}
+    Omit<
+      React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>,
+      "className"
+    >,
+    VariantProps<typeof tabsListVariants> {
+  className?: string;
+}
 
-export const TabsList = React.forwardRef<
-  React.ComponentRef<typeof TabsPrimitive.List>,
-  TabsListProps
->(({ className, size, ...props }, ref) => (
-  <TabsPrimitive.List
-    ref={ref}
-    className={cn(tabsListVariants({ size }), className)}
-    {...props}
-  />
-));
-TabsList.displayName = TabsPrimitive.List.displayName;
+export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
+  ({ className, size, ...props }, ref) => (
+    <TabsPrimitive.List
+      ref={ref}
+      // Radix tabs activated as focus moved (arrow keys, Home, End); Base UI waits for Enter or
+      // Space unless asked. Keep the behaviour; pass `activateOnFocus={false}` for the other.
+      activateOnFocus
+      className={cn(tabsListVariants({ size }), className)}
+      {...props}
+    />
+  )
+);
+TabsList.displayName = "TabsList";
 
 export const tabsTriggerVariants = cva(
   cn(
@@ -48,9 +82,10 @@ export const tabsTriggerVariants = cva(
     "border-b-(length:--space-tabs-trigger-indicator-width) border-transparent",
     "-mb-(--space-tabs-trigger-overlap)",
     focusRingClasses,
-    "disabled:cursor-not-allowed disabled:opacity-(--tabs-trigger-opacity-disabled)",
-    "data-[state=active]:bg-(--color-tabs-trigger-background-active) data-[state=active]:text-(--color-tabs-trigger-text-active) data-[state=active]:shadow-(--shadow-tabs-trigger-shadow) data-[state=active]:border-(--color-tabs-trigger-indicator-color)",
-    "not-disabled:hover:bg-(--color-tabs-trigger-background-hover) not-disabled:hover:text-(--color-tabs-trigger-text-hover)"
+    // Base UI keeps a disabled tab focusable (aria-disabled), so the state is `data-disabled`, not `:disabled`
+    "data-disabled:cursor-not-allowed data-disabled:opacity-(--tabs-trigger-opacity-disabled)",
+    "data-active:bg-(--color-tabs-trigger-background-active) data-active:text-(--color-tabs-trigger-text-active) data-active:shadow-(--shadow-tabs-trigger-shadow) data-active:border-(--color-tabs-trigger-indicator-color)",
+    "not-data-disabled:hover:bg-(--color-tabs-trigger-background-hover) not-data-disabled:hover:text-(--color-tabs-trigger-text-hover)"
   ),
   {
     variants: {
@@ -68,27 +103,32 @@ export const tabsTriggerVariants = cva(
 
 export interface TabsTriggerProps
   extends
-    React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>,
-    VariantProps<typeof tabsTriggerVariants> {}
+    Omit<React.ComponentPropsWithoutRef<typeof TabsPrimitive.Tab>, "className">,
+    VariantProps<typeof tabsTriggerVariants> {
+  className?: string;
+}
 
 export const TabsTrigger = React.forwardRef<
-  React.ComponentRef<typeof TabsPrimitive.Trigger>,
+  HTMLButtonElement,
   TabsTriggerProps
 >(({ className, size, ...props }, ref) => (
-  <TabsPrimitive.Trigger
+  <TabsPrimitive.Tab
     ref={ref}
     className={cn(tabsTriggerVariants({ size }), className)}
     {...props}
   />
 ));
-TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
+TabsTrigger.displayName = "TabsTrigger";
 
 // Tabs Content
 export const TabsContent = React.forwardRef<
-  React.ComponentRef<typeof TabsPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
+  HTMLDivElement,
+  Omit<
+    React.ComponentPropsWithoutRef<typeof TabsPrimitive.Panel>,
+    "className"
+  > & { className?: string }
 >(({ className, ...props }, ref) => (
-  <TabsPrimitive.Content
+  <TabsPrimitive.Panel
     ref={ref}
     className={cn(
       "",
@@ -100,4 +140,4 @@ export const TabsContent = React.forwardRef<
     {...props}
   />
 ));
-TabsContent.displayName = TabsPrimitive.Content.displayName;
+TabsContent.displayName = "TabsContent";

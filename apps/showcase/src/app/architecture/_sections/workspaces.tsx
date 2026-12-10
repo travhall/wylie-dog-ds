@@ -279,66 +279,64 @@ export function WorkspacesSection() {
               },
             ].map((card) => (
               <Card
-                asChild
+                render={<article />}
                 key={card.name}
                 className="gap-0 rounded-xl p-5 hover:border-(--color-border-default)/60 hover:bg-(--color-background-muted) transition-all shadow-none"
               >
-                <article>
-                  <header className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="grid h-8 w-8 place-items-center rounded-md"
-                        style={{
-                          background:
-                            card.iconBg ??
-                            "color-mix(in oklch, var(--color-background-primary) 18%, transparent)",
-                          color:
-                            card.iconColor ?? "var(--color-background-primary)",
-                        }}
-                      >
-                        {card.icon}
-                      </span>
-                      <div>
-                        <p className="text-xs font-mono text-(--color-foreground-faint)">
-                          {card.pkg}
-                        </p>
-                        <h3 className="font-semibold text-base text-(--color-foreground-default)">
-                          {card.name}
-                        </h3>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs text-(--color-foreground-faint) mt-1">
-                      {card.version}
+                <header className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="grid h-8 w-8 place-items-center rounded-md"
+                      style={{
+                        background:
+                          card.iconBg ??
+                          "color-mix(in oklch, var(--color-background-primary) 18%, transparent)",
+                        color:
+                          card.iconColor ?? "var(--color-background-primary)",
+                      }}
+                    >
+                      {card.icon}
                     </span>
-                  </header>
+                    <div>
+                      <p className="text-xs font-mono text-(--color-foreground-faint)">
+                        {card.pkg}
+                      </p>
+                      <h3 className="font-semibold text-base text-(--color-foreground-default)">
+                        {card.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs text-(--color-foreground-faint) mt-1">
+                    {card.version}
+                  </span>
+                </header>
 
-                  <p className="mt-4 text-sm text-(--color-foreground-muted) leading-relaxed">
-                    {card.desc}
-                  </p>
+                <p className="mt-4 text-sm text-(--color-foreground-muted) leading-relaxed">
+                  {card.desc}
+                </p>
 
-                  <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
-                    {card.meta.map(([k, v]) => (
-                      <React.Fragment key={k}>
-                        <dt className="font-mono uppercase tracking-wider text-(--color-foreground-faint)">
-                          {k}
-                        </dt>
-                        <dd className="text-(--color-foreground-muted)">{v}</dd>
-                      </React.Fragment>
-                    ))}
-                  </dl>
+                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                  {card.meta.map(([k, v]) => (
+                    <React.Fragment key={k}>
+                      <dt className="font-mono uppercase tracking-wider text-(--color-foreground-faint)">
+                        {k}
+                      </dt>
+                      <dd className="text-(--color-foreground-muted)">{v}</dd>
+                    </React.Fragment>
+                  ))}
+                </dl>
 
-                  <footer className="pt-4 border-t border-(--color-border-default) mt-5 flex items-center gap-2 text-xs font-mono text-(--color-foreground-faint)">
-                    {card.footerDot && (
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{
-                          background: "var(--color-foreground-success-muted)",
-                        }}
-                      />
-                    )}
-                    {card.footer}
-                  </footer>
-                </article>
+                <footer className="pt-4 border-t border-(--color-border-default) mt-5 flex items-center gap-2 text-xs font-mono text-(--color-foreground-faint)">
+                  {card.footerDot && (
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{
+                        background: "var(--color-foreground-success-muted)",
+                      }}
+                    />
+                  )}
+                  {card.footer}
+                </footer>
               </Card>
             ))}
           </div>

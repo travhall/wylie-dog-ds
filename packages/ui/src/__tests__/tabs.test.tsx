@@ -158,7 +158,7 @@ describe("Tabs", () => {
 
       await user.click(screen.getByRole("tab", { name: "Tab 3" }));
 
-      expect(handleChange).toHaveBeenCalledWith("tab3");
+      expect(handleChange).toHaveBeenCalledWith("tab3", expect.anything());
     });
 
     it("should work as uncontrolled component", async () => {
@@ -225,14 +225,14 @@ describe("Tabs", () => {
       const tab1 = screen.getByRole("tab", { name: "Tab 1" });
       const tab2 = screen.getByRole("tab", { name: "Tab 2" });
 
-      expect(tab1).toHaveAttribute("data-state", "active");
-      expect(tab2).toHaveAttribute("data-state", "inactive");
+      expect(tab1).toHaveAttribute("data-active");
+      expect(tab2).not.toHaveAttribute("data-active");
 
       await user.click(tab2);
 
       await waitFor(() => {
-        expect(tab1).toHaveAttribute("data-state", "inactive");
-        expect(tab2).toHaveAttribute("data-state", "active");
+        expect(tab1).not.toHaveAttribute("data-active");
+        expect(tab2).toHaveAttribute("data-active");
       });
     });
   });
@@ -304,7 +304,7 @@ describe("Tabs", () => {
 
       await user.keyboard(" ");
 
-      expect(handleChange).toHaveBeenCalledWith("tab2");
+      expect(handleChange).toHaveBeenCalledWith("tab2", expect.anything());
     });
 
     it("should activate tab with Enter key", async () => {
@@ -320,10 +320,10 @@ describe("Tabs", () => {
 
       await user.keyboard("{Enter}");
 
-      expect(handleChange).toHaveBeenCalledWith("tab3");
+      expect(handleChange).toHaveBeenCalledWith("tab3", expect.anything());
     });
 
-    it("should skip disabled tabs during keyboard navigation", async () => {
+    it("should focus but never select a disabled tab during keyboard navigation", async () => {
       const user = userEvent.setup();
 
       render(
@@ -345,9 +345,15 @@ describe("Tabs", () => {
       await user.tab();
       expect(tabs[0]).toHaveFocus();
 
+      // Base UI keeps a disabled tab in the arrow-key order (it stays discoverable, aria-disabled)
+      // but never selects it; Radix skipped it entirely.
       await user.keyboard("{ArrowRight}");
-      // Should skip disabled tab2 and go to tab3
+      expect(tabs[1]).toHaveFocus();
+      expect(tabs[1]).toHaveAttribute("aria-selected", "false");
+
+      await user.keyboard("{ArrowRight}");
       expect(tabs[2]).toHaveFocus();
+      expect(tabs[2]).toHaveAttribute("aria-selected", "true");
     });
 
     it("should move focus to panel with Tab key", async () => {
@@ -434,9 +440,9 @@ describe("Tabs", () => {
 
       const activeTab = screen.getByRole("tab", { name: "Tab 1" });
       expect(activeTab).toHaveClass(
-        "data-[state=active]:bg-(--color-tabs-trigger-background-active)",
-        "data-[state=active]:text-(--color-tabs-trigger-text-active)",
-        "data-[state=active]:shadow-(--shadow-tabs-trigger-shadow)"
+        "data-active:bg-(--color-tabs-trigger-background-active)",
+        "data-active:text-(--color-tabs-trigger-text-active)",
+        "data-active:shadow-(--shadow-tabs-trigger-shadow)"
       );
     });
 
@@ -445,8 +451,8 @@ describe("Tabs", () => {
 
       const tab = screen.getByRole("tab", { name: "Tab 2" });
       expect(tab).toHaveClass(
-        "not-disabled:hover:bg-(--color-tabs-trigger-background-hover)",
-        "not-disabled:hover:text-(--color-tabs-trigger-text-hover)"
+        "not-data-disabled:hover:bg-(--color-tabs-trigger-background-hover)",
+        "not-data-disabled:hover:text-(--color-tabs-trigger-text-hover)"
       );
     });
 
@@ -475,8 +481,8 @@ describe("Tabs", () => {
 
       const tab = screen.getByRole("tab");
       expect(tab).toHaveClass(
-        "disabled:cursor-not-allowed",
-        "disabled:opacity-(--tabs-trigger-opacity-disabled)"
+        "data-disabled:cursor-not-allowed",
+        "data-disabled:opacity-(--tabs-trigger-opacity-disabled)"
       );
     });
 
@@ -592,10 +598,26 @@ describe("Tabs", () => {
       await user.click(tab2);
 
       expect(handleChange).toHaveBeenCalledTimes(4);
-      expect(handleChange).toHaveBeenNthCalledWith(1, "tab2");
-      expect(handleChange).toHaveBeenNthCalledWith(2, "tab3");
-      expect(handleChange).toHaveBeenNthCalledWith(3, "tab1");
-      expect(handleChange).toHaveBeenNthCalledWith(4, "tab2");
+      expect(handleChange).toHaveBeenNthCalledWith(
+        1,
+        "tab2",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        2,
+        "tab3",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        3,
+        "tab1",
+        expect.anything()
+      );
+      expect(handleChange).toHaveBeenNthCalledWith(
+        4,
+        "tab2",
+        expect.anything()
+      );
     });
 
     it("should support complex content in tabs", async () => {
@@ -735,7 +757,9 @@ describe("Tabs", () => {
       await user.click(screen.getByRole("tab", { name: "Tab 2" }));
 
       // Should not throw error
-      expect(screen.queryByText("Content 1")).not.toBeInTheDocument();
+      await waitFor(() =>
+        expect(screen.queryByText("Content 1")).not.toBeInTheDocument()
+      );
     });
 
     it("should preserve state when switching tabs", async () => {
@@ -747,7 +771,7 @@ describe("Tabs", () => {
             <TabsTrigger value="tab1">Tab 1</TabsTrigger>
             <TabsTrigger value="tab2">Tab 2</TabsTrigger>
           </TabsList>
-          <TabsContent value="tab1" forceMount>
+          <TabsContent value="tab1" keepMounted>
             <input type="text" placeholder="Type here" />
           </TabsContent>
           <TabsContent value="tab2">Content 2</TabsContent>

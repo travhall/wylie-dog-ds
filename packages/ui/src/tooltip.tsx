@@ -6,7 +6,12 @@ import { popupOrigin } from "./lib/popup";
 
 const TooltipProvider = TooltipPrimitive.Provider;
 
-const Tooltip = TooltipPrimitive.Root;
+// A named function rather than `= TooltipPrimitive.Root`: Base UI's root is a generic function
+// called `TooltipRoot`, which the Storybook docgen cannot match to the `Tooltip` story.
+const Tooltip = (
+  props: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>
+) => <TooltipPrimitive.Root {...props} />;
+Tooltip.displayName = "Tooltip";
 
 const TooltipTrigger = TooltipPrimitive.Trigger;
 

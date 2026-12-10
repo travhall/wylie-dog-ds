@@ -767,36 +767,36 @@ export const WithInteractions: Story = {
     expect(pickupRadio).toBeInTheDocument();
 
     // Test 2: Verify initial state (standard is selected by default)
-    expect(standardRadio).toHaveAttribute("data-state", "checked");
-    expect(expressRadio).toHaveAttribute("data-state", "unchecked");
-    expect(overnightRadio).toHaveAttribute("data-state", "unchecked");
-    expect(pickupRadio).toHaveAttribute("data-state", "unchecked");
+    expect(standardRadio).toHaveAttribute("aria-checked", "true");
+    expect(expressRadio).toHaveAttribute("aria-checked", "false");
+    expect(overnightRadio).toHaveAttribute("aria-checked", "false");
+    expect(pickupRadio).toHaveAttribute("aria-checked", "false");
 
     // Test 3: Click express with mouse
     await userEvent.click(expressRadio);
     await waitFor(() =>
-      expect(expressRadio).toHaveAttribute("data-state", "checked")
+      expect(expressRadio).toHaveAttribute("aria-checked", "true")
     );
-    expect(standardRadio).toHaveAttribute("data-state", "unchecked");
+    expect(standardRadio).toHaveAttribute("aria-checked", "false");
 
     // Tests 4–12: Click-based multi-option selection
     // (Radix RadioGroup arrow key navigation requires native browser focus
     //  events that Playwright's synthetic events don't fully replicate)
     await userEvent.click(overnightRadio);
     await waitFor(() =>
-      expect(overnightRadio).toHaveAttribute("data-state", "checked")
+      expect(overnightRadio).toHaveAttribute("aria-checked", "true")
     );
-    expect(expressRadio).toHaveAttribute("data-state", "unchecked");
+    expect(expressRadio).toHaveAttribute("aria-checked", "false");
 
     await userEvent.click(pickupRadio);
     await waitFor(() =>
-      expect(pickupRadio).toHaveAttribute("data-state", "checked")
+      expect(pickupRadio).toHaveAttribute("aria-checked", "true")
     );
-    expect(overnightRadio).toHaveAttribute("data-state", "unchecked");
+    expect(overnightRadio).toHaveAttribute("aria-checked", "false");
 
     await userEvent.click(expressRadio);
     await waitFor(() =>
-      expect(expressRadio).toHaveAttribute("data-state", "checked")
+      expect(expressRadio).toHaveAttribute("aria-checked", "true")
     );
 
     // Test 13: Verify only one option is selected
@@ -805,7 +805,7 @@ export const WithInteractions: Story = {
       expressRadio,
       overnightRadio,
       pickupRadio,
-    ].filter((radio) => radio.getAttribute("data-state") === "checked");
+    ].filter((radio) => radio.getAttribute("aria-checked") === "true");
     expect(checkedRadios).toHaveLength(1);
   },
 };

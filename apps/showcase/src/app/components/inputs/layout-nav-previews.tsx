@@ -95,10 +95,16 @@ export function CollapsiblePreview() {
         <span className="text-sm font-semibold text-(--color-foreground-default)">
           3 starred repositories
         </span>
-        <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="sm" aria-label="Toggle repositories">
-            <ChevronsUpDown className="size-4" aria-hidden />
-          </Button>
+        <CollapsibleTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label="Toggle repositories"
+            />
+          }
+        >
+          <ChevronsUpDown className="size-4" aria-hidden />
         </CollapsibleTrigger>
       </div>
       <div className="rounded-md border border-(--color-border-default) bg-(--color-background-default) px-3 py-2 text-sm">

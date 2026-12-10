@@ -1,8 +1,8 @@
 // card.tsx
 import React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, focusRingClasses } from "./lib/utils";
+import { renderElement, type RenderProp } from "./lib/render";
 
 export const cardVariants = cva(
   cn(
@@ -39,30 +39,33 @@ export interface CardProps
   extends
     React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {
-  /** Render the card's styles on a child element (e.g. `<a>` or `<button>`). */
-  asChild?: boolean;
+  /** Render the card's styles on another element, e.g. `render={<a href="/docs" />}`. */
+  render?: RenderProp<Record<string, unknown>>;
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, interactive, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "div";
+  ({ className, interactive, render, onKeyDown, ...props }, ref) => {
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-      props.onKeyDown?.(event);
+      onKeyDown?.(event);
       if (event.defaultPrevented) return;
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         event.currentTarget.click();
       }
     };
-    return (
-      <Comp
-        ref={ref}
-        className={cn(cardVariants({ interactive }), className)}
-        {...(interactive && !asChild ? { role: "button", tabIndex: 0 } : {})}
-        {...props}
-        {...(interactive && !asChild ? { onKeyDown: handleKeyDown } : {})}
-      />
-    );
+    // A card on its own element (a link, say) brings its own semantics; only the bare div gets a
+    // button role and key handling.
+    const asButton = Boolean(interactive) && !render;
+    return renderElement<Record<string, unknown>>("div", {
+      render,
+      ref,
+      props: {
+        className: cn(cardVariants({ interactive }), className),
+        ...(asButton ? { role: "button", tabIndex: 0 } : {}),
+        ...props,
+        onKeyDown: asButton ? handleKeyDown : onKeyDown,
+      },
+    });
   }
 );
 Card.displayName = "Card";

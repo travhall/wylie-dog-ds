@@ -8,7 +8,7 @@
 //
 // Components import from here, never from `@base-ui/react/use-render` or `/merge-props`, so a
 // change in Base UI's utilities lands in this file only.
-import type * as React from "react";
+import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
@@ -61,4 +61,45 @@ export function useRenderElement<
   { render, ref, state, props }: RenderElementOptions<State, ElementType> = {}
 ): React.ReactElement {
   return useRender({ defaultTagName: tag, render, ref, state, props });
+}
+
+/**
+ * `useRenderElement` without the hook, for components a React Server Component can draw (Badge,
+ * Card). It does what `render` promises and no more: a `render` element is cloned with `props`
+ * merged under its own, a `render` function is called with them, and with neither the component
+ * draws `tag`. Pass `ref` only when the caller gave one; it lands on the final element, and the
+ * element's own ref (if it has one) is kept alongside.
+ */
+export function renderElement<State extends Record<string, unknown>>(
+  tag: keyof React.JSX.IntrinsicElements,
+  {
+    render,
+    ref,
+    props = {},
+  }: {
+    render?: RenderProp<State>;
+    ref?: React.ForwardedRef<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+    props?: Record<string, unknown>;
+  } = {}
+): React.ReactElement {
+  if (typeof render === "function") {
+    return render(ref ? { ...props, ref } : props, {} as State);
+  }
+  if (React.isValidElement(render)) {
+    const own = render.props as Record<string, unknown>;
+    const merged = mergeProps(props, own) as Record<string, unknown>;
+    const ownRef = (render as unknown as { ref?: React.Ref<unknown> }).ref;
+    if (ref && ownRef) {
+      merged.ref = (node: unknown) => {
+        for (const r of [ref, ownRef] as React.Ref<unknown>[]) {
+          if (typeof r === "function") r(node);
+          else if (r) (r as React.MutableRefObject<unknown>).current = node;
+        }
+      };
+    } else if (ref || ownRef) {
+      merged.ref = ref ?? ownRef;
+    }
+    return React.cloneElement(render, merged);
+  }
+  return React.createElement(tag, ref ? { ...props, ref } : props);
 }

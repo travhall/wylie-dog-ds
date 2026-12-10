@@ -1,5 +1,5 @@
 import React from "react";
-import * as TogglePrimitive from "@radix-ui/react-toggle";
+import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, focusRingClasses } from "./lib/utils";
 
@@ -11,7 +11,7 @@ export const toggleVariants = cva(
     "not-disabled:hover:bg-(--color-toggle-background-hover) not-disabled:hover:text-(--color-toggle-text-hover)",
     focusRingClasses,
     "disabled:cursor-not-allowed disabled:opacity-(--toggle-opacity-disabled)",
-    "data-[state=on]:bg-(--color-toggle-pressed) data-[state=on]:text-(--color-toggle-text-pressed)"
+    "data-pressed:bg-(--color-toggle-pressed) data-pressed:text-(--color-toggle-text-pressed)"
   ),
   {
     variants: {
@@ -36,20 +36,21 @@ export const toggleVariants = cva(
 
 export interface ToggleProps
   extends
-    React.ComponentPropsWithoutRef<typeof TogglePrimitive.Root>,
-    VariantProps<typeof toggleVariants> {}
+    Omit<React.ComponentPropsWithoutRef<typeof TogglePrimitive>, "className">,
+    VariantProps<typeof toggleVariants> {
+  className?: string;
+}
 
-const Toggle = React.forwardRef<
-  React.ComponentRef<typeof TogglePrimitive.Root>,
-  ToggleProps
->(({ className, variant, size, ...props }, ref) => (
-  <TogglePrimitive.Root
-    ref={ref}
-    className={cn(toggleVariants({ variant, size }), className)}
-    {...props}
-  />
-));
+const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
+  ({ className, variant, size, ...props }, ref) => (
+    <TogglePrimitive
+      ref={ref}
+      className={cn(toggleVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
+);
 
-Toggle.displayName = TogglePrimitive.Root.displayName;
+Toggle.displayName = "Toggle";
 
 export { Toggle };

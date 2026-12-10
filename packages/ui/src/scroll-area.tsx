@@ -1,51 +1,56 @@
 import React from "react";
-import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { cn } from "./lib/utils";
 
-const ScrollArea = React.forwardRef<
-  React.ComponentRef<typeof ScrollAreaPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>
->(({ className, children, ...props }, ref) => (
-  <ScrollAreaPrimitive.Root
-    ref={ref}
-    className={cn("relative overflow-hidden", className)}
-    {...props}
-  >
-    <ScrollAreaPrimitive.Viewport
-      tabIndex={0}
-      className="h-full w-full rounded-[inherit]"
-    >
-      {children}
-    </ScrollAreaPrimitive.Viewport>
-    <ScrollBar />
-    <ScrollAreaPrimitive.Corner />
-  </ScrollAreaPrimitive.Root>
-));
-ScrollArea.displayName = ScrollAreaPrimitive.Root.displayName;
+export type ScrollAreaProps = Omit<
+  React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>,
+  "className"
+> & { className?: string };
 
-const ScrollBar = React.forwardRef<
-  React.ComponentRef<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>,
-  React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>
->(({ className, orientation = "vertical", ...props }, ref) => (
-  <ScrollAreaPrimitive.ScrollAreaScrollbar
-    ref={ref}
-    orientation={orientation}
-    className={cn(
-      "flex touch-none select-none transition-colors rounded-(--space-scrollbar-radius)",
-      orientation === "vertical" &&
-        "h-full w-(--space-scrollbar-width) border-s-(length:--space-scrollbar-border-width) border-s-transparent p-(--space-scrollbar-padding)",
-      orientation === "horizontal" &&
-        "h-(--space-scrollbar-width) flex-col border-t-(length:--space-scrollbar-border-width) border-t-transparent p-(--space-scrollbar-padding)",
-      className
-    )}
-    {...props}
-  >
-    <ScrollAreaPrimitive.ScrollAreaThumb className="relative flex-1 bg-(--color-scrollbar-thumb) rounded-(--space-scrollbar-thumb-radius) min-h-(--space-scrollbar-thumb-min-height)" />
-  </ScrollAreaPrimitive.ScrollAreaScrollbar>
-));
-ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar.displayName;
+const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
+  ({ className, children, ...props }, ref) => (
+    <ScrollAreaPrimitive.Root
+      ref={ref}
+      className={cn("relative overflow-hidden", className)}
+      {...props}
+    >
+      <ScrollAreaPrimitive.Viewport
+        tabIndex={0}
+        className="h-full w-full rounded-[inherit]"
+      >
+        {children}
+      </ScrollAreaPrimitive.Viewport>
+      <ScrollBar />
+      <ScrollAreaPrimitive.Corner />
+    </ScrollAreaPrimitive.Root>
+  )
+);
+ScrollArea.displayName = "ScrollArea";
+
+export type ScrollBarProps = Omit<
+  React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Scrollbar>,
+  "className"
+> & { className?: string };
+
+const ScrollBar = React.forwardRef<HTMLDivElement, ScrollBarProps>(
+  ({ className, orientation = "vertical", ...props }, ref) => (
+    <ScrollAreaPrimitive.Scrollbar
+      ref={ref}
+      orientation={orientation}
+      className={cn(
+        "flex touch-none select-none transition-colors rounded-(--space-scrollbar-radius)",
+        orientation === "vertical" &&
+          "h-full w-(--space-scrollbar-width) border-s-(length:--space-scrollbar-border-width) border-s-transparent p-(--space-scrollbar-padding)",
+        orientation === "horizontal" &&
+          "h-(--space-scrollbar-width) flex-col border-t-(length:--space-scrollbar-border-width) border-t-transparent p-(--space-scrollbar-padding)",
+        className
+      )}
+      {...props}
+    >
+      <ScrollAreaPrimitive.Thumb className="relative flex-1 bg-(--color-scrollbar-thumb) rounded-(--space-scrollbar-thumb-radius) min-h-(--space-scrollbar-thumb-min-height)" />
+    </ScrollAreaPrimitive.Scrollbar>
+  )
+);
+ScrollBar.displayName = "ScrollBar";
 
 export { ScrollArea, ScrollBar };
-
-export type ScrollAreaProps = React.ComponentPropsWithoutRef<typeof ScrollArea>;
-export type ScrollBarProps = React.ComponentPropsWithoutRef<typeof ScrollBar>;

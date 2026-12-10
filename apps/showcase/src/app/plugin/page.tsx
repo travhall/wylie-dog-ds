@@ -195,21 +195,19 @@ export default function PluginPage() {
           <ol className="mt-10 grid gap-4 md:grid-cols-2">
             {steps.map((step) => (
               <Card
-                asChild
+                render={<li />}
                 key={step.num}
                 className="gap-0 rounded-xl p-5 shadow-none"
               >
-                <li>
-                  <span className="font-mono text-xs leading-6 text-(--color-foreground-faint)">
-                    {step.num}
-                  </span>
-                  <h3 className="mt-1 font-semibold text-(--color-foreground-default)">
-                    {step.label}
-                  </h3>
-                  <p className="mt-2 text-sm text-(--color-foreground-muted) leading-relaxed">
-                    {step.desc}
-                  </p>
-                </li>
+                <span className="font-mono text-xs leading-6 text-(--color-foreground-faint)">
+                  {step.num}
+                </span>
+                <h3 className="mt-1 font-semibold text-(--color-foreground-default)">
+                  {step.label}
+                </h3>
+                <p className="mt-2 text-sm text-(--color-foreground-muted) leading-relaxed">
+                  {step.desc}
+                </p>
               </Card>
             ))}
           </ol>

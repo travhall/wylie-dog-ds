@@ -25,27 +25,6 @@ const meta: Meta<typeof ScrollArea> = {
         category: "Styling",
       },
     },
-    type: {
-      control: "radio",
-      options: ["auto", "always", "scroll", "hover"],
-      description:
-        "Scrollbar visibility behavior: 'auto' (native), 'always' (always visible), 'scroll' (visible when scrolling), 'hover' (visible on hover)",
-      table: {
-        type: { summary: '"auto" | "always" | "scroll" | "hover"' },
-        defaultValue: { summary: '"hover"' },
-        category: "Behavior",
-      },
-    },
-    scrollHideDelay: {
-      control: "number",
-      description:
-        "The delay in milliseconds before scrollbars auto-hide after scrolling stops",
-      table: {
-        type: { summary: "number" },
-        defaultValue: { summary: "600" },
-        category: "Behavior",
-      },
-    },
     dir: {
       control: "radio",
       options: ["ltr", "rtl"],
@@ -75,25 +54,18 @@ const TAGS = Array.from({ length: 50 }, (_, i) => `tag-${i + 1}`);
 
 export const Default: Story = {
   args: {
-    type: "hover",
-    scrollHideDelay: 600,
     dir: "ltr",
   },
   parameters: {
     docs: {
       description: {
         story:
-          "Vertical scroll area with a long list of tags. Use the controls panel to change scrollbar visibility behavior, hide delay, and text direction.",
+          "Vertical scroll area with a long list of tags. Use the controls panel to change the text direction.",
       },
     },
   },
   render: (args) => (
-    <ScrollArea
-      className="h-72 w-48 rounded-md border"
-      type={args.type}
-      scrollHideDelay={args.scrollHideDelay}
-      dir={args.dir}
-    >
+    <ScrollArea className="h-72 w-48 rounded-md border" dir={args.dir}>
       <div className="p-4">
         <h4 className="mb-4 text-sm font-medium leading-none">Tags</h4>
         {TAGS.map((tag) => (

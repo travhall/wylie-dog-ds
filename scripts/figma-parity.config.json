@@ -39,6 +39,12 @@
       "reason": "Behavioural (resize handle); no look at rest."
     },
     {
+      "component": "Radio",
+      "rule": "property-not-in-figma",
+      "property": "onValueChange",
+      "reason": "An event handler with no look; the manifest reads the word `none` from its change-reason type as an option list."
+    },
+    {
       "component": "Progress",
       "rule": "property-not-in-figma",
       "property": "size",

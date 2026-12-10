@@ -421,7 +421,7 @@ describe("Card", () => {
       expect(card).toHaveClass("disabled:opacity-(--card-opacity-disabled)");
     });
 
-    it("should auto-inject role=button and tabIndex=0 when interactive without asChild", () => {
+    it("should auto-inject role=button and tabIndex=0 when interactive without render", () => {
       const { container } = render(<Card interactive>Content</Card>);
       const card = container.firstChild as HTMLElement;
       expect(card).toHaveAttribute("role", "button");
@@ -480,30 +480,24 @@ describe("Card", () => {
     });
   });
 
-  describe("asChild Prop", () => {
-    it("should render as button when asChild with <button>", () => {
+  describe("render prop", () => {
+    it("should render as button when render with <button>", () => {
       const { container } = render(
-        <Card asChild>
-          <button type="button">Content</button>
-        </Card>
+        <Card render={<button type="button" />}>Content</Card>
       );
       expect((container.firstChild as HTMLElement).tagName).toBe("BUTTON");
     });
 
-    it("should render as anchor when asChild with <a>", () => {
+    it("should render as anchor when render with <a>", () => {
       const { container } = render(
-        <Card asChild>
-          <a href="#demo">Content</a>
-        </Card>
+        <Card render={<a href="#demo" />}>Content</Card>
       );
       expect((container.firstChild as HTMLElement).tagName).toBe("A");
     });
 
     it("should apply card styles to child element", () => {
       const { container } = render(
-        <Card asChild>
-          <button type="button">Content</button>
-        </Card>
+        <Card render={<button type="button" />}>Content</Card>
       );
       const el = container.firstChild as HTMLElement;
       expect(el).toHaveClass("bg-(--color-card-background)");
@@ -511,10 +505,10 @@ describe("Card", () => {
       expect(el).toHaveClass("border-(--color-card-border)");
     });
 
-    it("should apply interactive styles when both interactive and asChild", () => {
+    it("should apply interactive styles when both interactive and render", () => {
       const { container } = render(
-        <Card interactive asChild>
-          <button type="button">Content</button>
+        <Card interactive render={<button type="button" />}>
+          Content
         </Card>
       );
       const el = container.firstChild as HTMLElement;
@@ -525,10 +519,10 @@ describe("Card", () => {
       );
     });
 
-    it("should not inject role or tabIndex when asChild is true", () => {
+    it("should not inject role or tabIndex when render is set", () => {
       const { container } = render(
-        <Card interactive asChild>
-          <button type="button">Content</button>
+        <Card interactive render={<button type="button" />}>
+          Content
         </Card>
       );
       const el = container.firstChild as HTMLElement;
@@ -536,30 +530,26 @@ describe("Card", () => {
       expect(el).not.toHaveAttribute("role");
     });
 
-    it("should pass accessibility audit with asChild anchor", async () => {
+    it("should pass accessibility audit with render anchor", async () => {
       const { container } = render(
-        <Card interactive asChild>
-          <a href="#demo">
-            <CardHeader>
-              <CardTitle>Linked Card</CardTitle>
-            </CardHeader>
-            <CardContent>Navigate somewhere</CardContent>
-          </a>
+        <Card interactive render={<a href="#demo" />}>
+          <CardHeader>
+            <CardTitle>Linked Card</CardTitle>
+          </CardHeader>
+          <CardContent>Navigate somewhere</CardContent>
         </Card>
       );
       const results = await axe(container);
       expect(results).toHaveNoViolations();
     });
 
-    it("should pass accessibility audit with asChild button", async () => {
+    it("should pass accessibility audit with render button", async () => {
       const { container } = render(
-        <Card interactive asChild>
-          <button type="button">
-            <CardHeader>
-              <CardTitle>Button Card</CardTitle>
-            </CardHeader>
-            <CardContent>Click to select</CardContent>
-          </button>
+        <Card interactive render={<button type="button" />}>
+          <CardHeader>
+            <CardTitle>Button Card</CardTitle>
+          </CardHeader>
+          <CardContent>Click to select</CardContent>
         </Card>
       );
       const results = await axe(container);

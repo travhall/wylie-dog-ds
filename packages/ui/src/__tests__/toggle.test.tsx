@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { Toggle } from "../toggle";
+import { expectPrimitiveState } from "../lib/test-utils";
 
 expect.extend(toHaveNoViolations);
 
@@ -133,7 +134,7 @@ describe("Toggle", () => {
       const toggle = screen.getByRole("button");
       await user.click(toggle);
 
-      expect(handleChange).toHaveBeenCalledWith(true);
+      expect(handleChange).toHaveBeenCalledWith(true, expect.anything());
     });
 
     it("should not toggle when disabled", async () => {
@@ -330,13 +331,13 @@ describe("Toggle", () => {
         </Toggle>
       );
       const toggle = screen.getByRole("button");
-      expect(toggle).toHaveAttribute("data-state", "on");
+      expectPrimitiveState(toggle, "pressed");
     });
 
     it("should have unpressed state styling", () => {
       render(<Toggle aria-label="Toggle">Toggle</Toggle>);
       const toggle = screen.getByRole("button");
-      expect(toggle).toHaveAttribute("data-state", "off");
+      expectPrimitiveState(toggle, "unpressed");
     });
   });
 

@@ -75,6 +75,16 @@ const ALLOWLIST = [
       "Room left on screen around a popup, set by Base UI on the Positioner: measurements, not design tokens (plan 226, lib/popup.ts).",
   },
   {
+    name: "--accordion-panel-",
+    reason:
+      "Panel height and width Base UI measures and sets on an accordion panel, for the expand and collapse motion: measurements, not design tokens (plan 226).",
+  },
+  {
+    name: "--collapsible-panel-",
+    reason:
+      "Panel height and width Base UI measures and sets on a collapsible panel, for the expand and collapse motion: measurements, not design tokens (plan 226).",
+  },
+  {
     name: "--positioner-",
     reason:
       "Size of a popup's Positioner, set by Base UI: measurements, not design tokens (plan 226).",

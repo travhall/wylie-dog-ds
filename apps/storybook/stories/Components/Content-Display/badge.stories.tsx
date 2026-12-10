@@ -76,7 +76,7 @@ const meta: Meta<typeof Badge> = {
     interactive: {
       control: "boolean",
       description:
-        'Enables hover, focus, and disabled state styling using per-variant tokens. When `true` and `asChild` is `false`, also adds `role="button"` and `tabIndex={0}`. Use `asChild` when the badge needs to be a real `<button>` or `<a>`.',
+        'Enables hover, focus, and disabled state styling using per-variant tokens. When `true` and `render` is not set, also adds `role="button"` and `tabIndex={0}`. Use `render` when the badge needs to be a real `<button>` or `<a>`.',
       table: {
         type: { summary: "boolean" },
         defaultValue: { summary: "false" },
@@ -88,7 +88,7 @@ const meta: Meta<typeof Badge> = {
       options: Object.keys(ICONS),
       mapping: ICONS,
       description:
-        "An icon before the label: a lucide-react icon or any component that renders an SVG. The badge sizes it (12px in sm and md, 16px in lg), draws it with the sm stroke, gives it the label's colour and hides it from assistive technology. The control lists a short set of glyphs. Not used with `asChild`.",
+        "An icon before the label: a lucide-react icon or any component that renders an SVG. The badge sizes it (12px in sm and md, 16px in lg), draws it with the sm stroke, gives it the label's colour and hides it from assistive technology. The control lists a short set of glyphs. Not used with `render`.",
       table: {
         type: { summary: "React.ElementType" },
         category: "Content",
@@ -100,7 +100,7 @@ const meta: Meta<typeof Badge> = {
       control: "boolean",
       mapping: { true: () => {}, false: undefined },
       description:
-        "Shows a dismiss button after the label and calls this when it is pressed. A dismissible badge is not interactive itself and ignores `interactive` and `asChild`. The control is a switch that passes a no-op handler.",
+        "Shows a dismiss button after the label and calls this when it is pressed. A dismissible badge is not interactive itself and ignores `interactive` and `render`. The control is a switch that passes a no-op handler.",
       table: {
         type: { summary: "MouseEventHandler<HTMLButtonElement>" },
         category: "Behavior",
@@ -116,13 +116,12 @@ const meta: Meta<typeof Badge> = {
         category: "Behavior",
       },
     },
-    asChild: {
-      control: "boolean",
+    render: {
+      control: false,
       description:
-        "Merges badge styles onto the immediate child element. Use with `<a>` or `<button>` for proper interactive semantics.",
+        "Renders the badge on another element. Pass an element, such as `<a />` or `<button />`, for proper interactive semantics.",
       table: {
-        type: { summary: "boolean" },
-        defaultValue: { summary: "false" },
+        type: { summary: "ReactElement | function" },
         category: "Behavior",
       },
     },
@@ -670,7 +669,7 @@ export const DosDonts: Story = {
             <p className="text-sm font-medium mb-2">Hand-craft interactivity</p>
             <Badge className="cursor-pointer">Click me</Badge>
             <p className="text-xs text-current/70">
-              Use the <code>interactive</code> prop or <code>asChild</code>{" "}
+              Use the <code>interactive</code> prop or <code>render</code>{" "}
               instead
             </p>
           </div>
@@ -756,7 +755,7 @@ export const InteractiveAsChild: Story = {
     docs: {
       description: {
         story:
-          "Use `asChild` to merge badge styles onto a real `<a>` or `<button>` element. This gives you correct semantics — link badges navigate, button badges fire click handlers — while keeping the full token-based appearance.",
+          "Use `render` to put the badge styles on a real `<a>` or `<button>` element. This gives you correct semantics — link badges navigate, button badges fire click handlers — while keeping the full token-based appearance.",
       },
     },
   },
@@ -765,21 +764,26 @@ export const InteractiveAsChild: Story = {
       <div>
         <h4 className="text-sm font-medium mb-3">As anchor links</h4>
         <div className="flex flex-wrap gap-2">
-          <Badge interactive asChild>
-            <a href="#" onClick={(e) => e.preventDefault()}>
-              Documentation
-            </a>
+          <Badge
+            interactive
+            render={<a href="#" onClick={(e) => e.preventDefault()} />}
+          >
+            Documentation
           </Badge>
-          <Badge interactive asChild variant="secondary">
-            <a href="#" onClick={(e) => e.preventDefault()}>
-              Changelog
-            </a>
+          <Badge
+            interactive
+            render={<a href="#" onClick={(e) => e.preventDefault()} />}
+            variant="secondary"
+          >
+            Changelog
           </Badge>
-          <Badge interactive asChild variant="outline">
-            <a href="#" onClick={(e) => e.preventDefault()}>
-              GitHub
-              <Icon icon={ArrowUpRightIcon} size="sm" aria-hidden="true" />
-            </a>
+          <Badge
+            interactive
+            render={<a href="#" onClick={(e) => e.preventDefault()} />}
+            variant="outline"
+          >
+            GitHub
+            <Icon icon={ArrowUpRightIcon} size="sm" aria-hidden="true" />
           </Badge>
         </div>
       </div>
@@ -787,21 +791,25 @@ export const InteractiveAsChild: Story = {
       <div>
         <h4 className="text-sm font-medium mb-3">As buttons</h4>
         <div className="flex flex-wrap gap-2">
-          <Badge interactive asChild variant="success">
-            <button type="button" onClick={() => alert("Approved!")}>
-              <Icon icon={CheckIcon} size="sm" aria-hidden="true" />
-              Approve
-            </button>
+          <Badge
+            interactive
+            render={<button type="button" onClick={() => alert("Approved!")} />}
+            variant="success"
+          >
+            <Icon icon={CheckIcon} size="sm" aria-hidden="true" />
+            Approve
           </Badge>
-          <Badge interactive asChild variant="destructive">
-            <button type="button" onClick={() => alert("Rejected!")}>
-              <Icon icon={XIcon} size="sm" aria-hidden="true" />
-              Reject
-            </button>
+          <Badge
+            interactive
+            render={<button type="button" onClick={() => alert("Rejected!")} />}
+            variant="destructive"
+          >
+            <Icon icon={XIcon} size="sm" aria-hidden="true" />
+            Reject
           </Badge>
         </div>
         <p className="text-xs text-current/70 mt-2">
-          Use <code>asChild</code> + <code>&lt;button&gt;</code> when the badge
+          Use <code>render</code> + <code>&lt;button&gt;</code> when the badge
           triggers an action. This avoids nesting interactive elements.
         </p>
       </div>
