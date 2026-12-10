@@ -100,6 +100,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm test:scripts
 
+      # rebuild-tokens.yml runs this after a push to main touches io/sync, so a
+      # token change that breaks it was only seen after merging. Run it on PRs too.
+      - name: Run Token Tests
+        if: ${{ !cancelled() }}
+        run: pnpm --filter @wyliedog/tokens test:tokens
+
       # Runs the UI coverage on its own (about 25s) instead of reusing the
       # step above: turbo stops that step when any package fails its coverage
       # threshold, which would leave no packages/ui/coverage/coverage-summary.json to
