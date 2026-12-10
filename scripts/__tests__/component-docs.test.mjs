@@ -41,11 +41,24 @@ test("componentDocs maps names to docs, preferring the Components story over Pat
       "patterns-data-card-grid": { id: "patterns-data-card-grid", name: "CardGrid", path: "p.tsx" },
       "components-layout-cardgrid": { id: "components-layout-cardgrid", name: "CardGrid", path: "c.tsx" },
       bad: { id: "bad", name: "Bad", path: "b.tsx", error: { name: "x" } },
+      // Storybook cannot resolve a cast component, but the description is in the story file
+      cast: {
+        id: "components-inputs-controls-input-otp",
+        name: "InputOTP as unknown as React.ComponentType<Args>",
+        path: "o.tsx",
+        error: { name: "No component import found" },
+      },
     },
   };
-  const files = { "p.tsx": story("Pattern."), "c.tsx": story("Component."), "b.tsx": story("Bad.") };
+  const files = {
+    "p.tsx": story("Pattern."),
+    "c.tsx": story("Component."),
+    "b.tsx": story("Bad."),
+    "o.tsx": story("OTP."),
+  };
   const docs = componentDocs(manifest, (p) => files[p]);
-  assert.equal(docs.size, 1);
+  assert.equal(docs.size, 2);
+  assert.equal(docs.get("inputotp").description, "OTP.");
   assert.equal(docs.get("cardgrid").description, "Component.");
   assert.equal(docs.get("cardgrid").url, docsUrl("components-layout-cardgrid"));
   const byName = docsByFigmaName(docs, { components: [{ name: "Card Grid" }, { name: "Nope" }] });

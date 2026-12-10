@@ -45,7 +45,7 @@ const meta: Meta<typeof Combobox> = {
     docs: {
       description: {
         component:
-          "A select you can search, built from the Select trigger, Popover and Command. One value at a time, from a plain list of options, with keyboard navigation and full accessibility support.",
+          "A select you can search, built on Base UI's Combobox and dressed as the Select trigger, Popover and Command. One value at a time, from a plain list of options, with keyboard navigation and full accessibility support.",
       },
     },
   },

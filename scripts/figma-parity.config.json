@@ -959,26 +959,6 @@
       "reason": "`placeholder` is the native attribute on the inner input, passed through; the Figma property edits its text."
     },
     {
-      "component": "Meter",
-      "rule": "missing-in-figma",
-      "reason": "New in plan 226 phase 5. Its meter.* component tokens reach Figma only with the owner's Token Bridge Pull; draw it in place after that."
-    },
-    {
-      "component": "Toolbar",
-      "rule": "missing-in-figma",
-      "reason": "New in plan 226 phase 5. Its toolbar.* component tokens reach Figma only with the owner's Token Bridge Pull; draw it in place after that."
-    },
-    {
-      "component": "Fieldset",
-      "rule": "missing-in-figma",
-      "reason": "New in plan 226 phase 5. Its fieldset.* component tokens reach Figma only with the owner's Token Bridge Pull; draw it in place after that."
-    },
-    {
-      "component": "Autocomplete",
-      "rule": "missing-in-figma",
-      "reason": "New in plan 226 phase 5. It is drawn as the Input with the Combobox list, so it waits for the same Figma pass as the other new components; draw it in place after the owner's Token Bridge Pull."
-    },
-    {
       "component": "Form",
       "rule": "inherited-property",
       "property": "required",
@@ -995,6 +975,35 @@
       "rule": "content-property-not-in-code",
       "property": "value",
       "reason": "NumberField `value` is a number on the Base UI root (packages/ui/src/number-field.tsx); the Figma TEXT property edits the displayed number."
+    },
+    {
+      "component": "Autocomplete",
+      "rule": "state-axis",
+      "reason": "Closed, open and empty are the three looks of the popup, drawn as one axis; code opens it with the `open` prop or by typing, and shows the empty message when no option matches."
+    },
+    {
+      "component": "Toolbar",
+      "rule": "inherited-property",
+      "property": "orientation",
+      "reason": "Toolbar prop `orientation` (Base UI Toolbar root, passed through); vertical stacks the controls."
+    },
+    {
+      "component": "Fieldset",
+      "rule": "content-property-not-in-code",
+      "property": "legend",
+      "reason": "The legend text is the FieldsetLegend child (packages/ui/src/fieldset.tsx), not a prop of Fieldset."
+    },
+    {
+      "component": "Meter",
+      "rule": "content-property-not-in-code",
+      "property": "showLabel",
+      "reason": "Code shows the label row when `label` is given; Figma needs a boolean to hide the text layer."
+    },
+    {
+      "component": "Meter",
+      "rule": "content-property-not-in-code",
+      "property": "value",
+      "reason": "`value` is the number the bar is drawn from; the Figma text property edits the formatted value shown beside the label (`showValue`)."
     }
   ]
 }
