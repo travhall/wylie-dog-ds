@@ -72,6 +72,12 @@ The four sets were measured again after the fix, in dark (55 rows) and in light 
 
 To repeat the run: set the sections' variable modes (the `components` and `semantic` collections) to Dark or Light, preload every font on the page plus Roboto, Besley and Noto Sans Symbols2, measure in chunks of about 150 rows, convert with `rows-to-metrics.mjs`, harvest against a running Storybook on :6006, then `pnpm compare:ui`. The Wylie Dog Design System file is the working file, and every fix is made directly in it, by hand or through Token Bridge, and then re-measured. The component generator (`apps/figma-plugin/wylie-dog-figma-builder/code.js`) is **never re-run on that file** (owner decision, 2026-12-08): the file has been worked well beyond what the generator draws, and a run would duplicate components and undo those edits. The generator is kept and updated for a future fresh file.
 
+## Meter, Toolbar and Autocomplete, 2026-12-10
+
+The three sets drawn after plan 226 (Meter, Toolbar, Autocomplete) were measured in dark (24 rows) and light (22 rows, Autocomplete at size `md`) and compared with the UI: 0 open. The allow entries cover story layout, not look: the story's field is 288px wide and its list holds eight fruits, Figma draws a 240px field and three options, the Meter story draws 40% where Figma draws 75%, the harness reads the hover fill and the focus ring on the field after the click that opens the list, and Figma draws the first option highlighted where the story opens with nothing highlighted. Two things came out of the first run and were fixed in Figma: the Meter hugged 40px instead of 32px, and the Toolbar buttons now carry the labels the stories use. `State=Empty` cannot be rendered by the story (`unrenderable`).
+
+The Fieldset is a single component, not a set, and the measuring script reads sets only, so it is not compared. Its look is two bound values (`fieldset.gap`, `fieldset.legend-gap`) and Form instances.
+
 ## Missing states drawn on 2026-12-08
 
 The 14 sets drawn for PR 177 left out some states the code supports. They were listed against `packages/ui/src` and the stories, and the ones that change how the component looks were drawn straight into the Wylie Dog file (never through the generator), bound to the same variables and text styles as the existing variants, then measured in dark (43 rows) and light (23 rows, size `md`) with 0 open findings.

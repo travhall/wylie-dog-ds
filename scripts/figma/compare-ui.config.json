@@ -957,6 +957,53 @@
         "swatches": "#storybook-root [role=group][aria-label]"
       },
       "blur": true
+    },
+    "Meter": {
+      "story": "components-feedback-status-meter--default",
+      "root": "#storybook-root [role=meter]",
+      "args": {
+        "variant": "variant"
+      },
+      "parts": {
+        "track": "#storybook-root [role=meter] > div:nth-child(2)",
+        "fill": "#storybook-root [role=meter] > div:nth-child(2) > div"
+      }
+    },
+    "Toolbar": {
+      "story": "components-inputs-controls-toolbar--default",
+      "root": "#storybook-root [role=toolbar]",
+      "args": {
+        "orientation": "orientation"
+      },
+      "valueStories": {
+        "orientation": {
+          "vertical": "components-inputs-controls-toolbar--vertical"
+        }
+      }
+    },
+    "Autocomplete": {
+      "story": "components-inputs-controls-autocomplete--open-on-click",
+      "root": "#storybook-root input",
+      "args": {
+        "size": "size"
+      },
+      "parts": {
+        "input": "#storybook-root input",
+        "autocomplete-popup": "div:has(> [role=listbox])",
+        "autocomplete-item": "[role=option]:nth-child(1)",
+        "autocomplete-item#1": "[role=option]:nth-child(2)",
+        "autocomplete-item#2": "[role=option]:nth-child(3)"
+      },
+      "open": {
+        "click": "#storybook-root input",
+        "wait": 150,
+        "when": {
+          "state": "open"
+        }
+      },
+      "unrenderable": {
+        "state": ["empty"]
+      }
     }
   },
   "allow": [
@@ -2428,6 +2475,59 @@
       "scope": "box",
       "variant": "orientation=vertical, show-text=true",
       "reason": "The Mixed story is the only code render of the text segment, and it is a horizontal bar (98px tall at the harvest width). The vertical Figma variant is a plain stack with the segment hidden, so there is no matching code render; the horizontal Show Text row is compared on its own."
+    },
+    {
+      "set": "Toolbar",
+      "property": "w",
+      "scope": "box",
+      "reason": "The two draw the same buttons with the same padding and gap; the 1.75px comes from how each renders the text widths (fractional in the browser, whole pixels in Figma)."
+    },
+    {
+      "set": "Autocomplete",
+      "property": "w",
+      "scope": "box",
+      "reason": "Figma draws a fixed 240px frame; in code the field is w-full and takes its container (the story decorator is 288px). Width is layout, not look."
+    },
+    {
+      "set": "Autocomplete",
+      "property": "layer",
+      "scope": "text",
+      "reason": "Code shows the placeholder attribute, which is not a text node; Figma draws a text layer so the placeholder can be edited and styled."
+    },
+    {
+      "set": "Autocomplete",
+      "property": "fill",
+      "scope": "box",
+      "variant": ":: input",
+      "reason": "The harness leaves the pointer on the field after it clicks to open the list, so it reads the hover fill (input.background-hover); the resting fill is input.default.background in both."
+    },
+    {
+      "set": "Autocomplete",
+      "property": "shadow",
+      "scope": "box",
+      "variant": ":: input",
+      "reason": "The field has focus after the click that opens the list, so the UI draws the focus ring; no set draws a focus ring in Figma (see Known limits)."
+    },
+    {
+      "set": "Autocomplete",
+      "property": "h",
+      "scope": "box",
+      "variant": ":: autocomplete-popup",
+      "reason": "The story list holds eight fruits (scrolling at the max height); Figma draws three, enough to show the look."
+    },
+    {
+      "set": "Autocomplete",
+      "property": "fill",
+      "scope": "box",
+      "variant": ":: autocomplete-item",
+      "reason": "Figma draws the first option highlighted to show the highlight; the story opens with nothing highlighted until the pointer or an arrow key reaches an option."
+    },
+    {
+      "set": "Meter",
+      "property": "w",
+      "scope": "box",
+      "variant": ":: fill",
+      "reason": "Figma draws the bar at 75%, the value in its sample text; the story's Default draws 40%. The fill's width is the value, not the look."
     }
   ]
 }
