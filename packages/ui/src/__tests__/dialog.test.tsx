@@ -112,9 +112,12 @@ describe("Dialog", () => {
         expect(screen.getByRole("dialog")).toBeInTheDocument();
       });
 
-      // Close button should be focused first (as it's the close control)
+      // Close button should be focused first (as it's the close control). Base UI moves focus
+      // after the popup mounts, so under load it can land a tick later than the dialog appears.
       const closeButton = screen.getByRole("button", { name: "Close" });
-      expect(closeButton).toHaveFocus();
+      await waitFor(() => {
+        expect(closeButton).toHaveFocus();
+      });
     });
 
     it("should have accessible close button with sr-only text", async () => {

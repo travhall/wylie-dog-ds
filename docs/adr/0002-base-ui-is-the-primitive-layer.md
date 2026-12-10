@@ -1,6 +1,6 @@
 # Base UI is the primitive layer
 
-Status: proposed. It becomes accepted when the owner signs off the Phase 0 findings of plan 226.
+Status: accepted on 2026-12-10. The owner read the Phase 0 findings of plan 226 and chose the full migration.
 
 The accessible behaviour under every Wylie Dog component (focus, keyboard, dismissal, positioning, state attributes) comes from one headless primitive library. Today that is Radix UI, through 26 `@radix-ui/*` packages in 27 files of `packages/ui/src`. The decision is to move to Base UI (`@base-ui/react`, one package, pinned to an exact version) and remove Radix at the end of the migration. Components keep their own API, tokens and look; the primitive is an implementation detail, as Radix is today.
 
@@ -25,7 +25,7 @@ What Phase 0 measured on Switch, Tooltip and Dialog (Base UI 1.9.0):
 
 - **State attributes change.** `data-state="open|closed|checked|unchecked"` becomes `data-open`, `data-closed`, `data-checked`, `data-unchecked`, `data-disabled`. The shared motion kinds and the forced-colors rules accept both during the migration (`styles/index.css`); the Radix selectors go in the last phase.
 - **Motion works unchanged.** The shared `wd-motion-pop` kind runs on `data-open` and `data-closed`. Base UI waits for the close animation before it unmounts the popup, and the `ExitMotion` story pins that. `--transform-origin` is supplied by Base UI; it is allowlisted in the binding and token-reference checks.
-- **Bundle size goes up, not down.** Measured with `pnpm size` (brotli, with dependencies): Switch 9.63 to 15.0 kB, Dialog 11.63 to 33.55 kB, Tooltip 9.06 to 39.96 kB. Bundled together the three go from 36.75 to 51.66 kB (+14.9 kB, +41%). The floor is Base UI's core, its utilities and Floating UI; it is shared, so the per-component cost falls as more components move, but the budgets in `.size-limit.json` need a deliberate reset.
+- **Bundle size goes up by the library, not by our code.** The per-component budgets in `.size-limit.json` leave the primitive library out (`ignore`), as they always did for Radix, so they measure our own code and are unchanged: Switch 9.71 kB (was 9.63), Dialog 11.65 (11.63), Tooltip 9.12 (9.06). The library has its own entry, "Base UI floor", which bundles the three together with Base UI: 53.65 kB brotli against a 56 kB limit. Compared like for like with Radix (one bundle of the same three components with each library included): 36.75 kB to 51.66 kB, +14.9 kB (+41%). The floor is Base UI's core, its utilities and Floating UI; it is shared, so each component that moves adds little, and the floor entry grows as components join it. (Phase 0 first reported per-component failures. That was a measurement mistake: the Radix figures excluded Radix and the Base UI figures included Base UI.)
 - **Peer dependencies are fine.** `date-fns` and `@date-fns/tz` are optional peers, used only by Base UI's date components; nothing we ship pulls them in.
 - **API differences the wrappers absorb or document:**
   - `className` may be a function of state; our wrappers accept a string so `cn()` can merge it.

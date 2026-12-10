@@ -64,6 +64,21 @@ const ALLOWLIST = [
     reason:
       "Variable Base UI sets on a popup Positioner (where the popup anchors, for the open and close motion): a measurement, not a design token. Phase 0 spike of plan 226.",
   },
+  {
+    name: "--anchor-",
+    reason:
+      "Anchor width and height Base UI sets on a popup Positioner (a select or combobox list is as wide as its trigger): measurements, not design tokens (plan 226, lib/popup.ts).",
+  },
+  {
+    name: "--available-",
+    reason:
+      "Room left on screen around a popup, set by Base UI on the Positioner: measurements, not design tokens (plan 226, lib/popup.ts).",
+  },
+  {
+    name: "--positioner-",
+    reason:
+      "Size of a popup's Positioner, set by Base UI: measurements, not design tokens (plan 226).",
+  },
 ];
 
 // Layout exceptions for compositions (none are needed today): utilities that carry

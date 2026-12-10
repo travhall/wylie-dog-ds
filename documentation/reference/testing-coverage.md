@@ -1,7 +1,7 @@
 # Testing and Coverage Status
 
 **Last Updated:** December 7, 2026
-**Overall Coverage:** 99.44% lines / 98.89% statements (exceeds 80% threshold)
+**Overall Coverage:** 99.45% lines / 98.89% statements (exceeds 80% threshold)
 **Tests Passing:** 1,992 | **Tests Skipped:** 0
 
 Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverage` runs it and rewrites the table, the percentages quoted below and the test file count in this file; review the diff and commit it. Re-run it rather than trusting this snapshot. `pnpm check:docs:coverage` runs it and fails if the four percentages in the table below no longer match; plain `pnpm check:docs` does the same comparison whenever a fresh coverage run is on disk. Passing and skipped test counts are not checked.
@@ -11,15 +11,15 @@ Numbers come from `pnpm --filter @wyliedog/ui test:coverage`. `pnpm docs:coverag
 | Metric     | Current | Target | Status            |
 | ---------- | ------- | ------ | ----------------- |
 | Statements | 98.89%  | 80%    | ✅ Pass (+18.89%) |
-| Lines      | 99.44%  | 80%    | ✅ Pass (+19.44%) |
-| Functions  | 98.97%  | 80%    | ✅ Pass (+18.97%) |
-| Branches   | 93.02%  | 70%    | ✅ Pass (+23.02%) |
+| Lines      | 99.45%  | 80%    | ✅ Pass (+19.45%) |
+| Functions  | 99.00%  | 80%    | ✅ Pass (+19.00%) |
+| Branches   | 93.03%  | 70%    | ✅ Pass (+23.03%) |
 
 ### Component Coverage
 
-- **Component tests:** 99.44% lines overall (every component is tested; no test is skipped)
+- **Component tests:** 99.45% lines overall (every component is tested; no test is skipped)
 - **Utility tests:** 100% lines (utils.ts), 100.00% lines (test-utils.ts)
-- **Test files:** 79 passing test files
+- **Test files:** 81 passing test files
 
 ## Skipped Tests
 
@@ -33,7 +33,7 @@ Keep it at zero: fix a failing test or delete it; do not skip it.
 
 ## Lowest Branch Coverage
 
-Branch coverage (93.02%) trails line coverage because the gaps are untaken conditional branches in otherwise-tested files. The lowest files in the 2026-11-03 run:
+Branch coverage (93.03%) trails line coverage because the gaps are untaken conditional branches in otherwise-tested files. The lowest files in the 2026-11-03 run:
 
 | File               | Branches | Uncovered                                 |
 | ------------------ | -------- | ----------------------------------------- |

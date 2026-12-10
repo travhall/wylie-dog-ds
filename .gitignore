@@ -29,6 +29,7 @@ packages/tokens/src/tokens.generated.ts
 apps/figma-plugin/coverage
 apps/storybook/coverage
 packages/ui/coverage
+packages/ui/.vitest
 # The component builder (code.js, manifest.json) is tracked; its hand-made backups are not,
 # since git history replaces them.
 apps/figma-plugin/wylie-dog-figma-builder/*.bak-*
