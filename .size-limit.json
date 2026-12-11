@@ -396,6 +396,108 @@
     "ignore": ["react"]
   },
   {
+    "name": "UI + Base UI - DropdownMenu",
+    "path": "packages/ui/dist/dropdown-menu.js",
+    "limit": "69 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Select",
+    "path": "packages/ui/dist/select.js",
+    "limit": "55.5 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Combobox",
+    "path": "packages/ui/dist/combobox.js",
+    "limit": "61.5 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Command",
+    "path": "packages/ui/dist/command.js",
+    "limit": "60 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Autocomplete",
+    "path": "packages/ui/dist/autocomplete.js",
+    "limit": "58 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - DatePicker",
+    "path": "packages/ui/dist/date-picker.js",
+    "limit": "71 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Dialog",
+    "path": "packages/ui/dist/dialog.js",
+    "limit": "35 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Popover",
+    "path": "packages/ui/dist/popover.js",
+    "limit": "48.5 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Tooltip",
+    "path": "packages/ui/dist/tooltip.js",
+    "limit": "42 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - NavigationMenu",
+    "path": "packages/ui/dist/navigation-menu.js",
+    "limit": "49 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Drawer",
+    "path": "packages/ui/dist/drawer.js",
+    "limit": "47 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Sidebar",
+    "path": "packages/ui/dist/sidebar.js",
+    "limit": "38 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - NumberField",
+    "path": "packages/ui/dist/number-field.js",
+    "limit": "27.5 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Tabs",
+    "path": "packages/ui/dist/tabs.js",
+    "limit": "24 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Checkbox",
+    "path": "packages/ui/dist/checkbox.js",
+    "limit": "19.5 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Form",
+    "path": "packages/ui/dist/form.js",
+    "limit": "21.5 KB",
+    "ignore": ["react"]
+  },
+  {
+    "name": "UI + Base UI - Toolbar",
+    "path": "packages/ui/dist/toolbar.js",
+    "limit": "19 KB",
+    "ignore": ["react"]
+  },
+  {
     "name": "UI - Meter",
     "path": "packages/ui/dist/meter.js",
     "limit": "12 KB",

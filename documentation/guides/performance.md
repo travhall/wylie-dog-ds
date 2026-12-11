@@ -1,3 +1,5 @@
+- **Bundle size** (`.size-limit.json`, checked by `pnpm size` and the Size workflow): one limit per entry. The tokens package is limited to 6.5 KB. There are two kinds of component entry. The `UI - Name` entries ignore React and the primitive library (`@base-ui/react`), so they measure our own code (most are 10 to 15 KB, with Resizable, Menubar and the menus at 18 to 24.5 KB, and the compositions entry at 42 KB). The `UI + Base UI - Name` entries count Base UI too, for the overlays and the larger fields, so they measure what an app that imports only that component ships (about 17 to 71 KB brotlied). The second kind exists because the first kind cannot see an import that drags in a part of Base UI the component does not use (the Combobox once pulled in the Popover part and cost 10 KB more than it needed to).
+
 # Performance Monitoring
 
 This document outlines the performance monitoring strategy for the Wylie Dog Design System.
@@ -74,7 +76,7 @@ pnpm size
 
 - Individual component bundle sizes (every component, plus `card-grid`, `feature-grid` and the compositions index)
 - Tokens package size
-- Dependencies listed in `ignore` (React) are excluded from size calculations
+- Dependencies listed in `ignore` are excluded from size calculations: React everywhere, and `@base-ui/react` in the `UI - Name` entries but not in the `UI + Base UI - Name` ones
 
 **Results**: Posted as a comment on pull requests showing size changes.
 
