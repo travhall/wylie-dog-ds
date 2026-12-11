@@ -51,6 +51,11 @@ export * from "./tooltip";
 export * from "./compositions";
 
 export { cn } from "./lib/utils";
+// Types that the public props of several components mention. They live in lib/ so the components
+// share one definition; naming them here keeps the generated declarations from pointing at a
+// private chunk (rollup-plugin-dts warns, and a consumer's declaration emit can fail with TS2742).
+export type { RenderProp } from "./lib/render";
+export type { PositionerProps } from "./lib/positioner";
 export * from "./combobox";
 export * from "./date-picker";
 export * from "./spinner";

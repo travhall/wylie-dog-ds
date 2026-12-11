@@ -17,7 +17,7 @@ import { useRender } from "@base-ui/react/use-render";
  * first), and `className` strings and `style` objects are joined. A handler can call
  * `event.preventBaseUIHandler()` to stop Base UI's own handler for that event.
  */
-export { mergeProps };
+export { mergeProps } from "@base-ui/react/merge-props";
 
 /** The `render` prop: an element to clone with the merged props, or a function that returns one. */
 export type RenderProp<State = Record<string, unknown>> =
