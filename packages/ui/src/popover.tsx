@@ -2,9 +2,10 @@
 
 import React from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { cva, type VariantProps } from "class-variance-authority";
+import { type VariantProps } from "class-variance-authority";
 import { cn } from "./lib/utils";
 import { popupOrigin } from "./lib/popup";
+import { popoverContentVariants } from "./lib/popover-content";
 
 // A named function rather than `= PopoverPrimitive.Root`: the Storybook docgen cannot match
 // Base UI's generic `PopoverRoot` to the `Popover` story.
@@ -14,29 +15,7 @@ const Popover = (
 Popover.displayName = "Popover";
 const PopoverTrigger = PopoverPrimitive.Trigger;
 
-export const popoverContentVariants = cva(
-  cn(
-    "wd-motion-float [--wd-motion-duration:var(--duration-popover-content-duration)] [--wd-motion-easing:var(--popover-content-easing)] [--wd-motion-distance:var(--space-popover-content-distance)] [--wd-motion-scale:var(--popover-content-scale)]",
-    "border-(length:--space-popover-border-width) outline-hidden shadow-(--shadow-popover-content-shadow)",
-    "rounded-(--space-popover-content-radius)",
-    "p-(--space-popover-content-padding)",
-    "border-(--color-popover-border)",
-    "bg-(--color-popover-background)",
-    "text-(--color-popover-text)"
-  ),
-  {
-    variants: {
-      size: {
-        sm: "w-(--space-popover-content-width-sm)",
-        md: "w-(--space-popover-content-width-md)",
-        lg: "w-(--space-popover-content-width-lg)",
-      },
-    },
-    defaultVariants: {
-      size: "md",
-    },
-  }
-);
+export { popoverContentVariants };
 
 // The Positioner's own props, the ones Radix's Content took: where the popup sits against its trigger.
 type PositionerProps = Pick<

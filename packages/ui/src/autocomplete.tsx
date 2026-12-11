@@ -3,7 +3,7 @@
 import React from "react";
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import { Input, type InputProps } from "./input";
-import { popoverContentVariants } from "./popover";
+import { popoverContentVariants } from "./lib/popover-content";
 import { popupOrigin, popupAnchorWidth } from "./lib/popup";
 import { focusRingInsetClasses, cn } from "./lib/utils";
 
