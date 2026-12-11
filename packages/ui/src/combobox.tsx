@@ -4,7 +4,7 @@ import React from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 import { Icon } from "./icon";
-import { popoverContentVariants } from "./popover";
+import { popoverContentVariants } from "./lib/popover-content";
 import { selectTriggerVariants } from "./lib/select-trigger";
 import { popupOrigin, popupAnchorWidth } from "./lib/popup";
 import { focusRingInsetClasses } from "./lib/utils";
