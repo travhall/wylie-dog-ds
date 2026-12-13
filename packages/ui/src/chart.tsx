@@ -94,6 +94,12 @@ export function Chart({
         "[--ts-chart-tooltip-border-radius:var(--space-chart-tooltip-radius)]",
         "[--ts-chart-tooltip-shadow:var(--shadow-chart-tooltip-shadow)]",
         "[--ts-chart-tooltip-padding:var(--space-chart-tooltip-padding)]",
+        // TanStack sets the tooltip's font, the title's 650 weight and .3rem margin, and no row gap,
+        // as inline styles. The family is inherited (like the axis text); `!` outranks the rest so
+        // the weight, size and gap come from the tokens. 1.3333 is the 16px line Figma draws at 12px.
+        "[&_.ts-chart-tooltip]:[font-family:inherit]! [&_.ts-chart-tooltip]:font-(--font-weight-chart-tooltip-font-weight)! [&_.ts-chart-tooltip]:text-(length:--font-size-chart-tooltip-font-size)! [&_.ts-chart-tooltip]:leading-[1.3333]!",
+        String.raw`[&_.ts-chart-tooltip\_\_title]:mb-(--space-chart-tooltip-gap)! [&_.ts-chart-tooltip\_\_title]:font-(--font-weight-chart-tooltip-font-weight)!`,
+        String.raw`[&_.ts-chart-tooltip\_\_rows]:flex [&_.ts-chart-tooltip\_\_rows]:flex-col [&_.ts-chart-tooltip\_\_rows]:gap-(--space-chart-tooltip-gap)`,
         className
       )}
       {...props}
