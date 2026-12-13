@@ -840,7 +840,15 @@
     },
     "Chart": {
       "story": "components-content-display-chart--bars",
-      "root": "#storybook-root .ts-chart-host",
+      "root": "{type}",
+      "rootValues": {
+        "type": {
+          "bars": "#storybook-root .ts-chart-host",
+          "lines": "#storybook-root .ts-chart-host",
+          "areas": "#storybook-root .ts-chart-host",
+          "tooltip": "#storybook-root .ts-chart-tooltip"
+        }
+      },
       "args": {},
       "parts": {
         "Desktop": "[data-ts-key=legend] text",
@@ -849,11 +857,14 @@
       "valueStories": {
         "type": {
           "lines": "components-content-display-chart--lines",
-          "areas": "components-content-display-chart--areas"
+          "areas": "components-content-display-chart--areas",
+          "tooltip": "components-content-display-chart--lines"
         }
       },
-      "unrenderable": {
-        "type": ["tooltip"]
+      "open": {
+        "when": { "type": "tooltip" },
+        "hover": "#storybook-root .ts-chart-surface svg",
+        "wait": 400
       }
     },
     "Drawer": {
@@ -2387,6 +2398,18 @@
       "scope": "text",
       "variant": "state=with-filter",
       "reason": "The first text in Figma is the filter placeholder (a text layer, so it can be edited and styled); in code the placeholder is an attribute, so the first text is the Name header."
+    },
+    {
+      "set": "Chart",
+      "property": "w",
+      "variant": "type=tooltip",
+      "reason": "The tooltip hugs its text, and the two draw different text: Figma shows the heading `Jan` with Desktop 186 and Mobile 80, the story's hovered point reads `Month: Mar` (the title carries the axis label) with that month's values. Padding, border, radius, fill, shadow, font and height all match."
+    },
+    {
+      "set": "Chart",
+      "property": "gap",
+      "variant": "type=tooltip",
+      "reason": "Figma draws the heading and the two rows as children of one auto-layout frame with a 4px gap. TanStack draws a block: the title's bottom margin and the rows' row-gap are both `chart.tooltip.gap` (4px, set in `Chart`), so the spacing is the same (the heights match) but the root itself has no flex gap to read."
     },
     {
       "set": "Chart",

@@ -132,6 +132,21 @@ describe("Chart", () => {
       );
     });
 
+    it("draws the tooltip font and spacing from the chart tooltip tokens", () => {
+      const { container } = renderChart();
+      const className =
+        container.querySelector(".ts-chart-host")?.className ?? "";
+      expect(className).toContain("[font-family:inherit]!");
+      expect(className).toContain(
+        "font-(--font-weight-chart-tooltip-font-weight)!"
+      );
+      expect(className).toContain(
+        "text-(length:--font-size-chart-tooltip-font-size)!"
+      );
+      expect(className).toContain("gap-(--space-chart-tooltip-gap)");
+      expect(className).toContain("mb-(--space-chart-tooltip-gap)!");
+    });
+
     it("merges a custom className", () => {
       const { container } = renderChart({ className: "custom-chart" });
       expect(container.querySelector(".ts-chart-host")).toHaveClass(
