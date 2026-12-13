@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
-import { barY, defineChart, group, lineY } from "@tanstack/charts";
+import { areaY, barY, defineChart, group, lineY } from "@tanstack/charts";
 import { scaleBand } from "@tanstack/charts/scales/band";
 import { scaleLinear } from "@tanstack/charts/scales/linear";
 import { scalePoint } from "@tanstack/charts/scales/point";
@@ -127,6 +127,24 @@ const lines = defineChart({
   tooltip: tooltipItems,
 });
 
+const areas = defineChart({
+  marks: [
+    areaY(rows, {
+      x: "month",
+      y: "visitors",
+      z: "series",
+      strokeWidth: 2,
+    }),
+  ],
+  scales: {
+    x: { scale: () => scalePoint<string>().padding(0.2), axis: chartAxis },
+    y: { scale: scaleLinear, nice: true, grid: chartGrid, axis: chartAxis },
+  },
+  color: { legend: chartLegend() },
+  theme: chartTheme,
+  tooltip: tooltipItems,
+});
+
 export const Bars: Story = {
   args: {
     definition: bars,
@@ -144,4 +162,8 @@ export const Bars: Story = {
 
 export const Lines: Story = {
   args: { definition: lines, ariaLabel: "Visitors by month as lines" },
+};
+
+export const Areas: Story = {
+  args: { definition: areas, ariaLabel: "Visitors by month as areas" },
 };

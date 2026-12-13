@@ -840,8 +840,12 @@
     },
     "Chart": {
       "story": "components-content-display-chart--bars",
-      "root": "#storybook-root > div > div",
+      "root": "#storybook-root .ts-chart-host",
       "args": {},
+      "parts": {
+        "Desktop": "[data-ts-key=legend] text",
+        "x-tick": "[data-ts-key=axes] text"
+      },
       "valueStories": {
         "type": {
           "lines": "components-content-display-chart--lines",
@@ -2388,13 +2392,55 @@
       "set": "Chart",
       "property": "lineHeight",
       "scope": "text",
-      "reason": "The legend text inherits a 1.5 line height in the UI (21px); the chart/legend text style Token Bridge draws is 135% (19px). The chart has no line-height token, so the UI value is the container's inherited one."
+      "reason": "The legend and tick text are SVG text, which the browser lays out from the font size and ignores line height, so the UI's computed value is only the 1.5 the container inherits (21px at 14px, 18px at 12px). The chart/legend and chart/axis text styles Token Bridge draws are 135% (19px) and 133% (16px), and the chart has no line-height token. Nothing drawn depends on it."
     },
     {
       "set": "Chart",
       "property": "stroke",
       "scope": "icon",
-      "reason": "The chart has no icon. The UI's first stroked svg path is a 1px grid line; in Figma the grid lines are line nodes, so the first stroked vector is the series line, drawn 2px like the story's strokeWidth."
+      "reason": "The chart has no icon. The UI's first stroked svg path is a 1px grid line; in Figma the grid lines are line nodes, so the first stroked vector is the series line, drawn 2px like the Lines and Areas stories' strokeWidth."
+    },
+    {
+      "set": "Chart",
+      "property": "size",
+      "scope": "text",
+      "variant": "type=bars$",
+      "reason": "The whole-chart row compares the first text in each tree. In Figma that is the legend label (14px, chart.legend.font-size); in the UI it is the first axis tick (12px, chart.axis.font-size), because TanStack draws the legend after the axes. Both texts are compared on their own as the `Desktop` and `x-tick` parts, which match."
+    },
+    {
+      "set": "Chart",
+      "property": "size",
+      "scope": "text",
+      "variant": "type=lines$",
+      "reason": "Same pairing as Bars: the first text is the legend label in Figma (14px) and the first axis tick in the UI (12px). The `Desktop` and `x-tick` parts compare each on its own and match."
+    },
+    {
+      "set": "Chart",
+      "property": "size",
+      "scope": "text",
+      "variant": "type=areas$",
+      "reason": "Same pairing as Bars: the first text is the legend label in Figma (14px) and the first axis tick in the UI (12px). The `Desktop` and `x-tick` parts compare each on its own and match."
+    },
+    {
+      "set": "Chart",
+      "property": "color",
+      "scope": "text",
+      "variant": "type=bars$",
+      "reason": "Same pairing as the size entry: Figma's first text is the legend label (chart.legend.text, the foreground), the UI's is the first axis tick (chart.axis.text). Each is compared on its own as a part, and both match."
+    },
+    {
+      "set": "Chart",
+      "property": "color",
+      "scope": "text",
+      "variant": "type=lines$",
+      "reason": "Same pairing as the size entry: Figma's first text is the legend label (chart.legend.text), the UI's is the first axis tick (chart.axis.text). Each is compared on its own as a part, and both match."
+    },
+    {
+      "set": "Chart",
+      "property": "color",
+      "scope": "text",
+      "variant": "type=areas$",
+      "reason": "Same pairing as the size entry: Figma's first text is the legend label (chart.legend.text), the UI's is the first axis tick (chart.axis.text). Each is compared on its own as a part, and both match."
     },
     {
       "set": "Data Table",
