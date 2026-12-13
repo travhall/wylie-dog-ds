@@ -40,7 +40,13 @@ export const chartGrid = {
   strokeOpacity: 1,
 };
 const axisLine = { stroke: "var(--color-chart-axis-stroke)", strokeOpacity: 1 };
-export const chartAxis = { line: axisLine, ticks: { line: axisLine } };
+// `fontSize` here is only what TanStack lays the labels out with (it cannot read a CSS variable);
+// the size drawn is the `chart.axis.font-size` token (12px), set in `Chart` below.
+export const chartAxis = {
+  line: axisLine,
+  ticks: { line: axisLine },
+  tickLabels: { fontSize: 12 },
+};
 
 type TanStackChartProps = React.ComponentProps<typeof TanStackChart>;
 
@@ -57,6 +63,8 @@ export const chartLegend = () =>
       justify: "center",
       gap: 16,
       indicator: { shape: "square" },
+      // layout size only (14px = `chart.legend.font-size`); `Chart` paints the token
+      label: { fontSize: 14 },
     }),
   });
 
@@ -76,6 +84,10 @@ export function Chart({
       height={height}
       className={cn(
         "text-(length:--font-size-chart-axis-font-size) text-(--color-chart-axis-text)",
+        // TanStack draws every tick and legend label with its own font-size and fill-opacity
+        // attributes (11px, dimmed); a CSS rule outranks an attribute, so the tokens set them.
+        "[&_[data-ts-key=axes]_text]:text-(length:--font-size-chart-axis-font-size) [&_[data-ts-key=axes]_text]:[fill-opacity:1]",
+        "[&_[data-ts-key=legend]_text]:text-(length:--font-size-chart-legend-font-size) [&_[data-ts-key=legend]_text]:text-(--color-chart-legend-text) [&_[data-ts-key=legend]_text]:fill-current [&_[data-ts-key=legend]_text]:[fill-opacity:1]",
         "[--ts-chart-tooltip-background:var(--color-chart-tooltip-background)]",
         "[--ts-chart-tooltip-color:var(--color-chart-tooltip-text)]",
         "[--ts-chart-tooltip-border:var(--space-chart-tooltip-border-width)_solid_var(--color-chart-tooltip-border)]",

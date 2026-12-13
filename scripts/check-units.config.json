@@ -5,6 +5,16 @@
       "file": "packages/ui/src/chart.tsx",
       "match": "gap: 16",
       "reason": "TanStack Charts draws the legend inside the SVG scene, where the gap is a number of scene pixels; a rem or CSS variable cannot be passed."
+    },
+    {
+      "file": "packages/ui/src/chart.tsx",
+      "match": "fontSize: 12",
+      "reason": "TanStack Charts measures axis labels in scene pixels to place them and thin them, and takes a number only. It is the layout size, the same 12px as the chart.axis.font-size token that Chart paints through CSS; a rem or CSS variable cannot be passed."
+    },
+    {
+      "file": "packages/ui/src/chart.tsx",
+      "match": "fontSize: 14",
+      "reason": "TanStack Charts measures legend labels in scene pixels to space the items, and takes a number only. It is the layout size, the same 14px as the chart.legend.font-size token that Chart paints through CSS; a rem or CSS variable cannot be passed."
     }
   ]
 }

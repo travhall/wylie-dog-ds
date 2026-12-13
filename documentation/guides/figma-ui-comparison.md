@@ -132,9 +132,22 @@ Not drawn, and why:
 - **Color Picker selected preset with Error**: the preset row looks the same with or without Error, so it is not drawn.
 - **File Upload hover and dragging with Disabled**: a disabled zone takes neither.
 
+## Chart on TanStack Charts, 2026-12-13
+
+PR 208 moved Chart from Recharts to TanStack Charts, so the Chart entry in the config was rewritten for the new DOM and the set was measured again, in dark and light (4 rows, plus the legend and tick text as parts): 0 open, and no Chart allow entry is stale.
+
+- **Root** is `#storybook-root .ts-chart-host` (the DOM is `.ts-chart-host > .ts-chart-surface > svg.ts-chart`), 672 by 378 in both Figma and the UI. The old selector (`#storybook-root > div > div`) was written for the Recharts markup.
+- **Stories**: Bars, Lines and Areas. The Areas story was added (`areaY`, the same data and token helpers as the others) because Figma has a `Type=Areas` variant, so the value is rendered instead of listed under `unrenderable`. `Type=Tooltip` stays `unrenderable`: the tooltip is an overlay that exists only while the pointer is on a mark, and no story holds it open.
+- **Parts**: the whole-chart row compares the first text in each tree, and that is the legend label in Figma but the first axis tick in the UI (TanStack draws the legend after the axes). So the legend label (Figma layer `Desktop`, UI `[data-ts-key=legend] text`) and the first tick (`x-tick`, `[data-ts-key=axes] text`) are compared as parts (`PARTS = { Chart: ["Desktop", "x-tick"] }` in `measure-library.js`), and the root's first-text size and colour carry six allow entries (Bars, Lines and Areas, `$`-anchored so they cannot hide a part).
+- **Real drift found and fixed in code**: the first run showed 11px text and dimmed fills everywhere. TanStack draws every tick and legend label with its own `font-size` and `fill-opacity` attributes, so the host's inherited token size never reached them, and the `chart.legend.*` tokens were not used at all. `Chart` now sets the axis text to `chart.axis.font-size` (12px) and the legend text to `chart.legend.font-size` (14px) and `chart.legend.text` through a CSS rule on `[data-ts-key=axes]` and `[data-ts-key=legend]` (a rule outranks an attribute), and `chartAxis` and `chartLegend` pass the same sizes to the library so it lays the labels out at the size they are drawn. The Tailwind arbitrary variant cannot select the BEM class `.ts-chart__legend` (the double underscore is turned into spaces), which is why the rule uses the `data-ts-key` attributes.
+- **Line height**: SVG text ignores line height, so the UI value is only what the container inherits; the one `lineHeight` entry says so.
+- **Series colours** and the shapes themselves (bars, lines, areas, grid) are not compared: the comparison reads the first text, the box and the first stroked vector, and the series fills are `chart.series.fill-*` in both.
+
 ## Known limits
 
 Not measured, and why:
+
+- **Chart tooltip** (`Type=Tooltip`): a hover-only overlay with no story that holds it open, so it has no UI measurement (`unrenderable`). The UI draws it from the `chart.tooltip.*` tokens through the `--ts-chart-tooltip-*` variables on `Chart`; Figma draws the same tokens.
 
 - **Navigation Menu** is mapped by its parts: the list, three rows (a link, a trigger with the chevron, a link) and the open viewport box (border, radius, shadow, fill). The story's open content is a bespoke grid with story-only gradient classes, so the viewport's size and first text are allowed, as are the list width (the story's own labels) and the gap (the code spaces with margins). `State=Active` is not rendered by the story (`unrenderable`). The viewport is portalled to the body (inside a Base UI positioner wrapper), so its selector starts at the wrapper, not at the story root. The `Orientation=Vertical` variants (added 2026-11-12) map to the story's `orientation` arg and were compared in light on 2026-11-15: 0 open. The one difference is the row width (Figma 109, code 114.64): Figma's space-between rows hug without the chevron's 4px spacing, which the code counts (two allow entries, Default and Open). `State=Active` is not rendered by the story, as for the horizontal ones. The vertical variants were measured in dark on 2026-12-08 (see the full pass above).
 - **Site Header `size=sm`**: the story ignores the `size` URL arg, so the sm rows compare against the default size (allow entries).
