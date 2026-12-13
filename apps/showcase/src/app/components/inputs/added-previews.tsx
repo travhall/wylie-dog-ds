@@ -1,6 +1,9 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { barY, defineChart, group } from "@tanstack/charts";
+import { scaleBand } from "@tanstack/charts/scales/band";
+import { scaleLinear } from "@tanstack/charts/scales/linear";
+import { tooltip } from "@tanstack/charts/tooltip";
 import {
   BellIcon,
   FolderOpenIcon,
@@ -13,13 +16,11 @@ import { Badge } from "@wyliedog/ui/badge";
 import { Button } from "@wyliedog/ui/button";
 import { ButtonGroup } from "@wyliedog/ui/button-group";
 import {
-  chartColor,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
+  Chart,
+  chartAxis,
+  chartGrid,
+  chartLegend,
+  chartTheme,
 } from "@wyliedog/ui/chart";
 import { ColorPicker } from "@wyliedog/ui/color-picker";
 import { Combobox } from "@wyliedog/ui/combobox";
@@ -89,29 +90,43 @@ const chartData = [
   { month: "Feb", desktop: 305, mobile: 200 },
   { month: "Mar", desktop: 237, mobile: 120 },
   { month: "Apr", desktop: 273, mobile: 190 },
-];
+].flatMap(({ month, desktop, mobile }) => [
+  { month, series: "Desktop", visitors: desktop },
+  { month, series: "Mobile", visitors: mobile },
+]);
 
-const chartConfig = {
-  desktop: { label: "Desktop" },
-  mobile: { label: "Mobile" },
-} satisfies ChartConfig;
+const chartDefinition = defineChart({
+  marks: [
+    barY(chartData, {
+      x: "month",
+      y: "visitors",
+      z: "series",
+      layout: group(),
+      inset: 1,
+    }),
+  ],
+  scales: {
+    x: { scale: () => scaleBand<string>().padding(0.2), axis: chartAxis },
+    y: { scale: scaleLinear, nice: true, grid: chartGrid, axis: chartAxis },
+  },
+  color: { legend: chartLegend() },
+  theme: chartTheme,
+  tooltip: {
+    use: tooltip,
+    items: [
+      { channel: "y" as const, label: "Visitors" },
+      { channel: "x" as const, label: "Month" },
+    ],
+  },
+});
 
 export function ChartPreview() {
   return (
-    <ChartContainer
-      config={chartConfig}
-      aria-label="Visitors by month, desktop and mobile"
-      className="aspect-auto h-44 w-full"
-    >
-      <BarChart data={chartData} accessibilityLayer>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" fill={chartColor("desktop")} radius={4} />
-        <Bar dataKey="mobile" fill={chartColor("mobile")} radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <Chart
+      definition={chartDefinition}
+      ariaLabel="Visitors by month, desktop and mobile"
+      height={176}
+    />
   );
 }
 

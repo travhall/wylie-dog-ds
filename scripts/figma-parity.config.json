@@ -4,7 +4,6 @@
     "Radio": "RadioGroup",
     "Resizable": "ResizablePanelGroup",
     "Scrollbar": "ScrollArea",
-    "Chart": "ChartContainer",
     "Typography": "TypographyP"
   },
   "aliases": [
@@ -264,6 +263,11 @@
       "rule": "property-not-in-figma",
       "property": "side",
       "reason": "side only changes which screen edge the panel docks to; drawn on its own the left and right panels look the same (builder rule)."
+    },
+    {
+      "component": "Popover",
+      "rule": "props-unreadable",
+      "reason": "The cva variants live in lib/popover-content.ts (shared with Combobox and Autocomplete, so Base UI Popover stays out of their bundles), not in the component's source file; compared by name and variant structure only."
     },
     {
       "component": "Alert Dialog",
@@ -835,7 +839,7 @@
       "component": "Chart",
       "rule": "property-not-in-code",
       "property": "type",
-      "reason": "Type picks which chart is drawn (bars, lines, areas) or the tooltip on its own; in code the chart kind is the Recharts child (BarChart, LineChart, AreaChart) inside ChartContainer, not a prop."
+      "reason": "Type picks which chart is drawn (bars, lines, areas) or the tooltip on its own; in code the chart kind is the mark in the chart definition (barY, lineY, areaY) passed to Chart, not a prop."
     },
     {
       "component": "Combobox",
