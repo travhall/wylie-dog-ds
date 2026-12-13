@@ -355,7 +355,7 @@
   {
     "name": "UI - Chart",
     "path": "packages/ui/dist/chart.js",
-    "limit": "88 KB",
+    "limit": "40 KB",
     "ignore": ["react"]
   },
   {

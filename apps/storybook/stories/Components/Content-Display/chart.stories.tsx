@@ -1,65 +1,60 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
+import { barY, defineChart, group, lineY } from "@tanstack/charts";
+import { scaleBand } from "@tanstack/charts/scales/band";
+import { scaleLinear } from "@tanstack/charts/scales/linear";
+import { scalePoint } from "@tanstack/charts/scales/point";
+import { tooltip } from "@tanstack/charts/tooltip";
 import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Line,
-  LineChart,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
-  chartColor,
-  chartSeriesColors,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
+  Chart,
+  chartAxis,
+  chartGrid,
+  chartLegend,
+  chartTheme,
 } from "@wyliedog/ui/chart";
 
 /**
- * A thin layer over Recharts. You write the chart with Recharts' own parts (`BarChart`, `Line`,
- * `XAxis`...); `ChartContainer` sizes it and paints axes and grid from the chart tokens, and
- * `ChartTooltipContent` and `ChartLegendContent` draw the tooltip and legend in the system's look.
- * Series take their colours from the five `chart.series` tokens, and read them with `chartColor(key)`.
+ * A thin layer over TanStack Charts. You write the chart with TanStack's own parts (`defineChart`,
+ * `barY`, `lineY`...); `Chart` sizes it and draws the tooltip from the chart tokens, and `chartTheme`,
+ * `chartGrid`, `chartAxis` and `chartLegend` paint series, grid, axes and legend from the chart tokens.
+ * Series take their colours from the five `chart.series` tokens.
  *
  * ## Usage
  * ```tsx
- * import {
- *   chartColor, ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig,
- * } from "@wyliedog/ui/chart";
- * import { Bar, BarChart, XAxis } from "recharts";
+ * import { barY, defineChart } from "@tanstack/charts";
+ * import { scaleBand } from "@tanstack/charts/scales/band";
+ * import { scaleLinear } from "@tanstack/charts/scales/linear";
+ * import { tooltip } from "@tanstack/charts/tooltip";
+ * import { Chart, chartAxis, chartGrid, chartLegend, chartTheme } from "@wyliedog/ui/chart";
  *
- * const config = { desktop: { label: "Desktop" } } satisfies ChartConfig;
+ * const definition = defineChart({
+ *   marks: [barY(rows, { x: "month", y: "visitors", z: "series" })],
+ *   scales: {
+ *     x: { scale: () => scaleBand<string>().padding(0.2), axis: chartAxis },
+ *     y: { scale: scaleLinear, grid: chartGrid, axis: chartAxis },
+ *   },
+ *   color: { legend: chartLegend() },
+ *   theme: chartTheme,
+ *   tooltip,
+ * });
  *
- * <ChartContainer config={config} aria-label="Visitors by month">
- *   <BarChart data={data} accessibilityLayer>
- *     <XAxis dataKey="month" />
- *     <ChartTooltip content={<ChartTooltipContent />} />
- *     <Bar dataKey="desktop" fill={chartColor("desktop")} />
- *   </BarChart>
- * </ChartContainer>
+ * <Chart definition={definition} ariaLabel="Visitors by month" />
  * ```
  *
  * ## Accessibility
- * - Name the container with `aria-label` and set `accessibilityLayer` on the chart so the arrow keys step through the data
+ * - Name the chart with `ariaLabel`; the arrow keys step through the data and each step is announced
  * - Colour is never the only cue: keep the legend, and give a table or summary of the same data nearby
  * - Series colours meet 3:1 against the page in light and dark
  */
-const meta: Meta<typeof ChartContainer> = {
+const meta: Meta<typeof Chart> = {
   title: "Components/Content Display/Chart",
-  component: ChartContainer,
+  component: Chart,
   parameters: {
     layout: "padded",
     docs: {
       description: {
         component:
-          "Recharts with the system's tokens: a container, a tooltip and a legend. `config` names and colours each series by its `dataKey`.",
+          "TanStack Charts with the system's tokens: a wrapper, a theme, a legend and the grid and axis styles. Write the chart with TanStack's own parts.",
       },
     },
   },
@@ -76,38 +71,71 @@ const meta: Meta<typeof ChartContainer> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const data = [
-  { month: "Jan", desktop: 186, mobile: 80 },
-  { month: "Feb", desktop: 305, mobile: 200 },
-  { month: "Mar", desktop: 237, mobile: 120 },
-  { month: "Apr", desktop: 273, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "Jun", desktop: 314, mobile: 240 },
-];
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+const desktop = [186, 305, 237, 273, 209, 314];
+const mobile = [80, 200, 120, 190, 130, 240];
+const rows = months.flatMap((month, i) => [
+  { month, series: "Desktop", visitors: desktop[i] },
+  { month, series: "Mobile", visitors: mobile[i] },
+]);
 
-const config = {
-  desktop: { label: "Desktop" },
-  mobile: { label: "Mobile" },
-} satisfies ChartConfig;
+const tooltipItems = {
+  use: tooltip,
+  items: [
+    { channel: "y" as const, label: "Visitors" },
+    { channel: "x" as const, label: "Month" },
+  ],
+};
+
+const bars = defineChart({
+  marks: [
+    barY(rows, {
+      x: "month",
+      y: "visitors",
+      z: "series",
+      layout: group(),
+      inset: 1,
+    }),
+  ],
+  scales: {
+    x: { scale: () => scaleBand<string>().padding(0.2), axis: chartAxis },
+    y: { scale: scaleLinear, nice: true, grid: chartGrid, axis: chartAxis },
+  },
+  color: { legend: chartLegend() },
+  theme: chartTheme,
+  tooltip: tooltipItems,
+});
+
+const lines = defineChart({
+  marks: [
+    lineY(rows, {
+      x: "month",
+      y: "visitors",
+      z: "series",
+      points: true,
+      strokeWidth: 2,
+    }),
+  ],
+  scales: {
+    x: { scale: () => scalePoint<string>().padding(0.2), axis: chartAxis },
+    y: { scale: scaleLinear, nice: true, grid: chartGrid, axis: chartAxis },
+  },
+  color: { legend: chartLegend() },
+  theme: chartTheme,
+  focus: "group-x",
+  maxFocusDistance: Number.POSITIVE_INFINITY,
+  tooltip: tooltipItems,
+});
 
 export const Bars: Story = {
-  args: { config, "aria-label": "Visitors by month, desktop and mobile" },
-  render: (args) => (
-    <ChartContainer {...args}>
-      <BarChart data={data} accessibilityLayer>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" fill={chartColor("desktop")} radius={4} />
-        <Bar dataKey="mobile" fill={chartColor("mobile")} radius={4} />
-      </BarChart>
-    </ChartContainer>
-  ),
+  args: {
+    definition: bars,
+    ariaLabel: "Visitors by month, desktop and mobile",
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole("group", {
+      canvas.getByRole("img", {
         name: "Visitors by month, desktop and mobile",
       })
     ).toBeInTheDocument();
@@ -115,88 +143,5 @@ export const Bars: Story = {
 };
 
 export const Lines: Story = {
-  args: { config, "aria-label": "Visitors by month as lines" },
-  render: (args) => (
-    <ChartContainer {...args}>
-      <LineChart data={data} accessibilityLayer>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <YAxis tickLine={false} axisLine={false} width={32} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Line
-          dataKey="desktop"
-          type="monotone"
-          stroke={chartColor("desktop")}
-          strokeWidth={2}
-          dot={false}
-        />
-        <Line
-          dataKey="mobile"
-          type="monotone"
-          stroke={chartColor("mobile")}
-          strokeWidth={2}
-          dot={false}
-        />
-      </LineChart>
-    </ChartContainer>
-  ),
-};
-
-export const Areas: Story = {
-  args: { config, "aria-label": "Visitors by month as stacked areas" },
-  render: (args) => (
-    <ChartContainer {...args}>
-      <AreaChart data={data} accessibilityLayer>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill={chartColor("mobile")}
-          fillOpacity={0.4}
-          stroke={chartColor("mobile")}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill={chartColor("desktop")}
-          fillOpacity={0.4}
-          stroke={chartColor("desktop")}
-        />
-      </AreaChart>
-    </ChartContainer>
-  ),
-};
-
-export const CustomColors: Story = {
-  args: {
-    config: {
-      desktop: { label: "Desktop", color: chartSeriesColors[3] },
-      mobile: { label: "Mobile", color: chartSeriesColors[4] },
-    } satisfies ChartConfig,
-    "aria-label": "Visitors by month with chosen series colours",
-  },
-  render: (args) => (
-    <ChartContainer {...args}>
-      <BarChart data={data} accessibilityLayer>
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-        <Bar dataKey="desktop" fill={chartColor("desktop")} radius={4} />
-        <Bar dataKey="mobile" fill={chartColor("mobile")} radius={4} />
-      </BarChart>
-    </ChartContainer>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "A `config` entry's `color` overrides the default series colour. Pass another `chart.series` token, or any CSS colour.",
-      },
-    },
-  },
+  args: { definition: lines, ariaLabel: "Visitors by month as lines" },
 };

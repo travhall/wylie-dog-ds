@@ -614,7 +614,7 @@ export default function ComponentsPage() {
             <CompCard
               live
               name="Chart"
-              desc="Recharts with the system's tokens — a container, tooltip and legend, and five series colors."
+              desc="TanStack Charts with the system's tokens — a tooltip, legend, axes and grid, and five series colors."
               href="chart"
               preview={<ChartPreview />}
             />

@@ -373,7 +373,7 @@
     {
       "name": "Chart",
       "type": "COMPONENT_SET",
-      "description": "Recharts with the system's tokens: a container, a tooltip and a legend. config names and colours each series by its dataKey.",
+      "description": "TanStack Charts with the system's tokens: a wrapper, a theme, a legend and the grid and axis styles. Write the chart with TanStack's own parts.",
       "documentationLinks": [
         "https://wyliedogstorybook.com/?path=/docs/components-content-display-chart--docs"
       ],

@@ -100,7 +100,7 @@ Not drawn, and why:
 - **Native Select groups** (`optgroup`): the browser draws the picker.
 - **Sidebar hidden** (`collapsible="offcanvas"`): the sidebar draws nothing when it is away, as noted for the `view` axis.
 - **Drawer overlay and snap points**: the overlay is a full-screen scrim behind the sheet, not part of the sheet's own box, and the snap points move the sheet, they do not change how it looks at rest.
-- **Chart axes**: the axes are Recharts children of the chart, not props; the tooltip is drawn by the `Type=Tooltip` variant and has no story the harness can render.
+- **Chart axes**: the axes are options on the chart definition, not props; the tooltip is drawn by the `Type=Tooltip` variant and has no story the harness can render.
 - **Data Table custom empty state and toolbar** (`emptyState`, `toolbar`): slots for the consumer's own content.
 - **Combobox and Date Picker open popover, a date range, a disabled option**: the open popover is the Popover with the Command or Calendar set inside it, and a range or a disabled option changes the text or an item, not the trigger.
 - **Spinner, Empty**: every state the code has is drawn.

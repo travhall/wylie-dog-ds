@@ -1,4 +1,10 @@
 {
   "$comment": "Documented exceptions for scripts/check-units.mjs. Each entry names a file, a substring of the offending line and the reason px is correct there.",
-  "allow": []
+  "allow": [
+    {
+      "file": "packages/ui/src/chart.tsx",
+      "match": "gap: 16",
+      "reason": "TanStack Charts draws the legend inside the SVG scene, where the gap is a number of scene pixels; a rem or CSS variable cannot be passed."
+    }
+  ]
 }

@@ -17,7 +17,7 @@ The accessible behaviour under every Wylie Dog component (focus, keyboard, dismi
 - `asChild` becomes `render`. There is no `asChild` shim: the packages are workspace-only, so there are no consumers to protect.
 - Wrappers hide Base UI's extra parts (`Portal`, `Positioner`, `Backdrop`, `Popup`) so an adopter still writes `<TooltipContent>` and `<DialogContent>`. No sub-part dot notation.
 - Pin `@base-ui/react` to an exact version and read the release notes on every bump.
-- Keep the libraries Base UI does not replace: `react-day-picker`, `react-resizable-panels`, `recharts`, `@tanstack/react-table`.
+- Keep the libraries Base UI does not replace: `react-day-picker`, `react-resizable-panels`, `@tanstack/charts` (replaced `recharts`, 2026-12), `@tanstack/react-table`.
 
 ## Consequences
 
