@@ -161,6 +161,16 @@ Left as they were, all listed under "no UI measurement" (26 at the time of the p
 
 Transport: one `use_figma` call returns at most 64,000 bytes, so the rows were measured in three chunks, light rows in full and dark as colour-only rows laid over them (sizes do not change with the mode), then rebuilt into the two metrics files.
 
+## Non-default sizes, 2026-12-14
+
+The full pass covered `md` / `default` only. The non-default sizes (`sm`, `lg`, and Avatar `xl`) were measured the next day in light: 241 rows in 27 sets, resting variants only (no hover, pressed, disabled or loading, no `Size=icon`, and Icon is unmapped). **0 open**. Colours do not change with size, so no dark run was repeated.
+
+- 16 rows have no UI measurement, all already listed as unrenderable: Radio checked (sm, lg), Autocomplete empty (sm, lg) and the Tabs size rows (the story ignores the `size` arg).
+- The two Select allow entries for text `size` and `lineHeight` on `:: select-stack` matched nothing at any size, so they were removed. The Avatar `size` and `lineHeight` entries now match.
+- The Select item rows, Dialog parts and the Avatar sizes agree with Figma at every size.
+
+Measuring that many rows fits in one `use_figma` call (about 34 kB) when each row is delta-encoded and only the non-default resting variants are read; the Figma sandbox has no `fetch`, so the result is saved by hand.
+
 ## Known limits
 
 Not measured, and why:
