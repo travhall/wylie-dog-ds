@@ -177,15 +177,20 @@
     "Tabs": {
       "story": "components-navigation-tabs--default",
       "root": "#storybook-root > div",
-      "args": {},
+      "args": {
+        "size": "size"
+      },
       "parts": {
         "tabs-row": "#storybook-root [role=tablist]",
         "tabs-row-row": "#storybook-root [role=tab][data-active]",
         "tabs-row-row#1": "#storybook-root [role=tab]:not([data-active])",
         "tabs-stack": "#storybook-root [role=tabpanel]"
       },
-      "unrenderable": {
-        "size": ["sm", "lg"]
+      "valueStories": {
+        "size": {
+          "sm": "components-navigation-tabs--sized",
+          "lg": "components-navigation-tabs--sized"
+        }
       }
     },
     "Breadcrumb": {
@@ -207,12 +212,14 @@
       "root": "#storybook-root nav",
       "args": {},
       "parts": {
-        "pagination-row": "#storybook-root nav ul li:nth-child(1) a",
-        "pagination-row#1": "#storybook-root nav ul li:nth-child(2) a",
-        "pagination-row#2": "#storybook-root nav ul li:nth-child(3) a"
+        "pagination-row": "#storybook-root nav ul li:nth-child(1) > *",
+        "pagination-row#1": "#storybook-root nav ul li:nth-child(2) > *",
+        "pagination-row#2": "#storybook-root nav ul li:nth-child(3) > *"
       },
-      "unrenderable": {
-        "state": ["with-many-pages"]
+      "valueStories": {
+        "state": {
+          "with-many-pages": "components-navigation-pagination--with-many-pages"
+        }
       }
     },
     "Collapsible": {
@@ -226,14 +233,22 @@
     },
     "Accordion": {
       "story": "components-content-display-accordion--default",
-      "root": "#storybook-root [data-closed]",
+      "root": "{state}",
+      "rootValues": {
+        "state": {
+          "closed": "#storybook-root [data-closed]",
+          "open": "#storybook-root [data-open]"
+        }
+      },
       "args": {},
+      "open": {
+        "click": "#storybook-root h3 button",
+        "leave": true,
+        "when": { "state": "open" }
+      },
       "parts": {
         "accordion-row": "#storybook-root h3",
         "trigger": "#storybook-root h3 button"
-      },
-      "unrenderable": {
-        "state": ["open"]
       }
     },
     "Toggle Group": {
@@ -297,9 +312,6 @@
         "state": {
           "empty": "components-navigation-command--no-results"
         }
-      },
-      "unrenderable": {
-        "state": ["with-results"]
       }
     },
     "Slider": {
@@ -339,13 +351,10 @@
     },
     "Radio": {
       "story": "components-inputs-controls-radiogroup--default",
-      "root": "#storybook-root button[role=radio][aria-checked=false]",
+      "root": "#storybook-root button[role=radio][aria-checked={checked}]",
       "args": {
         "size": "size",
         "disabled": "disabled"
-      },
-      "unrenderable": {
-        "checked": ["true"]
       }
     },
     "Toast": {
@@ -508,8 +517,10 @@
           "state": "open"
         }
       },
-      "unrenderable": {
-        "state": ["active"]
+      "valueStories": {
+        "state": {
+          "active": "components-navigation-navigationmenu--active-link"
+        }
       },
       "parts": {
         "list": "#storybook-root nav ul",
@@ -940,7 +951,7 @@
       "blur": true
     },
     "File Upload Item": {
-      "story": "components-inputs-controls-file-upload--with-file-list",
+      "story": "components-inputs-controls-file-upload--item-states",
       "root": "{state}",
       "rootValues": {
         "state": {
@@ -948,9 +959,6 @@
           "uploading": "#storybook-root li:nth-child(2)",
           "error": "#storybook-root li:nth-child(3)"
         }
-      },
-      "unrenderable": {
-        "state": ["error"]
       }
     },
     "Color Picker": {
@@ -1009,16 +1017,23 @@
         "autocomplete-item#1": "[role=option]:nth-child(2)",
         "autocomplete-item#2": "[role=option]:nth-child(3)"
       },
-      "open": {
-        "click": "#storybook-root input",
-        "wait": 150,
-        "when": {
-          "state": "open"
+      "open": [
+        {
+          "click": "#storybook-root input",
+          "wait": 150,
+          "when": {
+            "state": "open"
+          }
+        },
+        {
+          "click": "#storybook-root input",
+          "type": "zzz",
+          "wait": 300,
+          "when": {
+            "state": "empty"
+          }
         }
-      },
-      "unrenderable": {
-        "state": ["empty"]
-      }
+      ]
     }
   },
   "allow": [
@@ -1311,23 +1326,48 @@
       "set": "Command",
       "property": "radius",
       "scope": "box",
-      "variant": "state=empty",
-      "reason": "The story passes className=\"rounded-lg\" (8px), which tailwind-merge lets replace the component's own radius (--space-command-content-radius, border-radius.md = 4px, the value Figma draws)."
+      "reason": "Both Command stories pass className=\"rounded-lg\" (8px), which tailwind-merge lets replace the component's own radius (--space-command-content-radius, border-radius.md = 4px, the value Figma draws)."
     },
     {
       "set": "Command",
       "property": "stroke",
       "scope": "box",
-      "variant": "state=empty",
-      "reason": "The story passes className=\"border\", a 1px border the component's root does not have. Figma draws none on the root, like the component."
+      "reason": "Both Command stories pass className=\"border\", a 1px border the component's root does not have. Figma draws none on the root, like the component."
     },
     {
       "set": "Command",
       "property": "shadow",
       "scope": "box",
-      "variant": "state=empty",
       "mode": "dark",
-      "reason": "The story passes className=\"shadow-md\", Tailwind's 10% black shadow; the component's root has no shadow of its own (it sits inside a popover or dialog). Figma draws shadow/md on its overlay surface, which is 40% black in dark. The two shadows are not meant to match."
+      "reason": "Both Command stories pass className=\"shadow-md\", Tailwind's 10% black shadow; the component's root has no shadow of its own (it sits inside a popover or dialog). Figma draws shadow/md on its overlay surface, which is 40% black in dark. The two shadows are not meant to match."
+    },
+    {
+      "set": "Command",
+      "property": "size",
+      "scope": "text",
+      "variant": "state=with-results$",
+      "reason": "The first text in the UI is the Suggestions group heading (12px); Figma's first text is the `Search...` placeholder, which the UI draws as an input attribute. The item rows below carry the real item text."
+    },
+    {
+      "set": "Command",
+      "property": "weight",
+      "scope": "text",
+      "variant": "state=with-results$",
+      "reason": "The first text in the UI is the Suggestions group heading (medium); Figma's first text is the `Search...` placeholder (regular), which the UI draws as an input attribute."
+    },
+    {
+      "set": "Command",
+      "property": "lineHeight",
+      "scope": "text",
+      "variant": "state=with-results$",
+      "reason": "The first text in the UI is the Suggestions group heading (18px); Figma's first text is the `Search...` placeholder (21px), which the UI draws as an input attribute."
+    },
+    {
+      "set": "Command",
+      "property": "color",
+      "scope": "text",
+      "variant": "state=with-results$",
+      "reason": "The first text in the UI is the Suggestions group heading (muted foreground); Figma's first text is the `Search...` placeholder (the placeholder colour), which the UI draws as an input attribute."
     },
     {
       "set": "Pagination",
@@ -1358,7 +1398,6 @@
       "set": "Tabs",
       "property": "gap",
       "scope": "box",
-      "variant": "size=md",
       "reason": "The UI list and panel are spaced by margin on the panel, not a flex gap; Figma uses a gap of 16."
     },
     {
@@ -1380,6 +1419,13 @@
       "scope": "text",
       "variant": ":: tabs-stack",
       "reason": "The story's tab panel starts with a 16px label; Figma's panel text has a 21px line height."
+    },
+    {
+      "set": "Tabs",
+      "property": "weight",
+      "scope": "text",
+      "variant": ":: tabs-stack",
+      "reason": "The Sized story's panel is plain body copy (regular); Figma's panel text is medium, like the Default story's label."
     },
     {
       "set": "Command",
@@ -1415,6 +1461,34 @@
       "scope": "box",
       "variant": ":: trigger",
       "reason": "The Figma trigger is the 16px label (its padding sits on the row); the UI trigger is the 40px button that holds the label and the chevron. The 41px item matches since the rebuild."
+    },
+    {
+      "set": "Accordion",
+      "property": "h",
+      "scope": "box",
+      "variant": "state=open$",
+      "reason": "The story's open panel holds a sentence that wraps over several lines in the 384px story; Figma draws a one-line panel (74px item)."
+    },
+    {
+      "set": "Pagination",
+      "property": "size",
+      "scope": "text",
+      "variant": "with-many-pages :: pagination-row#2$",
+      "reason": "The third item of the many-pages story is an ellipsis: an icon with a visually hidden `More pages` label, whose text the measurer reads (16px). Figma draws literal dots in a 14px label; the item box (40px) matches."
+    },
+    {
+      "set": "Pagination",
+      "property": "weight",
+      "scope": "text",
+      "variant": "with-many-pages :: pagination-row#2$",
+      "reason": "The ellipsis in code is an icon with a visually hidden label (regular); Figma draws literal dots in a medium label."
+    },
+    {
+      "set": "Pagination",
+      "property": "lineHeight",
+      "scope": "text",
+      "variant": "with-many-pages :: pagination-row#2$",
+      "reason": "The ellipsis in code is an icon with a visually hidden label (24px line); Figma draws literal dots (21px line)."
     },
     {
       "set": "Dialog",
@@ -2329,6 +2403,20 @@
       "property": "w",
       "scope": "box",
       "variant": "Orientation=Vertical, State=Open :: list-row",
+      "reason": "Same as the Default state: the vertical rows fill a list that Figma hugs without the 4px item spacing (109) and the code counts it (114.64)."
+    },
+    {
+      "set": "Navigation Menu",
+      "property": "w",
+      "scope": "box",
+      "variant": "state=active$",
+      "reason": "The story's own labels (Home, Products, Company, Contact) set the width; Figma draws placeholder labels (Home, About, Products, Contact)."
+    },
+    {
+      "set": "Navigation Menu",
+      "property": "w",
+      "scope": "box",
+      "variant": "Orientation=Vertical, State=Active :: list-row",
       "reason": "Same as the Default state: the vertical rows fill a list that Figma hugs without the 4px item spacing (109) and the code counts it (114.64)."
     },
     {

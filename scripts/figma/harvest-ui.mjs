@@ -347,8 +347,11 @@ async function main() {
       try {
         await page.waitForSelector(trigger, { timeout: 8000 });
         for (let i = 0; i < (repeat ?? 1); i += 1) {
-          if (click) await page.click(trigger);
-          else if (hover) await page.hover(trigger);
+          if (click) {
+            await page.click(trigger);
+            // `type`: text to type once the control has focus (Autocomplete's empty list)
+            if (step.type) await page.keyboard.type(step.type);
+          } else if (hover) await page.hover(trigger);
           else await page.click(trigger, { button: "right" });
           // hover cards and tooltips open after a delay; a repeated click waits for the scroll
           await page.waitForTimeout(wait ?? 300);
