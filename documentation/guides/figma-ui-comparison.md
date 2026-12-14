@@ -144,6 +144,23 @@ PR 208 moved Chart from Recharts to TanStack Charts, so the Chart entry in the c
 - **Line height**: SVG text ignores line height, so the UI value is only what the container inherits; the one `lineHeight` entry says so.
 - **Series colours** and the shapes themselves (bars, lines, areas, grid) are not compared: the comparison reads the first text, the box and the first stroked vector, and the series fills are `chart.series.fill-*` in both.
 
+## Full pass of 2026-12-13 (after the Base UI move)
+
+The first full pass since plan 226 took the Radix primitives out. All 70 mapped sets were measured at size `md` / `default` only, in dark and in light (571 variants each; Icon is unmapped): **0 open in both modes**. Non-default sizes were not run, so the allow entries that only apply to them (Avatar size and line height, Select size and line height) show as "matched nothing"; that is expected for this partial run, not rot.
+
+The run found selector rot, not look drift. The config was written against Radix attributes (`data-state`, `role=radiogroup`, `span[data-orientation]`, `data-input-otp-container`), and after the move the harvester silently skipped 66 variants. Repaired in the config, then compared in both modes:
+
+- **Slider**: Base UI draws `div[role=group]` > control > track > indicator, with the thumb a sibling of the track.
+- **Toggle Group**: root `[role=group]`, rows `button[aria-pressed=true|false]`.
+- **Input OTP**: root `[role=group]`, slot is the first `input`. The digits are input values, so the text rows carry allow entries (the group's first text is the visually hidden label; the slot's computed font is 18px / 500 / 18px, as in Figma).
+- **Tabs** (`[data-active]`), **Accordion** (`[data-closed]`), **Context Menu** (the story's trigger is a `div`, not a `span`), **Select** (the popup is `div:has(> [role=listbox])`, not the listbox inside it).
+- **Autocomplete** is measured with `ONLY_PARTS` like Select (its Figma root is a stack that wraps the field and the popup, not the field). `ONLY_PARTS` in `measure-library.js` is therefore `["Select", "Autocomplete"]` for a full run.
+- The Select `Open` trigger carries a fill allow entry for the hover the harness leaves on it, as the Autocomplete field already does.
+
+Left as they were, all listed under "no UI measurement" (28): Radio checked, Toggle Group vertical pressed row, File Upload Item error, Autocomplete empty, Scrollbar horizontal, Command with results, Navigation Menu active, Pagination many pages, Accordion open and the parts that exist only in Figma. Scrollbar horizontal is a component gap as well as a story limit: `ScrollArea` always renders one vertical `ScrollBar` inside the root, so the Horizontal story shows an overflowing row with no scrollbar.
+
+Transport: one `use_figma` call returns at most 64,000 bytes, so the rows were measured in three chunks, light rows in full and dark as colour-only rows laid over them (sizes do not change with the mode), then rebuilt into the two metrics files.
+
 ## Known limits
 
 Not measured, and why:
