@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, waitFor } from "storybook/test";
 import { ScrollArea } from "@wyliedog/ui/scroll-area";
 
 const meta: Meta<typeof ScrollArea> = {
@@ -85,6 +86,14 @@ export const Horizontal: Story = {
         story: "Horizontal scroll area with a row of items that overflow.",
       },
     },
+  },
+  play: async ({ canvasElement }) => {
+    // The bar mounts only while the row overflows, so wait for it.
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector("[data-orientation='horizontal']")
+      ).toBeInTheDocument()
+    );
   },
   render: () => (
     <ScrollArea className="w-96 whitespace-nowrap rounded-md border">

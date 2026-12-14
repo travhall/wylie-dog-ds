@@ -1251,6 +1251,12 @@
       "reason": "The UI scrollbar spans the 286px viewport and the thumb is proportional to the content (76px); Figma draws a 200px bar with a 40px thumb."
     },
     {
+      "set": "Scrollbar",
+      "property": "w",
+      "scope": "box",
+      "reason": "The horizontal UI scrollbar spans the 382px story box and its thumb is proportional to the row (50px); Figma draws a 200px bar with a 40px thumb. The vertical bar's 8px width and 5px thumb match."
+    },
+    {
       "set": "Breadcrumb",
       "property": "w",
       "scope": "box",

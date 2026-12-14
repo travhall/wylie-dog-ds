@@ -124,19 +124,39 @@ describe("ScrollArea", () => {
       expect(container.querySelector("[tabindex='0']")).toBeInTheDocument();
     });
 
-    it("should render horizontal scrollbar", () => {
-      // Skip - ScrollArea doesn't support multiple scrollbars via children
-      expect(true).toBe(true);
+    // Base UI mounts a scrollbar only while its axis overflows, and jsdom has
+    // no layout, so these render one with keepMounted as a child of the area.
+    it("should render a horizontal scrollbar", () => {
+      const { container } = render(
+        <ScrollArea>
+          <ScrollBar orientation="horizontal" keepMounted />
+          <div>Wide content</div>
+        </ScrollArea>
+      );
+      expect(
+        container.querySelector("[data-orientation='horizontal']")
+      ).toBeInTheDocument();
     });
 
     it("should forward ref correctly", () => {
-      // Skip - ScrollArea doesn't expose ScrollBar refs externally
-      expect(true).toBe(true);
+      const ref = React.createRef<HTMLDivElement>();
+      render(
+        <ScrollArea>
+          <ScrollBar ref={ref} keepMounted />
+          <div>Content</div>
+        </ScrollArea>
+      );
+      expect(ref.current).toBeInstanceOf(HTMLDivElement);
     });
 
     it("should apply custom className", () => {
-      // Skip - ScrollArea doesn't support custom scrollbar classes via children
-      expect(true).toBe(true);
+      const { container } = render(
+        <ScrollArea>
+          <ScrollBar className="custom-bar" keepMounted />
+          <div>Content</div>
+        </ScrollArea>
+      );
+      expect(container.querySelector(".custom-bar")).toBeInTheDocument();
     });
 
     it("should have proper vertical styling", () => {
@@ -150,8 +170,15 @@ describe("ScrollArea", () => {
     });
 
     it("should have proper horizontal styling", () => {
-      // Skip - tested in integration section
-      expect(true).toBe(true);
+      const { container } = render(
+        <ScrollArea>
+          <ScrollBar orientation="horizontal" keepMounted />
+          <div>Content</div>
+        </ScrollArea>
+      );
+      const bar = container.querySelector("[data-orientation='horizontal']");
+      expect(bar).toHaveClass("h-(--space-scrollbar-width)", "flex-col");
+      expect(bar).not.toHaveClass("w-(--space-scrollbar-width)");
     });
   });
 
