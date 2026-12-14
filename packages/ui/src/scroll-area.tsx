@@ -21,6 +21,7 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
         {children}
       </ScrollAreaPrimitive.Viewport>
       <ScrollBar />
+      <ScrollBar orientation="horizontal" />
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   )
@@ -47,7 +48,15 @@ const ScrollBar = React.forwardRef<HTMLDivElement, ScrollBarProps>(
       )}
       {...props}
     >
-      <ScrollAreaPrimitive.Thumb className="relative flex-1 bg-(--color-scrollbar-thumb) rounded-(--space-scrollbar-thumb-radius) min-h-(--space-scrollbar-thumb-min-height)" />
+      <ScrollAreaPrimitive.Thumb
+        className={cn(
+          "relative flex-1 bg-(--color-scrollbar-thumb) rounded-(--space-scrollbar-thumb-radius)",
+          orientation === "vertical" &&
+            "min-h-(--space-scrollbar-thumb-min-height)",
+          orientation === "horizontal" &&
+            "min-w-(--space-scrollbar-thumb-min-height)"
+        )}
+      />
     </ScrollAreaPrimitive.Scrollbar>
   )
 );
