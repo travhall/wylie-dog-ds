@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { within, userEvent, expect, waitFor } from "storybook/test";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@wyliedog/ui/tabs";
@@ -279,6 +280,53 @@ export const WithInteractions: Story = {
     },
   },
 };
+type SizedArgs = ComponentProps<typeof Tabs> & {
+  size?: "sm" | "md" | "lg";
+};
+
+export const Sized: StoryObj<SizedArgs> = {
+  args: {
+    defaultValue: "tab1",
+  },
+  argTypes: {
+    size: {
+      control: "radio",
+      options: ["sm", "md", "lg"],
+      description: "Size of the tab list and its triggers",
+      table: { category: "Appearance" },
+    },
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "One tab group at the size set in the controls panel: `size` goes on the list and on each trigger.",
+      },
+    },
+  },
+  render: (args) => {
+    const { size, ...rest } = args;
+    return (
+      <Tabs {...rest} className="w-[425px]">
+        <TabsList className="grid w-full grid-cols-3" size={size}>
+          <TabsTrigger value="tab1" size={size}>
+            Tab 1
+          </TabsTrigger>
+          <TabsTrigger value="tab2" size={size}>
+            Tab 2
+          </TabsTrigger>
+          <TabsTrigger value="tab3" size={size}>
+            Tab 3
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="tab1">Content for Tab 1</TabsContent>
+        <TabsContent value="tab2">Content for Tab 2</TabsContent>
+        <TabsContent value="tab3">Content for Tab 3</TabsContent>
+      </Tabs>
+    );
+  },
+};
+
 export const Sizes: Story = {
   parameters: {
     docs: {

@@ -253,6 +253,28 @@ export const WithFileList: Story = {
   },
 };
 
+export const ItemStates: Story = {
+  render: () => (
+    <FileUploadList aria-label="Item states">
+      <FileUploadItem name="brand-guidelines.pdf" size={2_400_000} />
+      <FileUploadItem name="hero-photo.png" size={4_800_000} progress={62} />
+      <FileUploadItem
+        name="notes.txt"
+        size={1_200}
+        error="That type is not accepted"
+      />
+    </FileUploadList>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A row at rest, one mid-upload with its progress bar, and one that failed with its message in place of the size.",
+      },
+    },
+  },
+};
+
 export const InAForm: Story = {
   render: () => (
     <Form

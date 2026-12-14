@@ -196,6 +196,42 @@ const ListItem = React.forwardRef<
 });
 ListItem.displayName = "ListItem";
 
+export const ActiveLink: Story = {
+  args: {
+    orientation: "horizontal",
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The link for the current page takes the active fill: pass `active` to the link.",
+      },
+    },
+  },
+  render: (args) => (
+    <NavigationMenu orientation={args.orientation}>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuLink active className={navigationMenuTriggerStyle}>
+            Home
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>Company</NavigationMenuTrigger>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink className={navigationMenuTriggerStyle}>
+            Contact
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  ),
+};
+
 export const Simple: Story = {
   parameters: {
     docs: {
