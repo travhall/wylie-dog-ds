@@ -191,7 +191,12 @@ export const TextFormatting: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <ToggleGroup type="single" orientation="vertical" className="flex-col">
+    <ToggleGroup
+      type="single"
+      orientation="vertical"
+      defaultValue="home"
+      className="flex-col"
+    >
       <ToggleGroupItem value="home" className="w-full justify-start">
         Home
       </ToggleGroupItem>

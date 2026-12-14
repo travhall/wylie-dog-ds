@@ -332,6 +332,7 @@ export const WithFooter: Story = {
   },
   render: () => (
     <Table>
+      <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Invoice</TableHead>

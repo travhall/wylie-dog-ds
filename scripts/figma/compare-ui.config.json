@@ -1228,13 +1228,6 @@
       "reason": "Figma draws the letters B, I and U; the story draws icons (svg), which are not text nodes."
     },
     {
-      "set": "Toggle Group",
-      "property": "color",
-      "scope": "text",
-      "variant": "orientation=vertical",
-      "reason": "The vertical story has no pressed item first, so its first text is the unpressed colour; Figma's first row is the pressed one."
-    },
-    {
       "set": "Collapsible",
       "property": "w",
       "scope": "box",
