@@ -144,7 +144,7 @@
       "state": "state",
       "parts": {
         "trigger": "#storybook-root button[role=combobox]",
-        "select-stack": "[role=listbox]",
+        "select-stack": "div:has(> [role=listbox])",
         "select-stack-row": "[role=listbox] [role=option]:nth-child(1)",
         "select-stack-row#1": "[role=listbox] [role=option]:nth-child(2)",
         "select-stack-row#2": "[role=listbox] [role=option]:nth-child(3)"
@@ -180,9 +180,9 @@
       "args": {},
       "parts": {
         "tabs-row": "#storybook-root [role=tablist]",
-        "tabs-row-row": "#storybook-root [role=tab][data-state=active]",
-        "tabs-row-row#1": "#storybook-root [role=tab][data-state=inactive]",
-        "tabs-stack": "#storybook-root [role=tabpanel][data-state=active]"
+        "tabs-row-row": "#storybook-root [role=tab][data-active]",
+        "tabs-row-row#1": "#storybook-root [role=tab]:not([data-active])",
+        "tabs-stack": "#storybook-root [role=tabpanel]"
       },
       "unrenderable": {
         "size": ["sm", "lg"]
@@ -226,7 +226,7 @@
     },
     "Accordion": {
       "story": "components-content-display-accordion--default",
-      "root": "#storybook-root [data-state=closed]",
+      "root": "#storybook-root [data-closed]",
       "args": {},
       "parts": {
         "accordion-row": "#storybook-root h3",
@@ -238,7 +238,7 @@
     },
     "Toggle Group": {
       "story": "components-inputs-controls-togglegroup--default",
-      "root": "#storybook-root [role=radiogroup]",
+      "root": "#storybook-root [role=group]",
       "args": {},
       "valueStories": {
         "orientation": {
@@ -246,8 +246,8 @@
         }
       },
       "parts": {
-        "toggle-group-row": "#storybook-root button[data-state=on]",
-        "toggle-group-row#1": "#storybook-root button[data-state=off]"
+        "toggle-group-row": "#storybook-root button[aria-pressed=true]",
+        "toggle-group-row#1": "#storybook-root button[aria-pressed=false]"
       }
     },
     "Scrollbar": {
@@ -304,14 +304,14 @@
     },
     "Slider": {
       "story": "components-inputs-controls-slider--default",
-      "root": "#storybook-root span[data-orientation]",
+      "root": "#storybook-root [role=group]",
       "args": {
         "disabled": "disabled"
       },
       "parts": {
-        "track": "#storybook-root span[data-orientation] > span[data-orientation]",
-        "range": "#storybook-root span[data-orientation] > span[data-orientation] > span[data-orientation]",
-        "thumb": "#storybook-root span[role=slider]"
+        "track": "#storybook-root [role=group] > div > div:first-child",
+        "range": "#storybook-root [role=group] > div > div:first-child > div",
+        "thumb": "#storybook-root [role=group] > div > div:nth-child(2)"
       }
     },
     "Label": {
@@ -470,7 +470,7 @@
       "root": "[role=menu]",
       "args": {},
       "open": {
-        "contextmenu": "#storybook-root span"
+        "contextmenu": "#storybook-root > div > div"
       },
       "parts": {
         "context-menu-row": "[role=menu] > [role=menuitem]:nth-child(1)",
@@ -880,7 +880,7 @@
     },
     "Input OTP": {
       "story": "components-inputs-controls-input-otp--default",
-      "root": "#storybook-root [data-input-otp-container]",
+      "root": "#storybook-root [role=group]",
       "args": {
         "error": "error"
       },
@@ -891,7 +891,7 @@
       },
       "blur": true,
       "parts": {
-        "slot": "#storybook-root [data-input-otp-container] > div:first-child > div:first-child"
+        "slot": "#storybook-root [role=group] input:first-of-type"
       }
     },
     "Number Field": {
@@ -2165,6 +2165,20 @@
       "reason": "Figma draws a fixed 200px trigger; in code the trigger is w-full and takes its container (320px in the story)."
     },
     {
+      "set": "Select",
+      "property": "fill",
+      "variant": "State=Open, Filled=False, Disabled=False :: trigger$",
+      "scope": "box",
+      "reason": "The harness leaves the pointer on the trigger after it clicks to open the list, so it reads the hover fill; the resting fill is the same in both (the Autocomplete field has the same entry)."
+    },
+    {
+      "set": "Select",
+      "property": "fill",
+      "variant": "State=Open, Filled=True, Disabled=False :: trigger$",
+      "scope": "box",
+      "reason": "The harness leaves the pointer on the trigger after it clicks to open the list, so it reads the hover fill; the resting fill is the same in both (the Autocomplete field has the same entry)."
+    },
+    {
       "set": "Carousel",
       "property": "w",
       "scope": "box",
@@ -2348,8 +2362,25 @@
       "set": "Input OTP",
       "property": "layer",
       "scope": "text",
-      "variant": "disabled=true",
-      "reason": "The disabled story leaves the slots empty; Figma draws the sample code 1 to 6 in every variant so the digits can be edited and styled."
+      "reason": "The slots are inputs, so a digit is a value, not a text node, and the Default and Disabled stories leave them empty; Figma draws the sample code 1 to 6 in every variant so the digits can be edited and styled. The slot's computed font (18px, weight 500, line height 18px) matches the Figma digit."
+    },
+    {
+      "set": "Input OTP",
+      "property": "size",
+      "scope": "text",
+      "reason": "The first text under the group in the UI is the visually hidden label (sr-only, 16px); the digits are the slot inputs, measured by computed style (18px)."
+    },
+    {
+      "set": "Input OTP",
+      "property": "weight",
+      "scope": "text",
+      "reason": "The first text under the group in the UI is the visually hidden label (weight 400); the digits are the slot inputs, measured by computed style (weight 500)."
+    },
+    {
+      "set": "Input OTP",
+      "property": "lineHeight",
+      "scope": "text",
+      "reason": "The first text under the group in the UI is the visually hidden label (24px); the digits are the slot inputs, measured by computed style (18px)."
     },
     {
       "set": "Button Group",
