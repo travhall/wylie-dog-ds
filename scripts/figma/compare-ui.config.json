@@ -2316,20 +2316,6 @@
       "reason": "Figma draws the first item highlighted to show the hover look; in the UI the highlight follows the pointer or keyboard focus, so it lands on whichever item is under the pointer."
     },
     {
-      "set": "Select",
-      "property": "size",
-      "variant": ":: select-stack$",
-      "scope": "text",
-      "reason": "The measurer reads the first text under the menu, which in the UI is the default-size text, not the item text; the item rows carry the real per-size measurement."
-    },
-    {
-      "set": "Select",
-      "property": "lineHeight",
-      "variant": ":: select-stack$",
-      "scope": "text",
-      "reason": "The measurer reads the first text under the menu, which in the UI is the default-size text, not the item text; the item rows carry the real per-size measurement."
-    },
-    {
       "set": "Navigation Menu",
       "property": "w",
       "scope": "box",
