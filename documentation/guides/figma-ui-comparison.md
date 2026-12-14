@@ -146,9 +146,9 @@ PR 208 moved Chart from Recharts to TanStack Charts, so the Chart entry in the c
 
 ## Full pass of 2026-12-13 (after the Base UI move)
 
-The first full pass since plan 226 took the Radix primitives out. All 70 mapped sets were measured at size `md` / `default` only, in dark and in light (571 variants each; Icon is unmapped): **0 open in both modes**. Non-default sizes were not run, so the allow entries that only apply to them (Avatar size and line height, Select size and line height) show as "matched nothing"; that is expected for this partial run, not rot.
+The first full pass since plan 226 moved the primitive layer to Base UI. All 70 mapped sets were measured at size `md` / `default` only, in dark and in light (571 variants each; Icon is unmapped): **0 open in both modes**. Non-default sizes were not run, so the allow entries that only apply to them (Avatar size and line height, Select size and line height) show as "matched nothing"; that is expected for this partial run, not rot.
 
-The run found selector rot, not look drift. The config was written against Radix attributes (`data-state`, `role=radiogroup`, `span[data-orientation]`, `data-input-otp-container`), and after the move the harvester silently skipped 66 variants. Repaired in the config, then compared in both modes:
+The run found selector rot, not look drift. The config was written against the previous primitive library's attributes (`data-state`, `role=radiogroup`, `span[data-orientation]`, `data-input-otp-container`), and after the move the harvester silently skipped 66 variants. Repaired in the config, then compared in both modes:
 
 - **Slider**: Base UI draws `div[role=group]` > control > track > indicator, with the thumb a sibling of the track.
 - **Toggle Group**: root `[role=group]`, rows `button[aria-pressed=true|false]`.
